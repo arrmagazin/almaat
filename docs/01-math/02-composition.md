@@ -3,7 +3,6 @@ title: "Composition"
 description: "The Arrow and the Composition that feeds one Azon's output into another — associativity, bijection, wel-consumption, Identity, Null."
 keywords: [math, composition]
 ---
-
 ## Neutrality and Annihilating
 
 Identity
@@ -54,7 +53,7 @@ Currying *(Karyng\*)*
 ---
 
 Partial Application *(Qastkovae Padavanne\*)*
-: The `Azon` obtained by supplying some, but not all, of the `Args` a curried `Azon` expects.
+: the `Azon` obtained by supplying some, but not all, of the `Args` a curried `Azon` expects.
 
 > `PartialApp(A, x) := curry(A)(x)`
 

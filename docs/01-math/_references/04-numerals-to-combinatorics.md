@@ -6,30 +6,29 @@ keywords: [appendices, combinatorics, cardinality, permutation]
 Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Selection-Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Selection-Mask`.
 
 ---
-
 Cardinality
-: The unique `Number` `n` for which a bijective `Tuple` exists from `BI(n)` onto a finite `Set` `S`.
+: the unique `Number` `n` for which a bijective `Tuple` exists from `BI(n)` onto a finite `Set` `S`.
 
 > `|S| := n`
 
 ---
 
 Tuple
-: A `Tuple` viewed as an ordered selection from a `Set`.
+: a `Tuple` viewed as an ordered selection from a `Set`.
 
 > `T :: BI(n) → S`
 
 ---
 
 Permutation
-: A bijective `Tuple` from `BI(n)` onto itself.
+: a bijective `Tuple` from `BI(n)` onto itself.
 
 > `π :: BI(n) → BI(n)` bijective
 
 ---
 
 Factorial
-: The count of `Permutation` of `BI(n)`.
+: the count of `Permutation` of `BI(n)`.
 
 > `n! := |{π : BI(n) → BI(n) bijective}|`
 
@@ -38,57 +37,57 @@ Factorial
 ---
 
 Arrangement
-: A `Selection-Mask` of length `k` into `BI(n)` (order matters).
+: a `Selection-Mask` of length `k` into `BI(n)` (order matters).
 
 > `A(n, k) := n! / (n − k)!`
 
 ---
 
 Combination
-: A `Selection-Mask` of length `k` into `BI(n)` taken modulo permutation of the source.
+: a `Selection-Mask` of length `k` into `BI(n)` taken modulo permutation of the source.
 
 > `C(n, k) := A(n, k) / k! = n! / (k! × (n − k)!)`
 
 ---
 
 Binomial Coefficient
-: The count of `Subset` of size `k` of `BI(n)`.
+: the count of `Subset` of size `k` of `BI(n)`.
 
 > `C(n, k) = |{S ⊆ BI(n) : |S| = k}|`
 
 ---
 
 Power-Count
-: The `Cardinality` of the `Power-Set` of a finite `Set` (see [Sets](../01-sets.md)).
+: the `Cardinality` of the `Power-Set` of a finite `Set` (see [Sets](../01-sets.md)).
 
 > `|2^S| = 2^|S| = ∑_{k=0}^n C(n, k)`
 
 ---
 
 Multiset
-: A `Grade` whose `Codomain` is `Number` — counts occurrences.
+: a `Grade` whose `Codomain` is `Number` — counts occurrences.
 
 > `M :: S → Number`
 
-*NOTE*: Generalizes `Set` by allowing multiplicity.
+*NOTE*: generalizes `Set` by allowing multiplicity.
 
 ---
 
 Composition-of-Number
-: A `Tuple` of positive `Number` summing to `n`.
+: a `Tuple` of positive `Number` summing to `n`.
 
 > `[n₁, ..., nₖ] : ∑nᵢ = n, nᵢ > 0`
 
-*NOTE*: An ordered partition of `n`. Distinct from `Composition` of [Graphs](../03-graphs.md).
+*NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../03-graphs.md).
 
 ---
 
 Partition-of-Number
-: A `Multiset` of positive `Number` summing to `n`.
+: a `Multiset` of positive `Number` summing to `n`.
 
 > `M : ∑(k · M(k)) = n, k > 0`
 
-*NOTE*: An unordered partition of `n`.
+*NOTE*: an unordered partition of `n`.
 
 **Properties:**
 

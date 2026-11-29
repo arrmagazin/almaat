@@ -8,51 +8,50 @@ keywords: [mind]
 In a `System`, a [`Source`](../01-math/01-sets.md#sets) is any `Azon` characterized primarily by the values it produces for other `Participant`s.
 
 ---
-
 Mind *(Razvaga)*
-: A `System` of `Neuron` and `Sensor`.
+: a `System` of `Neuron` and `Sensor`.
 
 > `Mind := System over {Neuron, Sensor}`
 
-*NOTE*: A `Mind` is a `System` whose **`State`** is `Thought` (the distribution of weights across `Neuron`s), whose internal **`Communication`** is the weighted signals between `Neuron`s, and whose **`Behavior`** is the projection of `Thought` into actions or expressed words (speech, motor output, writing).
+*NOTE*: a `Mind` is a `System` whose **`State`** is `Thought` (the distribution of weights across `Neuron`s), whose internal **`Communication`** is the weighted signals between `Neuron`s, and whose **`Behavior`** is the projection of `Thought` into actions or expressed words (speech, motor output, writing).
 
 ---
 
 Sensor *(Datqyk)*
-: A `Source` that outputs a numerical Weight in response to external `Communication`.
+: a `Source` that outputs a numerical Weight in response to external `Communication`.
 
 > `Sensor :: external-Communication ⇒ Weight ∈ Number`
 
-*NOTE*: Within the `Mind`'s internal topology, `Sensor` is a `Source` (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
+*NOTE*: within the `Mind`'s internal topology, `Sensor` is a `Source` (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
 
 ---
 
 Neuron *(Nejron)*
-: A `Source` that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
+: a `Source` that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
 > `Neuron(N) := ∑ wᵢ · Nᵢ` over Context
 
-*NOTE*: Each `Neuron` is a tiny weighted `Composition` over its Context.
+*NOTE*: each `Neuron` is a tiny weighted `Composition` over its Context.
 
-*NOTE*: A brain cell works the same way with a threshold. Excitatory inputs push it toward the threshold and inhibitory inputs away; once it crosses, it fires an all-or-none spike, and a stronger stimulus shows as more spikes per second, not bigger ones.[^2]
+*NOTE*: a brain cell works the same way with a threshold. Excitatory inputs push it toward the threshold and inhibitory inputs away; once it crosses, it fires an all-or-none spike, and a stronger stimulus shows as more spikes per second, not bigger ones.[^2]
 
 ---
 
 Thought *(Dumka)*
-: A distribution of Weight across `Neuron`s.
+: a distribution of Weight across `Neuron`s.
 
 > `Thought :: Neuron ⇒ Weight`
 
-*NOTE*: The internal representation — the pattern of activation across the network. `Thought` is the `Mind`'s `State`, not its `Behavior`.
+*NOTE*: the internal representation — the pattern of activation across the network. `Thought` is the `Mind`'s `State`, not its `Behavior`.
 
 ---
 
 Signal *(Zyk\*)*
-: A distribution of Weight across `Sensor`s.
+: a distribution of Weight across `Sensor`s.
 
 > `Signal :: Sensor ⇒ Weight`
 
-*NOTE*: The external stimulus pattern — the input projection from the `Environment` into the `Mind`.
+*NOTE*: the external stimulus pattern — the input projection from the `Environment` into the `Mind`.
 
 ---
 
@@ -66,16 +65,16 @@ Codebook *(Kodavik\*)*
 ---
 
 Message *(Vestka)*
-: A `Signal` intended by a `Source` to be decoded by a receiver's `Codebook`.
+: a `Signal` intended by a `Source` to be decoded by a receiver's `Codebook`.
 
 > `Message := Signal under (sender intent, receiver Codebook)`
 
-*NOTE*: The unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.
+*NOTE*: the unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.
 
 ---
 
 Memory *(Pamiac)*
-: A persistent modification of `Neuron` weights such that prior `Thought` can be re-evoked by partial `Signal`.
+: a persistent modification of `Neuron` weights such that prior `Thought` can be re-evoked by partial `Signal`.
 
 > `Memory :: Signal_partial ⇒ Thought_re-evoked`
 

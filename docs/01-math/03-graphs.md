@@ -10,7 +10,6 @@ Graph *(Tiaga)*
 
 > `Graph := {[x,y]}`
 ---
-
 Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Arrows` of `Graph`.
 
@@ -19,7 +18,7 @@ Vertex *(Styk)*
 A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:out)`.
 
 | Term | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | **Root** | `(0:n)` | no ingoing `Arrow` |
 | **Leaf** | `(n:0)` | no outgoing `Arrow` |
 | **Relay** | `(1:1)` | one in, one out |

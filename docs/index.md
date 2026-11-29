@@ -3,21 +3,20 @@ title: "ALMAAT"
 description: "Master index of the ALMAAT framework."
 keywords: [almaat]
 ---
+The book builds one ontology from a single primitive (the `Azon`) up through the formal layer, dynamics, and mind. The appendices recover the classical disciplines from that formal core.
 
-The book builds one ontology from a single primitive (the `Azon`) up through the formal layer, dynamics, and mind, then applies it to the human, the disciplines of mastery, the collective, and the body. The appendices recover the classical disciplines from that formal core.
-
-ALMAAT is a general-purpose framework for cognitive modeling: one ontology built from a single primitive, then applied to the human, the collective, and daily practice.
+Its applied sections 04–08 — the human, the disciplines of mastery, the collective, the defense of the self, and the body — continue in [GUMANITARIUM](https://gumanitarium.web.app).
 
 ## 01 — Math · Foundations
 
 The core: the structures built directly on the `Azon`.
 
-- [Azon](01-math/00-azon.md) — Azon and core primitives of the entire framework.
+- [Azon](01-math/00-azon.md) — Azon is the sole primitive of the entire framework.
 - [Sets, Equivalence, Topology](01-math/01-sets.md) — Set and its Elements, the equivalence relations that compare Azons, and the topological structures over Collections of Sets.
 - [Composition](01-math/02-composition.md) — The Arrow and the Composition that feeds one Azon's output into another — associativity, bijection, wel-consumption, Identity, Null.
 - [Graph](01-math/03-graphs.md) — Graph as a Set of Arrows, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Numerals](01-math/04-numerals.md) — Natural numbers (Number), rationals (Ratio, Rational), intervals, sequences, and selections.
-- [Spaces](01-math/05-spaces.md) — The Space as a Tuple of Axis, and the Cluster, Point, Volume, and Form built on it.
+- [Spaces](01-math/05-spaces.md) — The Space as a Tuple of Axis, and the Cluster, Point, Volume, and Place built on it.
 - [Structures](01-math/06-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](01-math/08-language.md) — How a Language is built from binary Code up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
 - [Probability](01-math/09-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, conditioning up to Bayes' Theorem, Random Variables with their moments, and the limit laws over a growing Sample.

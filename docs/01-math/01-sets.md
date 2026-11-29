@@ -3,7 +3,6 @@ title: "Sets, Equivalence, Topology"
 description: "Set and its Elements, the equivalence relations that compare Azons, and the topological structures over Collections of Sets."
 keywords: [math, sets]
 ---
-
 ## Sets
 
 Set *(Sito)*
@@ -19,11 +18,11 @@ Element *(Druska)*
 ---
 
 belongs to
-: An `Element` is *inside* a `Set`, not *outside*.
+: an `Element` is *inside* a `Set`, not *outside*.
 
 > `∈<S> { x -> #[S[x]] }` — short `x ∈ S`
 
-*NOTE*: For a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈<S>[x]`.
+*NOTE*: for a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈<S>[x]`.
 
 ---
 
@@ -39,7 +38,7 @@ contains
 
 > `∋<x> { S -> (x ∈ S)[S] }` — short `S ∋ x`
 
-*NOTE*: By `AXIOM-2`: `S ∉ S`. By `AXIOM-1`: `Z ∉ S` and `S ∉ Z`.
+*NOTE*: by `AXIOM-2`: `S ∉ S`. By `AXIOM-1`: `Z ∉ S` and `S ∉ Z`.
 
 *NOTE*: `Uniton` is a `Set` containing all `Azons` except itself and `Zeron`: `x ∉ {Z, U} ⟹ x ∈ U`.
 
@@ -50,11 +49,11 @@ contains
 # Subset and Difference
 
 Subset *(Qastka)*
-: A `Set` that is equal to its composition with reference `Set`.
+: a `Set` that is equal to its composition with reference `Set`.
 
 > `⊆<Hover>{ Sub -> Hover.Sub == Sub }` - short `Subset ⊆ Hover`
 
-*NOTE*: Passing through `Hover` changes nothing `Sub` lets out. The same is `Sub ∖ Hover IS Z`: nothing of `Sub` is left outside `Hover`.
+*NOTE*: passing through `Hover` changes nothing `Sub` lets out. The same is `Sub ∖ Hover IS Z`: nothing of `Sub` is left outside `Hover`.
 
 *NOTE*: Reflexive: `S ⊆ S`. Transitive: `(A ⊆ B ∧ B ⊆ C) ⟹ A ⊆ C`. Min/Max: `Z ⊆ S`, `S ⊆ U`.
 
@@ -86,11 +85,11 @@ Codomain *(Vydaqa)*
 ---
 
 Endogenous
-: An `Azon` whose `Domain` and `Codomain` coincide.
+: an `Azon` whose `Domain` and `Codomain` coincide.
 
 > `Endogenous<A> :: DOM<A> == COD<A>`
 
-*NOTE*: Any `Set` is `Endogenous`.
+*NOTE*: any `Set` is `Endogenous`.
 
 ---
 
@@ -99,7 +98,7 @@ Endemic
 
 > `Endemic<A₁,A₂> :: DOM<A₁> == DOM<A₂>, COD<A₁> == COD<A₂>`
 
-*NOTE*: An `Azon` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM<A> ⇒ COD<A>`. In general `A: X ⇒ Y` says `DOM<A> ⊆ X, COD<A> ⊆ Y`.
+*NOTE*: an `Azon` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM<A> ⇒ COD<A>`. In general `A: X ⇒ Y` says `DOM<A> ⊆ X, COD<A> ⊆ Y`.
 
 ---
 
@@ -124,7 +123,7 @@ Presence
 
 > `APPEAR<a> { X -> (a ∈ DOM<X> ∨ a ∈ COD<X>)[X] }`
 
-*NOTE*: The existential scope of an entity — every context in which it participates.
+*NOTE*: the existential scope of an entity — every context in which it participates.
 
 ---
 
@@ -133,7 +132,7 @@ Universe
 
 > `Universe<P> :: k ∈ P ⟹ APPEAR<k> ⊆ P`
 
-*NOTE*: The `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
+*NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
 ---
 
@@ -142,7 +141,7 @@ Complement *(Reshta)*
 
 > `∁<P,S> := P ∖ S`
 
-*NOTE*: Always relative to a `Universe`.
+*NOTE*: always relative to a `Universe`.
 
 ---
 
@@ -156,7 +155,7 @@ Absence *(Nigda)*
 ## Topology
 
 Collection *(Kupa)*
-: A `Set` of `Set`s.
+: a `Set` of `Set`s.
 
 > `K = {S₁, S₂, …, Sₙ}`
 
@@ -168,7 +167,7 @@ Intersection *(Vseqa)*
 > `⋂<K> { x -> ![K ∖ ∋<x>][x] }`
 
 non-intersecting
-: A `Collection` no two of whose `Sets` share an `Element`.
+: a `Collection` no two of whose `Sets` share an `Element`.
 
 > `non-intersecting<K> :: ({S₁, S₂} ⊆ K ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂`
 
@@ -182,7 +181,7 @@ Union *(Sojma)*
 > `⋃<K> { x -> #[K ∩ ∋<x>][x] }`
 
 saturated to S
-: A `Collection` whose `Union` *is* the reference `Set`.
+: a `Collection` whose `Union` *is* the reference `Set`.
 
 > `saturated<K,S> :: ⋃<K> = S`
 
@@ -198,24 +197,24 @@ Set-Difference *(Dapasok)*
 ---
 
 PowerSet *(Gurba)*
-: The `Collection` of all `Subset` of the reference `Set`.
+: the `Collection` of all `Subset` of the reference `Set`.
 
 > `2^S { Q -> (Q ⊆ S)[Q] }`
 
 ---
 
 Cluster *(Kryga)*
-: A `Collection` of (`Sets` =: **`Fragment`**) that is `non-intersecting` AND saturated to a reference `Set`.
+: a `Collection` of (`Sets` =: **`Fragment`**) that is `non-intersecting` AND saturated to a reference `Set`.
 
 > `Cluster<K,S> :: non-intersecting<K>, saturated<K,S>`
 
-*NOTE*: A partition — mutually disjoint `Sets` whose `Union` covers the reference `Set`.
+*NOTE*: a partition — mutually disjoint `Sets` whose `Union` covers the reference `Set`.
 
 *NOTE*: `{∁<P,S>, S}` is a `Cluster` saturated to the `Universe` `P`: `Cluster<{∁<P,S>, S}, P>`.
 
 ---
 
 Taxon
-: A `Cluster` of the `Domain` of an `Azon`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
+: a `Cluster` of the `Domain` of an `Azon`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
 > `Taxon<K,A> :: Cluster<K, DOM<A>>, (F ∈ K ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ K ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`

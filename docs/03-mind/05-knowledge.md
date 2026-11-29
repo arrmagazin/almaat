@@ -6,21 +6,20 @@ keywords: [mind, knowledge]
 ## Units of Belief
 
 Opinion *(Merkovanne)*
-: An `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
+: an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
 
 > `Opinion :: Expression ⇒ (View × Place ⇒ {0, 1})`
 
 ---
-
 Doubt *(Sumlev\*)*
-: A suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
+: a suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
 
 > `Doubt :: Opinion → suspended`
 
 ---
 
 Thesis *(Domysl)*
-: A `Set` of `Opinion` in Logic.
+: a `Set` of `Opinion` in Logic.
 
 > `Thesis := {Opinion}` in Logic
 
@@ -33,25 +32,25 @@ Thesis *(Domysl)*
 ## Naming
 
 Name *(Jmia)*
-: An `Expression` of `Language` associated with `Views` (Entities) of the `Matter`.
+: an `Expression` of `Language` associated with `Views` (Entities) of the `Matter`.
 
 > `Name :: Expression ⇒ View`
 
-*NOTE*: Picks out particular instances. Complement: `Concept`.
+*NOTE*: picks out particular instances. Complement: `Concept`.
 
 ---
 
 Concept *(Paniatte)*
-: An `Expression` of `Language` associated with `Place` (regions) of the `Matter`.
+: an `Expression` of `Language` associated with `Place` (regions) of the `Matter`.
 
 > `Concept :: Expression ⇒ Place`
 
-*NOTE*: Denotes categories rather than instances.
+*NOTE*: denotes categories rather than instances.
 
 ## Knowledge Organization
 
 Knowledge *(Veda)*
-: A `Set` of `Opinions` that a `Mind` uses to predict and act upon `Reality`.
+: a `Set` of `Opinions` that a `Mind` uses to predict and act upon `Reality`.
 
 > `Knowledge := {Theory, Concept, Opinion}_validated`
 

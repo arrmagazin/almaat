@@ -6,18 +6,17 @@ keywords: [mind, scientific]
 ## Method
 
 Scientific Method *(Navukovy Sposab\*)*
-: A generalized empirical *a posteriori* approach to earning `Scientific Knowledge` from experimental data, with awareness of cognitive abilities and `Bias`.
+: a generalized empirical *a posteriori* approach to earning `Scientific Knowledge` from experimental data, with awareness of cognitive abilities and `Bias`.
 
 ## Scientific Criteria
 
 Scientific Criteria *(Navukovyja Merki\*)*
-: The nine requirements a `Knowledge` claim must satisfy, from Inner Correctness to Reproducibility.
+: the nine requirements a `Knowledge` claim must satisfy, from Inner Correctness to Reproducibility.
 
 Scientific Knowledge *(Navukovaja Veda\*)*
 : `Knowledge` that definitely meets `Scientific Criteria`.
 
 ---
-
 | Criterion | Requirement |
 | --- | --- |
 | **Inner Correctness** | Does not break the axioms of logic |
@@ -33,7 +32,7 @@ Scientific Knowledge *(Navukovaja Veda\*)*
 ## The Scientific Process
 
 Scientific Process *(Navukovy Praces\*)*
-: An iterative process to acquire new *a posteriori* `Knowledge`:
+: an iterative process to acquire new *a posteriori* `Knowledge`:
 
 1. **Characterizations** — observations, definitions, and measurements of the subject of inquiry.
 2. **Hypotheses** — theoretical, hypothetical explanations of observations and measurements.

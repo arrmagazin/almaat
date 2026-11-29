@@ -6,7 +6,6 @@ keywords: [appendices, arithmetic, successor, numerals]
 Arithmetic is not introduced as a new primitive — it is *recovered* from `Number`, `Interval`, `Tuple`, and `Concatenation`.
 
 ---
-
 0
 : `Zeron` : `0 := Zeron`
 
@@ -18,12 +17,12 @@ Successor
 ---
 
 1
-: The successor of `Zeron` : `1 := succ(0) = {0}`
+: the successor of `Zeron` : `1 := succ(0) = {0}`
 
 ---
 
 Predecessor
-: The `Inverse` of `Successor` on non-zero `Number` : `pred(n) := n -> m :: succ(m) = n , pred(0) = 0`
+: the `Inverse` of `Successor` on non-zero `Number` : `pred(n) := n -> m :: succ(m) = n , pred(0) = 0`
 
 ---
 
@@ -43,7 +42,7 @@ Multiplication
 ---
 
 Exponentiation
-: The count of `Tuple` of length `a` over `BI(b)` — i.e., functions `BI(a) → BI(b)` : `b^a := |{f : BI(a) → BI(b)}|`
+: the count of `Tuple` of length `a` over `BI(b)` — i.e., functions `BI(a) → BI(b)` : `b^a := |{f : BI(a) → BI(b)}|`
 
 ---
 

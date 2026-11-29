@@ -4,24 +4,23 @@ description: "Generating new a priori Knowledge from existing Knowledge — the 
 keywords: [mind, reasoning]
 ---
 Reasoning *(Razvazhanne\*)*
-: The process of generating new *a priori* `Knowledge` (conclusions) from existing `Knowledge` (premises).
+: the process of generating new *a priori* `Knowledge` (conclusions) from existing `Knowledge` (premises).
 
 ---
-
 Inference *(Vysnova\*)*
-: A path of `Reasoning` that either validates a given `Opinion` or constructs a new valid `Opinion`.
+: a path of `Reasoning` that either validates a given `Opinion` or constructs a new valid `Opinion`.
 
-*NOTE*: The mechanism by which [`Proof`](06-proof.md) is assembled.
+*NOTE*: the mechanism by which [`Proof`](06-proof.md) is assembled.
 
 ---
 
 Logic *(Logika\*)*
-: A constructive way of inferencing based on an *a priori* foundation.
+: a constructive way of inferencing based on an *a priori* foundation.
 
 ---
 
 Intuition *(Intuicyja\*)*
-: A non-constructive, direct way of reasoning without need of external foundations or proof.
+: a non-constructive, direct way of reasoning without need of external foundations or proof.
 
 ## Types of Reasoning
 
@@ -35,4 +34,4 @@ Intuition *(Intuicyja\*)*
 | **Analysis** | By narrowing context, or splitting it into particular contexts |
 | **Synthesis** | By extending context, or gathering correlated contexts |
 | **Analogy** | By partial mapping of phenomena between different contexts |
-| **Modelling** | By constructing an abstract model of the phenomena, mapped to some extent |
+| **Modeling** | By constructing an abstract model of the phenomena, mapped to some extent |

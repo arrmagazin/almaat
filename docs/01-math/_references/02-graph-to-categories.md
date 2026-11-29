@@ -4,30 +4,29 @@ description: "Category theory recovered from Graph: Category, Object, Morphism, 
 keywords: [appendices, categories, morphism, functor]
 ---
 Category
-: A `Set` of `Azon` closed under `Composition`, containing an `Uniton` for each `Domain` / `Codomain` of its members.
+: a `Set` of `Azon` closed under `Composition`, containing an `Uniton` for each `Domain` / `Codomain` of its members.
 
 > `C ⊆ 1` such that `∀A, B ∈ C: COD(B) ⊆ DOM(A) ⟹ A.B ∈ C`, and `∀X ∈ Obj(C): 1_X ∈ C`
 
 ---
-
 Object *(Pradmet\*)*
-: A `Domain` or `Codomain` of some `Azon` in `C` — itself a `Set` (hence an `Azon`, see [Sets](../01-sets.md)).
+: a `Domain` or `Codomain` of some `Azon` in `C` — itself a `Set` (hence an `Azon`, see [Sets](../01-sets.md)).
 
 > `Obj(C) := {DOM(A) : A ∈ C} ∪ {COD(A) : A ∈ C}`
 
 ---
 
 Morphism
-: An `Azon` `A ∈ C`, viewed structurally as `f: DOM(A) → COD(A)`.
+: an `Azon` `A ∈ C`, viewed structurally as `f: DOM(A) → COD(A)`.
 
 > `A: DOM(A) → COD(A)`
 
-*NOTE*: No extra structure — an `Azon` *is* a `Morphism`.
+*NOTE*: no extra structure — an `Azon` *is* a `Morphism`.
 
 ---
 
 Identity Morphism
-: The `Azon` that fixes every `Element` of an `Object` `X` and is empty elsewhere — `Uniton` localized to `X` (see [Azon](../00-azon.md)).
+: the `Azon` that fixes every `Element` of an `Object` `X` and is empty elsewhere — `Uniton` localized to `X` (see [Azon](../00-azon.md)).
 
 > `1_X(a) := (a ∈ X ? a : 0)`
 
@@ -36,28 +35,28 @@ Identity Morphism
 ---
 
 Isomorphism
-: A bijective `Azon` — exactly the **Bijection** case above.
+: a bijective `Azon` — exactly the **Bijection** case above.
 
 > `A.A⁻¹ = 1_{COD(A)}` and `A⁻¹.A = 1_{DOM(A)}`
 
 ---
 
 Monoid
-: A `Category` over a single `Object` `X` — every member is endogenous on `X` (see [Sets](../01-sets.md)).
+: a `Category` over a single `Object` `X` — every member is endogenous on `X` (see [Sets](../01-sets.md)).
 
 > `∀A ∈ M: DOM(A) = COD(A) = X`
 
 ---
 
 Functor
-: An `Azon` that maps one `Category` into another, preserving `Composition` and `Uniton` — equivalent to a **relational `Translation`** (see [Graphs](../03-graphs.md)).
+: an `Azon` that maps one `Category` into another, preserving `Composition` and `Uniton` — equivalent to a **relational `Translation`** (see [Graphs](../03-graphs.md)).
 
 > `F(A.B) = F(A).F(B)`, `F(1_X) = 1_{F(X)}`
 
 ---
 
 Natural Transformation
-: An `Azon` `η` assigning to each `Object` `X` an `Azon` `η_X: F(X) → G(X)` that commutes with two `Functor` `F, G`.
+: an `Azon` `η` assigning to each `Object` `X` an `Azon` `η_X: F(X) → G(X)` that commutes with two `Functor` `F, G`.
 
 > `∀A ∈ C: η_{COD(A)} . F(A) = G(A) . η_{DOM(A)}`
 

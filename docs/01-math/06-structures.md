@@ -3,13 +3,11 @@ title: "Structures"
 description: "The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them."
 keywords: [math, structures]
 ---
-
 Dependency *(Zalezhnost)*
 : `Azon` that responds
 
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
-- with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**),
-for *every* `Point` of the `Form`.
+- with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Form`.
 
 > `Dependency<D,Form,SourceMask,TargetMask> :: p ∈ Form ⟹ D[p.SourceMask] IS p.TargetMask`
 

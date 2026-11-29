@@ -1,9 +1,8 @@
 ---
 title: "Azon"
 description: "Azon is the sole primitive of the entire framework."
-keywords: [azon]
+keywords: [math, azon]
 ---
-
 ## Kwam, Atos, Azon
 
 Kwam
@@ -55,7 +54,7 @@ Arrow *(Strelka)*
 ---
 
 Composition *(Tvor)*
-: The `Azon` built on top of `Arrow` by using the `Sponds` of the `Object` as the `Args` of the `Subject`.
+: the `Azon` built on top of `Arrow` by using the `Sponds` of the `Object` as the `Args` of the `Subject`.
 
 > `.<A,B> { x -> A[B[x]] }` - in short `A.B`
 
@@ -123,14 +122,14 @@ Implication
 ## Constructiveness
 
 AXIOM-1 (Halt)
-: The response to `Zeron` is *always* `Zeron`.
+: the response to `Zeron` is *always* `Zeron`.
 
 > `X1<A> { Z | * -> Z | A[*] }`
 
 ---
 
 AXIOM-2 (Anti-Self-Valent)
-: The response to the `Azon` itself is *always* `Zeron`.
+: the response to the `Azon` itself is *always* `Zeron`.
 
 > `X2<A> { A | * -> Z | A[*] }`
 
@@ -157,13 +156,12 @@ Sameness *(Tojsamnost)*
 
 *NOTE*: `IS<A> := #@<A>` for valent `A`.
 
-*NOTE*: `IS<Z>` is `Invertor` and `IS<Z>.IS<Z>` is `Indicator`.
-By `AXIOM-2`, `IS<A>` is never `A` itself, else `A[A]` would be `Uniton`.
+*NOTE*: `IS<Z>` is `Invertor` and `IS<Z>.IS<Z>` is `Indicator`. By `AXIOM-2`, `IS<A>` is never `A` itself, else `A[A]` would be `Uniton`.
 
 ---
 
 Intensional Equality *(Sutnasnaja Rownasc\*)*
-: Every `Azon`-probe responds to `A` and `B` with coinciding responses; the negation of `Intensional Distinguishability`.
+: every `Azon`-probe responds to `A` and `B` with coinciding responses; the negation of `Intensional Distinguishability`.
 
 > `IEQ<A,B> { x -> x[A] IS x[B] }` — short `A === B`
 
@@ -172,7 +170,7 @@ Intensional Equality *(Sutnasnaja Rownasc\*)*
 ---
 
 Extensional Equality *(Zmestavaja Rownasc\*)*
-: Every `Azon` receives coinciding responses from `A` and `B`.
+: every `Azon` receives coinciding responses from `A` and `B`.
 
 > `EEQ<A,B> { x -> A[x] IS B[x] }` — short `A == B`
 
@@ -181,11 +179,11 @@ Extensional Equality *(Zmestavaja Rownasc\*)*
 ---
 
 Total Equality *(Pownaja Rownasc\*)*
-: Both `Intensional Equality` and `Extensional Equality` hold.
+: both `Intensional Equality` and `Extensional Equality` hold.
 
 > `EQ<A,B> { x -> IEQ<A,B>[x] ∧ EEQ<A,B>[x] }` — short `A = B`
 
-*NOTE*: The two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Azon` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
+*NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Azon` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
 
 *NOTE*: `EQ` could be stated recursively — `#[A] ⟺ #[B]`, and `EQ` again on `x[A], x[B]` and on `A[x], B[x]` for every probe `x`. An equation `R = F[R]` is a definition only once a solution is chosen. The least one is empty: an `Azon` answers every probe, so probing never bottoms out. The greatest one is *bisimilarity*, the equality Aczel's AFA gives non-well-founded sets. It keeps only the match on `Zeron` as primitive, but it quantifies over the probes, `EQ` itself among them, and it is not decidable. `IS` is kept as the match instead, so `EQ` stays a constructed `Azon`.
 
@@ -194,7 +192,7 @@ Total Equality *(Pownaja Rownasc\*)*
 - [Azon Notation](_references/09-azon-notation.md) — the grammar of the formulas on this page.
 - [Identity of Indiscernibles (Wikipedia)](https://en.wikipedia.org/wiki/Identity_of_indiscernibles) — `∀x∀y[∀F(Fx ⟺ Fy) -> x = y]`; grounds `≠` and `=`.
 - [Axiom of Extensionality (Wikipedia)](https://en.wikipedia.org/wiki/Axiom_of_extensionality) — `∀x∀y[∀z(z ∈ x ⟺ z ∈ y) -> x = y]`; grounds `==` for a `Set`.
-- [Extensionality (Wikipedia)](https://en.wikipedia.org/wiki/Extensionality) — the general principle, including function extensionality: equality by external behaviour rather than internal definition.
+- [Extensionality (Wikipedia)](https://en.wikipedia.org/wiki/Extensionality) — the general principle, including function extensionality: equality by external behavior rather than internal definition.
 - [Intension (Wikipedia)](https://en.wikipedia.org/wiki/Intension) — intension as the properties connoted, extension as the referents: why `x[a]` is the intensional side and `a[x]` the extensional one.
 - [Extensional and intensional definitions (Wikipedia)](https://en.wikipedia.org/wiki/Extensional_and_intensional_definitions) — the same contrast applied to definitions: listing instances versus stating conditions.
 - [Extensional type theory (nLab)](https://ncatlab.org/nlab/show/extensional+type+theory) — intensional identity is so named because it does *not* validate function extensionality; the reason `==` is the extensional criterion.
@@ -205,5 +203,5 @@ Total Equality *(Pownaja Rownasc\*)*
 - [Non-well-founded set theory (Wikipedia)](https://en.wikipedia.org/wiki/Non-well-founded_set_theory) — AFA: bisimilar sets are equal; the set theory whose equality a recursive `EQ` would reproduce.
 - [Mostowski collapse lemma (Wikipedia)](https://en.wikipedia.org/wiki/Mostowski_collapse_lemma) — equality grounded by well-founded recursion; what `Azon` lacks, since `U[x] = x`.
 - [Impredicativity (Wikipedia)](https://en.wikipedia.org/wiki/Impredicativity) — a definition that quantifies over what it defines; a recursive `EQ` ranges over probes that include `EQ` itself.
-- [Scott–Curry theorem (Wikipedia)](https://en.wikipedia.org/wiki/Scott%E2%80%93Curry_theorem) — equivalence of λ-terms is undecidable; a behavioural `EQ` is never a `Predicate`.
+- [Scott–Curry theorem (Wikipedia)](https://en.wikipedia.org/wiki/Scott%E2%80%93Curry_theorem) — equivalence of λ-terms is undecidable; a behavioral `EQ` is never a `Predicate`.
 - [Gordon, *A Tutorial on Co-induction and Functional Programming* (1994)](https://www.microsoft.com/en-us/research/wp-content/uploads/1994/01/fp94.pdf) — induction and coinduction derived dually from Tarski–Knaster; bisimilarity coincides with contextual equivalence.

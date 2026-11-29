@@ -6,12 +6,11 @@ keywords: [math, numerals]
 ## Natural Numbers
 
 Plus *(Prybawka\*)*
-: The `Azon` that responds to a `Arg` with its `Singleton`.
+: the `Azon` that responds to a `Arg` with its `Singleton`.
 
 > `Plus { x -> @<x> }`
 
 ---
-
 Power
 : `Composition` of an `Azon` with itself or with its preceding Power.
 
@@ -148,13 +147,13 @@ Slice *(Zrez)*
 ## Matrices
 
 Matrix (2D-array) *(Mantra)*
-: A `Tuple` of `Tuples`.
+: a `Tuple` of `Tuples`.
 
 > `Matrix<A,n> :: Tuple<A,n>, i ∈ Interval<n> ⟹ Tuple<A[i], |DOM<A[i]>|>`
 
 ---
 
 Flat *(Sklejka)*
-: A `Tuple` built from a `Matrix` by joining each constituent `Tuple` end-to-end.
+: a `Tuple` built from a `Matrix` by joining each constituent `Tuple` end-to-end.
 
 > `⊕ :: Matrix<M,n> ⟹ Tuple<⊕[M], |DOM<⊕[M]>|>`

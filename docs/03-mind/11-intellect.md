@@ -17,13 +17,12 @@ Intellect *(Rozum)*
 **Objective Reality** is the intersection of `Knowledge` across a community of knowers — the shared subset on which `Communication` is reliable.
 
 ---
-
 Experience *(Dosved)*
 : `Knowledge` obtained through observation — whether everyday lived experience or deliberate experimentation.
 
 > `Experience := Knowledge derived from Trajectory`
 
-*NOTE*: The empirical counterweight to `Thesis`: `Experience` grounds `Knowledge` in actually-traversed `Trajectory`.
+*NOTE*: the empirical counterweight to `Thesis`: `Experience` grounds `Knowledge` in actually-traversed `Trajectory`.
 
 ## Cognitive Skills
 
@@ -38,7 +37,7 @@ Experience *(Dosved)*
 ## The Cognitive Cycle
 
 Cognition *(Paznanne)*
-: The process of creating new or accessing existing `Knowledge`.
+: the process of creating new or accessing existing `Knowledge`.
 
 > `Cognition :: (Signal, Knowledge) ⇒ Knowledge'`
 
@@ -47,25 +46,25 @@ Cognition *(Paznanne)*
 ---
 
 Validation *(Dostip)*
-: The rational transformation of existing `Knowledge` toward improvement.
+: the rational transformation of existing `Knowledge` toward improvement.
 
 > `Validation :: Knowledge ⇒ Knowledge' refined`
 
-*NOTE*: Relies on openness, flexibility, unconventional perspectives, and tolerance of paradox. The active answer to `Doubt`.
+*NOTE*: relies on openness, flexibility, unconventional perspectives, and tolerance of paradox. The active answer to `Doubt`.
 
 ---
 
 Learning *(Vuqba\*)*
-: The update of `Memory` — and thereby of `Knowledge` and `Skill` — driven by `Validation` against `Experience`.
+: the update of `Memory` — and thereby of `Knowledge` and `Skill` — driven by `Validation` against `Experience`.
 
 > `Learning :: (Knowledge, Experience) ⇒ Knowledge'` where `Knowledge'` better predicts further `Experience`
 
-*NOTE*: The dynamic that makes `Evolution` possible at the cognitive level; complements `Validation`. Applied side: Learning.
+*NOTE*: the dynamic that makes `Evolution` possible at the cognitive level; complements `Validation`. Applied side: Learning.
 
 ---
 
 Prediction *(Vesqun\*)*
-: A `Thought` projected forward in `Step` according to current `Knowledge`.
+: a `Thought` projected forward in `Step` according to current `Knowledge`.
 
 > `Prediction(State, Knowledge) := expected State' under Knowledge's model of the System`
 
@@ -83,11 +82,11 @@ Skill *(Navyk)*
 ---
 
 Bias *(Naxil)*
-: A systematic distortion in a `Mind`'s [`Codebook`](12-mind.md) that produces consistent mis-mapping of `Signal` to `Thought`.
+: a systematic distortion in a `Mind`'s [`Codebook`](12-mind.md) that produces consistent mis-mapping of `Signal` to `Thought`.
 
 > `Bias :: systematic offset in Codebook(Signal) ≠ ground-truth Thought`
 
-*NOTE*: The shadow of `Memory` — biases are stabilized weight patterns that no longer match the current `Environment`. **Invisible from within** the affected `Mind` — but detectable via `Validation` across diverse `Circumstances`, or via cross-`Mind` `Communication` where alternative `Codebooks` make the discrepancy visible. `Bias` at the `Codebook` level corresponds to **`Stagnation`** at the `Paradigm` level (in [Evolution](../02-reality/15-evolution.md)).
+*NOTE*: the shadow of `Memory` — biases are stabilized weight patterns that no longer match the current `Environment`. **Invisible from within** the affected `Mind` — but detectable via `Validation` across diverse `Circumstances`, or via cross-`Mind` `Communication` where alternative `Codebooks` make the discrepancy visible. `Bias` at the `Codebook` level corresponds to **`Stagnation`** at the `Paradigm` level (in [Evolution](../02-reality/15-evolution.md)).
 
 ---
 
@@ -96,11 +95,11 @@ A `Mind` realizes its [`Paradigm`](../02-reality/02-process.md#landmarks-of-a-fl
 ## Under Uncertainty
 
 Rationale *(Racyja)*
-: A set of universal principles for making `Solution` under conditions of insufficient `Knowledge`.
+: a set of universal principles for making `Solution` under conditions of insufficient `Knowledge`.
 
 > `Rationale :: insufficient Knowledge ⇒ Solution heuristic`
 
-*NOTE*: The default heuristics applied when `Validation` cannot be completed in time. Pragmatic shortcuts grounded in accumulated `Experience` — the "good enough" function when full `Cognition` is too costly.
+*NOTE*: the default heuristics applied when `Validation` cannot be completed in time. Pragmatic shortcuts grounded in accumulated `Experience` — the "good enough" function when full `Cognition` is too costly.
 
 ---
 
@@ -112,20 +111,20 @@ Paradigm *(Vega)*
 ---
 
 Strategy *(Strategia)*
-: A method of making `Solution` within `Communication` considering external `Circumstances`.
+: a method of making `Solution` within `Communication` considering external `Circumstances`.
 
 > `Strategy :: Communication × external-Circumstances ⇒ Solution-shape`
 
-*NOTE*: A set of abstract approaches to interacting within a `System` with respect to the broader Context. `Strategy` operates one level above tactical `Solution` — it shapes *which* problems get solved, not only *how*.
+*NOTE*: a set of abstract approaches to interacting within a `System` with respect to the broader Context. `Strategy` operates one level above tactical `Solution` — it shapes *which* problems get solved, not only *how*.
 
 ---
 
 Wisdom *(Mudra\*)*
-: The integration of `Knowledge`, `Experience`, and `Rationale` into reliable `Solution` across diverse `Circumstances`.
+: the integration of `Knowledge`, `Experience`, and `Rationale` into reliable `Solution` across diverse `Circumstances`.
 
 > `Wisdom :: (Knowledge, Experience, Rationale) ⇒ reliable Solution across Circumstances`
 
-*NOTE*: The capacity to apply the right principle — one's own `Truth` — in the right situation. Bound to the `Agent`'s lived path, not transferable as `Information`. Verified by performance across unfamiliar Contexts, not within familiar ones
+*NOTE*: the capacity to apply the right principle — one's own `Truth` — in the right situation. Bound to the `Agent`'s lived path, not transferable as `Information`. Verified by performance across unfamiliar Contexts, not within familiar ones
 ---
 
 Predictive-Perception *(Napieradnae Uspryjmanne\*)*
@@ -133,4 +132,4 @@ Predictive-Perception *(Napieradnae Uspryjmanne\*)*
 
 > `Predictive-Perception :: Prediction(Experience) + error(Signal) ⇒ Thought`
 
-*NOTE*: What reaches awareness is the model, not the `Signal`. The `Signal`'s role is to correct the model, so much of what is experienced as given is supplied by the `Mind` — the mechanism behind [`Bias`](11-intellect.md) and the reason `Memory` is [reconstruction rather than retrieval](12-mind.md#the-substrate).
+*NOTE*: what reaches awareness is the model, not the `Signal`. The `Signal`'s role is to correct the model, so much of what is experienced as given is supplied by the `Mind` — the mechanism behind [`Bias`](11-intellect.md) and the reason `Memory` is [reconstruction rather than retrieval](12-mind.md#the-substrate).

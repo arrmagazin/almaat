@@ -13,7 +13,6 @@ SampleSpace *(Prastor Vynikaw\*)*
 *NOTE*: the classical Ω. Discrete here, since a `Dictionary` is a `Set` of `Words`; the continuous case sits outside `01-math`.
 
 ---
-
 Outcome *(Vynik\*)*
 : a `Word` of the `SampleSpace` — what one trial yields.
 
@@ -257,7 +256,7 @@ Expected Value / Mean *(Qakanae Znaqenne\*)*
 
 > `E(X) := Σ x · P(X = x) over x ∈ COD(X)`
 
-*NOTE*: the centre of mass of the `Distribution`. Linear without any independence: `E(aX + bY) = a·E(X) + b·E(Y)`. For `Independent` X, Y also `E(X · Y) = E(X) · E(Y)`.
+*NOTE*: the center of mass of the `Distribution`. Linear without any independence: `E(aX + bY) = a·E(X) + b·E(Y)`. For `Independent` X, Y also `E(X · Y) = E(X) · E(Y)`.
 
 ---
 

@@ -8,13 +8,12 @@ A `Predicate` is a `Set` viewed as a truth-test: `P(x) = x` reads *"x satisfies 
 Truth and falsity are not a separate Boolean type — they are the *survival* or *erasure* of the input by the filter.
 
 ---
-
 Predicate
-: A `Set` regarded as a truth-test over the `World`.
+: a `Set` regarded as a truth-test over the `World`.
 
 > `P(x) ∈ {x, 0}`
 
-*NOTE*: Every `Predicate` *is* a `Set`; every `Set` *is* a `Predicate`.
+*NOTE*: every `Predicate` *is* a `Set`; every `Set` *is* a `Predicate`.
 
 ---
 
@@ -23,7 +22,7 @@ Tautology
 
 > `⊤ := P`
 
-*NOTE*: The `World` itself, as a `Set`.
+*NOTE*: the `World` itself, as a `Set`.
 
 ---
 
@@ -32,12 +31,12 @@ Contradiction
 
 > `⊥ := 0`
 
-*NOTE*: Coincides with `Zeron`.
+*NOTE*: coincides with `Zeron`.
 
 ---
 
 Conjunction
-: Both predicates hold.
+: both predicates hold.
 
 > `A ∧ B := A ∩ B`
 
@@ -46,7 +45,7 @@ Conjunction
 ---
 
 Disjunction
-: At least one predicate holds.
+: at least one predicate holds.
 
 > `A ∨ B := A ∪ B`
 
@@ -64,16 +63,16 @@ Negation
 ---
 
 Implication
-: A entails B.
+: a entails B.
 
 > `A → B :: A ⊆ B`
 
-*NOTE*: Equivalent to `∀x: A(x) = x ⟹ B(x) = x`.
+*NOTE*: equivalent to `∀x: A(x) = x ⟹ B(x) = x`.
 
 ---
 
 Biconditional
-: A and B have the same extension.
+: a and B have the same extension.
 
 > `A ↔ B :: A = B`
 
@@ -86,7 +85,7 @@ Universal
 
 > `∀x ∈ A: P(x) :: A ⊆ P`
 
-*NOTE*: Reduces to `Subset`.
+*NOTE*: reduces to `Subset`.
 
 ---
 
@@ -95,7 +94,7 @@ Existential
 
 > `∃x ∈ A: P(x) :: A ∩ P ≠ 0`
 
-*NOTE*: Non-empty `Intersection`.
+*NOTE*: non-empty `Intersection`.
 
 ```svg
 <Panel>

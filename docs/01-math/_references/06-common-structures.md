@@ -3,7 +3,6 @@ title: "Common Structures"
 description: "The standard algebras built on Structure — setoids, magmas, ringoids, and lattices."
 keywords: [appendices, structures, algebra]
 ---
-
 ## Setoids
 
 Pointed Unary System

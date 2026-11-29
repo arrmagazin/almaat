@@ -11,7 +11,6 @@ Freedom *(Svaboda)*
 *NOTE*: the ability to act on one's own `Plan` without coercion from the `Environment`. Always conditional and relative to specified `Communication` — never absolute.
 
 ---
-
 Constraint *(Skuta)*
 : the set of `Communication` that limit the range of accessible `Plan` for a `Participant` `A`.
 

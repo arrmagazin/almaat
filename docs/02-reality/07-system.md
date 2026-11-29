@@ -11,7 +11,6 @@ Transition<Thing> *(Perexod)*
 > `Transition<X, i, a, b> :: State<a, X, i>, State<b, X, i + 1>`
 
 ---
-
 Trajectory<Thing> *(Trajektoria)*
 : the track of a `Thing`'s `States` across its `Step`s.
 

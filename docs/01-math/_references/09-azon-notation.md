@@ -25,7 +25,7 @@ relation   = expr { relop expr } | expr ":" expr "⇒" expr ;
 expr       = binder | conn ;
 binder     = bindop ident { "," ident } [ ( "∈" | "∉" ) sum ] ":" expr ;
 conn       = cmp { connop cmp } ;               (* one connective, or parentheses *)
-cmp        = sum { cmpop sum } ;                (* a chain: every neighbour pair holds *)
+cmp        = sum { cmpop sum } ;                (* a chain: every neighbor pair holds *)
 sum        = prod { sumop prod } ;
 prod       = chain { prodop chain } ;
 chain      = term { "." term } [ "." "…" "." term ] ;
@@ -142,7 +142,7 @@ There are no quantifiers. *Every* and *some* come from the `Azon` itself:
 | `A ∖ B` | the `Elements` of `A` that are not in `B` |
 | `\|S\|` | the `Cardinality` of `S`: how many `Elements` it has |
 | `(a, b)` | the `Tuple` of `a` then `b`: `{ 0 \| 1 \| * -> a \| b \| Z }` |
-| `a < x ≤ b` | a chain: every neighbour pair holds |
+| `a < x ≤ b` | a chain: every neighbor pair holds |
 
 `·` `/` `×` `∩` bind tighter than `+` `−` `∪` `∖`, as in school arithmetic.
 
@@ -159,7 +159,7 @@ There are no quantifiers. *Every* and *some* come from the `Azon` itself:
 | `N :: law` | `N` is the `Azon` for which the law holds (`Id :: Id.A = A.Id = A`) |
 | `N<A> :: law` | `A` has the property `N` when the law holds (`Endogenous<A> :: DOM<A> == COD<A>`) |
 | `law, law` | both laws hold |
-| `a = b = c` | a chain: every neighbour pair is equal |
+| `a = b = c` | a chain: every neighbor pair is equal |
 | `A: X ⇒ Y` | `A` goes *from* `X` *into* `Y`: `DOM<A> ⊆ X, COD<A> ⊆ Y` |
 
 A comparison (`cmpop`) is a predicate: it gives `Uniton` or `Zeron` and may sit inside an expression. A relation (`relop`) is a claim about every `Arg` or every probe and stays at the top of a law. A comparison may be defined by a relation: `A ⊆ B ⟺ B.A == A` gives `Uniton` exactly when the relation holds.

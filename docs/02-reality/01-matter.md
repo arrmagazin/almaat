@@ -6,7 +6,6 @@ keywords: [reality, matter, attribute, time]
 ## Definitions
 
 ---
-
 Time *(Chasis\*)*
 : `Ray` whose `Numbers` order the readings of `Attributes`; a common `Domain` factor shared by every `Attribute` of a `Matter`.
 
@@ -31,7 +30,7 @@ Matter *(Materia)*
 ---
 
 static
-: A `Matter` whose `Attributes` ignore `t`.
+: a `Matter` whose `Attributes` ignore `t`.
 
 ---
 
@@ -43,9 +42,7 @@ Field
 ---
 
 Attribution
-: `Azon`
-*from* `Basis` and `Time`
-*into* `Volume` of `Codomains` of the `Matter`.
+: `Azon` *from* `Basis` and `Time` *into* `Volume` of `Codomains` of the `Matter`.
 
 > `Attribution<M> { (E, t) -> { i -> M[i][(E, t)] } }`
 
@@ -84,7 +81,7 @@ Content *(Zmest)*
 
 > `Content<M, Form, t> { E -> (Attribution<M>[(E, t)] ∈ Form)[E] }`
 
-*NOTE*: Let say: `Form` *covers* its `Content`.
+*NOTE*: let say: `Form` *covers* its `Content`.
 
 ## Keys, Relations, Schema
 
