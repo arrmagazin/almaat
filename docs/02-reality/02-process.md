@@ -6,6 +6,7 @@ keywords: [reality, process, circuit, flow, ergodic]
 ## Parts of a Process
 
 ---
+
 Process *(Praces\*)*
 : `Flow` produced by some `Generator` from its initial `Moments` `Q[0]` to `Q[n]`.
 

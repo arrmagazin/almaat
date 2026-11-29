@@ -6,6 +6,7 @@ keywords: [reality, matter, attribute, time]
 ## Definitions
 
 ---
+
 Time *(Chasis\*)*
 : `Ray` whose `Numbers` order the readings of `Attributes`; a common `Domain` factor shared by every `Attribute` of a `Matter`.
 

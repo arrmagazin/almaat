@@ -8,6 +8,7 @@ keywords: [appendices, science, disciplines, ontology]
 ### Philosophy
 
 ---
+
 Metaphysics
 : the study of existence and reality, exploring its most general features such as idealism/materialism, objects and their properties, matter and mind, order/entropy, systems, and information.
 

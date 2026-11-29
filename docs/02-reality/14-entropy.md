@@ -13,6 +13,7 @@ Entropy *(Entrapija\*)*
 *NOTE*: high `Entropy` means many indistinguishable `State`s, so the macro-`State` carries little information about the micro-`State`. The Boltzmann (counting) and Shannon (information) forms coincide when every micro-`State` is equally likely. Maximal at [`Equilibrium`](07-system.md#the-whole).
 
 ---
+
 Order *(Lad\*)*
 : the complement of `Entropy`, counted from the greatest `Entropy` `S` reaches over its `Step`s — the degree to which a `System`'s macro-`State` constrains the `State` of its `Participant`s.
 

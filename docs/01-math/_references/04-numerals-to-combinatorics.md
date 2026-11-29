@@ -6,6 +6,7 @@ keywords: [appendices, combinatorics, cardinality, permutation]
 Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Selection-Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Selection-Mask`.
 
 ---
+
 Cardinality
 : the unique `Number` `n` for which a bijective `Tuple` exists from `BI(n)` onto a finite `Set` `S`.
 

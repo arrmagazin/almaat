@@ -15,6 +15,7 @@ Being *(Najavnoe)*
 - and representative material `Reality`.
 
 ---
+
 Sensation *(Adquvanne\*)*
 : the perceptive side of `Being` — what is given before any representation is built from it.
 

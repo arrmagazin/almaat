@@ -6,6 +6,7 @@ keywords: [appendices, arithmetic, successor, numerals]
 Arithmetic is not introduced as a new primitive — it is *recovered* from `Number`, `Interval`, `Tuple`, and `Concatenation`.
 
 ---
+
 0
 : `Zeron` : `0 := Zeron`
 

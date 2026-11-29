@@ -19,6 +19,7 @@ Array<X>
 *NOTE*: a `Tuple` is already indexed access; `Array` adds only homogeneity of the `Codomain`. Because the `Domain` is an `Interval`, an index locates its `Element` without traversal — the carrier of sorting and searching.
 
 ---
+
 Linked List<X>
 : `Path` whose `Vertex` are `Elements` of a `Set`.
 

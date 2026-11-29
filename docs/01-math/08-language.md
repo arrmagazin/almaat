@@ -11,6 +11,7 @@ Code *(Kod)*
 > `Code := [ 0 | 1 ]`
 
 ---
+
 Alphabet *(Bukvar)*
 : finite `Set` of same-length `Code`s.
 

@@ -12,6 +12,7 @@ Data *(Danyja\*)*
 : a `Text` that contains some `Information`.
 
 ---
+
 Information *(Infa)*
 : a `Message` encoded in `Data` that has precise influence on a receiver.
 

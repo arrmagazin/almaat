@@ -11,6 +11,7 @@ Plus *(Prybawka\*)*
 > `Plus { x -> @<x> }`
 
 ---
+
 Power
 : `Composition` of an `Azon` with itself or with its preceding Power.
 

@@ -17,6 +17,7 @@ Scientific Knowledge *(Navukovaja Veda\*)*
 : `Knowledge` that definitely meets `Scientific Criteria`.
 
 ---
+
 | Criterion | Requirement |
 | --- | --- |
 | **Inner Correctness** | Does not break the axioms of logic |

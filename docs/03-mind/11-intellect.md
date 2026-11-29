@@ -17,6 +17,7 @@ Intellect *(Rozum)*
 **Objective Reality** is the intersection of `Knowledge` across a community of knowers — the shared subset on which `Communication` is reliable.
 
 ---
+
 Experience *(Dosved)*
 : `Knowledge` obtained through observation — whether everyday lived experience or deliberate experimentation.
 

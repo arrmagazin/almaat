@@ -8,6 +8,7 @@ A `Predicate` is a `Set` viewed as a truth-test: `P(x) = x` reads *"x satisfies 
 Truth and falsity are not a separate Boolean type — they are the *survival* or *erasure* of the input by the filter.
 
 ---
+
 Predicate
 : a `Set` regarded as a truth-test over the `World`.
 

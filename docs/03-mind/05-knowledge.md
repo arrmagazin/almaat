@@ -11,6 +11,7 @@ Opinion *(Merkovanne)*
 > `Opinion :: Expression ⇒ (View × Place ⇒ {0, 1})`
 
 ---
+
 Doubt *(Sumlev\*)*
 : a suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
 

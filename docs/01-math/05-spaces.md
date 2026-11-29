@@ -6,6 +6,7 @@ keywords: [math, spaces]
 ## Space, Point, Volume
 
 ---
+
 Space *(Shyr\*)*
 : `Tuple` *into* (`Elements` := `Axis`) of `Cluster`.
 

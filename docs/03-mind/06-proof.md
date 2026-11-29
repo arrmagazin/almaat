@@ -11,6 +11,7 @@ Proof *(Dokaz)*
 *NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../01-math/08-language.md#theories).
 
 ---
+
 Formalism *(Farmalizm\*)*
 : a defined way to construct some theory — a formal or axiomatic system.
 

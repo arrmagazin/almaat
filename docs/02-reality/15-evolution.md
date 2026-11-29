@@ -13,6 +13,7 @@ Evolution *(Razvoj)*
 > `Evolution<P,Q,C> :: Potency<p,Q,C> ≥ Potency<p,P,C>, |{ x -> (Potency<x,Q,C> > Potency<x,P,C>)[x] }| > 0`
 
 ---
+
 Adaptation *(Gart)*
 : a change of `Paradigm` `P` into `Q` tracking a change of `Circumstances` `C` into `D`, so that `Potency` is preserved within a tolerance `ε`.
 

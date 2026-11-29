@@ -7,6 +7,7 @@ Reasoning *(Razvazhanne\*)*
 : the process of generating new *a priori* `Knowledge` (conclusions) from existing `Knowledge` (premises).
 
 ---
+
 Inference *(Vysnova\*)*
 : a path of `Reasoning` that either validates a given `Opinion` or constructs a new valid `Opinion`.
 

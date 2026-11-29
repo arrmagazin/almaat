@@ -13,6 +13,7 @@ Agent *(Dzejaq)*
 *NOTE*: extends `Participant` with **telos**: the `Behavior` of an `Agent` is not solely a function of present `Communication` but is shaped by an internal model of an intended Future.
 
 ---
+
 Self-Efficacy *(Ragna)*
 : `Opinion` about the possibility of an `Agent`'s personal influence on the Future.
 

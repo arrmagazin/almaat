@@ -13,6 +13,7 @@ SampleSpace *(Prastor Vynikaw\*)*
 *NOTE*: the classical Ω. Discrete here, since a `Dictionary` is a `Set` of `Words`; the continuous case sits outside `01-math`.
 
 ---
+
 Outcome *(Vynik\*)*
 : a `Word` of the `SampleSpace` — what one trial yields.
 

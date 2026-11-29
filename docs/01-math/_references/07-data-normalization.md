@@ -6,6 +6,7 @@ keywords: [appendices, normalization, relational, schema]
 The primitives above align with the classical relational normal forms. `Schema` is the database schema; an `Type` is a normalized table; a `Presentation` is a row; a `Relation` carries foreign-key links.
 
 ---
+
 1NF
 : atomic values; no repeating groups.
 

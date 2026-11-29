@@ -10,6 +10,7 @@ Graph *(Tiaga)*
 
 > `Graph := {[x,y]}`
 ---
+
 Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Arrows` of `Graph`.
 
