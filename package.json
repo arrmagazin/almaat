@@ -4,21 +4,20 @@
   "displayName": "Almaat",
   "description": "A layered knowledge base of foundational terms",
   "version": "1.0.8",
-  "author": "Company, Inc",
+  "author": "Almaat",
   "keywords": [
     "knowledge",
     "almaat"
   ],
   "logo": "/favicon.svg",
-  "email": "contact@company.com",
-  "copyright": "© 2025. All rights reserved.",
+  "copyright": "© 2026 Almaat. All rights reserved.",
   "book": {
     "title": "ALMAAT",
     "subtitle": "A general-purpose framework for cognitive modeling",
     "author": "Almaat",
-    "language": "en-GB",
-    "rights": "© 2025 Almaat. All rights reserved.",
-    "description": "One ontology built from a single primitive, then applied to the human, the collective, and daily practice.",
+    "language": "en-US",
+    "rights": "© 2026 Almaat. All rights reserved.",
+    "description": "One ontology built from a single primitive, up through the formal layer, dynamics, and mind.",
     "subject": [
       "Cognitive modeling",
       "Ontology",
@@ -44,7 +43,9 @@
     "predeploy": "npm run build",
     "deploy": "firebase deploy --only hosting -P parlang",
     "check:deps": "arrmatura-support check-deps",
-    "gates": "npm run check:deps && npm run check:diagrams",
+    "gates": "npm run check:deps && npm run check:links && npm run check:index && npm run check:diagrams",
+    "check:links": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-links.ts",
+    "check:index": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-index.ts",
     "check:diagrams": "git ls-files -z 'docs/*.md' | xargs -0 bun ../../libs/arrmatura-markdown/scripts/check-diagrams.ts"
   },
   "esbuild": {
