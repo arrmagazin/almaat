@@ -2,9 +2,7 @@
   "hosting": {
     "site": "almaat",
     "public": "www",
-    "ignore": [
-      "**/.*"
-    ],
+    "ignore": ["**/.*"],
     "rewrites": [
       {
         "source": "**",

@@ -62,9 +62,7 @@
   /* Panels rest flat on the night sky; only what floats casts a shadow (`shadow-overlay`): a bright edge, a
      tight contact shadow and a deep drop. */
   --shadow-overlay:
-    0 0 0 1px oklch(100% 0 0 / 0.22),
-    0 2px 8px oklch(0% 0 0 / 0.45),
-    0 32px 72px -8px oklch(0% 0 0 / 0.75);
+    0 0 0 1px oklch(100% 0 0 / 0.22), 0 2px 8px oklch(0% 0 0 / 0.45), 0 32px 72px -8px oklch(0% 0 0 / 0.75);
 
   --shadow-2xs: 0 0 #0000;
   --shadow-xs: 0 0 #0000;
@@ -94,7 +92,13 @@
       radial-gradient(circle at 80% 20%, rgb(255 119 198 / 0.26) 0%, transparent 50%),
       radial-gradient(circle at 40% 40%, rgb(120 219 255 / 0.18) 0%, transparent 50%),
       linear-gradient(135deg, #1c1c2e 0%, #2a2a46 50%, #26335a 100%);
-    background-size: 22px 22px, 22px 22px, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-size:
+      22px 22px,
+      22px 22px,
+      100% 100%,
+      100% 100%,
+      100% 100%,
+      100% 100%;
     background-attachment: fixed;
   }
 }
