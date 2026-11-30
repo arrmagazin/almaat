@@ -1,5 +1,5 @@
 {
-  "extends": "./node_modules/arrmatura-support/configs/tsconfig.json",
+  "extends": "arrmatura-configs/tsconfig.json",
   "compilerOptions": {
     "noImplicitAny": false,
     "checkJs": true,
