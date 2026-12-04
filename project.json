@@ -1,11 +1,3 @@
 {
-  "id": "almaat",
-  "name": "Almatura",
-  "description": "A layered knowledge base of foundational terms",
-  "status": "maintain",
-  "repoUrl": "https://github.com/arrmagazin/almaat",
-  "prodUrl": "https://almaat.web.app/#/",
-  "domain": "webapp",
-  "symbol": "📚",
-  "type": "app"
+  "id": "almaat"
 }
