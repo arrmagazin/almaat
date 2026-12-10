@@ -32,7 +32,7 @@ Contradiction
 
 > `⊥ := 0`
 
-*NOTE*: coincides with `Zeron`.
+*NOTE*: coincides with `Puston`.
 
 ---
 

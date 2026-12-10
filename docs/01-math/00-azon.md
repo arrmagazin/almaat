@@ -3,42 +3,33 @@ title: "Azon"
 description: "Azon is the sole primitive of the entire framework."
 keywords: [math, azon]
 ---
-## Kwam, Atos, Azon
-
-Kwam
-: *transition* from `Kwam` to `Kwam`.
-
-Atos
-: *bearer* of *ability* to *assume sameness or discernibility* over `Kwam`
-
-*NOTE*: obritrary *applying* of such *ability* do *emanates* *plentitude of assignments*.
+## Azon
 
 Azon
-: one of *plentitude*, represented as *assignments*
+: *plentitude of assignments* over `Azons`
 : made from every (`Azon` =: **`Arg`**) to corresponding (`Azon` =: **`Spond`**).
-: and noted with syntax defined in [Azon Notation](_references/09-azon-notation.md)
+
+Azon is defined in [Azon Notation](_references/09-azon-notation.md)
 
 > `A<x>{ - | x | * -> N | A[x] | A[*] }` - formula sample
 
-## Zeron and Uniton
+## Puston and Proston
 
-Zeron *(Puston)*
+Puston(Zero)
 : `Azon` that *always* responds with itself.
 
-> `Zeron{ * -> Zeron }` - short `Z`
+> `Puston{ * -> Puston }` - short `Z`
 
-**Def**: `Azon` defined recursively by itself, thus notates *non-constructuctiveness*.
+**DEF**: `Azon` defined recursively by itself, thus notates *non-constructuctiveness*.
 
----
-
-**DEF**: response with `Zeron` *called* **`empty`**, *otherwise* **`valent`**.
+**DEF**: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
 ---
 
-Uniton *(Proston)*
+Proston(Unit)
 : `Azon` that *always* responds with `Arg`.
 
-> `Uniton{  *  ->  * }` - short `U`
+> `Proston{  *  ->  * }` - short `U`
 
 **DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
 
@@ -65,14 +56,14 @@ Composition *(Tvor)*
 ## Predicates
 
 Predicate *(Bikon)*
-: an `Azon` that *always* responds with `Uniton` or `Zeron`.
+: an `Azon` that *always* responds with `Proston` or `Puston`.
 
 > `Predicate { * -> ( U | Z ) }`
 
 ---
 
 Indicator *(Ukaz)*
-: `Predicate` that responds `empty` only to `Zeron`.
+: `Predicate` that responds `empty` only to `Puston`.
 
 > `#{ Z | * -> Z | U }`
 
@@ -81,7 +72,7 @@ Indicator *(Ukaz)*
 ---
 
 Invertor *(Abrat)*
-: `Predicate` that responds with `Uniton` only to `Zeron`.
+: `Predicate` that responds with `Proston` only to `Puston`.
 
 > `!{ Z | * -> U | Z }`
 
@@ -90,14 +81,14 @@ Invertor *(Abrat)*
 ---
 
 Verum
-: `Predicate` that *always* responds with `Uniton`.
+: `Predicate` that *always* responds with `Proston`.
 
 > `⊤{ * -> U }`
 
 ## Connectivity
 
 Conjunction
-: `Predicate` that responds with `Q`'s indication where `P` holds, and with `Zeron` elsewhere.
+: `Predicate` that responds with `Q`'s indication where `P` holds, and with `Puston` elsewhere.
 
 > `∧<P,Q> { x -> #P[x][#Q[x]] }` — short `P ∧ Q`
 
@@ -106,7 +97,7 @@ Conjunction
 ---
 
 Disjunction
-: `Predicate` that responds with `Uniton` where `P` holds, and with `Q`'s indication elsewhere.
+: `Predicate` that responds with `Proston` where `P` holds, and with `Q`'s indication elsewhere.
 
 > `∨<P,Q> { x -> { Z | U -> U | ⊤ }[#P[x]][#Q[x]] }` — short `P ∨ Q`
 
@@ -115,21 +106,21 @@ Disjunction
 ---
 
 Implication
-: `Predicate` that responds with `Q`'s indication where `P` holds, and with `Uniton` elsewhere.
+: `Predicate` that responds with `Q`'s indication where `P` holds, and with `Proston` elsewhere.
 
 > `⟹<P,Q> { x -> { Z | U -> ⊤ | U }[#P[x]][#Q[x]] }` — short `P ⟹ Q`
 
 ## Constructiveness
 
 AXIOM-1 (Halt)
-: the response to `Zeron` is *always* `Zeron`.
+: the response to `Puston` is *always* `Puston`.
 
 > `X1<A> { Z | * -> Z | A[*] }`
 
 ---
 
 AXIOM-2 (Anti-Self-Valent)
-: the response to the `Azon` itself is *always* `Zeron`.
+: the response to the `Azon` itself is *always* `Puston`.
 
 > `X2<A> { A | * -> Z | A[*] }`
 
@@ -150,17 +141,17 @@ Singleton *(Ton)*
 ---
 
 Sameness *(Tojsamnost)*
-: `Predicate` that responds with `Uniton` to `A` alone.
+: `Predicate` that responds with `Proston` to `A` alone.
 
 > `IS<A> { A | * -> U | Z }` — short `A IS B`
 
 *NOTE*: `IS<A> := #@<A>` for valent `A`.
 
-*NOTE*: `IS<Z>` is `Invertor` and `IS<Z>.IS<Z>` is `Indicator`. By `AXIOM-2`, `IS<A>` is never `A` itself, else `A[A]` would be `Uniton`.
+*NOTE*: `IS<Z>` is `Invertor` and `IS<Z>.IS<Z>` is `Indicator`. By `AXIOM-2`, `IS<A>` is never `A` itself, else `A[A]` would be `Proston`.
 
 ---
 
-Intensional Equality *(Sutnasnaja Rownasc\*)*
+Intensional Equality *(Sutnasnaja Rownasc)*
 : every `Azon`-probe responds to `A` and `B` with coinciding responses; the negation of `Intensional Distinguishability`.
 
 > `IEQ<A,B> { x -> x[A] IS x[B] }` — short `A === B`
@@ -169,7 +160,7 @@ Intensional Equality *(Sutnasnaja Rownasc\*)*
 
 ---
 
-Extensional Equality *(Zmestavaja Rownasc\*)*
+Extensional Equality *(Zmestavaja Rownasc)*
 : every `Azon` receives coinciding responses from `A` and `B`.
 
 > `EEQ<A,B> { x -> A[x] IS B[x] }` — short `A == B`
@@ -178,14 +169,14 @@ Extensional Equality *(Zmestavaja Rownasc\*)*
 
 ---
 
-Total Equality *(Pownaja Rownasc\*)*
+Total Equality *(Pownaja Rownasc)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
 > `EQ<A,B> { x -> IEQ<A,B>[x] ∧ EEQ<A,B>[x] }` — short `A = B`
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Azon` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
 
-*NOTE*: `EQ` could be stated recursively — `#[A] ⟺ #[B]`, and `EQ` again on `x[A], x[B]` and on `A[x], B[x]` for every probe `x`. An equation `R = F[R]` is a definition only once a solution is chosen. The least one is empty: an `Azon` answers every probe, so probing never bottoms out. The greatest one is *bisimilarity*, the equality Aczel's AFA gives non-well-founded sets. It keeps only the match on `Zeron` as primitive, but it quantifies over the probes, `EQ` itself among them, and it is not decidable. `IS` is kept as the match instead, so `EQ` stays a constructed `Azon`.
+*NOTE*: `EQ` could be stated recursively — `#[A] ⟺ #[B]`, and `EQ` again on `x[A], x[B]` and on `A[x], B[x]` for every probe `x`. An equation `R = F[R]` is a definition only once a solution is chosen. The least one is empty: an `Azon` answers every probe, so probing never bottoms out. The greatest one is *bisimilarity*, the equality Aczel's AFA gives non-well-founded sets. It keeps only the match on `Puston` as primitive, but it quantifies over the probes, `EQ` itself among them, and it is not decidable. `IS` is kept as the match instead, so `EQ` stays a constructed `Azon`.
 
 ## SEE ALSO
 
@@ -197,7 +188,7 @@ Total Equality *(Pownaja Rownasc\*)*
 - [Extensional and intensional definitions (Wikipedia)](https://en.wikipedia.org/wiki/Extensional_and_intensional_definitions) — the same contrast applied to definitions: listing instances versus stating conditions.
 - [Extensional type theory (nLab)](https://ncatlab.org/nlab/show/extensional+type+theory) — intensional identity is so named because it does *not* validate function extensionality; the reason `==` is the extensional criterion.
 - [Equality (mathematics) (Wikipedia)](https://en.wikipedia.org/wiki/Equality_(mathematics)) — broader survey of equality notions.
-- [Russell's paradox (Wikipedia)](https://en.wikipedia.org/wiki/Russell%27s_paradox) — `R = {x | x ∉ x} ⟹ (R ∈ R ⟺ R ∉ R)`; the contradiction from unrestricted self-membership that `AXIOM-2` forecloses by fixing `A[A] IS Zeron`.
+- [Russell's paradox (Wikipedia)](https://en.wikipedia.org/wiki/Russell%27s_paradox) — `R = {x | x ∉ x} ⟹ (R ∈ R ⟺ R ∉ R)`; the contradiction from unrestricted self-membership that `AXIOM-2` forecloses by fixing `A[A] IS Puston`.
 - [Bisimulation (Wikipedia)](https://en.wikipedia.org/wiki/Bisimulation) — bisimilarity is the union of all bisimulations, the greatest fixed point; the only solution of a recursive `EQ` over `Azon`.
 - [Coinduction (Wikipedia)](https://en.wikipedia.org/wiki/Coinduction) — `μF` as the intersection of `F`-closed sets, `νF` as the union of `F`-consistent sets; why a recursive equation names two relations.
 - [Non-well-founded set theory (Wikipedia)](https://en.wikipedia.org/wiki/Non-well-founded_set_theory) — AFA: bisimilar sets are equal; the set theory whose equality a recursive `EQ` would reproduce.

@@ -66,7 +66,7 @@ Semi-lattice
 ---
 
 Monoid
-: `Semi-group` with a `Uniton` (LR-identity).
+: `Semi-group` with a `Proston` (LR-identity).
 
 > `Monoid<S,O> :: Semi-group<S,O>, Neutral<O,S>`
 

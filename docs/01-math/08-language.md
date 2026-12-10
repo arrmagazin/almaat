@@ -87,7 +87,7 @@ Axiom *(Padvalina\*)*
 Terminal *(Nazva)*
 : `Word` that nothing can be derived from in given `Grammar`.
 
-> `Terminal<Grammar> := Word :: Theory<Word, Grammar> = Zeron`
+> `Terminal<Grammar> := Word :: Theory<Word, Grammar> = Puston`
 
 ---
 

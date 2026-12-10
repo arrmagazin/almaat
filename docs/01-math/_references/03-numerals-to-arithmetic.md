@@ -8,7 +8,7 @@ Arithmetic is not introduced as a new primitive — it is *recovered* from `Numb
 ---
 
 0
-: `Zeron` : `0 := Zeron`
+: `Puston` : `0 := Puston`
 
 ---
 
@@ -18,7 +18,7 @@ Successor
 ---
 
 1
-: the successor of `Zeron` : `1 := succ(0) = {0}`
+: the successor of `Puston` : `1 := succ(0) = {0}`
 
 ---
 

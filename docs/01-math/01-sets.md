@@ -40,11 +40,11 @@ contains
 
 *NOTE*: by `AXIOM-2`: `S ∉ S`. By `AXIOM-1`: `Z ∉ S` and `S ∉ Z`.
 
-*NOTE*: `Uniton` is a `Set` containing all `Azons` except itself and `Zeron`: `x ∉ {Z, U} ⟹ x ∈ U`.
+*NOTE*: `Proston` is a `Set` containing all `Azons` except itself and `Puston`: `x ∉ {Z, U} ⟹ x ∈ U`.
 
 *NOTE*: `Singleton` is a `Set` containing exactly one `Element`.
 
-*NOTE*: `Zeron` is an empty `Set` containing no `Elements`.
+*NOTE*: `Puston` is an empty `Set` containing no `Elements`.
 
 # Subset and Difference
 
@@ -71,7 +71,7 @@ Domain *(Pryjom)*
 
 > `DOM<A> { x -> #A[x][x] }`
 
-*NOTE*: `#A` is `A`'s own test: `Uniton` where `A` gives a `valent` `Spond`, `Zeron` elsewhere. Applied to the `Arg` once more, it passes the `Arg` on or absorbs it.
+*NOTE*: `#A` is `A`'s own test: `Proston` where `A` gives a `valent` `Spond`, `Puston` elsewhere. Applied to the `Arg` once more, it passes the `Arg` on or absorbs it.
 
 ---
 
@@ -80,7 +80,7 @@ Codomain *(Vydaqa)*
 
 > `COD<A> { y -> #[DOM<@<y>.A>][y] }`
 
-*NOTE*: `DOM<@<y>.A>` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Zeron`.
+*NOTE*: `DOM<@<y>.A>` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
 
 ---
 

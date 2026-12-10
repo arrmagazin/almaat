@@ -32,7 +32,7 @@ Event *(Zjava)*
 | --- | --- | --- |
 | **elementary event** | `Singleton` of an `Outcome` | `{ω}` |
 | **certain event** | the `SampleSpace` itself | `SampleSpace` |
-| **impossible event** | `Zeron` | `0` |
+| **impossible event** | `Puston` | `0` |
 | **A and B** | `Intersection` | `A ∩ B` |
 | **A or B** | `Union` | `A ∪ B` |
 | **not A** | `Complement` | `!A` |
@@ -44,9 +44,9 @@ Event *(Zjava)*
 ---
 
 Context *(Ataqenne\*)*
-: the `Text<SampleSpace>` of `Outcomes` preceding an `Event`, or `Zeron` where there is none.
+: the `Text<SampleSpace>` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
 
-> `Context := Text<SampleSpace> | Zeron`
+> `Context := Text<SampleSpace> | Puston`
 
 ---
 
@@ -55,7 +55,7 @@ Conditional Event *(Umownaja Zjava\*)*
 
 > `Conditional Event<SampleSpace> := [Context, Event]`
 
-*NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Zeron` it is the plain `Event`.
+*NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
 
 ---
 

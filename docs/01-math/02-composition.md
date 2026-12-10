@@ -10,7 +10,7 @@ Identity
 
 > `Id :: Id.A = A.Id = A`
 
-*NOTE*: `Uniton` is the *universal* `Identity` (may be even restricted to `DOM<A>` on the left, `COD<A>` on the right).
+*NOTE*: `Proston` is the *universal* `Identity` (may be even restricted to `DOM<A>` on the left, `COD<A>` on the right).
 
 ---
 
@@ -19,7 +19,7 @@ Nil *(Nishto\*)*
 
 > `Nil.A = A.Nil = Nil`
 
-*NOTE*: `Zeron` is *universal* `Null`.
+*NOTE*: `Puston` is *universal* `Null`.
 
 ## Properties
 

@@ -87,7 +87,7 @@ Interface *(Oblik)*
 
 > `Interface { (b, a) -> ( U | Z ) }`
 
-*NOTE*: `b` is a `Behavior`, `a` an `Attention`; `Uniton` admits the pair. A behavioral contract — a formal specification of admissible `Communication` patterns.
+*NOTE*: `b` is a `Behavior`, `a` an `Attention`; `Proston` admits the pair. A behavioral contract — a formal specification of admissible `Communication` patterns.
 
 ---
 

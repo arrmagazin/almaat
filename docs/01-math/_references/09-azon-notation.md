@@ -51,7 +51,7 @@ relop      = "=" | "==" | "===" | "⟺" ;
 | --- | --- |
 | `{ * -> R }` | every `Arg` gets `R` |
 | `{ p1 \| p2 -> r1 \| r2 }` | patterns are tried left to right; the first that matches gives the response at the same position |
-| `{ Z \| * -> Z \| U }` | `Zeron` gets `Zeron`, any other `Arg` gets `Uniton` (`Indicator`) |
+| `{ Z \| * -> Z \| U }` | `Puston` gets `Puston`, any other `Arg` gets `Proston` (`Indicator`) |
 | `{ * -> ( U \| Z ) }` | a *choice*: the response is one of the listed ones, which one is left open (`Predicate`) |
 
 The `|` inside parentheses lists a choice; the bare `|` pairs patterns with responses by position.
@@ -93,7 +93,7 @@ The `|` inside parentheses lists a choice; the bare `|` pairs patterns with resp
 | `A[x][y]` | apply `A` to `x`, then apply that response to `y` — how a response that is itself an `Azon` is used |
 | `{ … }[x]` | an unnamed literal applied in place |
 
-Example: `#P[x][#Q[x]]` — `#P` is the `Composition` `#.P`, so `#P[x]` is `Uniton` where `P` holds and `Zeron` elsewhere; `Uniton` then passes `#Q[x]` on and `Zeron` absorbs it, which is `Conjunction`.
+Example: `#P[x][#Q[x]]` — `#P` is the `Composition` `#.P`, so `#P[x]` is `Proston` where `P` holds and `Puston` elsewhere; `Proston` then passes `#Q[x]` on and `Puston` absorbs it, which is `Conjunction`.
 
 *NOTE*: application is always `A[x]`, in prose too (`S[z]`); round brackets `f(x)` appear only inside a quoted classical formula.
 
@@ -114,7 +114,7 @@ Example: `#P[x][#Q[x]]` — `#P` is the `Composition` `#.P`, so `#P[x]` is `Unit
 
 The body `e` reaches to the end of the expression; a binder inside a larger expression is put in parentheses: `(Σi ∈ I: e) + 1`.
 
-A `Set` is written by its responses, as any `Azon`: a predicate applied to the `Arg` passes it on or absorbs it. `{ x -> (x ∈ A ∧ x ∉ B)[x] }` responds with `x` where the predicate holds and with `Zeron` elsewhere — the classical `{x : x ∈ A, x ∉ B}`.
+A `Set` is written by its responses, as any `Azon`: a predicate applied to the `Arg` passes it on or absorbs it. `{ x -> (x ∈ A ∧ x ∉ B)[x] }` responds with `x` where the predicate holds and with `Puston` elsewhere — the classical `{x : x ∈ A, x ∉ B}`.
 
 ## Every and some
 
@@ -134,7 +134,7 @@ There are no quantifiers. *Every* and *some* come from the `Azon` itself:
 
 | Form | Reading |
 | --- | --- |
-| `0`, `1`, `n` | a `Number`: `n` is `Plus^n`, so `0` is `Uniton` (see [Numerals](../04-numerals.md)) |
+| `0`, `1`, `n` | a `Number`: `n` is `Plus^n`, so `0` is `Proston` (see [Numerals](../04-numerals.md)) |
 | `A^n`, `A²` | `A` composed with itself `n` times; a superscript is the same power |
 | `a + b`, `a − b`, `a · b`, `a / b` | the arithmetic of `Numerals` |
 | `a < b`, `a ≤ b`, `a > b`, `a ≥ b` | comparisons of `Numerals` |
@@ -162,7 +162,7 @@ There are no quantifiers. *Every* and *some* come from the `Azon` itself:
 | `a = b = c` | a chain: every neighbor pair is equal |
 | `A: X ⇒ Y` | `A` goes *from* `X` *into* `Y`: `DOM<A> ⊆ X, COD<A> ⊆ Y` |
 
-A comparison (`cmpop`) is a predicate: it gives `Uniton` or `Zeron` and may sit inside an expression. A relation (`relop`) is a claim about every `Arg` or every probe and stays at the top of a law. A comparison may be defined by a relation: `A ⊆ B ⟺ B.A == A` gives `Uniton` exactly when the relation holds.
+A comparison (`cmpop`) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`relop`) is a claim about every `Arg` or every probe and stays at the top of a law. A comparison may be defined by a relation: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 
 ## Precedence
 
@@ -184,7 +184,7 @@ Tightest first, as the formulas use it:
 
 | Name | Azon | Name | Azon |
 | --- | --- | --- | --- |
-| `Z` | `Zeron` | `U` | `Uniton` |
+| `Z` | `Puston` | `U` | `Proston` |
 | `#` | `Indicator` | `!` | `Invertor` |
 | `⊤` | `Verum` | `.` | `Composition` |
 | `∧` `∨` `⟹` | `Conjunction`, `Disjunction`, `Implication` | `@<s>` | `Singleton` |
@@ -193,7 +193,7 @@ Tightest first, as the formulas use it:
 | `X1` `X2` `X3` | the axioms as `Azon` filters | `DOM<A>`, `COD<A>` | `Domain`, `Codomain` |
 | `∈` `∉` `∋` `⊆` | membership, subset | `∩` `∪` `⋂` `⋃` `∁` | intersection, union, complement |
 
-Role words: `Arg` (what is responded to), `Spond` (the response), `empty` / `valent` (a response that is / is not `Zeron`), `fixed` / `flexed` (a response that is / is not the `Arg`).
+Role words: `Arg` (what is responded to), `Spond` (the response), `empty` / `valent` (a response that is / is not `Puston`), `fixed` / `flexed` (a response that is / is not the `Arg`).
 
 ## Layout of a definition
 
@@ -201,11 +201,11 @@ Each entry of the text around the formulas follows one layout:
 
 | Element | Markdown | Example |
 | --- | --- | --- |
-| term, with its native name | definition-list term, native name in italics | `Zeron *(Puston)*` |
+| term, with its native name | definition-list term, native name in italics | `Puston *(Puston)*` |
 | native name under consideration | `\*` after the name | `Nil *(Nishto\*)*` |
 | meaning | definition line `: …` | `: Azon that always responds with itself.` |
 | formula | blockquote of one code span | `` > `Z{ * -> Z }` `` |
-| derived term or rule | `**DEF**:` paragraph | `**DEF**: response with Zeron called empty` |
+| derived term or rule | `**DEF**:` paragraph | `**DEF**: response with Puston called empty` |
 | axiom | `AXIOM-n (Name)` term | `AXIOM-1 (Halt)` |
 | remark | `*NOTE*:` paragraph | |
 | next entry | `---` | |
