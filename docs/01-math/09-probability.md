@@ -30,7 +30,7 @@ Event *(Zjava)*
 
 | Event | Set form | Formula |
 | --- | --- | --- |
-| **elementary event** | `Singleton` of an `Outcome` | `{ω}` |
+| **elementary event** | `Ton` of an `Outcome` | `{ω}` |
 | **certain event** | the `SampleSpace` itself | `SampleSpace` |
 | **impossible event** | `Puston` | `0` |
 | **A and B** | `Intersection` | `A ∩ B` |
@@ -64,7 +64,7 @@ MutuallyExclusiveEvents *(Nesumiashqalnyja Zjavy\*)*
 
 > `MutuallyExclusiveEvents<Context> := { [Context, Event] } :: {Event} IS Cluster(SampleSpace)`
 
-*NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Singletons`, one per `Outcome`.
+*NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.
 
 ## Measure *(Mera)*
 
@@ -124,7 +124,7 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 
 > `PD<Cluster> := Event ∈ Cluster ⇒ Probability :: Normalization`
 
-*NOTE*: the restriction of `P` to one `Cluster` — a *probability mass function*. Over `MutuallyExclusiveEvents<Context>` it is a conditional one (see `Conditional Distribution`). Conversely, a `PD` over the finest `Cluster` (`Singletons` of `Outcomes`) determines `P` by summation.
+*NOTE*: the restriction of `P` to one `Cluster` — a *probability mass function*. Over `MutuallyExclusiveEvents<Context>` it is a conditional one (see `Conditional Distribution`). Conversely, a `PD` over the finest `Cluster` (`Tons` of `Outcomes`) determines `P` by summation.
 
 ---
 
@@ -154,7 +154,7 @@ Support *(Nosbit\*)*
 ---
 
 Point Mass / δ *(Kropkavaja Masa\*)*
-: `PD` whose `Support` is a `Singleton`.
+: `PD` whose `Support` is a `Ton`.
 
 > `δ<a> := Event → (a ∈ Event ? 1 : 0)`
 

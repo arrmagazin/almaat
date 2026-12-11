@@ -66,7 +66,7 @@ Region *(Ramka)*
 ## Endo-space
 
 EndoSpace
-: `Space` whose `Cluster` is `Singleton`.
+: `Space` whose `Cluster` is `Ton`.
 
 > `S^ⁿ :=  [S, S, ... S)`
 ---

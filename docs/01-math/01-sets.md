@@ -42,7 +42,7 @@ contains
 
 *NOTE*: `Proston` is a `Set` containing all `Azons` except itself and `Puston`: `x ∉ {Z, U} ⟹ x ∈ U`.
 
-*NOTE*: `Singleton` is a `Set` containing exactly one `Element`.
+*NOTE*: `Ton` is a `Set` containing exactly one `Element`.
 
 *NOTE*: `Puston` is an empty `Set` containing no `Elements`.
 
