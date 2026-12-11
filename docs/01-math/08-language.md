@@ -57,9 +57,9 @@ Grammar *(Pravapis)*
 ---
 
 Conclusion *(Vyvod)*
-: `Path` in given `Grammar`.
+: `Composition` of some `Path` in given `Grammar`.
 
-> `Conclusion<Grammar> := Path<Grammar>`
+> `Conclusion<Grammar> := COD<{ p -> p[|DOM<p>| − 1].….p[0] }.Path<Grammar>>`
 
 ## Theories
 

@@ -29,20 +29,22 @@ A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:o
 ---
 
 Path *(Cug)*
-: `Composition` of `Arrows` of a `Graph`.
+: `Tuple` of `Arrows` of a `Graph`, each starting where the one before ends.
 
-> `Path<G> :: G ⊆ Path<G>, (p ∈ Path<G> ∧ a ∈ G) ⟹ a.p ∈ Path<G>`
+> `Path<G> := { p -> (Tuple<p, |DOM<p>|> ∧ COD<p> ⊆ G ∧ ![p[|DOM<p>| − 1].….p[0] IS Z])[p] }`
+>
+> `Path<G,A,B> := { p -> (p ∈ Path<G> ∧ DOM<p[0]> ⊆ A ∧ COD<p[|DOM<p>| − 1]> ⊆ B)[p] }`
 
-*NOTE*: the least such `Set`: every `Path` is a finite `Composition`.
+*NOTE*: the `Tuple` chains exactly when its `Composition` is `valent`; `|DOM<p>|` is its length, and `Path<G,A,B>` starts in `A` and ends in `B`.
 
 ---
 
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `Cycle<C,G> :: C ∈ Path<G>, Endogenous<C>`
+> `Cycle<P,G> :: P ∈ Path<G>, COD<P[|DOM<P>| − 1]> == DOM<P[0]>`
 
-*NOTE*: a self-loop, the `Ton` `@<a>`, is the minimal `Cycle`.
+*NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@<a>,)` is the minimal `Cycle`.
 
 ---
 

@@ -23,7 +23,7 @@ Array<X>
 Linked List<X>
 : `Path` whose `Vertex` are `Elements` of a `Set`.
 
-> `LinkedList<L,X> :: L ∈ Path<G>, Vertex<L> ⊆ X, V ∈ Vertex<L> ⟹ |out<V>| ≤ 1`
+> `LinkedList<L,X> :: L ∈ Path<COD<L>>, Vertex<COD<L>> ⊆ X, V ∈ Vertex<COD<L>> ⟹ |out<V>| ≤ 1`
 
 *NOTE*: the same order as an `Array`, reached differently — the `Domain` is not an `Interval`, so an `Element` is found by walking `Arrows`. Length is not fixed in advance, which is what makes it the carrier of `Stack` and `Fifo`.
 
@@ -79,7 +79,7 @@ Bloom Filter
 Trie
 : `Tree` whose `Arrows` are labeled by `Codes` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
 
-> `Trie<T,Alphabet> :: Tree<T>, label: T ⇒ Alphabet, P ∈ Path<Root,V> ⟹ label.P ∈ Word<Alphabet>`
+> `Trie<T,Alphabet> :: Tree<T>, label: T ⇒ Alphabet, P ∈ Path<T,{Root},Vertex<T>> ⟹ label.P ∈ Word<Alphabet>`
 
 *NOTE*: lookup cost follows `Word` length, not the count of stored `Words`, and a shared prefix is a shared `Path`. String matching, spell checkers, IP routing tables.
 
@@ -88,7 +88,7 @@ Trie
 Suffix Tree
 : `Trie` holding every suffix of one `Word`.
 
-> `SuffixTree<T,w> :: Trie<T,Alphabet>, COD<{ P -> label.P }.Path<Root,Leaf>> = COD<suffix<w>.Interval<|w|>>`
+> `SuffixTree<T,w> :: Trie<T,Alphabet>, COD<{ P -> label.P }.Path<T,{Root},Leaf>> = COD<suffix<w>.Interval<|w|>>`
 
 *NOTE*: every substring of `w` is a prefix of some suffix, hence a `Path` from the `Root` — so substring search reduces to one descent. Longest repeated substring, occurrence counting.
 
@@ -106,7 +106,7 @@ Heap
 Balanced Tree<k>
 : `Tree` whose `Root`-to-`Leaf` `Paths` differ in length by at most `k`.
 
-> `BalancedTree<T,k> :: Tree<T>, (P ∈ Path<Root,Leaf> ∧ P' ∈ Path<Root,Leaf>) ⟹ |P| ≤ |P'| + k`
+> `BalancedTree<T,k> :: Tree<T>, {P, P'} ⊆ Path<T,{Root},Leaf> ⟹ |DOM<P>| ≤ |DOM<P'>| + k`
 
 *NOTE*: bounding `Path` length is what keeps descent logarithmic in the number of `Vertex`; an unbalanced `Tree` degenerates into a `Linked List`. The three structures below are three disciplines for maintaining that bound under insertion.
 
@@ -133,7 +133,7 @@ AVL Tree
 Red-Black Tree
 : binary `Tree` two-colored so that every `Root`-to-`Leaf` `Path` carries equally many black `Vertex`, and no red `Vertex` has a red parent.
 
-> `RB<T> :: Tree<T>, color: Vertex<T> ⇒ {red, black}, (P ∈ Path<Root,Leaf> ∧ P' ∈ Path<Root,Leaf>) ⟹ |black<P>| IS |black<P'>|, ![color[V] IS red ∧ color[parent<V>] IS red]`
+> `RB<T> :: Tree<T>, color: Vertex<T> ⇒ {red, black}, {P, P'} ⊆ Path<T,{Root},Leaf> ⟹ |black<P>| IS |black<P'>|, ![color[V] IS red ∧ color[parent<V>] IS red]`
 
 *NOTE*: the two rules bound the longest `Path` at twice the shortest — weaker balance than an `AVL Tree`, bought with fewer rotations per write. The usual choice for in-memory ordered `Maps`.
 
