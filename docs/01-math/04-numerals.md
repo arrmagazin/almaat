@@ -62,7 +62,7 @@ Times (·)
 ---
 
 Ratio
-: `Arrow` between two `Numbers` with a non-unit `Spond`.
+: `Strelka` between two `Numbers` with a non-unit `Spond`.
 
 > `Ratio<p,q> := (p, q), ![q IS U]` — short `p / q`
 

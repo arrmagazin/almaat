@@ -5,23 +5,33 @@ keywords: [math, graphs]
 ---
 ## Definitions
 
+Strelka
+: an `Azon` that has at most one `valent` response.
+
+> `Arr<s,J> { s | * -> J[s] | Z }` - in short <subj, obj>
+
 Graph *(Tiaga)*
-: `Set` of `Arrows`.
+: `Set` of `Strelkaw`.
 
 > `Graph<G> :: g ∈ G ⟹ |DOM<g>| ≤ 1`
+
+**NOTE**: `Graph` is **`associative`** by construction.
+
+> `(A.B).C = A.(B.C)`
+
 ---
 
 Vertex *(Styk)*
-: one of `Arg` or `Spond` of `Arrows` of `Graph`.
+: one of `Arg` or `Spond` of `Strelkaw` of `Graph`.
 
 > `Vertex<G> := ⋃<COD<{ a -> DOM<a> ∪ COD<a> }.G>>`
 
-A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:out)`.
+A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in:out)`.
 
 | Term | Type | Description |
 | --- | --- | --- |
-| **Root** | `(0:n)` | no ingoing `Arrow` |
-| **Leaf** | `(n:0)` | no outgoing `Arrow` |
+| **Root** | `(0:n)` | no ingoing `Strelka` |
+| **Leaf** | `(n:0)` | no outgoing `Strelka` |
 | **Relay** | `(1:1)` | one in, one out |
 | **Fan-Out** | `(1:n)` | one in, many out |
 | **Fan-In** | `(n:1)` | many in, one out |
@@ -29,7 +39,7 @@ A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:o
 ---
 
 Path *(Cug)*
-: `Tuple` of `Arrows` of a `Graph`, each starting where the one before ends.
+: `Tuple` of `Strelkaw` of a `Graph`, each starting where the one before ends.
 
 > `Path<G> := { p -> (Tuple<p, |DOM<p>|> ∧ COD<p> ⊆ G ∧ ![p[|DOM<p>| − 1].….p[0] IS Z])[p] }`
 >
@@ -49,12 +59,12 @@ Cycle *(Kola)*
 ---
 
 Tree *(Dreva)*
-: `Graph` with exactly one `Root`, and exactly one ingoing `Arrow` into every other `Vertex`.
+: `Graph` with exactly one `Root`, and exactly one ingoing `Strelka` into every other `Vertex`.
 
 > `Tree<G> :: |Vertex<G> ∖ ⋃<COD<{ a -> COD<a> }.G>>| IS 1, ({a, b} ⊆ G ∧ COD<a> ⊆ COD<b>) ⟹ a IS b`
 
 Connected Graph
-: `Graph`, that for every proper subset `V'` of its `Vertex` set `V`, some `Arrow` crosses the boundary between `V'` and the rest.
+: `Graph`, that for every proper subset `V'` of its `Vertex` set `V`, some `Strelka` crosses the boundary between `V'` and the rest.
 
 > `Connected<G> :: (S ⊆ Vertex<G> ∧ |S| > 0 ∧ |Vertex<G> ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM<a> ∪ COD<a>) ∩ S| > 0 ∧ DOM<a> ∪ COD<a> ⊄ S)[a] }| > 0`
 
