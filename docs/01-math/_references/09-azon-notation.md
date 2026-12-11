@@ -131,8 +131,8 @@ A comparison (`cmpop`) is a predicate: it gives `Proston` or `Puston` and may si
 | --- | --- | --- | --- |
 | `Z` | `Puston` | `U` | `Proston` |
 | `#` | `Indicator` | `!` | `Invertor` |
-| `⊤` | `Verum` | `.` | `Composition` |
-| `∧` `∨` `⟹` | `Conjunction`, `Disjunction`, `Implication` | `@<s>` | `Singleton` |
+| `⊤` | `Verum` | `.` | `Tvor` |
+| `∧` `∨` `⟹` | `Conjunction`, `Disjunction`, `Implication` | `@<s>` | `Ton` |
 | `Arr<s,A>` | `Strelka` | `IS<A>` | `Sameness` |
 | `IEQ` `EEQ` `EQ` | the three equalities | `Id`, `Nil` | `Identity`, `Nil` |
 | `∈` `∉` `∋` `⊆` | membership, subset | `DOM<A>`, `COD<A>` | `Domain`, `Codomain` |
