@@ -28,7 +28,7 @@ prod       = chain { prodop chain } ;
 chain      = term { "." term } ;
 term       = atom { "[" expr "]" | "^" atom } ;
 atom       = ident [ "<" expr { "," expr } ">" ] | symbol atom | literal | "*"
-           | "|" expr "|" | "{" expr { "," expr } "}" | "(" expr { "," expr } ")" ;
+           | "|" expr "|" | "{" expr { "," expr } "}" | "(" expr ( "," | { "," expr } ) ")" ;
 
 relop      = "=" | "==" | "===" | "⟺" ;
 bindop     = "Σ" | "Π" | "max" | "min" | "argmax" | "argmin" ;
@@ -78,6 +78,7 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 | `A^n`, `A²` | `A` composed with itself `n` times |
 | `0`, `1`, `n` | `Plus^n`, so `0` is `Proston` (see [Numerals](../04-numerals.md)) |
 | `(a, b)` | `{ 0 \| 1 \| * -> a \| b \| Z }` |
+| `(a,)` | `{ 0 \| * -> a \| Z }`: the one-element `Tuple` |
 | `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Azons` |
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |

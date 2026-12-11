@@ -124,7 +124,7 @@ Context-free Grammar *(Bezkantekstny Pravapis\*)*
 Regular Grammar *(Regularny Pravapis\*)*
 : `Context-free Grammar` whose `Object` carries `Terminal` `Codes` and at most one non-`Terminal`, always at the same end.
 
-> `Regular<G,D> :: Context-free<G,D>, (r ∈ G ∧ T ∈ DOM<r>) ⟹ (Terminal<r[T][0], G> ∧ (|DOM<r[T]>| IS 1 ∨ (|DOM<r[T]>| IS 2 ∧ ![Terminal<r[T][1], G>])))`
+> `Regular<G,D> :: Context-free<G,D>, (r ∈ G ∧ T ∈ DOM<r>) ⟹ (Terminal<(r[T][0],), G> ∧ (|DOM<r[T]>| IS 1 ∨ (|DOM<r[T]>| IS 2 ∧ ![Terminal<(r[T][1],), G>])))`
 
 *NOTE*: mirroring every `Object` to `(N, t)` gives the left-linear form and the same `Language`.
 
