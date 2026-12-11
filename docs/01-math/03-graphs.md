@@ -8,13 +8,13 @@ keywords: [math, graphs]
 Graph *(Tiaga)*
 : `Set` of `Arrows`.
 
-> `Graph := {[x,y]}`
+> `Graph<G> :: g ∈ G ⟹ |DOM<g>| ≤ 1`
 ---
 
 Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Arrows` of `Graph`.
 
-> `Vertex<G> :: ∃A ∈ G, Vertex ∈ DOM(A) ∨ Vertex ∈ COD(A)`
+> `Vertex<G> := ⋃<COD<{ a -> DOM<a> ∪ COD<a> }.G>>`
 
 A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:out)`.
 
@@ -31,30 +31,32 @@ A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:o
 Path *(Cug)*
 : `Composition` of `Arrows` of a `Graph`.
 
-> `Path<G> := [A₁...Aₙ] :: ∀A ∈ G`
+> `Path<G> :: G ⊆ Path<G>, (p ∈ Path<G> ∧ a ∈ G) ⟹ a.p ∈ Path<G>`
+
+*NOTE*: the least such `Set`: every `Path` is a finite `Composition`.
 
 ---
 
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `Cycle<G> := Path<G> :: DOM(Path) = COD(Path)`
+> `Cycle<C,G> :: C ∈ Path<G>, Endogenous<C>`
 
-*NOTE*: the composite `Azon` of a `Cycle` is `Endogenous`; a self-loop `[a,a]` is the minimal `Cycle`.
+*NOTE*: a self-loop, the `Ton` `@<a>`, is the minimal `Cycle`.
 
 ---
 
 Tree *(Dreva)*
 : `Graph` with exactly one `Root`, and exactly one ingoing `Arrow` into every other `Vertex`.
 
-> `Tree<G> :: ∃! Root ∧ ∀V ≠ Root: ∃! A ∈ G, V ∈ COD(A)`
+> `Tree<G> :: |Vertex<G> ∖ ⋃<COD<{ a -> COD<a> }.G>>| IS 1, ({a, b} ⊆ G ∧ COD<a> ⊆ COD<b>) ⟹ a IS b`
 
 Connected Graph
 : `Graph`, that for every proper subset `V'` of its `Vertex` set `V`, some `Arrow` crosses the boundary between `V'` and the rest.
 
-> `∀V' ⊊ V: ∃Arrow ∈ Graph: (DOM(Arrow) ∩ V' ≠ 0 ∧ COD(Arrow) ⊄ V') ∨ (COD(Arrow) ∩ V' ≠ 0 ∧ DOM(Arrow) ⊄ V')`
+> `Connected<G> :: (S ⊆ Vertex<G> ∧ |S| > 0 ∧ |Vertex<G> ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM<a> ∪ COD<a>) ∩ S| > 0 ∧ DOM<a> ∪ COD<a> ⊄ S)[a] }| > 0`
 
 Functional Graph(Mapping)
 : `Graph` without `Fan-Outs`; it *is* the `Azon` responding to each `x` with single `y`.
 
-> `{[x,y]} ≃ (x → y)`
+> `Functional<G> :: ({a, b} ⊆ G ∧ DOM<a> ⊆ DOM<b>) ⟹ a IS b`

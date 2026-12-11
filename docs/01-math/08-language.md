@@ -57,11 +57,9 @@ Grammar *(Pravapis)*
 ---
 
 Conclusion *(Vyvod)*
-: `Composition` of some `Path` in given `Grammar`.
+: `Path` in given `Grammar`.
 
-> `Conclusion<Grammar> :: Grammar ⊆ Conclusion<Grammar>, (c ∈ Conclusion<Grammar> ∧ r ∈ Grammar) ⟹ r.c ∈ Conclusion<Grammar>`
-
-*NOTE*: the least such `Set`: every `Conclusion` composes a finite `Path`.
+> `Conclusion<Grammar> := Path<Grammar>`
 
 ## Theories
 
