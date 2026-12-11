@@ -15,14 +15,14 @@ Proof *(Dokaz)*
 Formalism *(Farmalizm\*)*
 : a defined way to construct some theory — a formal or axiomatic system.
 
-> `Formalism := (Axiom, Rule) generating a Theory`
+> `Formalism<Axioms, Grammar> := (Axioms, Grammar) :: a ∈ Axioms ⟹ Axiom<a, Grammar>`
 
 ## Interpretation
 
 Interpretation *(Vytlumaqenne\*)*
 : a predefined mapping from each formula of a given theory into an external structure.
 
-> `Interpretation :: Formula ⇒ (Entity | {Predicate})`
+> `Interpretation<I, Theory> :: f ∈ Theory ⟹ (I[f] ∈ Entity ∨ I[f] ⊆ Predicate)`
 
 A formula maps either to one corresponding entity — *denotation*: extension, referent, example — or to a set of predicates over such entities — *logic*: intension, meaning, sense.
 
