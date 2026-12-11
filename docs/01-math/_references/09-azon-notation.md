@@ -7,37 +7,40 @@ Azon notation is the language of the formulas. A small core writes an `Azon` out
 
 ## Grammar
 
-EBNF, terminals in quotes. `ident` is any name: a word (`Arr`, `IS`), a letter (`A`, `x`) or a `symbol` (`#`, `!`, `@`). From `law` down to `atom`, each rule binds tighter than the one above.
+TypeScript types of the syntax tree, one type per rule. `Ident` is any name: a word (`Arr`, `IS`), a letter (`A`, `x`) or a symbol (`#`, `!`, `@`). `Ops<Op, T>` is a run of `T` joined by `Op`. From `Law` down to `Atom`, each type binds tighter than the one above.
 
-```ebnf
-statement  = definition | law ;
-definition = ident [ "<" ident { "," ident } ">" ] ( literal | ":=" law ) ;
+```ts
+type Ident = string;
+type Ops<Op, T> = { first: T; rest: [Op, T][] };
 
-literal    = "{" pattern { "|" pattern } "->" response { "|" response } "}" ;
-pattern    = "*" | "-" | ident | "(" ident { "," ident } ")" ;
-response   = expr | "(" expr { "|" expr } ")" | ident "->" response ;
+type Statement = Definition | Law;
+type Definition = { name: Ident; params: Ident[]; body: Literal | Law }; // N<P,Q> { … }, N := law
 
-law        = [ term "::" ] relation { "," relation } ;
-relation   = expr { relop expr } | expr ":" expr "⇒" expr ;
-expr       = binder | conn ;
-binder     = bindop ident { "," ident } [ ( "∈" | "∉" ) sum ] ":" expr ;
-conn       = cmp { connop cmp } ;
-cmp        = sum { cmpop sum } ;
-sum        = prod { sumop prod } ;
-prod       = chain { prodop chain } ;
-chain      = term { "." term } ;
-term       = atom { "[" expr "]" | "^" atom } ;
-atom       = ident [ "<" expr { "," expr } ">" ] | symbol atom | literal | "*"
-           | "|" expr "|" | "{" expr { "," expr } "}" | "(" expr ( "," | { "," expr } ) ")" ;
+type Literal = { patterns: Pattern[]; responses: Response[] };              // { p | p -> r | r }
+type Pattern = "*" | "-" | { name: Ident } | { tuple: Ident[] };             // (a, b)
+type Response = Expr | { choice: Expr[] } | { bind: Ident; response: Response }; // ( r | r ), x -> r
 
-relop      = "=" | "==" | "===" | "⟺" ;
-bindop     = "Σ" | "Π" | "max" | "min" | "argmax" | "argmin" ;
-connop     = "∧" | "∨" | "⟹" ;
-cmpop      = "IS" | "∈" | "∉" | "∋" | "⊆" | "⊄" | "<" | "≤" | ">" | "≥" ;
-sumop      = "+" | "−" | "∪" | "∖" ;
-prodop     = "·" | "/" | "×" | "∩" ;
+type Law = { subject?: Term; relations: Relation[] };                        // N :: rel, rel
+type Relation = Ops<RelOp, Expr> | { azon: Expr; from: Expr; into: Expr };   // A: X ⇒ Y
+type Expr = Binder | Conn;
+type Binder = { op: BindOp; names: Ident[]; range?: { op: "∈" | "∉"; set: Sum }; body: Expr };
+type Conn = Ops<ConnOp, Cmp>;
+type Cmp = Ops<CmpOp, Sum>;
+type Sum = Ops<SumOp, Prod>;
+type Prod = Ops<ProdOp, Chain>;
+type Chain = Ops<".", Term>;
+type Term = { atom: Atom; suffixes: ({ index: Expr } | { power: Atom })[] };  // A[x], A^n
+type Atom =
+  | { name: Ident; args?: Expr[] } | { symbol: Ident; atom: Atom } | Literal | "*"
+  | { card: Expr } | { set: Expr[] } | { tuple: Expr[] } | { group: Expr };  // |e|, {a, b}, (a,), (e)
+
+type RelOp = "=" | "==" | "===" | "⟺";
+type BindOp = "Σ" | "Π" | "max" | "min" | "argmax" | "argmin";
+type ConnOp = "∧" | "∨" | "⟹";
+type CmpOp = "IS" | "∈" | "∉" | "∋" | "⊆" | "⊄" | "<" | "≤" | ">" | "≥";
+type SumOp = "+" | "−" | "∪" | "∖";
+type ProdOp = "·" | "/" | "×" | "∩";
 ```
-
 - **Pairing.** A literal has one response per pattern, paired by position.
 - **Chain.** `a < x ≤ b` and `a = b = c` hold when every neighbor pair holds.
 - **One connective.** Two different ones need parentheses: `(A ⊆ B ∧ B ⊆ C) ⟹ A ⊆ C`.
@@ -161,6 +164,6 @@ Each entry of the text around the formulas follows one layout:
 
 - [Azon](../00-azon.md) — the definitions this notation writes.
 - [Formal Language](../08-language.md) — `Grammar` and `Rules` as `Azons`; the grammar above is one instance.
-- [Extended Backus–Naur form (Wikipedia)](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form) — the metasyntax used in the grammar block.
+- [Abstract syntax tree (Wikipedia)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) — what the types of the grammar block describe.
 - [Pattern matching (Wikipedia)](https://en.wikipedia.org/wiki/Pattern_matching) — first-match clauses with a catch-all, the reading of a literal.
 - [Currying (Wikipedia)](https://en.wikipedia.org/wiki/Currying) — `A[x][y]`: a response that is itself applied.
