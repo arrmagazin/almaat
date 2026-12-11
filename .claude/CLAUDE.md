@@ -21,6 +21,4 @@ Sections 04–08 continue in `../gumanitarium`. Its pages use the terms defined 
 
 ## Gotchas
 
-The lessons from past work on this book are in [gotchas.md](gotchas.md).
-
-@gotchas.md
+The lessons from past work on this book are in [rules/gotchas.md](rules/gotchas.md), which loads on its own.
