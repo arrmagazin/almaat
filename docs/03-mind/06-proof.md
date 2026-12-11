@@ -6,7 +6,7 @@ keywords: [mind, proof, logic, types]
 Proof *(Dokaz)*
 : a [`Conclusion`](../01-math/08-language.md#rules-and-grammar) that yields `Thesis` under a given `Theory`.
 
-> `Proof<Theory> := Conclusion<Theory> :: Conclusion(Axiom) ∈ Thesis`
+> `Proof<P, a, Grammar> :: P ∈ Conclusion<Grammar>, Axiom<a, Grammar>, Expression<a, P> ∈ Thesis`
 
 *NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../01-math/08-language.md#theories).
 
