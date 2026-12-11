@@ -1,124 +1,103 @@
 ---
 title: "Azon Notation"
-description: "The formal grammar of the Azon formulas: literal, pattern and response, parameters, application, composition, binders, every and some, arithmetic, relations, and the layout of a definition."
+description: "The grammar of the Azon formulas: a core of literal, name and application, the forms defined in that core, binders, every and some, laws, reserved names, and the layout of a definition."
 keywords: [appendices, notation, grammar, azon]
 ---
-The formal grammar of the formulas written in [Azon](../00-azon.md) and [Sets](../01-sets.md): how an `Azon` is written down, applied, composed, quantified and compared.
+Azon notation is the language of the formulas. A small core writes an `Azon` out by its responses, names it and applies it; every other form is defined in that core.
 
 ## Grammar
 
-EBNF, terminals in quotes. `ident` is any name: a word (`Arr`, `IS`), a letter (`A`, `x`) or a symbol (`#`, `⊤`, `∧`).
+EBNF, terminals in quotes. `ident` is any name: a word (`Arr`, `IS`), a letter (`A`, `x`) or a `symbol` (`#`, `!`, `@`). From `law` down to `atom`, each rule binds tighter than the one above.
 
 ```ebnf
 statement  = definition | law ;
-definition = ident [ params ] ( literal | ":=" law ) ;
+definition = ident [ "<" ident { "," ident } ">" ] ( literal | ":=" law ) ;
 
-params     = "<" ident { "," ident } ">" ;
-literal    = "{" patterns "->" responses "}" ;
-patterns   = pattern  { "|" pattern } ;
-responses  = response { "|" response } ;    (* exactly one response per pattern *)
+literal    = "{" pattern { "|" pattern } "->" response { "|" response } "}" ;
 pattern    = "*" | "-" | ident | "(" ident { "," ident } ")" ;
-response   = expr | "(" expr { "|" expr } ")" ;
+response   = expr | "(" expr { "|" expr } ")" | ident "->" response ;
 
-law        = [ atom "::" ] relation { "," relation } ;
+law        = [ term "::" ] relation { "," relation } ;
 relation   = expr { relop expr } | expr ":" expr "⇒" expr ;
 expr       = binder | conn ;
 binder     = bindop ident { "," ident } [ ( "∈" | "∉" ) sum ] ":" expr ;
-conn       = cmp { connop cmp } ;               (* one connective, or parentheses *)
-cmp        = sum { cmpop sum } ;                (* a chain: every neighbor pair holds *)
+conn       = cmp { connop cmp } ;
+cmp        = sum { cmpop sum } ;
 sum        = prod { sumop prod } ;
 prod       = chain { prodop chain } ;
-chain      = term { "." term } [ "." "…" "." term ] ;
+chain      = term { "." term } ;
 term       = atom { "[" expr "]" | "^" atom } ;
-atom       = ident [ "<" expr { "," expr } ">" ] | literal | enum | tuple
-           | "|" expr "|" | "*" | "(" expr ")" ;
-enum       = "{" expr { "," expr } [ "," "…" ] "}" ;
-tuple      = "(" expr "," expr { "," expr } ")" ;
+atom       = ident [ "<" expr { "," expr } ">" ] | symbol atom | literal | "*"
+           | "|" expr "|" | "{" expr { "," expr } "}" | "(" expr { "," expr } ")" ;
 
+relop      = "=" | "==" | "===" | "⟺" ;
 bindop     = "Σ" | "Π" | "max" | "min" | "argmax" | "argmin" ;
 connop     = "∧" | "∨" | "⟹" ;
 cmpop      = "IS" | "∈" | "∉" | "∋" | "⊆" | "⊄" | "<" | "≤" | ">" | "≥" ;
 sumop      = "+" | "−" | "∪" | "∖" ;
 prodop     = "·" | "/" | "×" | "∩" ;
-relop      = "=" | "==" | "===" | "⟺" ;
 ```
 
-## Literal
+- **Pairing.** A literal has one response per pattern, paired by position.
+- **Chain.** `a < x ≤ b` and `a = b = c` hold when every neighbor pair holds.
+- **One connective.** Two different ones need parentheses: `(A ⊆ B ∧ B ⊆ C) ⟹ A ⊆ C`.
+- **Binder.** Its body reaches to the end, so inside a larger expression it takes parentheses: `(Σi ∈ I: e) + 1`.
+- **Symbol.** A `symbol` composes with the name it is glued to: `#P[x]` is `(#.P)[x]`.
+- **Ellipsis.** `…` continues a list as the subscripts show: `S₁.S₂.….Sₙ`, `{S₁, S₂, …, Sₙ}`.
+- **Brackets.** Application is always `A[x]`, in prose too; `f(x)` appears only inside a quoted classical formula.
 
-`{ patterns -> responses }` is an `Azon` written out by its responses.
+## Core
 
 | Form | Reading |
 | --- | --- |
-| `{ * -> R }` | every `Arg` gets `R` |
-| `{ p1 \| p2 -> r1 \| r2 }` | patterns are tried left to right; the first that matches gives the response at the same position |
-| `{ Z \| * -> Z \| U }` | `Puston` gets `Puston`, any other `Arg` gets `Proston` (`Indicator`) |
-| `{ * -> ( U \| Z ) }` | a *choice*: the response is one of the listed ones, which one is left open (`Predicate`) |
+| `{ p₁ \| p₂ -> r₁ \| r₂ }` | a literal: patterns are tried left to right, and the first that matches gives the response at its position |
+| `N { … }` | the literal named `N` |
+| `N<P,Q> { … }` | a family of `Azons`, one per choice of the parameters; `N<a,b>` is one member (`IS<A>`, `Arr<s,U>`) |
+| `A[x]` | the response of `A` to `x`; `A[x][y]` applies that response to `y`, and `{ … }[x]` applies an unnamed literal in place |
 
-The `|` inside parentheses lists a choice; the bare `|` pairs patterns with responses by position.
+What a literal holds:
 
-### Patterns
-
-| Pattern | Matches |
-| --- | --- |
-| `*` | any `Arg`; written last, as the catch-all |
-| a bound name — a constant (`Z`, `U`) or a parameter (`s`, `A`) | that `Azon` alone, by `Sameness` |
-| a fresh name (`x`) | any `Arg`, and binds the name to it inside the responses |
-| `(a, b)` | a `Tuple` of as many `Sponds`, and binds each name to its `Spond` |
-| `-` | *never*: no `Arg`; the response at its position is never given (`X3<A> { - \| * -> A \| A[*] }` — no `Arg` gets `A`) |
-
-### Responses
-
-| Response | Reading |
-| --- | --- |
-| a name (`Z`, `U`, `A`) | that `Azon` |
-| `*` | the matched `Arg` itself (`U{ * -> * }`) |
-| an expression (`A[*]`, `A[B[x]]`) | the `Azon` it evaluates to, with `*` and bound names standing for the `Arg` |
-
-## Naming and parameters
-
-| Form | Example | Reading |
+| Written | As a pattern | As a response |
 | --- | --- | --- |
-| `N{ … }` | `Z{ * -> Z }` | the literal named `N` |
-| `N<P,Q> { … }` | `∧<P,Q> { x -> … }` | a family of `Azons`, one per choice of the parameters |
-| `N<a,b>` | `IS<A>`, `Arr<s,U>` | one member of the family: the parameters given |
-| `X =: N` | (`Azon` =: **`Arg`**) | the `Azon` in that role is *called* `N` from here on |
-| `— short P ∧ Q` | `∧<P,Q>` | a two-parameter family written infix |
-| `— short x ∈ S` | `∈<S>[x]` | a one-parameter family applied, written infix: the `Arg` on the left, the parameter on the right |
+| `*` | any `Arg`; written last, as the catch-all | the matched `Arg` itself |
+| a bound name: a constant (`Z`) or a parameter (`A`) | that `Azon` alone, by `Sameness` | that `Azon` |
+| a fresh name (`x`) | any `Arg`, bound to the name inside the responses | — |
+| `(a, b)` | a `Tuple` of as many `Sponds`, each bound to its name | the `Tuple` of `a` then `b` |
+| `-` | never: no `Arg` matches, so its response is never given | — |
+| an expression (`A[*]`, `A[B[x]]`) | — | the `Azon` it evaluates to |
+| `( r₁ \| r₂ )` | — | a choice: one of the listed, which one is left open |
+| `x -> r` | — | a literal without its braces: `{ A -> x -> r }` is `{ A -> { x -> r } }` |
 
-## Application
+Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any other `Arg`. In `{ - | * -> A | A[*] }` no `Arg` gets `A`.
 
-| Form | Reading |
+## Defined Forms
+
+| Form | Defined as |
 | --- | --- |
-| `A[x]` | the response of `A` to `x` |
-| `A[x][y]` | apply `A` to `x`, then apply that response to `y` — how a response that is itself an `Azon` is used |
-| `{ … }[x]` | an unnamed literal applied in place |
+| `A.B` | `{ x -> A[B[x]] }`: the response of `B` fed to `A`, right to left as the classical `A ∘ B` |
+| `A^n`, `A²` | `A` composed with itself `n` times |
+| `0`, `1`, `n` | `Plus^n`, so `0` is `Proston` (see [Numerals](../04-numerals.md)) |
+| `(a, b)` | `{ 0 \| 1 \| * -> a \| b \| Z }` |
+| `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Azons` |
+| `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
+| `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
+| `\|S\|` | the `Cardinality` of `S` (see [Combinatorics](04-numerals-to-combinatorics.md)) |
+| `A: X ⇒ Y` | `DOM<A> ⊆ X, COD<A> ⊆ Y`: `A` goes *from* `X` *into* `Y` |
 
-Example: `#P[x][#Q[x]]` — `#P` is the `Composition` `#.P`, so `#P[x]` is `Proston` where `P` holds and `Puston` elsewhere; `Proston` then passes `#Q[x]` on and `Puston` absorbs it, which is `Conjunction`.
+An infix operator is a reserved name, defined on its own page as a family: `∧<P,Q>`, `∈<S>`.
 
-*NOTE*: application is always `A[x]`, in prose too (`S[z]`); round brackets `f(x)` appear only inside a quoted classical formula.
-
-## Composition
-
-`A.B` is the `Azon` that feeds `B`'s response to `A`: `.<A,B> { x -> A[B[x]] }`. It reads right to left, the order of application `A[B[x]]`, as the classical `A ∘ B`. `S₁.S₂.….Sₙ` composes the whole list, as the subscripts show.
-
-## Binders and enumeration
+## Binders
 
 | Form | Reading |
 | --- | --- |
 | `Σi ∈ I: e`, `Πi ∈ I: e` | the sum, the product of `e` over the `Elements` of `I` |
-| `max x ∈ S: e`, `min …` | the greatest, the least value of `e` |
-| `argmax x ∈ S: e`, `argmin …` | the `Element` that gives it |
+| `max x ∈ S: e`, `min x ∈ S: e` | the greatest, the least value of `e` |
+| `argmax x ∈ S: e`, `argmin x ∈ S: e` | the `Element` that gives it |
 | `Σi, j ∈ I: e` | over every pair; one name per bound `Azon` |
-| `{a, b}` | the `Set` of the listed `Azons`: `{ a \| b \| * -> a \| b \| Z }` |
-| `{S₁, S₂, …, Sₙ}` | the same, the list going on as the subscripts show |
 
-The body `e` reaches to the end of the expression; a binder inside a larger expression is put in parentheses: `(Σi ∈ I: e) + 1`.
+## Every and Some
 
-A `Set` is written by its responses, as any `Azon`: a predicate applied to the `Arg` passes it on or absorbs it. `{ x -> (x ∈ A ∧ x ∉ B)[x] }` responds with `x` where the predicate holds and with `Puston` elsewhere — the classical `{x : x ∈ A, x ∉ B}`.
-
-## Every and some
-
-There are no quantifiers. *Every* and *some* come from the `Azon` itself:
+The notation has no quantifiers. *Every* and *some* come from the `Azon` itself:
 
 | Meaning | In a law | Inside a literal |
 | --- | --- | --- |
@@ -128,25 +107,9 @@ There are no quantifiers. *Every* and *some* come from the `Azon` itself:
 | no `Element` of `S` | `\|S ∩ E\| < 1` | `\|S ∩ E\| < 1` |
 | exactly one | `\|S ∩ E\| IS 1` | `\|S ∩ E\| IS 1` |
 
-`E` is the `Set` where `e` holds, `{ x -> (e)[x] }`, and `|S|` is the `Cardinality` (see [Combinatorics](04-numerals-to-combinatorics.md)). A native construction is preferred where one exists: the `Args` that `A` sends to `y` are `DOM<@<y>.A>`, so `COD<A> { y -> #[DOM<@<y>.A>][y] }` needs no count at all.
+`E` is the `Set` where `e` holds, `{ x -> (e)[x] }`. A native construction is preferred where one exists: the `Args` that `A` sends to `y` are `DOM<@<y>.A>`, so `COD<A> { y -> #[DOM<@<y>.A>][y] }` needs no count at all.
 
-## Arithmetic and tuples
-
-| Form | Reading |
-| --- | --- |
-| `0`, `1`, `n` | a `Number`: `n` is `Plus^n`, so `0` is `Proston` (see [Numerals](../04-numerals.md)) |
-| `A^n`, `A²` | `A` composed with itself `n` times; a superscript is the same power |
-| `a + b`, `a − b`, `a · b`, `a / b` | the arithmetic of `Numerals` |
-| `a < b`, `a ≤ b`, `a > b`, `a ≥ b` | comparisons of `Numerals` |
-| `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
-| `A ∖ B` | the `Elements` of `A` that are not in `B` |
-| `\|S\|` | the `Cardinality` of `S`: how many `Elements` it has |
-| `(a, b)` | the `Tuple` of `a` then `b`: `{ 0 \| 1 \| * -> a \| b \| Z }` |
-| `a < x ≤ b` | a chain: every neighbor pair holds |
-
-`·` `/` `×` `∩` bind tighter than `+` `−` `∪` `∖`, as in school arithmetic.
-
-## Relations and laws
+## Laws
 
 | Form | Reading |
 | --- | --- |
@@ -154,33 +117,15 @@ There are no quantifiers. *Every* and *some* come from the `Azon` itself:
 | `A === B` | `Intensional Equality`: every probe responds alike to `A` and `B` |
 | `A == B` | `Extensional Equality`: `A` and `B` respond alike to every `Arg` |
 | `A = B` | `Total Equality`: both of the above; also the plain equation of a law |
-| `N := e`, `N<a> := e` | `N` *is defined as* `e` (`∉<S> := !S`) |
 | `P ⟺ Q` | both hold or neither does |
+| `law, law` | both laws hold |
+| `N := e` | `N` *is defined as* `e`, the whole law after it (`∉<S> := !S`) |
 | `N :: law` | `N` is the `Azon` for which the law holds (`Id :: Id.A = A.Id = A`) |
 | `N<A> :: law` | `A` has the property `N` when the law holds (`Endogenous<A> :: DOM<A> == COD<A>`) |
-| `law, law` | both laws hold |
-| `a = b = c` | a chain: every neighbor pair is equal |
-| `A: X ⇒ Y` | `A` goes *from* `X` *into* `Y`: `DOM<A> ⊆ X, COD<A> ⊆ Y` |
 
-A comparison (`cmpop`) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`relop`) is a claim about every `Arg` or every probe and stays at the top of a law. A comparison may be defined by a relation: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
+A comparison (`cmpop`) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`relop`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 
-## Precedence
-
-Tightest first, as the formulas use it:
-
-1. `[ ]` application and `< >` parameters — `#.@<A>` is `#.(@<A>)`
-2. `.` composition — `IS<A> = #.@<A>` compares `IS<A>` with the composite
-3. `·`, `/`, `×`, `∩`
-4. `+`, `−`, `∪`, `∖`
-5. `IS`, `∈`, `∉`, `∋`, `⊆`, `⊄`, `<`, `≤`, `>`, `≥` — `x[A] IS x[B]`, `x ∈ A ∩ B`
-6. `∧`, `∨`, `⟹` — `IEQ<A,B>[x] ∧ EEQ<A,B>[x]`; two different ones need parentheses: `(A ⊆ B ∧ B ⊆ C) ⟹ A ⊆ C`
-7. binders `Σ`, `Π`, `max`, … — the body reaches to the end
-8. `=`, `==`, `===`, `⟺` — `A ⊆ B ⟺ B.A == A`
-9. `,` between laws
-10. `::`
-11. `:=` — `Space<Cluster> := S[…] :: …` defines `Space` by the whole law
-
-## Reserved names
+## Reserved Names
 
 | Name | Azon | Name | Azon |
 | --- | --- | --- | --- |
@@ -188,14 +133,14 @@ Tightest first, as the formulas use it:
 | `#` | `Indicator` | `!` | `Invertor` |
 | `⊤` | `Verum` | `.` | `Composition` |
 | `∧` `∨` `⟹` | `Conjunction`, `Disjunction`, `Implication` | `@<s>` | `Singleton` |
-| `Arr<s,A>` | `Arrow` | `IS<A>` | `Sameness` |
+| `Arr<s,A>` | `Strelka` | `IS<A>` | `Sameness` |
 | `IEQ` `EEQ` `EQ` | the three equalities | `Id`, `Nil` | `Identity`, `Nil` |
-| `X1` `X2` `X3` | the axioms as `Azon` filters | `DOM<A>`, `COD<A>` | `Domain`, `Codomain` |
-| `∈` `∉` `∋` `⊆` | membership, subset | `∩` `∪` `⋂` `⋃` `∁` | intersection, union, complement |
+| `∈` `∉` `∋` `⊆` | membership, subset | `DOM<A>`, `COD<A>` | `Domain`, `Codomain` |
+| `∩` `∪` `⋂` `⋃` `∁` `∖` | intersection, union, complement, difference | `+` `−` `·` `/` `<` `≤` `>` `≥` | the arithmetic and the order of `Numerals` |
 
 Role words: `Arg` (what is responded to), `Spond` (the response), `empty` / `valent` (a response that is / is not `Puston`), `fixed` / `flexed` (a response that is / is not the `Arg`).
 
-## Layout of a definition
+## Layout of a Definition
 
 Each entry of the text around the formulas follows one layout:
 
@@ -204,7 +149,8 @@ Each entry of the text around the formulas follows one layout:
 | term, with its native name | definition-list term, native name in italics | `Puston *(Puston)*` |
 | native name under consideration | `\*` after the name | `Nil *(Nishto\*)*` |
 | meaning | definition line `: …` | `: Azon that always responds with itself.` |
-| formula | blockquote of one code span | `` > `Z{ * -> Z }` `` |
+| role name | `(Term =: **Name**)` inside the meaning | (`Azon` =: **`Arg`**): the `Azon` in that role is called `Arg` from here on |
+| formula | blockquote of one code span | `` > `Z { * -> Z }` `` |
 | derived term or rule | `**DEF**:` paragraph | `**DEF**: response with Puston called empty` |
 | axiom | `AXIOM-n (Name)` term | `AXIOM-1 (Halt)` |
 | remark | `*NOTE*:` paragraph | |
