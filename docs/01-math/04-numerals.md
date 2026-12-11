@@ -5,10 +5,10 @@ keywords: [math, numerals]
 ---
 ## Natural Numbers
 
-Plus *(Prybawka\*)*
+Plus
 : the `Azon` that responds to a `Arg` with its `Ton`.
 
-> `Plus { x -> @<x> }`
+> `Plus { S -> @S }`
 
 ---
 

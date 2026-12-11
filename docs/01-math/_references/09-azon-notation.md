@@ -7,40 +7,8 @@ Azon notation is the language of the formulas. A small core writes an `Azon` out
 
 ## Grammar
 
-TypeScript types of the syntax tree, one type per rule. `Ident` is any name: a word (`Arr`, `IS`), a letter (`A`, `x`) or a symbol (`#`, `!`, `@`). `Ops<Op, T>` is a run of `T` joined by `Op`. From `Law` down to `Atom`, each type binds tighter than the one above.
+The grammar is TypeScript in the book's source: [azon-grammar.ts](https://github.com/arrmagazin/almaat/blob/main/src/azon-grammar.ts) holds the forms, [primitives.ts](https://github.com/arrmagazin/almaat/blob/main/src/primitives.ts) the names and patterns, and [reserved.ts](https://github.com/arrmagazin/almaat/blob/main/src/reserved.ts) the reserved names.
 
-```ts
-type Ident = string;
-type Ops<Op, T> = { first: T; rest: [Op, T][] };
-
-type Statement = Definition | Law;
-type Definition = { name: Ident; params: Ident[]; body: Literal | Law }; // N<P,Q> { … }, N := law
-
-type Literal = { patterns: Pattern[]; responses: Response[] };              // { p | p -> r | r }
-type Pattern = "*" | "-" | { name: Ident } | { tuple: Ident[] };             // (a, b)
-type Response = Expr | { choice: Expr[] } | { bind: Ident; response: Response }; // ( r | r ), x -> r
-
-type Law = { subject?: Term; relations: Relation[] };                        // N :: rel, rel
-type Relation = Ops<RelOp, Expr> | { azon: Expr; from: Expr; into: Expr };   // A: X ⇒ Y
-type Expr = Binder | Conn;
-type Binder = { op: BindOp; names: Ident[]; range?: { op: "∈" | "∉"; set: Sum }; body: Expr };
-type Conn = Ops<ConnOp, Cmp>;
-type Cmp = Ops<CmpOp, Sum>;
-type Sum = Ops<SumOp, Prod>;
-type Prod = Ops<ProdOp, Chain>;
-type Chain = Ops<".", Term>;
-type Term = { atom: Atom; suffixes: ({ index: Expr } | { power: Atom })[] };  // A[x], A^n
-type Atom =
-  | { name: Ident; args?: Expr[] } | { symbol: Ident; atom: Atom } | Literal | "*"
-  | { card: Expr } | { set: Expr[] } | { tuple: Expr[] } | { group: Expr };  // |e|, {a, b}, (a,), (e)
-
-type RelOp = "=" | "==" | "===" | "⟺";
-type BindOp = "Σ" | "Π" | "max" | "min" | "argmax" | "argmin";
-type ConnOp = "∧" | "∨" | "⟹";
-type CmpOp = "IS" | "∈" | "∉" | "∋" | "⊆" | "⊄" | "<" | "≤" | ">" | "≥";
-type SumOp = "+" | "−" | "∪" | "∖";
-type ProdOp = "·" | "/" | "×" | "∩";
-```
 - **Pairing.** A literal has one response per pattern, paired by position.
 - **Chain.** `a < x ≤ b` and `a = b = c` hold when every neighbor pair holds.
 - **One connective.** Two different ones need parentheses: `(A ⊆ B ∧ B ⊆ C) ⟹ A ⊆ C`.
@@ -127,20 +95,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Azon` itself:
 | `N :: law` | `N` is the `Azon` for which the law holds (`Id :: Id.A = A.Id = A`) |
 | `N<A> :: law` | `A` has the property `N` when the law holds (`Endogenous<A> :: DOM<A> == COD<A>`) |
 
-A comparison (`cmpop`) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`relop`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
-
-## Reserved Names
-
-| Name | Azon | Name | Azon |
-| --- | --- | --- | --- |
-| `Z` | `Puston` | `U` | `Proston` |
-| `#` | `Indicator` | `!` | `Invertor` |
-| `⊤` | `Verum` | `.` | `Tvor` |
-| `∧` `∨` `⟹` | `Conjunction`, `Disjunction`, `Implication` | `@<s>` | `Ton` |
-| `Arr<s,A>` | `Strelka` | `IS<A>` | `Sameness` |
-| `IEQ` `EEQ` `EQ` | the three equalities | `Id`, `Nil` | `Identity`, `Nil` |
-| `∈` `∉` `∋` `⊆` | membership, subset | `DOM<A>`, `COD<A>` | `Domain`, `Codomain` |
-| `∩` `∪` `⋂` `⋃` `∁` `∖` | intersection, union, complement, difference | `+` `−` `·` `/` `<` `≤` `>` `≥` | the arithmetic and the order of `Numerals` |
+A comparison (`∈`, `⊆`, `<`, …) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`=`, `==`, `===`, `⟺`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 
 Role words: `Arg` (what is responded to), `Spond` (the response), `empty` / `valent` (a response that is / is not `Puston`), `fixed` / `flexed` (a response that is / is not the `Arg`).
 
@@ -159,11 +114,3 @@ Each entry of the text around the formulas follows one layout:
 | axiom | `AXIOM-n (Name)` term | `AXIOM-1 (Halt)` |
 | remark | `*NOTE*:` paragraph | |
 | next entry | `---` | |
-
-## SEE ALSO
-
-- [Azon](../00-azon.md) — the definitions this notation writes.
-- [Formal Language](../08-language.md) — `Grammar` and `Rules` as `Azons`; the grammar above is one instance.
-- [Abstract syntax tree (Wikipedia)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) — what the types of the grammar block describe.
-- [Pattern matching (Wikipedia)](https://en.wikipedia.org/wiki/Pattern_matching) — first-match clauses with a catch-all, the reading of a literal.
-- [Currying (Wikipedia)](https://en.wikipedia.org/wiki/Currying) — `A[x][y]`: a response that is itself applied.

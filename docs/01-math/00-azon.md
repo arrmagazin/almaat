@@ -1,160 +1,110 @@
 ---
 title: "Azon"
 description: "Azon is the sole primitive of the entire framework."
-keywords: [math, azon]
 ---
-## Azon
 
 Azon
-: *plentitude of assignments* over `Azons`
-: made from every (`Azon` =: **`Arg`**) to corresponding (`Azon` =: **`Spond`**).
+: dependencies between `Azons` defined by setting query-matching-to-response formula in [Azon Notation](_references/09-azon-notation.md) .
 
-Azon is defined in [Azon Notation](_references/09-azon-notation.md)
+> `A <x,N,A,B> { - | x | * -> N | A[x] | B[*] }` -  sample formula
 
-> `A<x>{ - | x | * -> N | A[x] | A[*] }` - formula sample
+**DEF**: any `Azon` in query part called **`Arg`**,
+and its corresponding in response part  `Azon` - **`Spond`**.
 
 ## Puston and Proston
 
-Puston(Zero)
+Puston (Zero, short `Z`)
 : `Azon` that *always* responds with itself.
 
-> `Puston{ * -> Puston }` - short `Z`
-
-**DEF**: `Azon` defined recursively by itself, thus notates *non-constructuctiveness*.
+> `Z { * -> Z }`
 
 **DEF**: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
 ---
 
-Proston(Unit)
+Proston (Unit, short `U`)
 : `Azon` that *always* responds with `Arg`.
 
-> `Proston{  *  ->  * }` - short `U`
+> `Proston {  *  ->  * }`
 
 **DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
 
-## Composability
+## Composition
 
-Arrow *(Strelka)*
-: an `Azon` that has at most one `valent` response.
+Tvor
+: the `Azon` built by appying the `Sponds` of the one param as the `Args` of the another.
 
-> `Arr<subj,J> { subj | * -> J[s] | Z }` - in short <subj, obj>
+> `. { A -> B -> x -> A[B[x]] }` - in short `A.B`
 
-**DEF**: the single `valent` `Arg` (`s` =: **`Subject`**), its response (`A[s]` =: **`Object`**), and the `Azon` that carries one to the other (`A` =: **`Jector`**).
-
----
-
-Composition *(Tvor)*
-: the `Azon` built on top of `Arrow` by using the `Sponds` of the `Object` as the `Args` of the `Subject`.
-
-> `.<A,B> { x -> A[B[x]] }` - in short `A.B`
-
-**NOTE**: `Composition` is **`associative`** by construction.
-
-> `(A.B).C = A.(B.C)`
+**NOTE**: may omit `.` for `A.B` where `A` is punctuation symbol ('#±@$')
 
 ## Predicates
 
-Predicate *(Bikon)*
-: an `Azon` that *always* responds with `Proston` or `Puston`.
+**DEF**: an `Azon` that responds only with `Proston` or `Puston` called **`Binar`**
 
-> `Predicate { * -> ( U | Z ) }`
+**DEF**: an `Binar` with one or more parameters also called **`Predicate`**
 
----
+**NOTE**: `Puston` is `Binar` by definition.
 
-Indicator *(Ukaz)*
-: `Predicate` that responds `empty` only to `Puston`.
+Verum (short `T`)
+: `Binar` that *always* responds with `Proston`.
 
-> `#{ Z | * -> Z | U }`
-
-**NOTE**: short for `#.A` is `#A`
+> `⊤ { * -> U }`
 
 ---
 
-Invertor *(Abrat)*
-: `Predicate` that responds with `Proston` only to `Puston`.
+Indicator
+: `Binar` that responds `empty` only to `Puston`.
 
-> `!{ Z | * -> U | Z }`
-
-**NOTE**: short for `!.A` is `!A`
+> `# { Z | * -> Z | U }`
 
 ---
 
-Verum
-: `Predicate` that *always* responds with `Proston`.
+Invertor
+: `Binar` that responds with `Proston` only to `Puston`.
 
-> `⊤{ * -> U }`
+> `! { Z | * -> U | Z }`
+
+---
 
 ## Connectivity
 
 Conjunction
-: `Predicate` that responds with `Q`'s indication where `P` holds, and with `Puston` elsewhere.
+: `Predicate` that responds with `#Q` where `#P` holds, and `empty` elsewhere.
 
-> `∧<P,Q> { x -> #P[x][#Q[x]] }` — short `P ∧ Q`
+> `∧ <P, Q> { x -> #P[x][#Q[x]] }` — short `P ∧ Q`
 
 **NOTE**: `Conjunction` is **`commutative`**.
 
 ---
 
 Disjunction
-: `Predicate` that responds with `Proston` where `P` holds, and with `Q`'s indication elsewhere.
+: `Predicate` that responds with `Proston` where `#P` holds, and with `#Q` elsewhere.
 
-> `∨<P,Q> { x -> { Z | U -> U | ⊤ }[#P[x]][#Q[x]] }` — short `P ∨ Q`
+> `∨ <P, Q> { x -> { Z | U -> U | ⊤ }[#P[x]][#Q[x]] }` — short `P ∨ Q`
 
 **NOTE**: `Disjunction` is **`commutative`**.
 
 ---
 
 Implication
-: `Predicate` that responds with `Q`'s indication where `P` holds, and with `Proston` elsewhere.
+: `Predicate` that responds with `#Q` where `#P` holds, and with `Proston` elsewhere.
 
-> `⟹<P,Q> { x -> { Z | U -> ⊤ | U }[#P[x]][#Q[x]] }` — short `P ⟹ Q`
-
-## Constructiveness
-
-AXIOM-1 (Halt)
-: the response to `Puston` is *always* `Puston`.
-
-> `X1<A> { Z | * -> Z | A[*] }`
-
----
-
-AXIOM-2 (Anti-Self-Valent)
-: the response to the `Azon` itself is *always* `Puston`.
-
-> `X2<A> { A | * -> Z | A[*] }`
-
----
-
-AXIOM-3 (Anti-Self-Generation)
-: non-zero `Azon` cannot respond with itself
-
-> `X3<A> { - | *  -> A | A[*] }`
+> `⟹ <P, Q> { x -> { Z | U -> ⊤ | U }[#P[x]][#Q[x]] }` — short `P ⟹ Q`
 
 ## Sameness and Equality
 
-Singleton *(Ton)*
-: `fixed` `Arrow` - `Arr<s,U>` — the `Azon` that responds with `s` to `s` alone.
+Ton
+: the `Azon` that responds with its `param` to `param`, otherwise `empty`.
 
-> `@<s>{ s | * -> s | Z }`
-
----
-
-Sameness *(Tojsamnost)*
-: `Predicate` that responds with `Proston` to `A` alone.
-
-> `IS<A> { A | * -> U | Z }` — short `A IS B`
-
-*NOTE*: `IS<A> := #@<A>` for valent `A`.
-
-*NOTE*: `IS<Z>` is `Invertor` and `IS<Z>.IS<Z>` is `Indicator`. By `AXIOM-2`, `IS<A>` is never `A` itself, else `A[A]` would be `Proston`.
+> `@ <p> { p | * -> p | Z }`
 
 ---
 
 Intensional Equality *(Sutnasnaja Rownasc)*
 : every `Azon`-probe responds to `A` and `B` with coinciding responses; the negation of `Intensional Distinguishability`.
 
-> `IEQ<A,B> { x -> x[A] IS x[B] }` — short `A === B`
+> `IEQ<A,B> { x -> x[A] === x[B] }` — short `A === B`
 
 *NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Azon` probes, not over a separate universe of predicates.
 
@@ -163,7 +113,7 @@ Intensional Equality *(Sutnasnaja Rownasc)*
 Extensional Equality *(Zmestavaja Rownasc)*
 : every `Azon` receives coinciding responses from `A` and `B`.
 
-> `EEQ<A,B> { x -> A[x] IS B[x] }` — short `A == B`
+> `EEQ<A,B> { x -> A[x] == B[x] }` — short `A == B`
 
 *NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`, and type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`. For a `Set` the two coincide, since membership *is* the response: `z ∈ S :: S[z] IS z`.
 
@@ -178,9 +128,32 @@ Total Equality *(Pownaja Rownasc)*
 
 *NOTE*: `EQ` could be stated recursively — `#[A] ⟺ #[B]`, and `EQ` again on `x[A], x[B]` and on `A[x], B[x]` for every probe `x`. An equation `R = F[R]` is a definition only once a solution is chosen. The least one is empty: an `Azon` answers every probe, so probing never bottoms out. The greatest one is *bisimilarity*, the equality Aczel's AFA gives non-well-founded sets. It keeps only the match on `Puston` as primitive, but it quantifies over the probes, `EQ` itself among them, and it is not decidable. `IS` is kept as the match instead, so `EQ` stays a constructed `Azon`.
 
+## Constructiveness
+
+AXIOM-1 (Halt)
+: the response to `Puston` is *always* `empty`.
+
+> `{ Z | * -> Z | A[*] } = A`
+
+---
+
+AXIOM-2 (Anti-Self-Valent)
+: the response to the `Azon` itself is *always* `empty`.
+
+> `{ A | * -> Z | A[*] } = A`
+
+---
+
+AXIOM-3 (Anti-Self-Generation)
+: non-zero `Azon` cannot respond with itself
+
+> `{ - | *  -> A | A[*] } = A`
+
 ## SEE ALSO
 
-- [Azon Notation](_references/09-azon-notation.md) — the grammar of the formulas on this page.
+- [Abstract syntax tree (Wikipedia)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) — what the types of the grammar block describe.
+- [Pattern matching (Wikipedia)](https://en.wikipedia.org/wiki/Pattern_matching) — first-match clauses with a catch-all, the reading of a literal.
+- [Currying (Wikipedia)](https://en.wikipedia.org/wiki/Currying) — `A[x][y]`: a response that is itself applied.
 - [Identity of Indiscernibles (Wikipedia)](https://en.wikipedia.org/wiki/Identity_of_indiscernibles) — `∀x∀y[∀F(Fx ⟺ Fy) -> x = y]`; grounds `≠` and `=`.
 - [Axiom of Extensionality (Wikipedia)](https://en.wikipedia.org/wiki/Axiom_of_extensionality) — `∀x∀y[∀z(z ∈ x ⟺ z ∈ y) -> x = y]`; grounds `==` for a `Set`.
 - [Extensionality (Wikipedia)](https://en.wikipedia.org/wiki/Extensionality) — the general principle, including function extensionality: equality by external behavior rather than internal definition.
