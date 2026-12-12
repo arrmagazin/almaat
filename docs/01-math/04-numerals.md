@@ -6,9 +6,13 @@ keywords: [math, numerals]
 ## Natural Numbers
 
 Plus
-: the `Aton` that responds to a `Arg` with its `Ton`.
+: an `Injective` `Aton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
 
-> `Plus { S -> @S }`
+> `Plus :: Injective<Plus>, COD<Plus> ⊆ DOM<Plus>, ![DOM<Plus> ⊆ COD<Plus>]`
+
+*NOTE*: `{ S -> @<S> }` is one such `Aton`: `@<a> IS @<b>` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
+
+*NOTE*: Dedekind's test of an infinite set: a one-to-one map of the set into itself that is not onto it.
 
 ---
 
@@ -30,6 +34,8 @@ Numerals *(Liqby)*
 : `Induction` of `Plus`.
 
 > `Numerals := Induction<Plus>`
+
+*NOTE*: no two `Powers` of `Plus` are the same. Take an `Arg` `s` outside `COD<Plus>`: if two different `Powers` gave `s` the same `Spond`, `Injective` would cancel the shorter one and leave `s` as a `Spond` of `Plus`. So the choice of `Plus` changes nothing below: every definition reads only its `Powers`.
 
 ---
 
