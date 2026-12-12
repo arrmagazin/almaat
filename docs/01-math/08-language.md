@@ -56,10 +56,19 @@ Grammar *(Pravapis)*
 
 ---
 
-Conclusion *(Vyvod)*
-: `Composition` of some `Path` in given `Grammar`.
+Rewriting *(Perapis\*)*
+: `Graph` of every `Strelka` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
 
-> `Conclusion<Grammar> := COD<{ p -> p[|DOM<p>| − 1].….p[0] }.Path<Grammar>>`
+> `Rewriting<G> := COD<{ (r, (u, v)) -> Wrap<u,v>.r.Wrap<u,v>⁻¹ }.(G × (W × W))>, Wrap<u,v> { x -> u ⧺ x ⧺ v }`
+
+*NOTE*: `W` is `Word<Alphabet>` of the `Grammar`'s `Dictionary`, and `⧺` is `Concatenation`. `Wrap<u,v>⁻¹` strips `u` and `v`, the `Rule` rewrites what is left, and `Wrap<u,v>` puts them back. With `u` and `v` empty, the `Rule` applies to the whole `Word`.
+
+---
+
+Conclusion *(Vyvod)*
+: `Composition` of some `Path` in the `Rewriting` of a given `Grammar`.
+
+> `Conclusion<Grammar> := COD<{ p -> p[|DOM<p>| − 1].….p[0] }.Path<Rewriting<Grammar>>>`
 
 ## Theories
 
@@ -78,16 +87,16 @@ Theory *(Vyznanne)*
 ---
 
 Axiom *(Padvalina\*)*
-: `Word` that cannot be expressed in given `Grammar`.
+: `Word` that no `Rewriting` of the given `Grammar` yields.
 
-> `Axiom<A, Grammar> :: r ∈ Grammar ⟹ A ∉ COD<r>`
+> `Axiom<A, Grammar> :: r ∈ Rewriting<Grammar> ⟹ A ∉ COD<r>`
 
 ---
 
 Terminal *(Nazva)*
-: `Word` that nothing can be derived from in given `Grammar`.
+: `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-> `Terminal<T, Grammar> :: r ∈ Grammar ⟹ T ∉ DOM<r>`
+> `Terminal<T, Grammar> :: r ∈ Rewriting<Grammar> ⟹ T ∉ DOM<r>`
 
 ---
 

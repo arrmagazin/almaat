@@ -1,6 +1,6 @@
 ---
 title: "Graph"
-description: "Graph as a Set of Arrows, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected."
+description: "Graph as a Set of Strelkaw, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected."
 keywords: [math, graphs]
 ---
 ## Definitions
@@ -8,16 +8,16 @@ keywords: [math, graphs]
 Strelka
 : an `Aton` that has at most one `valent` response.
 
-> `Arr<s,J> { s | * -> J[s] | Z }` - in short <subj, obj>
+> `Arr<s,J> { s | * -> J[s] | Z }`
+
+**DEF**: the one `Arg` of a `Strelka` *called* **`Subject`**, and its `Spond` **`Object`**.
+
+---
 
 Graph *(Tiaga)*
 : `Set` of `Strelkaw`.
 
 > `Graph<G> :: g ∈ G ⟹ |DOM<g>| ≤ 1`
-
-**NOTE**: `Graph` is **`associative`** by construction.
-
-> `(A.B).C = A.(B.C)`
 
 ---
 
@@ -63,12 +63,16 @@ Tree *(Dreva)*
 
 > `Tree<G> :: |Vertex<G> ∖ ⋃<COD<{ a -> COD<a> }.G>>| IS 1, ({a, b} ⊆ G ∧ COD<a> ⊆ COD<b>) ⟹ a IS b`
 
+---
+
 Connected Graph
-: `Graph`, that for every proper subset `V'` of its `Vertex` set `V`, some `Strelka` crosses the boundary between `V'` and the rest.
+: `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Strelka` joins the parts.
 
-> `Connected<G> :: (S ⊆ Vertex<G> ∧ |S| > 0 ∧ |Vertex<G> ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM<a> ∪ COD<a>) ∩ S| > 0 ∧ DOM<a> ∪ COD<a> ⊄ S)[a] }| > 0`
+> `Connected<G> :: (S ⊆ Vertex<G> ∧ |S| > 0 ∧ |Vertex<G> ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM<a> ∪ COD<a>) ∩ S| > 0 ∧ ![DOM<a> ∪ COD<a> ⊆ S])[a] }| > 0`
 
-Functional Graph(Mapping)
+---
+
+Functional Graph (Mapping)
 : `Graph` without `Fan-Outs`; it *is* the `Aton` responding to each `x` with single `y`.
 
 > `Functional<G> :: ({a, b} ⊆ G ∧ DOM<a> ⊆ DOM<b>) ⟹ a IS b`
