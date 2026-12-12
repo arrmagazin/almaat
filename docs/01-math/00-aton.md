@@ -12,7 +12,7 @@ Aton
 
 **DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
 
-**DEF**: a `Spond` reached in finitely many steps *called* **`constructive`**.
+**DEF**: a `Spond` reached in finitely many steps *called* **`constructive`**, *otherwise* **`divergent`**.
 
 ## Puston and Proston
 
