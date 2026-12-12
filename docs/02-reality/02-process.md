@@ -133,7 +133,7 @@ Halt / Absorbing State *(Krant)*
 
 > `Halt<s> :: C[s] = δ<s>, P<s>[s] = 1, T[s][s] = 1`
 
-*NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random. Compatible with `AXIOM-2` because the distribution `δ<s>` is distinct from the `State` `s`.
+*NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.
 
 ---
 

@@ -30,9 +30,9 @@ What a literal holds:
 
 | Written | As a pattern | As a response |
 | --- | --- | --- |
-| `*` | any `Arg` but `Puston` (`AXIOM-1`); written last, as the catch-all | the matched `Arg` itself |
+| `*` | any `Arg`; written last, as the catch-all | the matched `Arg` itself |
 | a bound name: a constant (`Z`) or a parameter (`A`) | that `Aton` alone, by `Sameness` | that `Aton` |
-| a fresh name (`x`) | any `Arg` but `Puston`, bound to the name inside the responses | — |
+| a fresh name (`x`) | any `Arg`, bound to the name inside the responses | — |
 | `(a, b)` | a `Tuple` of as many `Sponds`, each bound to its name | the `Tuple` of `a` then `b` |
 | `-` | never: no `Arg` matches, so its response is never given | — |
 | an expression (`A[*]`, `A[B[x]]`) | — | the `Aton` it evaluates to |
@@ -111,6 +111,5 @@ Each entry of the text around the formulas follows one layout:
 | role name | `(Term =: **Name**)` inside the meaning | (`Aton` =: **`Arg`**): the `Aton` in that role is called `Arg` from here on |
 | formula | blockquote of one code span | `` > `Z { * -> Z }` `` |
 | derived term or rule | `**DEF**:` paragraph | `**DEF**: response with Puston called empty` |
-| axiom | `AXIOM-n (Name)` term | `AXIOM-1 (Halt)` |
 | remark | `*NOTE*:` paragraph | |
 | next entry | `---` | |

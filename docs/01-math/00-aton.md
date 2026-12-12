@@ -8,7 +8,7 @@ Aton
 
 > `F <x,N,A,B> { - | x | * -> N | A[x] | B[*] }` — a sample formula
 
-*NOTE*: the patterns stand left of `->` and the responses right of it, paired by position and tried left to right. `-` matches nothing, so `N` is never given. `x` matches the parameter `x` alone, which gets `A[x]`. `*` matches any other `Aton` but `Puston` and gets `B` applied to it. The full grammar is in [Aton Notation](_references/09-aton-notation.md).
+*NOTE*: the patterns stand left of `->` and the responses right of it, paired by position and tried left to right. `-` matches nothing, so `N` is never given. `x` matches the parameter `x` alone, which gets `A[x]`. `*` matches any other `Aton` and gets `B` applied to it. The full grammar is in [Aton Notation](_references/09-aton-notation.md).
 
 **DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
 
@@ -29,8 +29,6 @@ Proston (short `U`)
 > `U { * -> * }`
 
 **DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
-
-*NOTE*: the `Number` `0` is `Proston`, the `Power` that applies `Plus` no times (see [Numerals](03-numerals.md#natural-numbers)). `Puston` is no `Number`.
 
 ## Composition
 
@@ -54,9 +52,7 @@ Composition *(Tvor)*
 Verum (short `T`)
 : `Binar` that *always* responds with `Proston`.
 
-> `⊤ { Z | * -> U | U }`
-
-*NOTE*: the pattern `Z` is needed: by `AXIOM-1` the catch-all never matches `Puston`.
+> `⊤ { * -> U }`
 
 ---
 
@@ -141,29 +137,6 @@ Equality *(Pownaja Rownost)*
 > `= <A,B> := ===<A,B> ∧ ==<A,B>`
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Aton` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
-
-## Constructiveness
-
-AXIOM-1 (Halt)
-: a pattern matches `Puston` only by naming it, so an `Aton` responds `empty` to `Puston` unless one of its patterns is `Z`.
-
-> `{ * -> r }[Z] IS Z, { x -> r }[Z] IS Z`
-
----
-
-AXIOM-2 (Anti-Self-Valent)
-: the response of an `Aton` to itself is *always* `empty`, except for `Proston`.
-
-> `![A IS U] ⟹ { A | * -> Z | A[*] } = A`
-
-*NOTE*: `Proston` is the one `Aton` `valent` on itself, `U[U] IS U`. So truth survives truth, `U ∈ U`, and the `Number` `0` passes every filter.
-
----
-
-AXIOM-3 (Anti-Self-Generation)
-: a non-zero `Aton` never responds with itself to another `Aton`.
-
-> `(A[x] IS A ∧ ![x IS A]) ⟹ A IS Z`
 
 ## SEE ALSO
 

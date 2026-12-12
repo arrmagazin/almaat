@@ -38,7 +38,7 @@ contains
 
 > `∋<x> { S -> (x ∈ S)[S] }` — short `S ∋ x`
 
-*NOTE*: by `AXIOM-2`: `S ∉ S` for every `Set` but `Proston`. By `AXIOM-1`: `Z ∉ S` and `S ∉ Z`.
+*NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `fixed` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
 
 *NOTE*: `Proston` is a `Set` containing all `Atons` except `Puston`: `![x IS Z] ⟹ x ∈ U`.
 
