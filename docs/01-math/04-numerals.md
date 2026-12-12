@@ -46,6 +46,15 @@ Number *(Lik)*
 
 ---
 
+less than
+: a `Number` that reaches another by `Composition` with a `Number` other than `Proston`.
+
+> `a < b ⟺ b ∈ COD<{ c -> a.c }.(Numerals ∖ @<U>)>`
+
+*NOTE*: `a > b` is `b < a`; `a ≤ b` is `a < b ∨ a IS b`; `a ≥ b` is `b ≤ a`.
+
+---
+
 Total Order *(Powny Lad)*
 : property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds.
 
