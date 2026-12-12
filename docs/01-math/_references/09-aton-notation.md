@@ -30,9 +30,9 @@ What a literal holds:
 
 | Written | As a pattern | As a response |
 | --- | --- | --- |
-| `*` | any `Arg`; written last, as the catch-all | the matched `Arg` itself |
+| `*` | any `Arg` but `Puston` (`AXIOM-1`); written last, as the catch-all | the matched `Arg` itself |
 | a bound name: a constant (`Z`) or a parameter (`A`) | that `Aton` alone, by `Sameness` | that `Aton` |
-| a fresh name (`x`) | any `Arg`, bound to the name inside the responses | — |
+| a fresh name (`x`) | any `Arg` but `Puston`, bound to the name inside the responses | — |
 | `(a, b)` | a `Tuple` of as many `Sponds`, each bound to its name | the `Tuple` of `a` then `b` |
 | `-` | never: no `Arg` matches, so its response is never given | — |
 | an expression (`A[*]`, `A[B[x]]`) | — | the `Aton` it evaluates to |
@@ -85,10 +85,10 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 
 | Form | Reading |
 | --- | --- |
-| `a IS b` | `a` and `b` are the same `Aton` (`Sameness`) |
+| `a IS b` | `a` and `b` are the same `Aton` ([`Sameness`](../00-aton.md#sameness-and-equality)) |
 | `A === B` | `Intensional Equality`: every probe responds alike to `A` and `B` |
 | `A == B` | `Extensional Equality`: `A` and `B` respond alike to every `Arg` |
-| `A = B` | `Total Equality`: both of the above; also the plain equation of a law |
+| `A = B` | `Equality`: both of the above; also the plain equation of a law |
 | `P ⟺ Q` | both hold or neither does |
 | `law, law` | both laws hold |
 | `N := e` | `N` *is defined as* `e`, the whole law after it (`∉<S> := !S`) |

@@ -12,7 +12,7 @@ Its applied sections 04–08 — the human, the disciplines of mastery, the coll
 The core: the structures built directly on the `Aton`.
 
 - [Aton](01-math/00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Sets, Equivalence, Topology](01-math/01-sets.md) — Set and its Elements, the equivalence relations that compare Atons, and the topological structures.
+- [Sets](01-math/01-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
 - [Composition](01-math/02-composition.md) — The properties of Composition: Identity and Nil, Fitted and Bijective Atons, Currying and Partial Application.
 - [Graph](01-math/03-graphs.md) — Graph as a Set of Strelkaw, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Numerals](01-math/04-numerals.md) — Natural numbers (Number) and their order, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.

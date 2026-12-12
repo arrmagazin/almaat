@@ -26,7 +26,7 @@ Event *(Zjava)*
 
 > `Event<A> :: A ⊆ SampleSpace`
 
-*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Sets](01-sets.md#topology), with the `SampleSpace` as `Universe`:
+*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Sets](01-sets.md#collections), with the `SampleSpace` as `Universe`:
 
 | Event | Set form | Formula |
 | --- | --- | --- |

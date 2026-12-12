@@ -1,6 +1,6 @@
 ---
-title: "Sets, Equivalence, Topology"
-description: "Set and its Elements, the equivalence relations that compare Atons, and the topological structures."
+title: "Sets"
+description: "Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster."
 keywords: [math, sets]
 ---
 ## Sets
@@ -38,15 +38,15 @@ contains
 
 > `∋<x> { S -> (x ∈ S)[S] }` — short `S ∋ x`
 
-*NOTE*: by `AXIOM-2`: `S ∉ S`. By `AXIOM-1`: `Z ∉ S` and `S ∉ Z`.
+*NOTE*: by `AXIOM-2`: `S ∉ S` for every `Set` but `Proston`. By `AXIOM-1`: `Z ∉ S` and `S ∉ Z`.
 
-*NOTE*: `Proston` is a `Set` containing all `Atons` except itself and `Puston`: `x ∉ {Z, U} ⟹ x ∈ U`.
+*NOTE*: `Proston` is a `Set` containing all `Atons` except `Puston`: `![x IS Z] ⟹ x ∈ U`.
 
 *NOTE*: `Ton` is a `Set` containing exactly one `Element`.
 
 *NOTE*: `Puston` is an empty `Set` containing no `Elements`.
 
-# Subset and Difference
+## Subset and Difference
 
 Subset *(Qastka)*
 : a `Set` that is equal to its composition with reference `Set`.
@@ -103,7 +103,7 @@ Endemic
 ---
 
 Injective *(Adnaznaqnae\*)*
-: `Aton` whose distinct `Args` never get with the same `Spond`.
+: `Aton` whose distinct `Args` never get the same `Spond`.
 
 > `Injective<A> :: ({x, y} ⊆ DOM<A> ∧ A[x] IS A[y]) ⟹ x IS y`
 
@@ -137,7 +137,7 @@ Universe
 ---
 
 Complement *(Reshta)*
-: `Set` of all `Elements` of `Universe` that do NOT belongs to the reference `Set`.
+: `Set` of all `Elements` of the `Universe` that do NOT belong to the reference `Set`.
 
 > `∁<P,S> := P ∖ S`
 
@@ -146,13 +146,13 @@ Complement *(Reshta)*
 ---
 
 Absence *(Nigda)*
-: `Set` of all `Atons` that do NOT belongs to the `Universe`.
+: `Set` of all `Atons` that do NOT belong to the `Universe`.
 
 > `Absence<P> { x -> (x ∉ P)[x] }`
 
 *NOTE*: `Complement` is complement *within* `P`; `Absence` is complement *of* `P` — the impossible relative to a given `Universe` of discourse.
 
-## Topology
+## Collections
 
 Collection *(Kupa)*
 : a `Set` of `Set`s.
@@ -165,6 +165,8 @@ Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Set` of the `Collection`.
 
 > `⋂<K> { x -> ![K ∖ ∋<x>][x] }`
+
+---
 
 non-intersecting
 : a `Collection` no two of whose `Sets` share an `Element`.
@@ -179,6 +181,8 @@ Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
 > `⋃<K> { x -> #[K ∩ ∋<x>][x] }`
+
+---
 
 saturated to S
 : a `Collection` whose `Union` *is* the reference `Set`.
