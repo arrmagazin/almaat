@@ -77,12 +77,19 @@ Thing<Entity> *(Shtuka)*
 
 ---
 
+Form *(Forma\*)*
+: `Subset` of the `Field` of the `Matter`: the `Attributions` an `Entity` may have.
+
+> `Form<F, M> :: F ⊆ Field<M>`
+
+---
+
 Content *(Zmest)*
 : `Set` of every `Entity` whose `Attribution` `Spond` at a given `t ∈ Time` falls within the `Form`.
 
 > `Content<M, Form, t> { E -> (Attribution<M>[(E, t)] ∈ Form)[E] }`
 
-*NOTE*: let say: `Form` *covers* its `Content`.
+*NOTE*: a `Form` *covers* its `Content`.
 
 ## Keys, Relations, Schema
 
