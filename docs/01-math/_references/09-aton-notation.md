@@ -7,7 +7,7 @@ Aton notation is the language of the formulas. A small core writes an `Aton` out
 
 ## Grammar
 
-The grammar is TypeScript in the book's source: [aton-grammar.ts](https://github.com/arrmagazin/almaat/blob/main/src/aton-grammar.ts) holds the forms, [primitives.ts](https://github.com/arrmagazin/almaat/blob/main/src/primitives.ts) the names and patterns, and [reserved.ts](https://github.com/arrmagazin/almaat/blob/main/src/reserved.ts) the reserved names.
+The grammar is TypeScript in the book's source: [aton.ts](https://github.com/arrmagazin/almaat/blob/main/src/aton.ts) holds the forms, [primitives.ts](https://github.com/arrmagazin/almaat/blob/main/src/primitives.ts) the names and patterns, and [reserved.ts](https://github.com/arrmagazin/almaat/blob/main/src/reserved.ts) the reserved names.
 
 - **Pairing.** A literal has one response per pattern, paired by position.
 - **Chain.** `a < x ≤ b` and `a = b = c` hold when every neighbor pair holds.
