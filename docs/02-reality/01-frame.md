@@ -22,14 +22,14 @@ Frame *(Kadr)*
 ---
 
 Field
-: `Volume` of `Space` made from `Codomains` of respective `Attributes` of the `Frame`.
+: [`Volume`](../01-math/05-spaces.md#space-point-volume) of the [`Space`](../01-math/05-spaces.md#space-point-volume) whose `Axes` are the `Codomains` of the `Attributes` of the `Frame`.
 
 > `Field<M> := Volume<{ i -> COD<M[i]> }>`
 
 ---
 
 Attribution
-: `Aton` *from* `Basis` *into* `Volume` of `Codomains` of the `Frame`.
+: `Aton` *from* `Basis` *into* the `Field` of the `Frame`.
 
 > `Attribution<M> { E -> { i -> M[i][E] } }`
 
