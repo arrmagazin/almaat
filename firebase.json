@@ -28,6 +28,11 @@
         "source": "/02-reality/22-being.md",
         "destination": "/02-reality/22-metaphysics.md",
         "type": 301
+      },
+      {
+        "source": "/02-reality/16-limits.md",
+        "destination": "/02-reality/15-evolution.md",
+        "type": 301
       }
     ],
     "rewrites": [
