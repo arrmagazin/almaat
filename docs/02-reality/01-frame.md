@@ -22,7 +22,7 @@ Frame *(Kadr)*
 ---
 
 Field
-: [`Volume`](../01-math/05-spaces.md#space-point-volume) of the [`Space`](../01-math/05-spaces.md#space-point-volume) whose `Axes` are the `Codomains` of the `Attributes` of the `Frame`.
+: `Volume` of the `Space` whose `Axes` are the `Codomains` of the `Attributes` of the `Frame`.
 
 > `Field<M> := Volume<{ i -> COD<M[i]> }>`
 
