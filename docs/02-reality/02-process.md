@@ -54,7 +54,7 @@ memoryless
 context-free
 : a `Circuit` whose distribution does not depend on the `Context` at all — for all `Conditional Events` with the same `Event`, the `Probability` is the same.
 
-*NOTE*: its `Flow` is a [`Sample`](../01-math/09-probability.md#limit-laws): `Independent` draws from one `Distribution`, to which the `Law of Large Numbers` and `Central Limit Theorem` apply directly. A context-free `Circuit` is `memoryless` with nothing to remember.
+*NOTE*: its `Flow` is a [`Sample`](../01-math/10-random-variables.md#limit-laws): `Independent` draws from one `Distribution`, to which the `Law of Large Numbers` and `Central Limit Theorem` apply directly. A context-free `Circuit` is `memoryless` with nothing to remember.
 
 ---
 

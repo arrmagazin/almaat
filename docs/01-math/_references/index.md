@@ -3,7 +3,7 @@ title: "Appendices"
 description: "Correspondences from the formal core to the classical disciplines it recovers, plus a map of the branches of intellectual work."
 keywords: [appendices]
 ---
-Correspondences from the formal core to the classical disciplines it recovers (`01`–`08`), and the notation of the Aton formulas and its sources (`09`–`10`).
+Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), and the notation of the Aton formulas and its sources (`09`–`10`).
 
 - [Correspondence from Sets to Logic of Predicates](01-set-to-predicates.md) — Predicate logic recovered from Set: a Predicate as a truth-test, and the connectives and quantifiers as Set operations.
 - [Correspondence from Graphs to Category Theory](02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition.

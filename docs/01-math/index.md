@@ -13,11 +13,12 @@ The formal core: the structures built directly on the primitive `Aton`.
 - [Spaces](05-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
 - [Structures](06-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](08-language.md) — How a Language is built from binary Code up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
-- [Probability](09-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, conditioning up to Bayes' Theorem, Random Variables with their moments, and the limit laws over a growing Sample.
+- [Probability](09-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
+- [Random Variables](10-random-variables.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
 
 ## Correspondences to others
 
-Correspondences from the formal core to the classical disciplines it recovers (`01`–`08`), and the notation of the Aton formulas and its sources (`09`–`10`).
+Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), and the notation of the Aton formulas and its sources (`09`–`10`).
 
 - [Correspondence from Sets to Logic of Predicates](_references/01-set-to-predicates.md) — Predicate logic recovered from Set: a Predicate as a truth-test, and the connectives and quantifiers as Set operations.
 - [Correspondence from Graphs to Category Theory](_references/02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition.
