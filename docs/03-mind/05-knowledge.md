@@ -28,12 +28,12 @@ Thesis *(Domysl)*
 
 ---
 
-[`Theory`](../01-math/08-language.md#theories) is the `Dictionary` of `Expressions` derivable within a `Grammar`. A `Mind` holds one interpreted: its `Names` and `Concepts` are `Expressions` of that `Language`, which is a [`Logic`](08-reasoning.md), and they range over a [`Matter`](../02-reality/01-matter.md#definitions) — the `Reality` the `Theory` is about. That pairing is what lets `Opinion` combine into `Thesis`.
+[`Theory`](../01-math/08-language.md#theories) is the `Dictionary` of `Expressions` derivable within a `Grammar`. A `Mind` holds one interpreted: its `Names` and `Concepts` are `Expressions` of that `Language`, which is a [`Logic`](08-reasoning.md), and they range over a [`Frame`](../02-reality/01-frame.md#definitions) — the `Reality` the `Theory` is about. That pairing is what lets `Opinion` combine into `Thesis`.
 
 ## Naming
 
 Name *(Jmia)*
-: an `Expression` of `Language` associated with `Views` (Entities) of the `Matter`.
+: an `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
 
 > `Name :: Expression ⇒ View`
 
@@ -42,7 +42,7 @@ Name *(Jmia)*
 ---
 
 Concept *(Paniatte)*
-: an `Expression` of `Language` associated with `Place` (regions) of the `Matter`.
+: an `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
 
 > `Concept :: Expression ⇒ Place`
 

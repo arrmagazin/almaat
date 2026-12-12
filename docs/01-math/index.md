@@ -26,7 +26,7 @@ Correspondences from the formal core to the classical disciplines it recovers (`
 - [Correspondence to Combinatorics](_references/04-numerals-to-combinatorics.md) — Counting over finite Sets and Tuples: every classical count reduced to the Cardinality of a constructed Set.
 - [Fundamental Data Structures](_references/05-data-structures.md) — The data structures of computing as Atons already available from Set, Graph, and Numerals, each narrowed by one constraint.
 - [Common Structures](_references/06-common-structures.md) — The standard algebras built on Structure — setoids, magmas, ringoids, and lattices.
-- [Correspondence to Data Normalization](_references/07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Matter, Attribute, and Reference.
+- [Correspondence to Data Normalization](_references/07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference.
 - [Branches of Intellectual Work](_references/08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
 - [Aton Notation](_references/09-aton-notation.md) — The grammar of the Aton formulas: a core of literal, name and application, the forms defined in that core, binders, every and some, laws, reserved names, and the layout of a definition.
 - [Aton Sources](_references/10-aton-sources.md) — Outside sources behind the Aton: its notation and the equalities between Atons.

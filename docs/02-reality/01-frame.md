@@ -1,7 +1,7 @@
 ---
-title: "Matter"
-description: "Matter as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it."
-keywords: [reality, matter, attribute, schema]
+title: "Frame"
+description: "Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it."
+keywords: [reality, frame, attribute, schema]
 ---
 ## Definitions
 
@@ -12,38 +12,38 @@ Attribute *(Ulastivost\*)*
 
 ---
 
-Matter *(Materia)*
+Frame *(Kadr)*
 : `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-> `Matter<M, n, Basis, Palette> :: DOM<M> == Interval<n>, i ∈ Interval<n> ⟹ Attribute<M[i], Basis, Palette>`
+> `Frame<M, n, Basis, Palette> :: DOM<M> == Interval<n>, i ∈ Interval<n> ⟹ Attribute<M[i], Basis, Palette>`
 
-*NOTE*: static: it holds no `Time`. A `Matter` that changes is a [`Flow`](02-process.md#time-and-flow) of them.
+*NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a [`Flow`](02-process.md#time-and-flow) of `Frames`.
 
 ---
 
 Field
-: `Volume` of `Space` made from `Codomains` of respective `Attributes` of the `Matter`.
+: `Volume` of `Space` made from `Codomains` of respective `Attributes` of the `Frame`.
 
 > `Field<M> := Volume<{ i -> COD<M[i]> }>`
 
 ---
 
 Attribution
-: `Aton` *from* `Basis` *into* `Volume` of `Codomains` of the `Matter`.
+: `Aton` *from* `Basis` *into* `Volume` of `Codomains` of the `Frame`.
 
 > `Attribution<M> { E -> { i -> M[i][E] } }`
 
 ---
 
 Entity *(Asobnik\*)*
-: `Element` of the `Basis` of the `Matter`.
+: `Element` of the `Basis` of the `Frame`.
 
 > `Entity<E, Basis> :: E ∈ Basis`
 
 ---
 
 Form *(Forma\*)*
-: `Subset` of the `Field` of the `Matter`: the `Attributions` an `Entity` may have.
+: `Subset` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
 
 > `Form<F, M> :: F ⊆ Field<M>`
 
@@ -59,28 +59,28 @@ Content *(Zmest)*
 ## Keys, Relations, Schema
 
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
-: `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Matter`.
+: `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
 
 > `KeyAttribute<K, Basis, Palette> :: Attribute<K, Basis, Palette>, ({a, b} ⊆ Basis ∧ K[a] IS K[b]) ⟹ a IS b`
 
 ---
 
 Reference (foreign key) *(Spasylka\*)*
-: `Attribute` who are `KeyAttribute` of other `Matters`.
+: `Attribute` who are `KeyAttribute` of other `Frames`.
 
 ---
 
 Schema *(Skema)*
-: `Graph` of `References` between `Matters`.
+: `Graph` of `References` between `Frames`.
 
 > `Schema<T, R> := (T, R)`
 
-*NOTE*: `T` is the `Set` of `Matters`, `R` the `Set` of `References` between them.
+*NOTE*: `T` is the `Set` of `Frames`, `R` the `Set` of `References` between them.
 
 ---
 
-Quality<Matter>
-: `Aton` *from* `Field` of `Matter`.
+Quality<Frame>
+: `Aton` *from* `Field` of `Frame`.
 
 ---
 

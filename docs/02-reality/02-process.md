@@ -1,28 +1,21 @@
 ---
 title: "Dynamic Processes"
-description: "Time and the Flow of static Matters over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps."
+description: "Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps."
 keywords: [reality, process, time, flow, circuit, ergodic]
 ---
 ## Time and Flow
 
 Time *(Chasis\*)*
-: `Ray` whose `Numbers` order the `Moments` of a `Flow`.
+: `Ray` whose `Numbers` order the [`Frames`](01-frame.md#definitions) of a `Flow`.
 
 > `Time := Ray<0>, t ∈ Time`
 
 ---
 
 Flow *(Rux)*
-: the `Queue` of `Moments` over `Time`: one static [`Matter`](01-matter.md#definitions) per `t`, all with the same `Basis` and `Palette`.
+: the `Queue` of `Frames` over `Time`, all with the same `Basis` and `Palette`.
 
-> `Flow<F, n, Basis, Palette> :: DOM<F> == Time, t ∈ Time ⟹ Matter<F[t], n, Basis, Palette>`
-
----
-
-Moment
-: the `Matter` of a `Flow` at a given `t ∈ Time`.
-
-> `Moment<F, t> := F[t]`
+> `Flow<F, n, Basis, Palette> :: DOM<F> == Time, t ∈ Time ⟹ Frame<F[t], n, Basis, Palette>`
 
 ---
 
@@ -34,21 +27,21 @@ Thing<Entity> *(Shtuka)*
 ---
 
 static
-: a `Flow` whose `Moments` are all the same `Matter`.
+: a `Flow` whose `Frames` are all the same.
 
 > `static<F> :: {s, t} ⊆ Time ⟹ F[s] IS F[t]`
 
 ## Parts of a Process
 
 Process *(Praces\*)*
-: `Flow` produced by some `Generator` from its initial `Moments` `Q[0]` to `Q[n]`.
+: `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
 > `Process<Q, G, n> :: DOM<Q> == Time, i ∈ Time ⟹ Q[i + n + 1] IS G[{ j -> (j ≤ n)[Q[i + j]] }]`
 
 ---
 
 State *(Stan)*
-: the `Event` a `Process` is in at a given `Moment`.
+: the `Event` a `Process` is in at a given `t ∈ Time`.
 
 > `State<S, Q, t> :: Q[t] ∈ S`
 
@@ -60,9 +53,9 @@ Ingress *(Uvod\*)*
 ## Kinds of Circuit
 
 Generator
-: an `Aton` that responds to a `Ingress` with a next `Moment`.
+: an `Aton` that responds to a `Ingress` with a next `Frame`.
 
-> `Generator<G> :: G: Ingress ⇒ Moment`
+> `Generator<G> :: G: Ingress ⇒ Frame`
 
 ---
 
