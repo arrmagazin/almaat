@@ -14,7 +14,7 @@ Sections 04–08 continue in `../gumanitarium`. Its pages use the terms defined 
 
 | Part | Rule |
 | --- | --- |
-| Formula | Most definitions carry one: a `> formula` line in the Azon notation of [09-azon-notation.md](../docs/01-math/_references/09-azon-notation.md). |
+| Formula | Most definitions carry one: a `> formula` line in the Aton notation of [09-aton-notation.md](../docs/01-math/_references/09-aton-notation.md). |
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | `_references` | A folder the book leaves out. The index inside it and the index of its section list its pages; the root index does not. |
 | Sources | A formal page states no statistics, so most pages have no `Sources` section. |
