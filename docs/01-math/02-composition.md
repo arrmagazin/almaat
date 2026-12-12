@@ -1,60 +1,58 @@
 ---
 title: "Composition"
-description: "The Arrow and the Composition that feeds one Aton's output into another — associativity, bijection, wel-consumption, Identity, Null."
+description: "The properties of Composition: Identity and Nil, Fitted and Bijective Atons, Currying and Partial Application."
 keywords: [math, composition]
 ---
 ## Neutrality and Annihilating
 
 Identity
-: Composition-preserving (neutral) `Aton` for A.
+: `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
-> `Id :: Id.A = A.Id = A`
+> `Id<A> :: Id.A = A.Id = A`
 
-*NOTE*: `Proston` is the *universal* `Identity` (may be even restricted to `DOM<A>` on the left, `COD<A>` on the right).
+*NOTE*: `Proston` is the *universal* `Identity`. For one `A` it may be narrowed to `DOM<A>` on the right and `COD<A>` on the left: `A.DOM<A> = COD<A>.A = A`.
 
 ---
 
 Nil *(Nishto\*)*
-: Composition-absorbing (annihilating) `Aton`.
+: `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
-> `Nil.A = A.Nil = Nil`
+> `Nil :: Nil.A = A.Nil = Nil`
 
-*NOTE*: `Puston` is *universal* `Null`.
+*NOTE*: `Puston` is the *universal* `Nil`.
 
 ## Properties
 
 Fitted *(Prygnany\*)*
-: a `Composition` whose outer `Aton` is `valent` on the entire output of its inner one:
+: a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
-> `A.B :: COD(B) = DOM(A)`.
+> `Fitted<A,B> :: COD<B> == DOM<A>`
 
-*NOTE*: `Fitted` *is* `Surjective` with the target `Set` supplied by the outer `Aton` — `Fitted(A.B) ⟺ Surjective(B, DOM(A))`.
-
-Bijective *(Uzaemna Adnaznaqnae\*)*
-: `Aton` for which there *exists* an (`Aton`=: **`Inverse`**) whose left and right `Composition` give the `Domain` and `Codomain` of the `Aton`.
-
-> `A⁻¹.A = DOM(A) ∧ A.A⁻¹ = COD(A)`
-
-*NOTE*: `Bijective` splits into `Injective` and `Fitted` — the first gives the `Inverse` its uniqueness, the second its totality; neither side is left unreached.
-
-> `Bijective(A) ⟺ Injective(A) ∧ Fitted(A⁻¹.A) ∧ Fitted(A.A⁻¹)`
-
-## Currying
+*NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted<A,B> ⟺ Surjective<B, DOM<A>>`.
 
 ---
 
+Bijective *(Uzaemna Adnaznaqnae\*)*
+: `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
+
+> `A⁻¹ :: A⁻¹.A == DOM<A>, A.A⁻¹ == COD<A>`
+
+*NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective<A> ⟺ Injective<A>`. Being `Bijective` onto a given `Set` `S` adds `Surjective<A,S>`, which `Fitted` states for a `Composition`.
+
+## Currying
+
 Currying *(Karyng\*)*
-: `Aton` from `Atons` over `[x,y]` into an `Atons` that responds to `x` with another `Aton` awaiting `y`.
+: `Aton` that turns an `Aton` over `Tuples` `(x, y)` into one that responds to `x` with another `Aton` awaiting `y`.
 
-> `curry :: ([x,y] → z) ≃ (x → (y → z))`
+> `curry<A> { x -> y -> A[(x, y)] }`
 
-*NOTE*: both sides respond with the same `z`; `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
+*NOTE*: both forms give the same `Spond`: `curry<A>[x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
 
 ---
 
 Partial Application *(Qastkovae Padavanne\*)*
 : the `Aton` obtained by supplying some, but not all, of the `Args` a curried `Aton` expects.
 
-> `PartialApp(A, x) := curry(A)(x)`
+> `PartialApp<A,x> := curry<A>[x]`
 
 *NOTE*: the result is an `Aton` of reduced arity, still awaiting the remaining `Args`.
