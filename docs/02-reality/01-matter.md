@@ -1,51 +1,37 @@
 ---
 title: "Matter"
-description: "Matter as a Tuple of Attributes read over a common Time, and the Attribution, Entity, Content, Keys, Schema, and Quality built on it."
-keywords: [reality, matter, attribute, time]
+description: "Matter as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it."
+keywords: [reality, matter, attribute, schema]
 ---
 ## Definitions
 
----
-
-Time *(Chasis\*)*
-: `Ray` whose `Numbers` order the readings of `Attributes`; a common `Domain` factor shared by every `Attribute` of a `Matter`.
-
-> `Time := Ray<0>, t ∈ Time`
-
----
-
 Attribute *(Ulastivost\*)*
-: `Aton` *from* a (`Set` =: **`Basis`** *(Asnova\*)*) paired with `Time` *into* a `Fragment` of (`Cluster` =: **`Palette`**).
+: `Aton` *from* a (`Set` =: **`Basis`** *(Asnova\*)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
-> `Attribute<A, Basis, Time, Palette> :: DOM<A> == Basis × Time, COD<A> ∈ Palette`
+> `Attribute<A, Basis, Palette> :: DOM<A> == Basis, COD<A> ∈ Palette`
 
 ---
 
 Matter *(Materia)*
-: `Tuple` of `Attributes` with the same `Basis`, `Time` and `Palette`.
+: `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-> `Matter<M, n, Basis, Time, Palette> :: DOM<M> == Interval<n>, i ∈ Interval<n> ⟹ Attribute<M[i], Basis, Time, Palette>`
+> `Matter<M, n, Basis, Palette> :: DOM<M> == Interval<n>, i ∈ Interval<n> ⟹ Attribute<M[i], Basis, Palette>`
 
-*NOTE*: fixing `t ∈ Time` yields the **`Slide`** `Slide<M, t> { i -> { E -> M[i][(E, t)] } }`, a `Matter` over `Basis` alone.
-
----
-
-static
-: a `Matter` whose `Attributes` ignore `t`.
+*NOTE*: static: it holds no `Time`. A `Matter` that changes is a [`Flow`](02-process.md#time-and-flow) of them.
 
 ---
 
 Field
-: `Volume` of `Space` made from  `Codomains` of respective `Attributes` of the `Matter`.
+: `Volume` of `Space` made from `Codomains` of respective `Attributes` of the `Matter`.
 
 > `Field<M> := Volume<{ i -> COD<M[i]> }>`
 
 ---
 
 Attribution
-: `Aton` *from* `Basis` and `Time` *into* `Volume` of `Codomains` of the `Matter`.
+: `Aton` *from* `Basis` *into* `Volume` of `Codomains` of the `Matter`.
 
-> `Attribution<M> { (E, t) -> { i -> M[i][(E, t)] } }`
+> `Attribution<M> { E -> { i -> M[i][E] } }`
 
 ---
 
@@ -53,27 +39,6 @@ Entity *(Asobnik\*)*
 : `Element` of the `Basis` of the `Matter`.
 
 > `Entity<E, Basis> :: E ∈ Basis`
-
----
-
-Moment
-: `Set` of `Attributions` of all `Entities` at the given Time.
-
-> `Moment<M, Basis, t> := COD<{ E -> (E ∈ Basis)[Attribution<M>[(E, t)]] }>`
-
----
-
-Flow *(Rux)*
-: the `Queue` of `Moments` over `Time`.
-
-> `Flow<M, Basis> { t -> Moment<M, Basis, t> }`
-
----
-
-Thing<Entity> *(Shtuka)*
-: a `Queue` of `Attributions` of a single `Entity` across a `Flow`.
-
-> `Thing<M, E> { t -> Attribution<M>[(E, t)] }`
 
 ---
 
@@ -85,9 +50,9 @@ Form *(Forma\*)*
 ---
 
 Content *(Zmest)*
-: `Set` of every `Entity` whose `Attribution` `Spond` at a given `t ∈ Time` falls within the `Form`.
+: `Set` of every `Entity` whose `Attribution` `Spond` falls within the `Form`.
 
-> `Content<M, Form, t> { E -> (Attribution<M>[(E, t)] ∈ Form)[E] }`
+> `Content<M, Form> { E -> (Attribution<M>[E] ∈ Form)[E] }`
 
 *NOTE*: a `Form` *covers* its `Content`.
 
@@ -96,7 +61,7 @@ Content *(Zmest)*
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 : `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Matter`.
 
-> `KeyAttribute<K, Basis, Time, Palette> :: Attribute<K, Basis, Time, Palette>, ({a, b} ⊆ Basis ∧ t ∈ Time ∧ K[(a, t)] IS K[(b, t)]) ⟹ a IS b`
+> `KeyAttribute<K, Basis, Palette> :: Attribute<K, Basis, Palette>, ({a, b} ⊆ Basis ∧ K[a] IS K[b]) ⟹ a IS b`
 
 ---
 
@@ -122,6 +87,6 @@ Quality<Matter>
 Sigma<n> *(Jadro<n>\*)*
 : smallest `Form` containing an `(n − 1) / n` proportion of the `Basis`.
 
-> `Sigma<n, M, Basis, t> := argmin F ∈ { Q -> (|Content<M, Q, t>| ≥ ((n − 1) / n) · |Basis|)[Q] }: |F|`
+> `Sigma<n, M, Basis> := argmin F ∈ { Q -> (|Content<M, Q>| ≥ ((n − 1) / n) · |Basis|)[Q] }: |F|`
 
 *NOTE*: `|X|` is the count of `Elements` in `X`; `argmin F ∈ S: e` selects the `Element` of `S` that minimizes `e`.

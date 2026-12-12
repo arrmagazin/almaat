@@ -1,11 +1,44 @@
 ---
 title: "Dynamic Processes"
-description: "The Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps."
-keywords: [reality, process, circuit, flow, ergodic]
+description: "Time and the Flow of static Matters over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps."
+keywords: [reality, process, time, flow, circuit, ergodic]
 ---
-## Parts of a Process
+## Time and Flow
+
+Time *(Chasis\*)*
+: `Ray` whose `Numbers` order the `Moments` of a `Flow`.
+
+> `Time := Ray<0>, t ∈ Time`
 
 ---
+
+Flow *(Rux)*
+: the `Queue` of `Moments` over `Time`: one static [`Matter`](01-matter.md#definitions) per `t`, all with the same `Basis` and `Palette`.
+
+> `Flow<F, n, Basis, Palette> :: DOM<F> == Time, t ∈ Time ⟹ Matter<F[t], n, Basis, Palette>`
+
+---
+
+Moment
+: the `Matter` of a `Flow` at a given `t ∈ Time`.
+
+> `Moment<F, t> := F[t]`
+
+---
+
+Thing<Entity> *(Shtuka)*
+: a `Queue` of `Attributions` of a single `Entity` across a `Flow`.
+
+> `Thing<F, E> { t -> Attribution<F[t]>[E] }`
+
+---
+
+static
+: a `Flow` whose `Moments` are all the same `Matter`.
+
+> `static<F> :: {s, t} ⊆ Time ⟹ F[s] IS F[t]`
+
+## Parts of a Process
 
 Process *(Praces\*)*
 : `Flow` produced by some `Generator` from its initial `Moments` `Q[0]` to `Q[n]`.
@@ -25,8 +58,6 @@ Ingress *(Uvod\*)*
 : the `State` presented to a `Controller<Schema>` at a given `Step`, typed by that `Schema`.
 
 ## Kinds of Circuit
-
----
 
 Generator
 : an `Aton` that responds to a `Ingress` with a next `Moment`.

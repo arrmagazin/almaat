@@ -31,7 +31,7 @@ System *(Svarga)*
 Participant *(Udelnik)*
 : a `Thing` that produces `Communication` toward another `Thing`.
 
-> `Participant<P> :: |{ (M, E) -> (P IS Thing<M, E>)[*] }| > 0, |{ Q -> (![Q IS P] ∧ ![Communication<P, Q> IS Z])[Q] }| > 0`
+> `Participant<P> :: |{ (F, E) -> (P IS Thing<F, E>)[*] }| > 0, |{ Q -> (![Q IS P] ∧ ![Communication<P, Q> IS Z])[Q] }| > 0`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a [`Source`](../01-math/01-sets.md#sets): it must produce output in order to communicate.
 

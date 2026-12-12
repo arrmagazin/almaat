@@ -10,7 +10,7 @@ The terms of [Matter](../../02-reality/01-matter.md#keys-relations-schema) align
 1NF
 : atomic values; no repeating groups.
 
-*NOTE*: an `Attribution` `{ i -> M[i][(E, t)] }` gives each `Attribute` one `Spond` from its `Codomain`, atomic by construction.
+*NOTE*: an `Attribution` `{ i -> M[i][E] }` gives each `Attribute` one `Spond` from its `Codomain`, atomic by construction.
 
 ---
 

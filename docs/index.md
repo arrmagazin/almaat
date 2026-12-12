@@ -26,8 +26,8 @@ The core: the structures built directly on the `Aton`.
 
 How static primitives become living systems that act, and how `Reality` itself is read: Process → System → Entropy → Evolution → Metaphysics.
 
-- [Matter](02-reality/01-matter.md) — Matter as a Tuple of Attributes read over a common Time, and the Attribution, Entity, Content, Keys, Schema, and Quality built on it.
-- [Dynamic Processes](02-reality/02-process.md) — The Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps.
+- [Matter](02-reality/01-matter.md) — Matter as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it.
+- [Dynamic Processes](02-reality/02-process.md) — Time and the Flow of static Matters over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps.
 - [Systems](02-reality/07-system.md) — Things as queues of presentations over a flow: the participants, the communication that couples them, and what the whole exhibits that no part does.
 - [Entropy](02-reality/14-entropy.md) — Entropy is the bridge between the State of a System and the passage of Steps: Order is never free, and a System holds Entropy back only by drawing Communication from its Environment.
 - [Evolution](02-reality/15-evolution.md) — Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes.
