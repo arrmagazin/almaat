@@ -1,73 +1,93 @@
 ---
 title: "Correspondence to Arithmetic"
-description: "Arithmetic recovered from Number, Interval, Tuple, and Concatenation rather than introduced as a new primitive."
+description: "Arithmetic recovered from Plus, Power, and Composition rather than introduced as a new primitive."
 keywords: [appendices, arithmetic, successor, numerals]
 ---
-Arithmetic is not introduced as a new primitive — it is *recovered* from `Number`, `Interval`, `Tuple`, and `Concatenation`.
+Arithmetic is not introduced as a new primitive — it is *recovered* from `Plus`, `Power`, and `Composition`, as [Numerals](../04-numerals.md#natural-numbers) defines them.
 
 ---
 
 0
-: `Puston` : `0 := Puston`
+: `Proston`, the `Power` that applies `Plus` no times.
+
+> `0 := Plus^0 = U`
 
 ---
 
 Successor
-: `Plusator` :  `succ(n) := n -> {n}`
+: `Composition` of `Plus` with a `Number`.
+
+> `succ(n) := Plus.n`
 
 ---
 
 1
-: the successor of `Puston` : `1 := succ(0) = {0}`
+: the successor of `0`, which is `Plus` itself.
+
+> `1 := succ(0) = Plus`
 
 ---
 
 Predecessor
-: the `Inverse` of `Successor` on non-zero `Number` : `pred(n) := n -> m :: succ(m) = n , pred(0) = 0`
+: the `Inverse` of `Successor` on a non-zero `Number`.
+
+> `pred(n) := m :: succ(m) = n, pred(0) = 0`
 
 ---
 
 Addition
-: `Composition` of two : `a + b :=  a.b`
+: `Composition` of two `Numbers`.
+
+> `a + b := a.b`
 
 ---
 
 Subtraction
-: `b - a := c :: a + c =b` — defined only when `a ≤ b`
+: the `Number` that `Addition` to `a` turns into `b`, defined only when `a ≤ b`.
+
+> `b − a := c :: a + c = b`
 
 ---
 
 Multiplication
-: `Composition` of a `Matrix` of `a` rows, each of length `b` : `a * b := ⊕ (Row_b)^a`
+: `Power` of a `Number` by another.
+
+> `a · b := (Plus^a)^b`
 
 ---
 
 Exponentiation
-: the count of `Tuple` of length `a` over `BI(b)` — i.e., functions `BI(a) → BI(b)` : `b^a := |{f : BI(a) → BI(b)}|`
+: the count of `Tuples` of length `a` over `BI(b)` — i.e., functions `BI(a) → BI(b)`.
+
+> `b^a := |{f : BI(a) → BI(b)}|`
+
+*NOTE*: not the `Power` of a `Number`: `(Plus^b)^a` is `b · a`.
 
 ---
 
 Less-than
-: `Subset` on the Von Neumann encoding.
+: `less than` of [Numerals](../04-numerals.md#natural-numbers): `b` is `a` plus a non-zero `Number`.
 
-> `a < b ⟺ a ∈ b ⟺ a ⊊ b`; `a ≤ b ⟺ a ⊆ b`
+> `a < b ⟺ ∃c > 0: b = a + c`
 
 ---
 
 Divisibility
-: `a` divides `b` iff some `c` makes `b = a × c`.
+: `a` divides `b` iff some `c` makes `b = a · c`.
 
-> `a ∣ b ⟺ ∃c: b = a × c`
+> `a ∣ b ⟺ ∃c: b = a · c`
 
 **Properties:**
 
-- **Associativity of `+` and `×`** is inherited from `Concatenation`: `(a + b) + c` and `a + (b + c)` both correspond to the same flattened `Tuple`, and `Concatenation` flattening is associative by [Graphs](../03-graphs.md).
-- **Commutativity of `+` and `×`** follows from the bijective re-indexing of `Matrix` rows (a `Selection-Mask` of length `n` onto itself).
-- **Distributivity** `a × (b + c) = a × b + a × c` corresponds to splitting a `Matrix` of `a` rows of length `b + c` into two `Matrix` along the column boundary.
-- **Order** `≤` coincides with `Subset` on the Von Neumann encoding — so arithmetic order is a *special case* of set inclusion, not an extra relation.
+- **Associativity of `+` and `·`** is inherited from `Composition`: `(a.b).c = a.(b.c)`, and a `Power` of a `Power` is one `Power`.
+- **Commutativity of `+`** holds because `Powers` of one `Aton` commute: `Plus^a.Plus^b` and `Plus^b.Plus^a` are the same chain of `Plus`.
+- **Commutativity of `·`** holds because `(Plus^a)^b` and `(Plus^b)^a` read one grid of `Plus`, by rows and by columns.
+- **Distributivity** `a · (b + c) = a · b + a · c` holds because a `Power` by a sum splits into a `Composition`: `A^(b + c) = A^b.A^c`, with `A` as `Plus^a`.
+- **Order** is not an extra relation: `a < b` is stated by `Composition` alone, and it is total because no two `Powers` of `Plus` are the same.
 
 *SEE ALSO*:
 
 - [Peano axioms (Wikipedia)](https://en.wikipedia.org/wiki/Peano_axioms) — recursive definition of `Number` via `Successor`.
-- [Von Neumann ordinal (Wikipedia)](https://en.wikipedia.org/wiki/Ordinal_number#Von_Neumann_definition_of_ordinals) — the `n = {0, 1, ..., n-1}` construction.
+- [Dedekind-infinite set (Wikipedia)](https://en.wikipedia.org/wiki/Dedekind-infinite_set) — the property that defines `Plus`.
+- [Set-theoretic definition of natural numbers (Wikipedia)](https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers) — two classical models of `Successor`: Zermelo's `n ↦ {n}` and Von Neumann's `n ↦ n ∪ {n}`.
 - [Natural-number arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Natural_number#Algebraic_properties_satisfied_by_the_natural_numbers) — the algebraic laws recovered above.

@@ -7,7 +7,7 @@ Correspondences from the formal core to the classical disciplines it recovers (`
 
 - [Correspondence from Sets to Logic of Predicates](01-set-to-predicates.md) — Predicate logic recovered from Set: a Predicate as a truth-test, and the connectives and quantifiers as Set operations.
 - [Correspondence from Graphs to Category Theory](02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, Monoid, Functor, and Natural Transformation as Atons under Composition.
-- [Correspondence to Arithmetic](03-numerals-to-arithmetic.md) — Arithmetic recovered from Number, Interval, Tuple, and Concatenation rather than introduced as a new primitive.
+- [Correspondence to Arithmetic](03-numerals-to-arithmetic.md) — Arithmetic recovered from Plus, Power, and Composition rather than introduced as a new primitive.
 - [Correspondence to Combinatorics](04-numerals-to-combinatorics.md) — Counting over finite Sets and Tuples: every classical count reduced to the Cardinality of a constructed Set.
 - [Fundamental Data Structures](05-data-structures.md) — The data structures of computing as Atons already available from Set, Graph, and Numerals, each narrowed by one constraint.
 - [Common Structures](06-common-structures.md) — The standard algebras built on Structure — setoids, magmas, ringoids, and lattices.
