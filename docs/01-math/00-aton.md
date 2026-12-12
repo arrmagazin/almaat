@@ -6,7 +6,9 @@ keywords: [math, aton]
 Aton
 : dependencies between `Atons` defined by setting pattern-matching formula.
 
-> `A <x,N,A,B> { - | x | * -> N | A[x] | B[*] }` -  sample formula
+> `F <x,N,A,B> { - | x | * -> N | A[x] | B[*] }` — a sample formula
+
+*NOTE*: the patterns stand left of `->` and the responses right of it, paired by position and tried left to right. `-` matches nothing, so `N` is never given. `x` matches the parameter `x` alone, which gets `A[x]`. `*` matches any other `Aton` but `Puston` and gets `B` applied to it. The full grammar is in [Aton Notation](_references/09-aton-notation.md).
 
 **DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
 
