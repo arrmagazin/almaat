@@ -6,13 +6,13 @@ keywords: [mind, intellect]
 ## What Intellect Is
 
 Intellect *(Rozum)*
-: the capacity of a [`Mind`](12-mind.md) to form, validate, and apply its own [`Reality`](../02-reality/22-being.md#reality).
+: the capacity of a [`Mind`](12-mind.md) to form, validate, and apply its own [`Reality`](../02-reality/22-metaphysics.md#reality).
 
 *NOTE*: the sections below name its parts — `Cognition` forms, `Validation` corrects, `Learning` retains, `Skill` applies, and `Rationale` carries it under insufficient `Knowledge`.
 
 ## Reality and Experience
 
-[`Reality`](../02-reality/22-being.md#reality) is defined with `Being` — the representation `Consciousness` builds from `Sensation`. [`Knowledge`](05-knowledge.md) is what a `Mind` builds from it to predict and act.
+[`Reality`](../02-reality/22-metaphysics.md#reality) is defined with `Being` — the representation `Consciousness` builds from `Sensation`. [`Knowledge`](05-knowledge.md) is what a `Mind` builds from it to predict and act.
 
 **Objective Reality** is the intersection of `Knowledge` across a community of knowers — the shared subset on which `Communication` is reliable.
 

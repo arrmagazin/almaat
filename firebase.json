@@ -16,12 +16,17 @@
       },
       {
         "source": "/02-reality/24-transcendence.md",
-        "destination": "/02-reality/22-being.md",
+        "destination": "/02-reality/22-metaphysics.md",
         "type": 301
       },
       {
         "source": "/02-reality/27-given.md",
-        "destination": "/02-reality/22-being.md",
+        "destination": "/02-reality/22-metaphysics.md",
+        "type": 301
+      },
+      {
+        "source": "/02-reality/22-being.md",
+        "destination": "/02-reality/22-metaphysics.md",
         "type": 301
       }
     ],

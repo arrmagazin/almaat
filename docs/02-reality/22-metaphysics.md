@@ -1,7 +1,7 @@
 ---
-title: "Being"
+title: "Metaphysics"
 description: "Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters."
-keywords: [reality, being, consciousness, transcendence, free-will, given, perception, epoche]
+keywords: [reality, metaphysics, being, consciousness, transcendence, free-will, given, perception, epoche]
 ---
 ## The Three Sides
 
