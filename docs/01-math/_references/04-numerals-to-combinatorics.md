@@ -5,19 +5,7 @@ keywords: [appendices, combinatorics, cardinality, permutation]
 ---
 Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Mask`.
 
----
-
-Cardinality
-: the unique `Number` `n` for which a bijective `Tuple` exists from `Interval<n>` onto a finite `Set` `S`.
-
-> `|S| := n`
-
----
-
-Tuple
-: a `Tuple` viewed as an ordered selection from a `Set`.
-
-> `T :: Interval<n> → S`
+`Cardinality` `|S|` and `Tuple` are defined in [Numerals](../04-numerals.md#sequences): a `Tuple` over `Interval<n>` is an ordered selection of `n` `Elements`.
 
 ---
 
@@ -59,14 +47,14 @@ Binomial Coefficient
 ---
 
 Power-Count
-: the `Cardinality` of the `Power-Set` of a finite `Set` (see [Sets](../01-sets.md)).
+: the `Cardinality` of the `PowerSet` of a finite `Set` (see [Sets](../01-sets.md)).
 
 > `|2^S| = 2^|S| = ∑_{k=0}^n C(n, k)`
 
 ---
 
 Multiset
-: a `Grade` whose `Codomain` is `Number` — counts occurrences.
+: a `Scoring` `Aton` over a `Set`: it counts the occurrences of each `Element`.
 
 > `M :: S → Number`
 
@@ -98,7 +86,7 @@ Partition-of-Number
   - is it *surjective*? (every target hit)
   - is the source *quotiented by permutation*? (order ignored)
   - is the target *quotiented by permutation*? (labels ignored)
-- **Pascal's identity** `C(n, k) = C(n−1, k−1) + C(n−1, k)` corresponds to partitioning the `Subset` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Sets](../01-sets.md)) of the `Power-Set` indexed by membership.
+- **Pascal's identity** `C(n, k) = C(n−1, k−1) + C(n−1, k)` corresponds to partitioning the `Subset` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Sets](../01-sets.md)) of the `PowerSet` indexed by membership.
 - **Bijective proof.** Equalities between counts (`C(n, k) = C(n, n−k)`, the binomial theorem) are most naturally expressed as bijective `Tuple` between the two `Set` being counted — staying inside the framework rather than appealing to algebraic manipulation.
 
 *SEE ALSO*:
@@ -106,5 +94,5 @@ Partition-of-Number
 - [Combinatorics (Wikipedia)](https://en.wikipedia.org/wiki/Combinatorics) — overview of the discipline.
 - [Twelvefold way (Wikipedia)](https://en.wikipedia.org/wiki/Twelvefold_way) — the four-toggle classification mentioned above.
 - [Binomial coefficient (Wikipedia)](https://en.wikipedia.org/wiki/Binomial_coefficient) — Pascal's identity and the binomial theorem.
-- [Multiset (Wikipedia)](https://en.wikipedia.org/wiki/Multiset) — formal basis for `Grade` over `Number`.
+- [Multiset (Wikipedia)](https://en.wikipedia.org/wiki/Multiset) — formal basis for a `Scoring` over a `Set`.
 - [Integer partition (Wikipedia)](https://en.wikipedia.org/wiki/Partition_(number_theory)) — partitions of `n` as `Multiset`.

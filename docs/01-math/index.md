@@ -9,7 +9,7 @@ The formal core: the structures built directly on the primitive `Aton`.
 - [Sets, Equivalence, Topology](01-sets.md) — Set and its Elements, the equivalence relations that compare Atons, and the topological structures.
 - [Composition](02-composition.md) — The Arrow and the Composition that feeds one Aton's output into another — associativity, bijection, wel-consumption, Identity, Null.
 - [Graph](03-graphs.md) — Graph as a Set of Arrows, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
-- [Numerals](04-numerals.md) — Natural numbers (Number), rationals (Ratio, Rational), intervals, sequences, and selections.
+- [Numerals](04-numerals.md) — Natural numbers (Number) and their order, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
 - [Spaces](05-spaces.md) — The Space as a Tuple of Axis, and the Cluster, Point, Volume, and Place built on it.
 - [Structures](06-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](08-language.md) — How a Language is built from binary Code up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.

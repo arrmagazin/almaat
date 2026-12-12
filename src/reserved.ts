@@ -11,7 +11,7 @@ type IMPLICATION = "⟹";
 type TON = "@";
 type INTENSIONAL_EQUALITY = "===";
 type EXTENSIONAL_EQUALITY = "==";
-type TOTAL_EQUALITY = "=";
+type EQUALITY = "=";
 type MEMBERSHIP = "∈";
 type NON_MEMBERSHIP = "∉";
 type CONTAINMENT = "∋";
@@ -26,6 +26,7 @@ type ADDITION = "+";
 type SUBTRACTION = "−";
 type MULTIPLICATION = "·";
 type DIVISION = "/";
+type CONCATENATION = "⧺";
 type LESS = "<";
 type LESS_OR_EQUAL = "≤";
 type GREATER = ">";
@@ -44,7 +45,7 @@ export type RESERVED_WORD =
     | TON
     | INTENSIONAL_EQUALITY
     | EXTENSIONAL_EQUALITY
-    | TOTAL_EQUALITY
+    | EQUALITY
     | MEMBERSHIP
     | NON_MEMBERSHIP
     | CONTAINMENT
@@ -59,6 +60,7 @@ export type RESERVED_WORD =
     | SUBTRACTION
     | MULTIPLICATION
     | DIVISION
+    | CONCATENATION
     | LESS
     | LESS_OR_EQUAL
     | GREATER
@@ -67,7 +69,7 @@ export type RESERVED_WORD =
 export const RESERVED_WORDS = new Set<RESERVED_WORD>([
     "Z", "U", "#", "!", "⊤", ".", "∧", "∨", "⟹", "@",
     "===", "==", "=", "∈", "∉", "∋", "⊆", "DOM", "COD",
-    "∩", "⋂", "∪", "⋃", "∁", "∖", "+", "−", "·", "/", "<", "≤", ">", "≥",
+    "∩", "⋂", "∪", "⋃", "∁", "∖", "+", "−", "·", "/", "⧺", "<", "≤", ">", "≥",
 ]);
 
 export type NONSENSE_PATTERN = "-";

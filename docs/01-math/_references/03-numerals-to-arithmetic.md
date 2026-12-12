@@ -47,6 +47,8 @@ Subtraction
 
 > `b − a := c :: a + c = b`
 
+*NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Numerals](../04-numerals.md#integers)).
+
 ---
 
 Multiplication

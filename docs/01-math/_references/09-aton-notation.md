@@ -53,7 +53,7 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 | `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Atons` |
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
-| `\|S\|` | the `Cardinality` of `S` (see [Combinatorics](04-numerals-to-combinatorics.md)) |
+| `\|S\|` | the `Cardinality` of `S` (see [Numerals](../04-numerals.md#sequences)) |
 | `A: X ⇒ Y` | `DOM<A> ⊆ X, COD<A> ⊆ Y`: `A` goes *from* `X` *into* `Y` |
 
 An infix operator is a reserved name, defined on its own page as a family: `∧<P,Q>`, `∈<S>`.

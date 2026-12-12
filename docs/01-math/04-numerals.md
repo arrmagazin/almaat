@@ -1,6 +1,6 @@
 ---
 title: "Numerals"
-description: "Natural numbers (Number), rationals (Ratio, Rational), intervals, sequences, and selections."
+description: "Natural numbers (Number) and their order, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices."
 keywords: [math, numerals]
 ---
 ## Natural Numbers
@@ -60,26 +60,55 @@ Total Order *(Powny Lad)*
 
 > `{a, b} ⊆ Numerals ⟹ (a < b ∨ a IS b ∨ b < a)`
 
-## Rational Numbers
+---
 
 Add (+)
 : `Composition` of two `Numbers`, as `Powers` of `Plus`.
 
-> `n + m = Plus^n.Plus^m`
+> `n + m := Plus^n.Plus^m`
 
 ---
 
 Times (·)
 : `Power` of a `Number` by another.
 
-> `n · m = (Plus^n)^m`
+> `n · m := (Plus^n)^m`
+
+## Integers
+
+Integer *(Cely Lik\*)*
+: `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
+
+> `Integer<p,q> { (r, s) -> (p + s IS r + q)[(r, s)] }`
+
+*NOTE*: every `Number` `n` is the `Integer` `Integer<n,0>`. `Total Order` extends to `Integers` by `Integer<p,q> < Integer<r,s> ⟺ p + s < r + q`.
 
 ---
 
-Ratio
-: `Strelka` between two `Numbers` with a non-unit `Spond`.
+Negation (−)
+: the `Integer` that swaps the two sides of another.
 
-> `Ratio<p,q> := (p, q), ![q IS U]` — short `p / q`
+> `−Integer<p,q> := Integer<q,p>`
+
+*NOTE*: `Subtraction` is `Add` of a `Negation`: `a − b := a + (−b)`, defined for any two `Integers`.
+
+---
+
+Integer Arithmetic
+: `Add` and `Times` carried to `Integers`, side by side.
+
+> `Integer<p,q> + Integer<r,s> := Integer<p + r, q + s>`
+>
+> `Integer<p,q> · Integer<r,s> := Integer<p · r + q · s, p · s + q · r>`
+
+*NOTE*: on `Integer<n,0>` both agree with `Add` and `Times` of `Numbers`.
+
+## Rational Numbers
+
+Ratio
+: `Tuple` of two `Integers`, the second not `0`.
+
+> `Ratio<p,q> := (p, q), ![q IS 0]` — short `p / q`
 
 ---
 
@@ -93,9 +122,24 @@ Proportion
 Rational
 : `Set` of all `Proportion`-equivalent `Ratios`.
 
-> `Rational<p,q> { (r, s) | * -> (p · s IS r · q)[*] | Z }`
+> `Rational<p,q> { (r, s) -> (p · s IS r · q)[(r, s)] }`
 
-*NOTE*: every `Number` `n` is the `Rational` `Rational<n,1>`; `Total Order` extends to `Rationals` by `p / q < r / s ⟺ p · s < r · q`.
+**DEF**: the `Set` of all `Rationals` *called* **`ℚ`**.
+
+*NOTE*: every `Integer` `n` is the `Rational` `Rational<n,1>`. `Total Order` extends to `Rationals` by `p / q < r / s ⟺ p · s < r · q`, for `q` and `s` above `0`: a `Ratio` with a negative second is first read as `(−p) / (−q)`.
+
+---
+
+Rational Arithmetic
+: `Add`, `Times` and their reversals carried to `Rationals`.
+
+> `p / q + r / s := (p · s + r · q) / (q · s)`
+>
+> `(p / q) · (r / s) := (p · r) / (q · s)`
+>
+> `(p / q) / (r / s) := (p · s) / (q · r), ![r IS 0]`
+
+*NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.
 
 ## Ranges
 
@@ -107,7 +151,7 @@ Interval *(Dlina)*
 ---
 
 Ray *(Promenj)*
-: `Set` of all `Numbers` strictly not less than `N`.
+: `Set` of all `Numbers` not less than `N`.
 
 > `Ray<N> { n -> (n ≥ N)[n] }`
 
@@ -118,12 +162,30 @@ Range *(Adrezok)*
 
 > `Range<N,M> { n -> (N < n ≤ M)[n] }`
 
-## Sequentals
+## Sequences
 
 Tuple *(Radok)*
 : `Aton` over `Interval`.
 
 > `Tuple<A,N> :: DOM<A> == Interval<N>`
+
+---
+
+Cardinality *(Mahutnasc\*)*
+: the length `n` of an `Injective` `Tuple` whose `Codomain` is the `Set`.
+
+> `|S| := n :: Tuple<T,n>, Injective<T>, COD<T> == S`
+
+*NOTE*: every such `Tuple` gives the same `n`, so `T` may be any of them. A `Set` with none is infinite and has no `Cardinality` here.
+
+---
+
+Concatenation *(Zluqenne\*)*
+: `Tuple` that runs through one `Tuple`, then through another.
+
+> `⧺<a,b> { i -> { U | Z -> a[i] | b[i − |DOM<a>|] }[i < |DOM<a>|] }` — short `a ⧺ b`
+
+*NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
 
 ---
 
@@ -149,9 +211,9 @@ Vector *(Vektar\*)*
 ## Slice
 
 Mask *(Maska)*
-: `Injective` `Tuple` of length `n` into an `Interval` of length `m > n`.
+: `Injective` `Tuple` of length `n` into an `Interval` of length `m ≥ n`.
 
-> `Mask<A,n,m> :: Tuple<A,n>, Injective<A>, A: Interval<n> ⇒ Interval<m>, m > n`
+> `Mask<A,n,m> :: Tuple<A,n>, Injective<A>, A: Interval<n> ⇒ Interval<m>, m ≥ n`
 
 ---
 
@@ -170,6 +232,6 @@ Matrix (2D-array) *(Mantra)*
 ---
 
 Flat *(Sklejka)*
-: a `Tuple` built from a `Matrix` by joining each constituent `Tuple` end-to-end.
+: a `Tuple` built from a `Matrix` by joining its rows end to end.
 
-> `⊕ :: Matrix<M,n> ⟹ Tuple<⊕[M], |DOM<⊕[M]>|>`
+> `⊕<M> := M[0] ⧺ M[1] ⧺ … ⧺ M[n − 1], Matrix<M,n>`
