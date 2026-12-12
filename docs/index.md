@@ -15,7 +15,7 @@ The core: the structures built directly on the `Aton`.
 - [Sets](01-math/01-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
 - [Composition](01-math/02-composition.md) — The properties of Composition: Identity and Nil, Fitted and Bijective Atons, Currying and Partial Application.
 - [Numerals](01-math/03-numerals.md) — Natural numbers (Number) and their order, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
-- [Graph](01-math/04-graphs.md) — Graph as a Set of Strelkaw, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
+- [Graph](01-math/04-graphs.md) — Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Spaces](01-math/05-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
 - [Structures](01-math/06-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](01-math/08-language.md) — How a Language is built from binary Code up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.

@@ -1,6 +1,6 @@
 ---
 title: "Graph"
-description: "Graph as a Set of Strelkaw, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected."
+description: "Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected."
 keywords: [math, graphs]
 ---
 ## Definitions
@@ -14,15 +14,15 @@ Strelka
 
 ---
 
-Graph *(Tiaga)*
+Mesh *(Klubok)*
 : `Set` of `Strelkaw`.
 
-> `Graph<G> :: g ∈ G ⟹ |DOM<g>| ≤ 1`
+> `Mesh<G> :: g ∈ G ⟹ |DOM<g>| ≤ 1`
 
 ---
 
 Vertex *(Styk)*
-: one of `Arg` or `Spond` of `Strelkaw` of `Graph`.
+: one of `Arg` or `Spond` of `Strelkaw` of `Mesh`.
 
 > `Vertex<G> := ⋃<COD<{ a -> DOM<a> ∪ COD<a> }.G>>`
 
@@ -35,6 +35,13 @@ A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in
 | **Relay** | `(1:1)` | one in, one out |
 | **Fan-Out** | `(1:n)` | one in, many out |
 | **Fan-In** | `(n:1)` | many in, one out |
+
+---
+
+Graph *(Tiaga)*
+: `Mesh` that holds none of its own `Vertex`: no `Strelka` of it is also its `Subject` or `Object`.
+
+> `Graph<G> :: Mesh<G>, v ∈ Vertex<G> ⟹ v ∉ G`
 
 ---
 
