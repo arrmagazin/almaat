@@ -17,7 +17,7 @@ The formal core: the structures built directly on the primitive `Aton`.
 
 ## Correspondences to others
 
-Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), and the notation of the Aton formulas (`08`).
+Correspondences from the formal core to the classical disciplines it recovers (`01`–`08`), and the notation of the Aton formulas and its sources (`09`–`10`).
 
 - [Correspondence from Sets to Logic of Predicates](_references/01-set-to-predicates.md) — Predicate logic recovered from Set: a Predicate as a truth-test, and the connectives and quantifiers as Set operations.
 - [Correspondence from Graphs to Category Theory](_references/02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, Monoid, Functor, and Natural Transformation as Atons under Composition.
@@ -28,3 +28,4 @@ Correspondences from the formal core to the classical disciplines it recovers (`
 - [Correspondence to Data Normalization](_references/07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Type, Presentation, and Relation.
 - [Branches of Intellectual Work](_references/08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
 - [Aton Notation](_references/09-aton-notation.md) — The grammar of the Aton formulas: a core of literal, name and application, the forms defined in that core, binders, every and some, laws, reserved names, and the layout of a definition.
+- [Aton Sources](_references/10-aton-sources.md) — Outside sources behind the Aton: its notation and the equalities between Atons.
