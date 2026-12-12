@@ -1,7 +1,7 @@
 import { arrayJoin } from "ultimus";
 import type { ID, Pattern, Sponse } from "./primitives";
 
-class AtomParams {
+class AtonParams {
 
     constructor(readonly names: ID[]) { }
 
@@ -21,7 +21,7 @@ class Bind {
     }
 }
 
-class AtomBody {
+class AtonBody {
     constructor(
         readonly literals: Bind[],
     ) { }
@@ -31,11 +31,11 @@ class AtomBody {
     }
 }
 
-export class Atom {
+export class Aton {
     constructor(
         readonly id: ID,
-        readonly body: AtomBody,
-        readonly params?: AtomParams,
+        readonly body: AtonBody,
+        readonly params?: AtonParams,
     ) { }
 
     toString() {

@@ -1,6 +1,6 @@
 ---
 title: "Sets, Equivalence, Topology"
-description: "Set and its Elements, the equivalence relations that compare Atons, and the topological structures over Collections of Sets."
+description: "Set and its Elements, the equivalence relations that compare Atons, and the topological structures."
 keywords: [math, sets]
 ---
 ## Sets

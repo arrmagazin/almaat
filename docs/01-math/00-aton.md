@@ -4,12 +4,11 @@ description: "Aton is the sole primitive of the entire framework."
 ---
 
 Aton
-: dependencies between `Atons` defined by setting query-matching-to-response formula in [Aton Notation](_references/09-aton-notation.md) .
+: dependencies between `Atons` defined by setting pattern-matching formula.
 
 > `A <x,N,A,B> { - | x | * -> N | A[x] | B[*] }` -  sample formula
 
-**DEF**: any `Aton` in query part called **`Arg`**,
-and its corresponding in response part  `Aton` - **`Spond`**.
+**DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
 
 ## Puston and Proston
 
@@ -101,32 +100,32 @@ Ton
 
 ---
 
-Intensional Equality *(Sutnasnaja Rownasc)*
-: every `Aton`-probe responds to `A` and `B` with coinciding responses; the negation of `Intensional Distinguishability`.
+Intensional Equality *(Sutnaja Rownost)*
+: every `Aton`-probe responds to `A` and `B` with coinciding responses.
 
-> `IEQ<A,B> { x -> x[A] === x[B] }` — short `A === B`
+> `=== <A,B> { x -> x[A] === x[B] }`
 
 *NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Aton` probes, not over a separate universe of predicates.
 
+*NOTE*: it is the negation of `Intensional Distinguishability`.
+
 ---
 
-Extensional Equality *(Zmestavaja Rownasc)*
+Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
-> `EEQ<A,B> { x -> A[x] == B[x] }` — short `A == B`
+> `== <A,B> { x -> A[x] == B[x] }`
 
 *NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`, and type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`. For a `Set` the two coincide, since membership *is* the response: `z ∈ S :: S[z] IS z`.
 
 ---
 
-Total Equality *(Pownaja Rownasc)*
+Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `EQ<A,B> { x -> IEQ<A,B>[x] ∧ EEQ<A,B>[x] }` — short `A = B`
+> `= <A,B> { x -> IEQ<A,B>[x] ∧ EEQ<A,B>[x] }`
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Aton` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
-
-*NOTE*: `EQ` could be stated recursively — `#[A] ⟺ #[B]`, and `EQ` again on `x[A], x[B]` and on `A[x], B[x]` for every probe `x`. An equation `R = F[R]` is a definition only once a solution is chosen. The least one is empty: an `Aton` answers every probe, so probing never bottoms out. The greatest one is *bisimilarity*, the equality Aczel's AFA gives non-well-founded sets. It keeps only the match on `Puston` as primitive, but it quantifies over the probes, `EQ` itself among them, and it is not decidable. `IS` is kept as the match instead, so `EQ` stays a constructed `Aton`.
 
 ## Constructiveness
 
