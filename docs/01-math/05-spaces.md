@@ -1,77 +1,78 @@
 ---
 title: "Spaces"
-description: "The Space as a Tuple of Axis, and the Cluster, Point, Volume, and Place built on it."
+description: "The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions."
 keywords: [math, spaces]
 ---
 ## Space, Point, Volume
 
----
-
 Space *(Shyr\*)*
-: `Tuple` *into* (`Elements` := `Axis`) of `Cluster`.
+: `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
-> `Space<Cluster> := S[a₁, a₂, ..., aₙ] :: ∀i<n, A[i] ∈ Cluster`
+> `Space<S,K> :: Tuple<S, |DOM<S>|>, COD<S> ⊆ K`
+
+*NOTE*: the `Cluster` keeps the `Axes` apart: no two share an `Element`.
 
 ---
 
 Point *(Kropka)*
-: `Tuple` of `Elements`, one drawn from corresponding `Axis` of the `Space`.
+: `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Space`.
 
-> `Point<Space> := P[e₁, e₂, ..., eₙ] :: ∀i<n, P[i] ∈ Space[i]`
+> `Point<P,S> :: Tuple<P, |DOM<S>|>, i ∈ DOM<S> ⟹ P[i] ∈ S[i]`
 
 ---
 
 Place *(Mesto)*
-: `Set` of `Points` of same `Space`.
+: `Set` of `Points` of one `Space`.
 
-> `Place<Space> := { Point<Space> }`
+> `Place<Q,S> :: q ∈ Q ⟹ Point<q,S>`
 
 ---
 
 Volume (Cartesian product) *(Obshar)*
-: `Place` of *ALL* `Points` of the `Space`.
+: `Place` of *all* `Points` of the `Space`.
 
-> `Volume<Space> ( a₁ × a₂ × ... × aₙ )`
+> `Volume<S> { p -> (Point<p,S>)[p] }`
+
+*NOTE*: the classical product `S[0] × S[1] × … × S[n − 1]`.
 
 ## Partials
 
----
-
 View *(Vid)*
-: a `Place` consists of same-`Mask` `Slicea` on ALL `Points` of  (given `Place` := `**Origin**`).
+: `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
 
-> `View<Place, Mask> := { Point.Mask :: ∀ Point ∈ Place }`
+> `View<Origin,M> := COD<{ p -> p.M }.Origin>`
 
 ---
 
 Subspace *(Padshyr\*)*
-: `Slice` of `Space`.
+: `Slice` of a `Space`.
 
-> `Subspace<Space, Mask> := Space.Mask`
+> `Subspace<S,M> := S.M`
 
 ---
 
 Zone
-: `Space` of a subsets of corresponding `Axises` of a given `Space`.
+: `Space` whose every `Axis` is a `Subset` of the matching `Axis` of a given `Space`.
 
-> `Zone<Space> := Z[a₁, a₂, ..., aₙ] :: ∀i<n, Z[i] ⊆ Space[i]`
+> `Zone<Z,S> :: DOM<Z> == DOM<S>, i ∈ DOM<S> ⟹ Z[i] ⊆ S[i]`
 
 ---
 
 Region *(Ramka)*
-: `Volume` of the `Zone` of `Space`.
+: `Volume` of a `Zone` of a `Space`.
 
-> `Region := Set₁ ⊆ COD(a₁) × Set₂ ⊆ COD(a₂) × ... × Setₙ ⊆ COD(aₙ)`
+> `Region<Z,S> := Volume<Z>, Zone<Z,S>`
 
 ## Endo-space
 
 EndoSpace
-: `Space` whose `Cluster` is `Ton`.
+: `Space` whose `Axes` are all one `Set`.
 
-> `S^ⁿ :=  [S, S, ... S)`
+> `EndoSpace<A,n> := { i -> A }.Interval<n>`
+
 ---
 
 EndoVolume
-: `Volume` in `EndoSpace``.
+: `Volume` of an `EndoSpace`.
 
-> `S×ⁿ :=  (S × S × ... × S)`
+> `S×ⁿ := Volume<EndoSpace<S,n>>`

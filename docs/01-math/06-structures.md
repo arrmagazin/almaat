@@ -7,11 +7,11 @@ Dependency *(Zalezhnost)*
 : `Aton` that responds
 
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
-- with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Form`.
+- with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
 
-> `Dependency<D,Form,SourceMask,TargetMask> :: p ∈ Form ⟹ D[p.SourceMask] IS p.TargetMask`
+> `Dependency<D,Origin,SourceMask,TargetMask> :: p ∈ Origin ⟹ D[p.SourceMask] IS p.TargetMask`
 
-*NOTE*: the `Form` holds the `Dependency` only if the response is single-valued — `Points` sharing an `Slice` under `SourceMask` share it under `TargetMask` too.
+*NOTE*: the `Origin` (see [Spaces](05-spaces.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
 ---
 
@@ -20,7 +20,7 @@ KeyMask *(Zrez Kliuchow\*)*
 
 > `KeyMask<M,Origin> :: |{ D -> (|Origin ∖ { p -> (D[p.M] IS p)[p] }| < 1)[D] }| > 0`
 
-*NOTE*: equivalently, `Dependency<D, Origin, M, Id>` holds for some `D` — the `Slice` determines the whole `Point`. Hence the `Mask` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share an `Slice`.
+*NOTE*: equivalently, `Dependency<D, Origin, M, Id>` holds for some `D` — the `Slice` determines the whole `Point`. Hence the `Mask` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
 
 ---
 
@@ -36,7 +36,7 @@ Key *(Kliuch\*)*
 Operation *(Aperacyja\*)*
 : `Dependency` *from* `S×ⁿ` *into* `S`.
 
-> `Operation<O,Sⁿ> :: O: { x -> (Tuple<x,n> ∧ COD<x> ⊆ S)[x] } ⇒ S`
+> `Operation<O,S,n> :: O: S×ⁿ ⇒ S`
 
 | Term | Arity | Signature | Examples |
 | --- | --- | --- | --- |
@@ -48,11 +48,11 @@ Operation *(Aperacyja\*)*
 ---
 
 Law *(Zakon\*)*
-: a `Predicate` on the `Dependencies`.
+: `Predicate` on an `Operation` and its `Set`: it holds when its formula holds for every choice of `Elements`.
 
-> `Law<L,B,Basis> :: B ⊆ Basis, D ⊆ B ⟹ (L[D] IS U ∨ L[D] IS Z)`
+> `Law<L> :: COD<L> ⊆ {U}` — short `L<O,S>` for `L[(O, S)]`
 
-*NOTE*: in the table `O` is the `Operation` (or relation) a `Law` constrains and `P` a second one; `O[(a, b)]` is the response to the `Tuple` `(a, b)`. A row's name, as a family over its `Operations` and the `Set` `S` (`Associative<O,S>`, `Distributive<O,P,S>`), states its formula; a name of two words is written as one (`PartialOrder`, `AbelianGroup`).
+*NOTE*: in the table `O` is the `Operation` (or relation) a `Law` constrains and `P` a second one; `O[(a, b)]` is the response to the `Tuple` `(a, b)`, and a free `a`, `b` or `c` ranges over `S`. A row's name, as a family over its `Operations` and the `Set` `S` (`Associative<O,S>`, `Distributive<O,P,S>`), states its formula; a name of two words is written as one (`PartialOrder`, `AbelianGroup`).
 
 | Law | Formula | Notes |
 | --- | --- | --- |
