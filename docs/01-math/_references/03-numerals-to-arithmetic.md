@@ -57,9 +57,9 @@ Multiplication
 ---
 
 Exponentiation
-: the count of `Tuples` of length `a` over `BI(b)` — i.e., functions `BI(a) → BI(b)`.
+: the count of `Tuples` of length `a` over `Interval<b>` — i.e., functions `Interval<a> → Interval<b>`.
 
-> `b^a := |{f : BI(a) → BI(b)}|`
+> `b^a := |{f : Interval<a> → Interval<b>}|`
 
 *NOTE*: not the `Power` of a `Number`: `(Plus^b)^a` is `b · a`.
 

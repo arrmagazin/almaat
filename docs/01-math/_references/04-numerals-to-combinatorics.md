@@ -3,12 +3,12 @@ title: "Correspondence to Combinatorics"
 description: "Counting over finite Sets and Tuples: every classical count reduced to the Cardinality of a constructed Set."
 keywords: [appendices, combinatorics, cardinality, permutation]
 ---
-Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Selection-Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Selection-Mask`.
+Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Mask`.
 
 ---
 
 Cardinality
-: the unique `Number` `n` for which a bijective `Tuple` exists from `BI(n)` onto a finite `Set` `S`.
+: the unique `Number` `n` for which a bijective `Tuple` exists from `Interval<n>` onto a finite `Set` `S`.
 
 > `|S| := n`
 
@@ -17,44 +17,44 @@ Cardinality
 Tuple
 : a `Tuple` viewed as an ordered selection from a `Set`.
 
-> `T :: BI(n) → S`
+> `T :: Interval<n> → S`
 
 ---
 
 Permutation
-: a bijective `Tuple` from `BI(n)` onto itself.
+: a bijective `Tuple` from `Interval<n>` onto itself.
 
-> `π :: BI(n) → BI(n)` bijective
+> `π :: Interval<n> → Interval<n>` bijective
 
 ---
 
 Factorial
-: the count of `Permutation` of `BI(n)`.
+: the count of `Permutation` of `Interval<n>`.
 
-> `n! := |{π : BI(n) → BI(n) bijective}|`
+> `n! := |{π : Interval<n> → Interval<n> bijective}|`
 
 *NOTE*: Recurrence: `0! := 1`, `succ(n)! := succ(n) × n!`.
 
 ---
 
 Arrangement
-: a `Selection-Mask` of length `k` into `BI(n)` (order matters).
+: a `Mask` of length `k` into `Interval<n>` (order matters).
 
 > `A(n, k) := n! / (n − k)!`
 
 ---
 
 Combination
-: a `Selection-Mask` of length `k` into `BI(n)` taken modulo permutation of the source.
+: a `Mask` of length `k` into `Interval<n>` taken modulo permutation of the source.
 
 > `C(n, k) := A(n, k) / k! = n! / (k! × (n − k)!)`
 
 ---
 
 Binomial Coefficient
-: the count of `Subset` of size `k` of `BI(n)`.
+: the count of `Subset` of size `k` of `Interval<n>`.
 
-> `C(n, k) = |{S ⊆ BI(n) : |S| = k}|`
+> `C(n, k) = |{S ⊆ Interval<n> : |S| = k}|`
 
 ---
 
@@ -93,7 +93,7 @@ Partition-of-Number
 **Properties:**
 
 - **Every combinatorial count is an arithmetic `Cardinality`** — so combinatorics is layered *on top of* the arithmetic correspondence above, not parallel to it.
-- **`Selection-Mask` is the central primitive.** The twelvefold way of classical combinatorics corresponds exactly to four binary toggles on `Selection-Mask`:
+- **`Mask` is the central primitive.** The twelvefold way of classical combinatorics corresponds exactly to four binary toggles on `Mask`:
   - is the mask *injective*? (no repetition)
   - is it *surjective*? (every target hit)
   - is the source *quotiented by permutation*? (order ignored)
