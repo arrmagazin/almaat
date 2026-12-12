@@ -1,13 +1,13 @@
 ---
 title: "Fundamental Data Structures"
-description: "The data structures of computing as Azons already available from Set, Graph, and Numerals, each narrowed by one constraint."
+description: "The data structures of computing as Atons already available from Set, Graph, and Numerals, each narrowed by one constraint."
 keywords: [appendices, data-structures, array, tree, map]
 ---
-The concrete data structures used in computing — each an `Azon` already available from [Azon](../00-azon.md), [Sets](../01-sets.md), [Graphs](../03-graphs.md) and [Numerals](../04-numerals.md), narrowed by a constraint.
+The concrete data structures used in computing — each an `Aton` already available from [Aton](../00-aton.md), [Sets](../01-sets.md), [Graphs](../03-graphs.md) and [Numerals](../04-numerals.md), narrowed by a constraint.
 
 Five carriers are defined upstream and are *not* redefined here: [`Set`](../01-sets.md), [`Graph`](../03-graphs.md), [`Path`](../03-graphs.md), [`Cycle`](../03-graphs.md) and [`Tree`](../03-graphs.md).
 
-*NOTE*: the CS-sense FIFO is named `Fifo` here, because `Queue` is already taken — in the framework a `Queue` is an `Azon` over a `Ray`, an unbounded sequence, not a discipline of ends.
+*NOTE*: the CS-sense FIFO is named `Fifo` here, because `Queue` is already taken — in the framework a `Queue` is an `Aton` over a `Ray`, an unbounded sequence, not a discipline of ends.
 
 ## Indexed
 
@@ -48,7 +48,7 @@ Fifo
 ## Keyed
 
 Map<K,V>
-: `Azon` from a `Set` of `Keys` into a `Set` of `Values`.
+: `Aton` from a `Set` of `Keys` into a `Set` of `Values`.
 
 > `Map<M,K,V> :: M: K ⇒ V`
 
@@ -57,7 +57,7 @@ Map<K,V>
 ---
 
 Hash Table
-: `Map` reached by `Composition` with a `Scoring` `Azon` sending every `Key` into an `Interval`.
+: `Map` reached by `Composition` with a `Scoring` `Aton` sending every `Key` into an `Interval`.
 
 > `HashTable<A,hash> := A.hash, hash: K ⇒ Interval<m>, Array<A,X>`
 
@@ -66,7 +66,7 @@ Hash Table
 ---
 
 Bloom Filter
-: `Array` of bits marked by `n` distinct hash `Azons`, tested by their conjunction.
+: `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
 
 > `add<B,x> :: i ∈ Interval<n> ⟹ B[hash<i>[x]] IS U`
 >

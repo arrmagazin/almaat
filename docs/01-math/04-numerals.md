@@ -6,21 +6,21 @@ keywords: [math, numerals]
 ## Natural Numbers
 
 Plus
-: the `Azon` that responds to a `Arg` with its `Ton`.
+: the `Aton` that responds to a `Arg` with its `Ton`.
 
 > `Plus { S -> @S }`
 
 ---
 
 Power
-: `Composition` of an `Azon` with itself or with its preceding Power.
+: `Composition` of an `Aton` with itself or with its preceding Power.
 
 > `A^0 = U, A^1 = A, A^n = A.A^(n − 1)`
 
 ---
 
 Induction<A>
-: `Set` of all `Powers` of `Azon`.
+: `Set` of all `Powers` of `Aton`.
 
 > `Induction<A> := {U, A, A², A³, …}`
 
@@ -106,21 +106,21 @@ Range *(Adrezok)*
 ## Sequentals
 
 Tuple *(Radok)*
-: `Azon` over `Interval`.
+: `Aton` over `Interval`.
 
 > `Tuple<A,N> :: DOM<A> == Interval<N>`
 
 ---
 
 Queue *(Qerga)*
-: `Azon` over `Ray`.
+: `Aton` over `Ray`.
 
 > `Queue<A,N> :: DOM<A> == Ray<N>`
 
 ---
 
 Scoring *(Padlik\*)*
-: `Azon` into `Numerals`.
+: `Aton` into `Numerals`.
 
 > `Scoring<A> :: COD<A> ⊆ Numerals`
 

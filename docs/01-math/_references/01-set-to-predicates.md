@@ -28,7 +28,7 @@ Tautology
 ---
 
 Contradiction
-: Predicate satisfied by no `Azon`.
+: Predicate satisfied by no `Aton`.
 
 > `⊥ := 0`
 

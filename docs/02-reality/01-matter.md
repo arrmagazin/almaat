@@ -15,7 +15,7 @@ Time *(Chasis\*)*
 ---
 
 Attribute *(Ulastivost\*)*
-: `Azon` *from* a (`Set` =: **`Basis`** *(Asnova\*)*) paired with `Time` *into* a `Fragment` of (`Cluster` =: **`Palette`**).
+: `Aton` *from* a (`Set` =: **`Basis`** *(Asnova\*)*) paired with `Time` *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
 > `Attribute<A, Basis, Time, Palette> :: DOM<A> == Basis × Time, COD<A> ∈ Palette`
 
@@ -43,7 +43,7 @@ Field
 ---
 
 Attribution
-: `Azon` *from* `Basis` and `Time` *into* `Volume` of `Codomains` of the `Matter`.
+: `Aton` *from* `Basis` and `Time` *into* `Volume` of `Codomains` of the `Matter`.
 
 > `Attribution<M> { (E, t) -> { i -> M[i][(E, t)] } }`
 
@@ -108,7 +108,7 @@ Schema *(Skema)*
 ---
 
 Quality<Matter>
-: `Azon` *from* `Field` of `Matter`.
+: `Aton` *from* `Field` of `Matter`.
 
 ---
 

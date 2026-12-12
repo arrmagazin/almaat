@@ -1,33 +1,33 @@
 ---
 title: "Correspondence from Graphs to Category Theory"
-description: "Category theory recovered from Graph: Category, Object, Morphism, Monoid, Functor, and Natural Transformation as Azons under Composition."
+description: "Category theory recovered from Graph: Category, Object, Morphism, Monoid, Functor, and Natural Transformation as Atons under Composition."
 keywords: [appendices, categories, morphism, functor]
 ---
 Category
-: a `Set` of `Azon` closed under `Composition`, containing an `Proston` for each `Domain` / `Codomain` of its members.
+: a `Set` of `Aton` closed under `Composition`, containing an `Proston` for each `Domain` / `Codomain` of its members.
 
 > `C ⊆ 1` such that `∀A, B ∈ C: COD(B) ⊆ DOM(A) ⟹ A.B ∈ C`, and `∀X ∈ Obj(C): 1_X ∈ C`
 
 ---
 
 Object *(Pradmet\*)*
-: a `Domain` or `Codomain` of some `Azon` in `C` — itself a `Set` (hence an `Azon`, see [Sets](../01-sets.md)).
+: a `Domain` or `Codomain` of some `Aton` in `C` — itself a `Set` (hence an `Aton`, see [Sets](../01-sets.md)).
 
 > `Obj(C) := {DOM(A) : A ∈ C} ∪ {COD(A) : A ∈ C}`
 
 ---
 
 Morphism
-: an `Azon` `A ∈ C`, viewed structurally as `f: DOM(A) → COD(A)`.
+: an `Aton` `A ∈ C`, viewed structurally as `f: DOM(A) → COD(A)`.
 
 > `A: DOM(A) → COD(A)`
 
-*NOTE*: no extra structure — an `Azon` *is* a `Morphism`.
+*NOTE*: no extra structure — an `Aton` *is* a `Morphism`.
 
 ---
 
 Identity Morphism
-: the `Azon` that fixes every `Element` of an `Object` `X` and is empty elsewhere — `Proston` localized to `X` (see [Azon](../00-azon.md)).
+: the `Aton` that fixes every `Element` of an `Object` `X` and is empty elsewhere — `Proston` localized to `X` (see [Aton](../00-aton.md)).
 
 > `1_X(a) := (a ∈ X ? a : 0)`
 
@@ -36,7 +36,7 @@ Identity Morphism
 ---
 
 Isomorphism
-: a bijective `Azon` — exactly the **Bijection** case above.
+: a bijective `Aton` — exactly the **Bijection** case above.
 
 > `A.A⁻¹ = 1_{COD(A)}` and `A⁻¹.A = 1_{DOM(A)}`
 
@@ -50,21 +50,21 @@ Monoid
 ---
 
 Functor
-: an `Azon` that maps one `Category` into another, preserving `Composition` and `Proston` — equivalent to a **relational `Translation`** (see [Graphs](../03-graphs.md)).
+: an `Aton` that maps one `Category` into another, preserving `Composition` and `Proston` — equivalent to a **relational `Translation`** (see [Graphs](../03-graphs.md)).
 
 > `F(A.B) = F(A).F(B)`, `F(1_X) = 1_{F(X)}`
 
 ---
 
 Natural Transformation
-: an `Azon` `η` assigning to each `Object` `X` an `Azon` `η_X: F(X) → G(X)` that commutes with two `Functor` `F, G`.
+: an `Aton` `η` assigning to each `Object` `X` an `Aton` `η_X: F(X) → G(X)` that commutes with two `Functor` `F, G`.
 
 > `∀A ∈ C: η_{COD(A)} . F(A) = G(A) . η_{DOM(A)}`
 
 **Notes:**
 
-- A `Category` is *itself* an `Azon` — specifically a `Set` of `Azon`. Nothing leaves the framework.
-- An `Object` is not a separate kind of entity: it is a `Set`, which is an `Azon` (see [Sets](../01-sets.md)).
+- A `Category` is *itself* an `Aton` — specifically a `Set` of `Aton`. Nothing leaves the framework.
+- An `Object` is not a separate kind of entity: it is a `Set`, which is an `Aton` (see [Sets](../01-sets.md)).
 - The categorical axioms (left/right unit, associativity, chain-composability) are exactly the properties of `Composition` listed above — re-named, not re-asserted.
 - `Functor` ≡ **relational `Translation`** of [Graphs](../03-graphs.md): preserving `Path` is the same condition as preserving `Composition`.
 - ALMA does not depend on category theory — but every `Composition`-based chapter (`Derivation` in `Language`, successor in `Number`, `Feedback` in `System`, `Validation` in `Mind`) inherits categorical structure for free.

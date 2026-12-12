@@ -78,7 +78,7 @@ Probability *(Veragodnasc\*)*
 ---
 
 Probability Measure / P *(Mera Veragodnasci\*)*
-: `Azon` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under three axioms.
+: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under three axioms.
 
 > `P := 2^SampleSpace ⇒ Probability`
 
@@ -120,7 +120,7 @@ Normalization *(Narmavanne\*)*
 ---
 
 Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
-: `Azon` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
+: `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
 > `PD<Cluster> := Event ∈ Cluster ⇒ Probability :: Normalization`
 
@@ -133,7 +133,7 @@ Stochastic Vector *(Staxastyqny Vektar\*)*
 
 > `Stochastic Vector := [p₀, …, pₙ₋₁] :: Σ pᵢ = 1`
 
-*NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Azon` in `Tuple` form.
+*NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Aton` in `Tuple` form.
 
 ---
 
@@ -208,7 +208,7 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 ---
 
 Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
-: `Azon` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
+: `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
 
 > `Kernel<C, Cluster> := c ∈ C ⇒ PD<Cluster>`, `Kernel(c)(Event) = P(Event | c)`
 
@@ -217,11 +217,11 @@ Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
 ## Random Variables
 
 Random Variable / RV *(Vypadkovaja Veliqynia\*)*
-: `Azon` *from* the `SampleSpace` *into* the `Rationals`.
+: `Aton` *from* the `SampleSpace` *into* the `Rationals`.
 
 > `X := SampleSpace ⇒ Rational`
 
-*NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Azon` is not. Its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `MutuallyExclusiveEvents` `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Azon` is measurable.
+*NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Aton` is not. Its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `MutuallyExclusiveEvents` `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Aton` is measurable.
 
 ---
 

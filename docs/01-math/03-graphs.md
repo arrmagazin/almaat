@@ -6,7 +6,7 @@ keywords: [math, graphs]
 ## Definitions
 
 Strelka
-: an `Azon` that has at most one `valent` response.
+: an `Aton` that has at most one `valent` response.
 
 > `Arr<s,J> { s | * -> J[s] | Z }` - in short <subj, obj>
 
@@ -69,6 +69,6 @@ Connected Graph
 > `Connected<G> :: (S ⊆ Vertex<G> ∧ |S| > 0 ∧ |Vertex<G> ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM<a> ∪ COD<a>) ∩ S| > 0 ∧ DOM<a> ∪ COD<a> ⊄ S)[a] }| > 0`
 
 Functional Graph(Mapping)
-: `Graph` without `Fan-Outs`; it *is* the `Azon` responding to each `x` with single `y`.
+: `Graph` without `Fan-Outs`; it *is* the `Aton` responding to each `x` with single `y`.
 
 > `Functional<G> :: ({a, b} ⊆ G ∧ DOM<a> ⊆ DOM<b>) ⟹ a IS b`

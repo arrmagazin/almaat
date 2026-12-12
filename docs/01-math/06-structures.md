@@ -4,7 +4,7 @@ description: "The Structure: a Set of Dependencies under a Law — Dependency, K
 keywords: [math, structures]
 ---
 Dependency *(Zalezhnost)*
-: `Azon` that responds
+: `Aton` that responds
 
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Form`.

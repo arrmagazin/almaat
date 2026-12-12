@@ -29,7 +29,7 @@ Ingress *(Uvod\*)*
 ---
 
 Generator
-: an `Azon` that responds to a `Ingress` with a next `Moment`.
+: an `Aton` that responds to a `Ingress` with a next `Moment`.
 
 > `Generator<G> :: G: Ingress ⇒ Moment`
 

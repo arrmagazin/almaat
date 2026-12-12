@@ -54,7 +54,7 @@ No logic strong enough to express arithmetic escapes all three at once, and deci
 
 Type theory is a `Formalism` in which every term carries a type. Its basic statement is the *typing judgment* `t : A` — "term `t` has type `A`": `42 : Nat`, `true : Bool`.
 
-It began as the fix for [Russell's paradox](../01-math/00-azon.md#see-also): types form a strict hierarchy, and a collection holds only members of a lower type. So `x ∈ x` cannot even be written, and the paradox has no way to start (Russell and Whitehead, *Principia Mathematica*).
+It began as the fix for [Russell's paradox](../01-math/00-aton.md#see-also): types form a strict hierarchy, and a collection holds only members of a lower type. So `x ∈ x` cannot even be written, and the paradox has no way to start (Russell and Whitehead, *Principia Mathematica*).
 
 Four judgments make up the whole system. `Γ` is the context — the assumptions already in force.
 

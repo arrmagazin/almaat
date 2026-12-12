@@ -1,12 +1,12 @@
 ---
 title: "Sets, Equivalence, Topology"
-description: "Set and its Elements, the equivalence relations that compare Azons, and the topological structures over Collections of Sets."
+description: "Set and its Elements, the equivalence relations that compare Atons, and the topological structures over Collections of Sets."
 keywords: [math, sets]
 ---
 ## Sets
 
 Set *(Sito)*
-: `Azon` responds `fixed` or `empty`.
+: `Aton` responds `fixed` or `empty`.
 
 > `Set { * -> ( * | Z ) }`
 
@@ -40,7 +40,7 @@ contains
 
 *NOTE*: by `AXIOM-2`: `S ∉ S`. By `AXIOM-1`: `Z ∉ S` and `S ∉ Z`.
 
-*NOTE*: `Proston` is a `Set` containing all `Azons` except itself and `Puston`: `x ∉ {Z, U} ⟹ x ∈ U`.
+*NOTE*: `Proston` is a `Set` containing all `Atons` except itself and `Puston`: `x ∉ {Z, U} ⟹ x ∈ U`.
 
 *NOTE*: `Ton` is a `Set` containing exactly one `Element`.
 
@@ -67,7 +67,7 @@ Difference *(Roznost)*
 ## Domain and Codomain
 
 Domain *(Pryjom)*
-: `Set` of the `Args` that get a `valent` `Spond` from an `Azon`.
+: `Set` of the `Args` that get a `valent` `Spond` from an `Aton`.
 
 > `DOM<A> { x -> #A[x][x] }`
 
@@ -76,7 +76,7 @@ Domain *(Pryjom)*
 ---
 
 Codomain *(Vydaqa)*
-: `Set` of the `valent` `Sponds` of an `Azon`.
+: `Set` of the `valent` `Sponds` of an `Aton`.
 
 > `COD<A> { y -> #[DOM<@<y>.A>][y] }`
 
@@ -85,7 +85,7 @@ Codomain *(Vydaqa)*
 ---
 
 Endogenous
-: an `Azon` whose `Domain` and `Codomain` coincide.
+: an `Aton` whose `Domain` and `Codomain` coincide.
 
 > `Endogenous<A> :: DOM<A> == COD<A>`
 
@@ -94,32 +94,32 @@ Endogenous
 ---
 
 Endemic
-: `Azons` sharing both `Domain` and `Codomain`.
+: `Atons` sharing both `Domain` and `Codomain`.
 
 > `Endemic<A₁,A₂> :: DOM<A₁> == DOM<A₂>, COD<A₁> == COD<A₂>`
 
-*NOTE*: an `Azon` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM<A> ⇒ COD<A>`. In general `A: X ⇒ Y` says `DOM<A> ⊆ X, COD<A> ⊆ Y`.
+*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM<A> ⇒ COD<A>`. In general `A: X ⇒ Y` says `DOM<A> ⊆ X, COD<A> ⊆ Y`.
 
 ---
 
 Injective *(Adnaznaqnae\*)*
-: `Azon` whose distinct `Args` never get with the same `Spond`.
+: `Aton` whose distinct `Args` never get with the same `Spond`.
 
 > `Injective<A> :: ({x, y} ⊆ DOM<A> ∧ A[x] IS A[y]) ⟹ x IS y`
 
 ---
 
 Surjective *(Nakryvalnae\*)*
-: `Azon` *onto* a given `Set` — its `Codomain` *is* that `Set`.
+: `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
 
 > `Surjective<A,S> :: COD<A> == S`
 
-*NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Azon` is `Surjective` onto its own `Codomain`.
+*NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Aton` is `Surjective` onto its own `Codomain`.
 
 ## Presence and Absence
 
 Presence
-: `Set` of all `Azon` whose `Domain` or `Codomain` contains the reference `Azon`.
+: `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.
 
 > `APPEAR<a> { X -> (a ∈ DOM<X> ∨ a ∈ COD<X>)[X] }`
 
@@ -146,7 +146,7 @@ Complement *(Reshta)*
 ---
 
 Absence *(Nigda)*
-: `Set` of all `Azons` that do NOT belongs to the `Universe`.
+: `Set` of all `Atons` that do NOT belongs to the `Universe`.
 
 > `Absence<P> { x -> (x ∉ P)[x] }`
 
@@ -215,6 +215,6 @@ Cluster *(Kryga)*
 ---
 
 Taxon
-: a `Cluster` of the `Domain` of an `Azon`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
+: a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
 > `Taxon<K,A> :: Cluster<K, DOM<A>>, (F ∈ K ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ K ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`

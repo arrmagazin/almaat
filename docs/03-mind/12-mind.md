@@ -5,7 +5,7 @@ keywords: [mind]
 ---
 ## The Substrate
 
-In a `System`, a [`Source`](../01-math/01-sets.md#sets) is any `Azon` characterized primarily by the values it produces for other `Participant`s.
+In a `System`, a [`Source`](../01-math/01-sets.md#sets) is any `Aton` characterized primarily by the values it produces for other `Participant`s.
 
 ---
 

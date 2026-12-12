@@ -1,13 +1,13 @@
 ---
-title: "Azon Notation"
-description: "The grammar of the Azon formulas: a core of literal, name and application, the forms defined in that core, binders, every and some, laws, reserved names, and the layout of a definition."
-keywords: [appendices, notation, grammar, azon]
+title: "Aton Notation"
+description: "The grammar of the Aton formulas: a core of literal, name and application, the forms defined in that core, binders, every and some, laws, reserved names, and the layout of a definition."
+keywords: [appendices, notation, grammar, aton]
 ---
-Azon notation is the language of the formulas. A small core writes an `Azon` out by its responses, names it and applies it; every other form is defined in that core.
+Aton notation is the language of the formulas. A small core writes an `Aton` out by its responses, names it and applies it; every other form is defined in that core.
 
 ## Grammar
 
-The grammar is TypeScript in the book's source: [azon-grammar.ts](https://github.com/arrmagazin/almaat/blob/main/src/azon-grammar.ts) holds the forms, [primitives.ts](https://github.com/arrmagazin/almaat/blob/main/src/primitives.ts) the names and patterns, and [reserved.ts](https://github.com/arrmagazin/almaat/blob/main/src/reserved.ts) the reserved names.
+The grammar is TypeScript in the book's source: [aton-grammar.ts](https://github.com/arrmagazin/almaat/blob/main/src/aton-grammar.ts) holds the forms, [primitives.ts](https://github.com/arrmagazin/almaat/blob/main/src/primitives.ts) the names and patterns, and [reserved.ts](https://github.com/arrmagazin/almaat/blob/main/src/reserved.ts) the reserved names.
 
 - **Pairing.** A literal has one response per pattern, paired by position.
 - **Chain.** `a < x ≤ b` and `a = b = c` hold when every neighbor pair holds.
@@ -23,7 +23,7 @@ The grammar is TypeScript in the book's source: [azon-grammar.ts](https://github
 | --- | --- |
 | `{ p₁ \| p₂ -> r₁ \| r₂ }` | a literal: patterns are tried left to right, and the first that matches gives the response at its position |
 | `N { … }` | the literal named `N` |
-| `N<P,Q> { … }` | a family of `Azons`, one per choice of the parameters; `N<a,b>` is one member (`IS<A>`, `Arr<s,U>`) |
+| `N<P,Q> { … }` | a family of `Atons`, one per choice of the parameters; `N<a,b>` is one member (`IS<A>`, `Arr<s,U>`) |
 | `A[x]` | the response of `A` to `x`; `A[x][y]` applies that response to `y`, and `{ … }[x]` applies an unnamed literal in place |
 
 What a literal holds:
@@ -31,11 +31,11 @@ What a literal holds:
 | Written | As a pattern | As a response |
 | --- | --- | --- |
 | `*` | any `Arg`; written last, as the catch-all | the matched `Arg` itself |
-| a bound name: a constant (`Z`) or a parameter (`A`) | that `Azon` alone, by `Sameness` | that `Azon` |
+| a bound name: a constant (`Z`) or a parameter (`A`) | that `Aton` alone, by `Sameness` | that `Aton` |
 | a fresh name (`x`) | any `Arg`, bound to the name inside the responses | — |
 | `(a, b)` | a `Tuple` of as many `Sponds`, each bound to its name | the `Tuple` of `a` then `b` |
 | `-` | never: no `Arg` matches, so its response is never given | — |
-| an expression (`A[*]`, `A[B[x]]`) | — | the `Azon` it evaluates to |
+| an expression (`A[*]`, `A[B[x]]`) | — | the `Aton` it evaluates to |
 | `( r₁ \| r₂ )` | — | a choice: one of the listed, which one is left open |
 | `x -> r` | — | a literal without its braces: `{ A -> x -> r }` is `{ A -> { x -> r } }` |
 
@@ -50,7 +50,7 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 | `0`, `1`, `n` | `Plus^n`, so `0` is `Proston` (see [Numerals](../04-numerals.md)) |
 | `(a, b)` | `{ 0 \| 1 \| * -> a \| b \| Z }` |
 | `(a,)` | `{ 0 \| * -> a \| Z }`: the one-element `Tuple` |
-| `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Azons` |
+| `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Atons` |
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
 | `\|S\|` | the `Cardinality` of `S` (see [Combinatorics](04-numerals-to-combinatorics.md)) |
@@ -65,15 +65,15 @@ An infix operator is a reserved name, defined on its own page as a family: `∧<
 | `Σi ∈ I: e`, `Πi ∈ I: e` | the sum, the product of `e` over the `Elements` of `I` |
 | `max x ∈ S: e`, `min x ∈ S: e` | the greatest, the least value of `e` |
 | `argmax x ∈ S: e`, `argmin x ∈ S: e` | the `Element` that gives it |
-| `Σi, j ∈ I: e` | over every pair; one name per bound `Azon` |
+| `Σi, j ∈ I: e` | over every pair; one name per bound `Aton` |
 
 ## Every and Some
 
-The notation has no quantifiers. *Every* and *some* come from the `Azon` itself:
+The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 
 | Meaning | In a law | Inside a literal |
 | --- | --- | --- |
-| every `Azon` | a free name: `(A.B).C = A.(B.C)` holds for every `A`, `B`, `C` | — |
+| every `Aton` | a free name: `(A.B).C = A.(B.C)` holds for every `A`, `B`, `C` | — |
 | every `Element` of `S` | `x ∈ S ⟹ e` | `\|S ∖ E\| < 1` |
 | some `Element` of `S` | `\|S ∩ E\| > 0` | `\|S ∩ E\| > 0` |
 | no `Element` of `S` | `\|S ∩ E\| < 1` | `\|S ∩ E\| < 1` |
@@ -85,14 +85,14 @@ The notation has no quantifiers. *Every* and *some* come from the `Azon` itself:
 
 | Form | Reading |
 | --- | --- |
-| `a IS b` | `a` and `b` are the same `Azon` (`Sameness`) |
+| `a IS b` | `a` and `b` are the same `Aton` (`Sameness`) |
 | `A === B` | `Intensional Equality`: every probe responds alike to `A` and `B` |
 | `A == B` | `Extensional Equality`: `A` and `B` respond alike to every `Arg` |
 | `A = B` | `Total Equality`: both of the above; also the plain equation of a law |
 | `P ⟺ Q` | both hold or neither does |
 | `law, law` | both laws hold |
 | `N := e` | `N` *is defined as* `e`, the whole law after it (`∉<S> := !S`) |
-| `N :: law` | `N` is the `Azon` for which the law holds (`Id :: Id.A = A.Id = A`) |
+| `N :: law` | `N` is the `Aton` for which the law holds (`Id :: Id.A = A.Id = A`) |
 | `N<A> :: law` | `A` has the property `N` when the law holds (`Endogenous<A> :: DOM<A> == COD<A>`) |
 
 A comparison (`∈`, `⊆`, `<`, …) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`=`, `==`, `===`, `⟺`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
@@ -107,8 +107,8 @@ Each entry of the text around the formulas follows one layout:
 | --- | --- | --- |
 | term, with its native name | definition-list term, native name in italics | `Puston *(Puston)*` |
 | native name under consideration | `\*` after the name | `Nil *(Nishto\*)*` |
-| meaning | definition line `: …` | `: Azon that always responds with itself.` |
-| role name | `(Term =: **Name**)` inside the meaning | (`Azon` =: **`Arg`**): the `Azon` in that role is called `Arg` from here on |
+| meaning | definition line `: …` | `: Aton that always responds with itself.` |
+| role name | `(Term =: **Name**)` inside the meaning | (`Aton` =: **`Arg`**): the `Aton` in that role is called `Arg` from here on |
 | formula | blockquote of one code span | `` > `Z { * -> Z }` `` |
 | derived term or rule | `**DEF**:` paragraph | `**DEF**: response with Puston called empty` |
 | axiom | `AXIOM-n (Name)` term | `AXIOM-1 (Halt)` |

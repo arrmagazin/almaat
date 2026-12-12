@@ -1,4 +1,4 @@
-// Reserved names: one type per Azon, named after it.
+// Reserved names: one type per Aton, named after it.
 type PUSTON = "Z";
 type PROSTON = "U";
 type INDICATOR = "#";
