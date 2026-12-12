@@ -47,13 +47,13 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 | --- | --- |
 | `A.B` | `{ x -> A[B[x]] }`: the response of `B` fed to `A`, right to left as the classical `A ∘ B` |
 | `A^n`, `A²` | `A` composed with itself `n` times |
-| `0`, `1`, `n` | `Plus^n`, so `0` is `Proston` (see [Numerals](../04-numerals.md)) |
+| `0`, `1`, `n` | `Plus^n`, so `0` is `Proston` (see [Numerals](../03-numerals.md)) |
 | `(a, b)` | `{ 0 \| 1 \| * -> a \| b \| Z }` |
 | `(a,)` | `{ 0 \| * -> a \| Z }`: the one-element `Tuple` |
 | `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Atons` |
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
-| `\|S\|` | the `Cardinality` of `S` (see [Numerals](../04-numerals.md#sequences)) |
+| `\|S\|` | the `Cardinality` of `S` (see [Numerals](../03-numerals.md#sequences)) |
 | `A: X ⇒ Y` | `DOM<A> ⊆ X, COD<A> ⊆ Y`: `A` goes *from* `X` *into* `Y` |
 
 An infix operator is a reserved name, defined on its own page as a family: `∧<P,Q>`, `∈<S>`.

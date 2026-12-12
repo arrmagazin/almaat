@@ -68,7 +68,7 @@ Natural Transformation
 - A `Category` is *itself* an `Aton` — a `Set` of `Atons`. Nothing leaves the framework.
 - An `Object` is not a separate kind of entity: it is a `Set`, which is an `Aton`.
 - The categorical axioms (left and right unit, associativity, chain-composability) are the properties of `Composition` in [Aton](../00-aton.md#composition) and [Composition](../02-composition.md) — renamed, not re-asserted.
-- A `Functor` maps each `Path` of a [Graph](../03-graphs.md) to a `Path`: preserving `Composition` is preserving `Paths`.
+- A `Functor` maps each `Path` of a [Graph](../04-graphs.md) to a `Path`: preserving `Composition` is preserving `Paths`.
 - ALMAAT does not depend on category theory, but every `Composition`-based chapter (`Conclusion` in `Language`, `Plus` in `Numerals`, `Feedback` in `System`, `Validation` in `Mind`) inherits categorical structure for free.
 
 *SEE ALSO*:

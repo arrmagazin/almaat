@@ -16,17 +16,12 @@ Plus
 
 ---
 
-Power
-: `Composition` of an `Aton` with itself or with its preceding Power.
-
-> `A^0 = U, A^1 = A, A^n = A.A^(n − 1)`
-
----
-
 Induction<A>
-: `Set` of all `Powers` of `Aton`.
+: the least `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
 
-> `Induction<A> := {U, A, A², A³, …}`
+> `Induction<A> :: U ∈ Induction<A>, x ∈ Induction<A> ⟹ A.x ∈ Induction<A>`
+
+*NOTE*: *least*: a `Subset` of every `Set` with both properties. Its `Elements` are `U`, `A`, `A.A`, `A.A.A`, and so on.
 
 ---
 
@@ -35,7 +30,7 @@ Numerals *(Liqby)*
 
 > `Numerals := Induction<Plus>`
 
-*NOTE*: no two `Powers` of `Plus` are the same. Take an `Arg` `s` outside `COD<Plus>`: if two different `Powers` gave `s` the same `Spond`, `Injective` would cancel the shorter one and leave `s` as a `Spond` of `Plus`. So the choice of `Plus` changes nothing below: every definition reads only its `Powers`.
+*NOTE*: no two `Elements` of `Numerals` are the same. Take an `Arg` `s` outside `COD<Plus>`: if two chains of `Plus` of different lengths gave `s` the same `Spond`, `Injective` would cancel the shorter one and leave `s` as a `Spond` of `Plus`. So the choice of `Plus` changes nothing below: every definition reads only these chains.
 
 ---
 
@@ -43,6 +38,15 @@ Number *(Lik)*
 : `Element` of `Numerals`.
 
 > `Number<n> :: n ∈ Numerals`
+
+---
+
+Power
+: `Composition` of an `Aton` with itself as many times as a `Number` counts.
+
+> `A^U = U, A^(Plus.n) = A.A^n`
+
+*NOTE*: so `Plus^n IS n`: the `Number` `n` is `Plus` composed `n` times, `0` is `U` and `1` is `Plus`.
 
 ---
 

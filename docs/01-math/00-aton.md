@@ -28,7 +28,7 @@ Proston (short `U`)
 
 **DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
 
-*NOTE*: the `Number` `0` is `Proston`, the `Power` that applies `Plus` no times (see [Numerals](04-numerals.md#natural-numbers)). `Puston` is no `Number`.
+*NOTE*: the `Number` `0` is `Proston`, the `Power` that applies `Plus` no times (see [Numerals](03-numerals.md#natural-numbers)). `Puston` is no `Number`.
 
 ## Composition
 

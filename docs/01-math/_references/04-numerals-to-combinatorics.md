@@ -5,7 +5,7 @@ keywords: [appendices, combinatorics, cardinality, permutation]
 ---
 Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Mask`.
 
-`Cardinality` `|S|` and `Tuple` are defined in [Numerals](../04-numerals.md#sequences): a `Tuple` over `Interval<n>` is an ordered selection of `n` `Elements`.
+`Cardinality` `|S|` and `Tuple` are defined in [Numerals](../03-numerals.md#sequences): a `Tuple` over `Interval<n>` is an ordered selection of `n` `Elements`.
 
 ---
 
@@ -67,7 +67,7 @@ Composition-of-Number
 
 > `[n₁, ..., nₖ] : ∑nᵢ = n, nᵢ > 0`
 
-*NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../03-graphs.md).
+*NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../04-graphs.md).
 
 ---
 
