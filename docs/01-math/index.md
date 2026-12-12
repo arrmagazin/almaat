@@ -6,7 +6,7 @@ keywords: [math]
 The formal core: the structures built directly on the primitive `Aton`.
 
 - [Aton](00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Sets, Equivalence, Topology](01-sets.md) — Set and its Elements, the equivalence relations that compare Atons, and the topological structures over Collections of Sets.
+- [Sets, Equivalence, Topology](01-sets.md) — Set and its Elements, the equivalence relations that compare Atons, and the topological structures.
 - [Composition](02-composition.md) — The Arrow and the Composition that feeds one Aton's output into another — associativity, bijection, wel-consumption, Identity, Null.
 - [Graph](03-graphs.md) — Graph as a Set of Arrows, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Numerals](04-numerals.md) — Natural numbers (Number), rationals (Ratio, Rational), intervals, sequences, and selections.

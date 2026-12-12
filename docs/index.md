@@ -12,7 +12,7 @@ Its applied sections 04–08 — the human, the disciplines of mastery, the coll
 The core: the structures built directly on the `Aton`.
 
 - [Aton](01-math/00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Sets, Equivalence, Topology](01-math/01-sets.md) — Set and its Elements, the equivalence relations that compare Atons, and the topological structures over Collections of Sets.
+- [Sets, Equivalence, Topology](01-math/01-sets.md) — Set and its Elements, the equivalence relations that compare Atons, and the topological structures.
 - [Composition](01-math/02-composition.md) — The Arrow and the Composition that feeds one Aton's output into another — associativity, bijection, wel-consumption, Identity, Null.
 - [Graph](01-math/03-graphs.md) — Graph as a Set of Arrows, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Numerals](01-math/04-numerals.md) — Natural numbers (Number), rationals (Ratio, Rational), intervals, sequences, and selections.
