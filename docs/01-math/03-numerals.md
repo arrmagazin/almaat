@@ -80,7 +80,7 @@ Times (·)
 
 ## Integers
 
-Integer *(Cely Lik\*)*
+Integer *(Cely Lik)*
 : `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
 
 > `Integer<p,q> { (r, s) -> (p + s IS r + q)[(r, s)] }`
