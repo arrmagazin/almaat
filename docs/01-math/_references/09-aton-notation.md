@@ -97,7 +97,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 
 A comparison (`∈`, `⊆`, `<`, …) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`=`, `==`, `===`, `⟺`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 
-Role words: `Arg` (what is responded to), `Spond` (the response), `empty` / `valent` (a response that is / is not `Puston`), `fixed` / `flexed` (a response that is / is not the `Arg`).
+Role words: `Arg` (what is responded to), `Spond` (the response), `empty` / `valent` (a response that is / is not `Puston`), `fixed` / `flexed` (a response that is / is not the `Arg`), `constructive` (a response reached in finitely many steps).
 
 ## Layout of a Definition
 

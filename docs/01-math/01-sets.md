@@ -6,9 +6,11 @@ keywords: [math, sets]
 ## Sets
 
 Set *(Sito)*
-: `Aton` responds `fixed` or `empty`.
+: `Aton` responds `constructively` with `fixed` or `empty`.
 
 > `Set { * -> ( * | Z ) }`
+
+*NOTE*: so Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
 ---
 
