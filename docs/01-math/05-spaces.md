@@ -10,7 +10,7 @@ Space *(Shyr\*)*
 
 > `Space<S,K> :: Tuple<S, |DOM<S>|>, COD<S> ⊆ K`
 
-*NOTE*: the `Cluster` keeps the `Axes` apart: no two share an `Element`.
+*NOTE*: the `Cluster` keeps the `Axes` apart: no two share an `Element`. So each `Element` names its own `Axis`, and a `Point` read as a plain `Set` of `Elements` can still be put back in order.
 
 ---
 

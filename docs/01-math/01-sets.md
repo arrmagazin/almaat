@@ -134,14 +134,16 @@ Universe
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
+*NOTE*: the closure is wide. `Proston` responds to every `Aton` but `Puston`, so a `Universe` that holds one `Aton` holds `Proston`, and then every `Aton` that responds to `Proston`. `Complement` below takes a narrower enclosing `Set` where one is needed.
+
 ---
 
 Complement *(Reshta)*
-: `Set` of all `Elements` of the `Universe` that do NOT belong to the reference `Set`.
+: `Set` of all `Elements` of an enclosing `Set` that do NOT belong to the reference `Set`.
 
 > `∁<P,S> := P ∖ S`
 
-*NOTE*: always relative to a `Universe`.
+*NOTE*: always relative to the enclosing `Set` `P`: a `Universe`, or a narrower `Set` such as a `SampleSpace`.
 
 ---
 
