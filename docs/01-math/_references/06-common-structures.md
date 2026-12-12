@@ -6,7 +6,7 @@ keywords: [appendices, structures, algebra]
 ## Setoids
 
 Pointed Unary System
-: `Structure` having `Units` with unary `Operation`.
+: `Structure` with constants and one unary `Operation`.
 
 > `zero := { * -> 0 }, unit := { * -> 1 }, inv := { 1 | * -> 0 | 1 }`
 
@@ -24,7 +24,7 @@ Setoid
 
 > `Setoid<S,R> :: Equivalence<R,S>`
 
-*NOTE*: `Setoid` and `Poset` differ by one `Law`: Symmetric gives equivalence, Antisymmetric gives partial order.
+*NOTE*: `Setoid` and `POSet` differ by one `Law`: Symmetric gives equivalence, Antisymmetric gives partial order.
 
 ## Magma and Descendants
 
@@ -66,7 +66,7 @@ Semi-lattice
 ---
 
 Monoid
-: `Semi-group` with a `Proston` (LR-identity).
+: `Semi-group` with an `Identity` on both sides.
 
 > `Monoid<S,O> :: Semi-group<S,O>, Neutral<O,S>`
 
@@ -129,7 +129,7 @@ Field
 ## Lattice Structures
 
 Lattice
-: `Poset` with `∧` (meet, infimum) and `∨` (join, supremum).
+: `POSet` with `∧` (meet, infimum) and `∨` (join, supremum).
 
 > `Lattice<S,meet,join> :: Commutative<meet,S>, Commutative<join,S>, Associative<meet,S>, Associative<join,S>, Absorption<meet,join,S>`
 

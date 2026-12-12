@@ -1,88 +1,77 @@
 ---
 title: "Correspondence from Graphs to Category Theory"
-description: "Category theory recovered from Graph: Category, Object, Morphism, Monoid, Functor, and Natural Transformation as Atons under Composition."
+description: "Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition."
 keywords: [appendices, categories, morphism, functor]
 ---
 Category
-: a `Set` of `Aton` closed under `Composition`, containing an `Proston` for each `Domain` / `Codomain` of its members.
+: a `Set` of `Atons` closed under `Composition`, holding an `Identity` for each `Domain` and `Codomain` of its members.
 
-> `C ⊆ 1` such that `∀A, B ∈ C: COD(B) ⊆ DOM(A) ⟹ A.B ∈ C`, and `∀X ∈ Obj(C): 1_X ∈ C`
+> `Category<C> :: ({A, B} ⊆ C ∧ COD<B> ⊆ DOM<A>) ⟹ A.B ∈ C, X ∈ Obj<C> ⟹ X ∈ C`
 
 ---
 
 Object *(Pradmet\*)*
-: a `Domain` or `Codomain` of some `Aton` in `C` — itself a `Set` (hence an `Aton`, see [Sets](../01-sets.md)).
+: a `Domain` or `Codomain` of some `Aton` in `C` — itself a `Set`, hence an `Aton` (see [Sets](../01-sets.md)).
 
-> `Obj(C) := {DOM(A) : A ∈ C} ∪ {COD(A) : A ∈ C}`
+> `Obj<C> := COD<{ A -> DOM<A> }.C> ∪ COD<{ A -> COD<A> }.C>`
 
 ---
 
 Morphism
-: an `Aton` `A ∈ C`, viewed structurally as `f: DOM(A) → COD(A)`.
+: an `Aton` `A ∈ C`, viewed as going from `DOM<A>` into `COD<A>`.
 
-> `A: DOM(A) → COD(A)`
+> `A: DOM<A> ⇒ COD<A>`
 
 *NOTE*: no extra structure — an `Aton` *is* a `Morphism`.
 
 ---
 
 Identity Morphism
-: the `Aton` that fixes every `Element` of an `Object` `X` and is empty elsewhere — `Proston` localized to `X` (see [Aton](../00-aton.md)).
+: the `Aton` that fixes every `Element` of an `Object` `X` and is `empty` elsewhere: `Proston` narrowed to `X`, which is the `Set` `X` itself.
 
-> `1_X(a) := (a ∈ X ? a : 0)`
+> `1_X := X`
 
-*NOTE*: `A.1_{DOM(A)} = A` and `1_{COD(A)}.A = A`.
+*NOTE*: `A.DOM<A> = A` and `COD<A>.A = A` (see [Composition](../02-composition.md)).
 
 ---
 
 Isomorphism
-: a bijective `Aton` — exactly the **Bijection** case above.
+: a `Bijective` `Aton` (see [Composition](../02-composition.md)).
 
-> `A.A⁻¹ = 1_{COD(A)}` and `A⁻¹.A = 1_{DOM(A)}`
+> `A.A⁻¹ == COD<A>, A⁻¹.A == DOM<A>`
 
 ---
 
-Monoid
-: a `Category` over a single `Object` `X` — every member is endogenous on `X` (see [Sets](../01-sets.md)).
+One-Object Category
+: a `Category` over a single `Object` `X`: every member goes from `X` into `X`.
 
-> `∀A ∈ M: DOM(A) = COD(A) = X`
+> `A ∈ M ⟹ DOM<A> == COD<A> == X`
+
+*NOTE*: the classical view of a monoid as a category; the algebraic `Monoid` is in [Common Structures](06-common-structures.md).
 
 ---
 
 Functor
-: an `Aton` that maps one `Category` into another, preserving `Composition` and `Proston` — equivalent to a **relational `Translation`** (see [Graphs](../03-graphs.md)).
+: an `Aton` that maps one `Category` into another, preserving `Composition` and `Identities`.
 
-> `F(A.B) = F(A).F(B)`, `F(1_X) = 1_{F(X)}`
+> `F[A.B] = F[A].F[B], F[1_X] = 1_{F[X]}`
 
 ---
 
 Natural Transformation
-: an `Aton` `η` assigning to each `Object` `X` an `Aton` `η_X: F(X) → G(X)` that commutes with two `Functor` `F, G`.
+: an `Aton` `η` assigning to each `Object` `X` an `Aton` `η[X]: F[X] ⇒ G[X]` that commutes with two `Functors` `F` and `G`.
 
-> `∀A ∈ C: η_{COD(A)} . F(A) = G(A) . η_{DOM(A)}`
+> `A ∈ C ⟹ η[COD<A>].F[A] = G[A].η[DOM<A>]`
 
-**Notes:**
+*NOTES*:
 
-- A `Category` is *itself* an `Aton` — specifically a `Set` of `Aton`. Nothing leaves the framework.
-- An `Object` is not a separate kind of entity: it is a `Set`, which is an `Aton` (see [Sets](../01-sets.md)).
-- The categorical axioms (left/right unit, associativity, chain-composability) are exactly the properties of `Composition` listed above — re-named, not re-asserted.
-- `Functor` ≡ **relational `Translation`** of [Graphs](../03-graphs.md): preserving `Path` is the same condition as preserving `Composition`.
-- ALMA does not depend on category theory — but every `Composition`-based chapter (`Derivation` in `Language`, successor in `Number`, `Feedback` in `System`, `Validation` in `Mind`) inherits categorical structure for free.
+- A `Category` is *itself* an `Aton` — a `Set` of `Atons`. Nothing leaves the framework.
+- An `Object` is not a separate kind of entity: it is a `Set`, which is an `Aton`.
+- The categorical axioms (left and right unit, associativity, chain-composability) are the properties of `Composition` in [Aton](../00-aton.md#composition) and [Composition](../02-composition.md) — renamed, not re-asserted.
+- A `Functor` maps each `Path` of a [Graph](../03-graphs.md) to a `Path`: preserving `Composition` is preserving `Paths`.
+- ALMAAT does not depend on category theory, but every `Composition`-based chapter (`Conclusion` in `Language`, `Plus` in `Numerals`, `Feedback` in `System`, `Validation` in `Mind`) inherits categorical structure for free.
 
-## References
+*SEE ALSO*:
 
-### Books
-
-- Cormen, Leiserson, Rivest, Stein — *Introduction to Algorithms* (CLRS), 4th ed., MIT Press, 2022.
-- Knuth — *The Art of Computer Programming*, vols. 1–4A, Addison-Wesley.
-- Sedgewick, Wayne — *Algorithms*, 4th ed., Addison-Wesley, 2011.
-- Skiena — *The Algorithm Design Manual*, 3rd ed., Springer, 2020.
-- Tarjan — *Data Structures and Network Algorithms*, SIAM, 1983.
-
-### Online
-
-- [Wikipedia: List of data structures](https://en.wikipedia.org/wiki/List_of_data_structures)
-- [Wikipedia: List of algorithms](https://en.wikipedia.org/wiki/List_of_algorithms)
-- [VisuAlgo](https://visualgo.net) — interactive visualizations of data structures and algorithms.
-- [cp-algorithms.com](https://cp-algorithms.com) — algorithm reference for competitive programming.
-- [Big-O Cheat Sheet](https://www.bigocheatsheet.com) — complexity summary by structure and operation.
+- [Category theory (Wikipedia)](https://en.wikipedia.org/wiki/Category_theory) — the classical theory restated above.
+- [Functor (Wikipedia)](https://en.wikipedia.org/wiki/Functor) — maps between categories that preserve composition and identities.
