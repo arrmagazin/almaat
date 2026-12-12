@@ -36,9 +36,9 @@ Generator
 ---
 
 Circuit *(Dvigun)*
-: `Set` of `MutuallyExclusiveEvents` with same-sized `Contexts` under `Normalization`.
+: `Set` of `CompleteGroup` with same-sized `Contexts` under `Normalization`.
 
-> `Circuit<C> :: MutuallyExclusiveEvents<C>, Normalization<C>`
+> `Circuit<C> :: CompleteGroup<C>, Normalization<C>`
 
 *NOTE*: a [`Conditional Distribution`](../01-math/09-probability.md#conditioning) whose conditions are the `Contexts` of one length `n` — the `Circuit` responds to the last `n` `Words` with a `PD` over the next. The `Chain Rule` turns it into a `Probability Measure` over whole `Flows`.
 
