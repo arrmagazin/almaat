@@ -81,13 +81,11 @@ Connective
 
 *NOTE*: `F` is the truth table. The three in common use follow, by the values of `#P[x]` and `#Q[x]`; `Conjunction` and `Disjunction` are **`commutative`**:
 
-| `#P[x]` | `#Q[x]` | Conjunction `P ∧ Q` | Disjunction `P ∨ Q` | Implication `P ⟹ Q` |
-| --- | --- | --- | --- | --- |
-| **`U`** | `U` | `U` | `U` | `U` |
-| **`U`** | `Z` | `Z` | `U` | `Z` |
-| **`Z`** | `U` | `Z` | `U` | `U` |
-| **`Z`** | `Z` | `Z` | `Z` | `U` |
-| **`F`** | | `U` | `{ Z \| U -> U \| ⊤ }` | `{ Z \| U -> ⊤ \| U }` |
+| Predicate | `F` | `U, U` | `U, Z` | `Z, U` | `Z, Z` |
+| --- | --- | --- | --- | --- | --- |
+| **Conjunction** `P ∧ Q` | `U` | `U` | `Z` | `Z` | `Z` |
+| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | `U` | `U` | `U` | `Z` |
+| **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | `U` | `Z` | `U` | `U` |
 
 ## Sameness and Equality
 
