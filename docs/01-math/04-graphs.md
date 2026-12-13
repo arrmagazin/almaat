@@ -8,7 +8,7 @@ keywords: [math, graphs]
 Strelka
 : an `Aton` that has at most one `valent` response.
 
-> `Arr<s,J> { s | * -> J[s] | Z }`
+> `Arr <s,J> { s | * -> J[s] | Z }`
 
 **DEF**: the one `Arg` of a `Strelka` *called* **`Subject`**, and its `Spond` **`Object`**.
 
@@ -17,14 +17,14 @@ Strelka
 Mesh *(Klubok)*
 : `Set` of `Strelkaw`.
 
-> `Mesh<G> :: g ∈ G ⟹ |DOM<g>| ≤ 1`
+> `Mesh <G> :: g ∈ G ⟹ |DOM[g]| ≤ 1`
 
 ---
 
 Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Strelkaw` of `Mesh`.
 
-> `Vertex<G> := ⋃<COD<{ a -> DOM<a> ∪ COD<a> }.G>>`
+> `Vertex <G> := ⋃[COD[{ a -> DOM[a] ∪ COD[a] }.G]]`
 
 A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in:out)`.
 
@@ -41,45 +41,45 @@ A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in
 Graph *(Tiaga)*
 : `Mesh` that holds none of its own `Vertex`: no `Strelka` of it is also its `Subject` or `Object`.
 
-> `Graph<G> := Mesh<G> :: v ∈ Vertex<G> ⟹ v ∉ G`
+> `Graph <G> := Mesh[G] :: v ∈ Vertex[G] ⟹ v ∉ G`
 
 ---
 
 Path *(Cug)*
 : `Tuple` of `Strelkaw` of a `Graph`, each starting where the one before ends.
 
-> `Path<G> := { p -> (Tuple<p, |DOM<p>|> ∧ COD<p> ⊆ G ∧ ![p[|DOM<p>| − 1].….p[0] IS Z])[p] }`
+> `Path <G> := { p -> (Tuple[p][|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`
 >
-> `Path<G,A,B> := { p -> (p ∈ Path<G> ∧ DOM<p[0]> ⊆ A ∧ COD<p[|DOM<p>| − 1]> ⊆ B)[p] }`
+> `Path <G,A,B> := { p -> (p ∈ Path[G] ∧ DOM[p[0]] ⊆ A ∧ COD[p[|DOM[p]| − 1]] ⊆ B)[p] }`
 
-*NOTE*: the `Tuple` chains exactly when its `Composition` is `valent`; `|DOM<p>|` is its length, and `Path<G,A,B>` starts in `A` and ends in `B`.
+*NOTE*: the `Tuple` chains exactly when its `Composition` is `valent`; `|DOM[p]|` is its length, and `Path[G][A][B]` starts in `A` and ends in `B`.
 
 ---
 
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `Cycle<P,G> :: P ∈ Path<G>, COD<P[|DOM<P>| − 1]> == DOM<P[0]>`
+> `Cycle <P,G> :: P ∈ Path[G], COD[P[|DOM[P]| − 1]] == DOM[P[0]]`
 
-*NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@<a>,)` is the minimal `Cycle`.
+*NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@[a],)` is the minimal `Cycle`.
 
 ---
 
 Tree *(Dreva)*
 : `Graph` with exactly one `Root`, and exactly one ingoing `Strelka` into every other `Vertex`.
 
-> `Tree<G> :: |Vertex<G> ∖ ⋃<COD<{ a -> COD<a> }.G>>| IS 1, ({a, b} ⊆ G ∧ COD<a> ⊆ COD<b>) ⟹ a IS b`
+> `Tree <G> :: |Vertex[G] ∖ ⋃[COD[{ a -> COD[a] }.G]]| IS 1, ({a, b} ⊆ G ∧ COD[a] ⊆ COD[b]) ⟹ a IS b`
 
 ---
 
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Strelka` joins the parts.
 
-> `Connected<G> :: (S ⊆ Vertex<G> ∧ |S| > 0 ∧ |Vertex<G> ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM<a> ∪ COD<a>) ∩ S| > 0 ∧ ![DOM<a> ∪ COD<a> ⊆ S])[a] }| > 0`
+> `Connected <G> :: (S ⊆ Vertex[G] ∧ |S| > 0 ∧ |Vertex[G] ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM[a] ∪ COD[a]) ∩ S| > 0 ∧ ![DOM[a] ∪ COD[a] ⊆ S])[a] }| > 0`
 
 ---
 
 Functional Graph (Mapping)
 : `Graph` without `Fan-Outs`; it *is* the `Aton` responding to each `x` with single `y`.
 
-> `Functional<G> :: ({a, b} ⊆ G ∧ DOM<a> ⊆ DOM<b>) ⟹ a IS b`
+> `Functional <G> :: ({a, b} ⊆ G ∧ DOM[a] ⊆ DOM[b]) ⟹ a IS b`

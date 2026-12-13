@@ -8,7 +8,7 @@ keywords: [math, spaces]
 Space *(Prastora)*
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
-> `Space<K> := { S -> (Tuple<S, |DOM<S>|> ∧ COD<S> ⊆ K)[S] }`
+> `Space <K> := { S -> (Tuple[S][|DOM[S]|] ∧ COD[S] ⊆ K)[S] }`
 
 *NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSpace` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
 
@@ -17,21 +17,21 @@ Space *(Prastora)*
 Point *(Kropka)*
 : `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Space`.
 
-> `Point<P,S> :: Tuple<P, |DOM<S>|>, i ∈ DOM<S> ⟹ P[i] ∈ S[i]`
+> `Point <P,S> :: Tuple[P][|DOM[S]|], i ∈ DOM[S] ⟹ P[i] ∈ S[i]`
 
 ---
 
 Place *(Mesto)*
 : `Set` of `Points` of one `Space`.
 
-> `Place<Q,S> :: q ∈ Q ⟹ Point<q,S>`
+> `Place <Q,S> :: q ∈ Q ⟹ Point[q][S]`
 
 ---
 
 Volume (Cartesian product) *(Obshar)*
 : `Place` of *all* `Points` of the `Space`.
 
-> `Volume<S> { p -> (Point<p,S>)[p] }`
+> `Volume <S> { p -> (Point[p][S])[p] }`
 
 *NOTE*: the classical product `S[0] × S[1] × … × S[n − 1]`.
 
@@ -40,39 +40,39 @@ Volume (Cartesian product) *(Obshar)*
 View *(Vid)*
 : `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
 
-> `View<Origin,M> := COD<{ p -> p.M }.Origin>`
+> `View <Origin,M> := COD[{ p -> p.M }.Origin]`
 
 ---
 
 Subspace *(Padshyr)*
 : `Slice` of a `Space`.
 
-> `Subspace<S,M> := S.M`
+> `Subspace <S,M> := S.M`
 
 ---
 
 Zone
 : `Space` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Space`.
 
-> `Zone<Z,S> :: DOM<Z> == DOM<S>, i ∈ DOM<S> ⟹ Z[i] ⊆ S[i]`
+> `Zone <Z,S> :: DOM[Z] == DOM[S], i ∈ DOM[S] ⟹ Z[i] ⊆ S[i]`
 
 ---
 
 Region *(Ramka)*
 : `Volume` of a `Zone` of a `Space`.
 
-> `Region<Z,S> := Volume<Z>, Zone<Z,S>`
+> `Region <Z,S> := Volume[Z], Zone[Z][S]`
 
 ---
 
 EndoSpace
 : `Space` whose `Axes` are all one `Set`.
 
-> `EndoSpace<A,n> := { i -> A }.Interval<n>`
+> `EndoSpace <A,n> := { i -> A }.Interval[n]`
 
 ---
 
 EndoVolume
 : `Volume` of an `EndoSpace`.
 
-> `S×ⁿ := Volume<EndoSpace<S,n>>`
+> `S×ⁿ := Volume[EndoSpace[S][n]]`

@@ -6,21 +6,21 @@ keywords: [appendices, categories, morphism, functor]
 Category
 : a `Set` of `Atons` closed under `Composition`, holding an `Identity` for each `Domain` and `Codomain` of its members.
 
-> `Category<C> :: ({A, B} ⊆ C ∧ COD<B> ⊆ DOM<A>) ⟹ A.B ∈ C, X ∈ Obj<C> ⟹ X ∈ C`
+> `Category <C> :: ({A, B} ⊆ C ∧ COD[B] ⊆ DOM[A]) ⟹ A.B ∈ C, X ∈ Obj[C] ⟹ X ∈ C`
 
 ---
 
 Object *(Pradmet\*)*
 : a `Domain` or `Codomain` of some `Aton` in `C` — itself a `Set`, hence an `Aton` (see [Sets](../01-sets.md)).
 
-> `Obj<C> := COD<{ A -> DOM<A> }.C> ∪ COD<{ A -> COD<A> }.C>`
+> `Obj <C> := COD[{ A -> DOM[A] }.C] ∪ COD[{ A -> COD[A] }.C]`
 
 ---
 
 Morphism
-: an `Aton` `A ∈ C`, viewed as going from `DOM<A>` into `COD<A>`.
+: an `Aton` `A ∈ C`, viewed as going from `DOM[A]` into `COD[A]`.
 
-> `A: DOM<A> ⇒ COD<A>`
+> `A: DOM[A] ⇒ COD[A]`
 
 *NOTE*: no extra structure — an `Aton` *is* a `Morphism`.
 
@@ -31,21 +31,21 @@ Identity Morphism
 
 > `1_X := X`
 
-*NOTE*: `A.DOM<A> = A` and `COD<A>.A = A` (see [Composition](../02-composition.md)).
+*NOTE*: `A.DOM[A] = A` and `COD[A].A = A` (see [Composition](../02-composition.md)).
 
 ---
 
 Isomorphism
 : a `Bijective` `Aton` (see [Composition](../02-composition.md)).
 
-> `A.A⁻¹ == COD<A>, A⁻¹.A == DOM<A>`
+> `A.A⁻¹ == COD[A], A⁻¹.A == DOM[A]`
 
 ---
 
 One-Object Category
 : a `Category` over a single `Object` `X`: every member goes from `X` into `X`.
 
-> `A ∈ M ⟹ DOM<A> == COD<A> == X`
+> `A ∈ M ⟹ DOM[A] == COD[A] == X`
 
 *NOTE*: the classical view of a monoid as a category; the algebraic `Monoid` is in [Common Structures](06-common-structures.md).
 
@@ -61,7 +61,7 @@ Functor
 Natural Transformation
 : an `Aton` `η` assigning to each `Object` `X` an `Aton` `η[X]: F[X] ⇒ G[X]` that commutes with two `Functors` `F` and `G`.
 
-> `A ∈ C ⟹ η[COD<A>].F[A] = G[A].η[DOM<A>]`
+> `A ∈ C ⟹ η[COD[A]].F[A] = G[A].η[DOM[A]]`
 
 *NOTES*:
 

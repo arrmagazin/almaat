@@ -8,25 +8,25 @@ keywords: [math, probability, random variable]
 Random Variable / RV *(Vypadkovaja Veliqynia\*)*
 : `Aton` *from* the `SampleSpace` *into* the `Rationals`.
 
-> `RandomVariable<X> :: X: SampleSpace ⇒ ℚ`
+> `RandomVariable <X> :: X: SampleSpace ⇒ ℚ`
 
-*NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Aton` is not. Its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `CompleteGroup` of the `Events` `DOM<@<x>.X>`, short `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Aton` is measurable.
+*NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Aton` is not. Its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `CompleteGroup` of the `Events` `DOM[@[x].X]`, short `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Aton` is measurable.
 
 ---
 
 Indicator Variable *(Indykatarnaja Veliqynia\*)*
 : `Random Variable` responding with 1 on an `Event` and 0 outside it.
 
-> `1<A> { ω -> { U | Z -> 1 | 0 }[ω ∈ A] }`
+> `1 <A> { ω -> { U | Z -> 1 | 0 }[ω ∈ A] }`
 
-*NOTE*: the bridge from `Events` to `Random Variables`: `E[1<A>] = P[A]`.
+*NOTE*: the bridge from `Events` to `Random Variables`: `E[1[A]] = P[A]`.
 
 ---
 
 Distribution *(Razmerkavanne\*)*
 : the `Probability Distribution` a `Random Variable` induces over its `Taxon`.
 
-> `PD<X> { x -> P[{X = x}] }`
+> `PD <X> { x -> P[{X = x}] }`
 
 *NOTE*: the *law* of X — the pushforward of `P` along X. Two `Random Variables` on different `SampleSpaces` may share a `Distribution`; everything below depends on the `Distribution` alone.
 
@@ -35,16 +35,16 @@ Distribution *(Razmerkavanne\*)*
 Joint Distribution *(Sumesnae Razmerkavanne\*)*
 : the `Distribution` of a `Tuple` of `Random Variables`, over the pairwise `Intersections` of their `Taxons`.
 
-> `PD<X,Y> { (x, y) -> P[{X = x} ∩ {Y = y}] }`
+> `PD <X,Y> { (x, y) -> P[{X = x} ∩ {Y = y}] }`
 
-*NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] = Σy ∈ COD<Y>: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.
+*NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] = Σy ∈ COD[Y]: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.
 
 ---
 
 Expected Value / Mean *(Qakanae Znaqenne\*)*
 : the `Probability`-weighted sum of the values of a `Random Variable`.
 
-> `E { X -> Σx ∈ COD<X>: x · P[{X = x}] }`
+> `E { X -> Σx ∈ COD[X]: x · P[{X = x}] }`
 
 *NOTE*: the center of mass of the `Distribution`. Linear without any independence: `E[a · X + b · Y] = a · E[X] + b · E[Y]`. For `Independent` X, Y also `E[X · Y] = E[X] · E[Y]`.
 
@@ -93,7 +93,7 @@ Covariance *(Kavaryjacyja\*)*
 Sample *(Vybarka\*)*
 : `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `Sample<S,n,X> :: Tuple<S,n>, i ∈ Interval<n> ⟹ PD<S[i]> = PD<X>`
+> `Sample <S,n,X> :: Tuple[S][n], i ∈ Interval[n] ⟹ PD[S[i]] = PD[X]`
 
 *NOTE*: *independent and identically distributed* (i.i.d.); the independence is mutual, as for `Independent Events` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 
@@ -102,7 +102,7 @@ Sample *(Vybarka\*)*
 Sample Mean *(Serednjae Vybarki\*)*
 : the average of a `Sample`.
 
-> `X̄ₙ := (1 / n) · Σi ∈ Interval<n>: S[i]`
+> `X̄ₙ := (1 / n) · Σi ∈ Interval[n]: S[i]`
 
 *NOTE*: itself a `Random Variable`, with `E[X̄ₙ] = E[X]` and `Var[X̄ₙ] = Var[X] / n` — the spread shrinks as the `Sample` grows. The two laws below unpack this.
 

@@ -9,9 +9,9 @@ keywords: [math, composition]
 Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
-> `Id<A> :: Id.A = A.Id = A`
+> `Id <A> :: Id.A = A.Id = A`
 
-*NOTE*: `Proston` is the *universal* `Identity`. For one `A` it may be narrowed to `DOM<A>` on the right and `COD<A>` on the left: `A.DOM<A> = COD<A>.A = A`.
+*NOTE*: `Proston` is the *universal* `Identity`. For one `A` it may be narrowed to `DOM[A]` on the right and `COD[A]` on the left: `A.DOM[A] = COD[A].A = A`.
 
 ---
 
@@ -27,18 +27,18 @@ Nil *(Nishto\*)*
 Fitted *(Shtyvnost)*
 : a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
-> `Fitted<A,B> :: COD<B> == DOM<A>`
+> `Fitted <A,B> :: COD[B] == DOM[A]`
 
-*NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted<A,B> ⟺ Surjective<B, DOM<A>>`.
+*NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ Surjective[B][DOM[A]]`.
 
 ---
 
 Bijective
 : `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
 
-> `A⁻¹ :: A⁻¹.A == DOM<A>, A.A⁻¹ == COD<A>`
+> `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
 
-*NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective<A> ⟺ Injective<A>`. Being `Bijective` onto a given `Set` `S` adds `Surjective<A,S>`, which `Fitted` states for a `Composition`.
+*NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ Injective[A]`. Being `Bijective` onto a given `Set` `S` adds `Surjective[A][S]`, which `Fitted` states for a `Composition`.
 
 ## Currying
 
@@ -47,13 +47,13 @@ Currying
 
 > `curry <A<(x,y)>> { x -> y -> A[(x, y)] }`
 
-*NOTE*: both forms give the same `Spond`: `curry<A>[x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
+*NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
 
 ---
 
 Partial Application
 : the `Aton` obtained by supplying some, but not all, of the `Args` a curried `Aton` expects.
 
-> `PartialApp<A,x> := curry<A>[x]`
+> `PartialApp <A,x> := curry[A][x]`
 
 *NOTE*: the result is an `Aton` of reduced arity, still awaiting the remaining `Args`.

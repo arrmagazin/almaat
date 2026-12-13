@@ -5,44 +5,44 @@ keywords: [appendices, combinatorics, cardinality, permutation]
 ---
 Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Mask`.
 
-`Cardinality` `|S|` and `Tuple` are defined in [Numerals](../03-numerals.md#sequences): a `Tuple` over `Interval<n>` is an ordered selection of `n` `Elements`.
+`Cardinality` `|S|` and `Tuple` are defined in [Numerals](../03-numerals.md#sequences): a `Tuple` over `Interval[n]` is an ordered selection of `n` `Elements`.
 
 ---
 
 Permutation
-: a bijective `Tuple` from `Interval<n>` onto itself.
+: a bijective `Tuple` from `Interval[n]` onto itself.
 
-> `π :: Interval<n> → Interval<n>` bijective
+> `π :: Interval[n] → Interval[n]` bijective
 
 ---
 
 Factorial
-: the count of `Permutation` of `Interval<n>`.
+: the count of `Permutation` of `Interval[n]`.
 
-> `n! := |{π : Interval<n> → Interval<n> bijective}|`
+> `n! := |{π : Interval[n] → Interval[n] bijective}|`
 
 *NOTE*: Recurrence: `0! := 1`, `succ(n)! := succ(n) × n!`.
 
 ---
 
 Arrangement
-: a `Mask` of length `k` into `Interval<n>` (order matters).
+: a `Mask` of length `k` into `Interval[n]` (order matters).
 
 > `A(n, k) := n! / (n − k)!`
 
 ---
 
 Combination
-: a `Mask` of length `k` into `Interval<n>` taken modulo permutation of the source.
+: a `Mask` of length `k` into `Interval[n]` taken modulo permutation of the source.
 
 > `C(n, k) := A(n, k) / k! = n! / (k! × (n − k)!)`
 
 ---
 
 Binomial Coefficient
-: the count of `Sub` of size `k` of `Interval<n>`.
+: the count of `Sub` of size `k` of `Interval[n]`.
 
-> `C(n, k) = |{S ⊆ Interval<n> : |S| = k}|`
+> `C(n, k) = |{S ⊆ Interval[n] : |S| = k}|`
 
 ---
 

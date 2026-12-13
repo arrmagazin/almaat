@@ -8,7 +8,7 @@ keywords: [mind, teleos]
 Agent *(Dzejaq)*
 : a `Participant` able to commit to a projected `Goal`, to select a `Solution` reaching it, and to sustain that commitment via `Will`.
 
-> `Agent :: Participant able<Goal + Solution + Will>`
+> `Agent :: Participant able[Goal + Solution + Will]`
 
 *NOTE*: extends `Participant` with **telos**: the `Behavior` of an `Agent` is not solely a function of present `Communication` but is shaped by an internal model of an intended Future.
 

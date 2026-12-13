@@ -14,7 +14,7 @@ Below, `W` is the `Universe` of discourse, and a `Predicate` stands for its `Set
 | **Contradiction** | `Puston` | `Z` |
 | **Conjunction** | `Intersection` | `A ∩ B` |
 | **Disjunction** | `Union` | `A ∪ B` |
-| **Negation** | `Complement` in `W` | `∁<W,A>` |
+| **Negation** | `Complement` in `W` | `∁[W][A]` |
 | **Implication** | `Sub` | `A ⊆ B` |
 | **Biconditional** | `Extensional Equality` | `A == B` |
 | **Universal** | the `Set` lies inside the `Predicate` | `A ⊆ P` |
@@ -54,11 +54,11 @@ Below, `W` is the `Universe` of discourse, and a `Predicate` stands for its `Set
 
 *NOTES*:
 
-- `Predicates` on `W` form a **Boolean algebra** under `∩`, `∪` and `∁<W,·>`, with `W` as top and `Z` as bottom.
-- **De Morgan:** `∁<W, A ∩ B> = ∁<W,A> ∪ ∁<W,B>` and `∁<W, A ∪ B> = ∁<W,A> ∩ ∁<W,B>`.
-- **Excluded middle (within `W`):** `A ∪ ∁<W,A> = W` and `A ∩ ∁<W,A> = Z`.
-- **Double negation:** `∁<W, ∁<W,A>> = A`.
-- **Quantifier duality:** `A ⊆ P ⟺ |A ∩ ∁<W,P>| < 1`.
+- `Predicates` on `W` form a **Boolean algebra** under `∩`, `∪` and `∁[W][·]`, with `W` as top and `Z` as bottom.
+- **De Morgan:** `∁[W][A ∩ B] = ∁[W][A] ∪ ∁[W][B]` and `∁[W][A ∪ B] = ∁[W][A] ∩ ∁[W][B]`.
+- **Excluded middle (within `W`):** `A ∪ ∁[W][A] = W` and `A ∩ ∁[W][A] = Z`.
+- **Double negation:** `∁[W][∁[W][A]] = A`.
+- **Quantifier duality:** `A ⊆ P ⟺ |A ∩ ∁[W][P]| < 1`.
 - **Filter composition equals conjunction:** for `Sets` `A` and `B`, `A.B = A ∩ B`: `x` survives both filters exactly when it belongs to both. *This is unique to the filter semantics: it does not hold for the 0/1 indicator function.*
 - **Commutativity from intersection:** since `∩` is commutative, so is filter composition: `A.B = B.A`.
 

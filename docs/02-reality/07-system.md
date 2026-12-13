@@ -8,14 +8,14 @@ keywords: [reality, system, participant, communication]
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
-> `Transition<X, i, a, b> :: State<a, X, i>, State<b, X, i + 1>`
+> `Transition <X, i, a, b> :: State[a][X][i], State[b][X][i + 1]`
 
 ---
 
 Trajectory<Thing> *(Trajektoria)*
 : the track of a `Thing`'s `States` across its `Step`s.
 
-> `Trajectory<R, X> :: DOM<R> == DOM<X>, i ∈ DOM<X> ⟹ State<R[i], X, i>`
+> `Trajectory <R, X> :: DOM[R] == DOM[X], i ∈ DOM[X] ⟹ State[R[i]][X][i]`
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
@@ -24,14 +24,14 @@ Trajectory<Thing> *(Trajektoria)*
 System *(Svarga)*
 : a `Set` of `Participants` coupled by mutual `Communication`.
 
-> `System<S> :: P ∈ S ⟹ (Participant<P> ∧ |Environment<P, S>| > 0)`
+> `System <S> :: P ∈ S ⟹ (Participant[P] ∧ |Environment[P][S]| > 0)`
 
 ---
 
 Participant *(Udelnik)*
 : a `Thing` that produces `Communication` toward another `Thing`.
 
-> `Participant<P> :: |{ (F, E) -> (P IS Thing<F, E>)[*] }| > 0, |{ Q -> (![Q IS P] ∧ ![Communication<P, Q> IS Z])[Q] }| > 0`
+> `Participant <P> :: |{ (F, E) -> (P IS Thing[F][E])[*] }| > 0, |{ Q -> (![Q IS P] ∧ ![Communication[P][Q] IS Z])[Q] }| > 0`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
 
@@ -40,7 +40,7 @@ Participant *(Udelnik)*
 State of a Participant *(Stan Udelnika\*)*
 : the `State` of a `Participant` at a given `Step`.
 
-> `State<S, U, i> :: U[i] ∈ S`
+> `State <S, U, i> :: U[i] ∈ S`
 
 *NOTE*: read over the `Views` of `U` at that `Step`; what `Behavior` projects outward and what `Attention` of others receives.
 
@@ -49,16 +49,16 @@ State of a Participant *(Stan Udelnika\*)*
 Communication *(Uplyv)*
 : projection of one `Participant`'s `Behavior` into another's `Attention`.
 
-> `Communication<A, B> := Attention<B>.Behavior<A>`
+> `Communication <A, B> := Attention[B].Behavior[A]`
 
-*NOTE*: asymmetric: `![Communication<A, B> IS Communication<B, A>]`. Operates across a single `Step` — A's output at `Step` `i` becomes B's input at `Step` `i + 1`.
+*NOTE*: asymmetric: `![Communication[A][B] IS Communication[B][A]]`. Operates across a single `Step` — A's output at `Step` `i` becomes B's input at `Step` `i + 1`.
 
 ---
 
 Behavior *(Pavoda)*
 : a `Participant`'s projection of its own `State` toward other `Participant`s.
 
-> `Behavior<A>: { S -> (|S ∩ COD<A>| > 0)[S] } ⇒ View`
+> `Behavior[A]: { S -> (|S ∩ COD[A]| > 0)[S] } ⇒ View`
 
 *NOTE*: the sending half — the externally-visible aspect of a `Participant` — what it contributes to the `System`.
 
@@ -67,7 +67,7 @@ Behavior *(Pavoda)*
 Attention *(Uvaga)*
 : a `Participant`'s selection of *other* `Participant`s' `Behavior` into its own `State`.
 
-> `Attention<B>: View ⇒ { S -> (|S ∩ COD<B>| > 0)[S] }`
+> `Attention[B]: View ⇒ { S -> (|S ∩ COD[B]| > 0)[S] }`
 
 *NOTE*: the receiving half. `Attention` is selective: not every available `Behavior` enters a `Participant`'s input.
 
@@ -76,7 +76,7 @@ Attention *(Uvaga)*
 Environment *(Aserodde)*
 : the part of the `System` that has mutual `Communication` with a `Participant`.
 
-> `Environment<P, S> { Q -> (Q ∈ S ∧ ![Communication<P, Q> IS Z] ∧ ![Communication<Q, P> IS Z])[Q] }`
+> `Environment <P, S> { Q -> (Q ∈ S ∧ ![Communication[P][Q] IS Z] ∧ ![Communication[Q][P] IS Z])[Q] }`
 
 *NOTE*: the `Participant`'s local neighborhood — the subset of the `System` it actually exchanges `Behavior`/`Attention` with.
 
@@ -94,16 +94,16 @@ Interface *(Oblik)*
 Coupling *(Spluq)*
 : the persistence of mutual `Communication` between two `Participants` across multiple `Step`s.
 
-> `Coupling<A, B> := |{ i -> (![Communication<A, B>[i] IS Z] ∧ ![Communication<B, A>[i] IS Z])[i] }|`
+> `Coupling <A, B> := |{ i -> (![Communication[A][B][i] IS Z] ∧ ![Communication[B][A][i] IS Z])[i] }|`
 
-*NOTE*: `Communication<A, B>[i]` is that `Communication` at `Step` `i`.
+*NOTE*: `Communication[A][B][i]` is that `Communication` at `Step` `i`.
 
 ---
 
 Feedback *(Vodguk)*
 : a `Composition` in which a `Participant`'s `Behavior` flows, through other `Participant`s, back into its own `Attention`.
 
-> `Feedback<A, G> :: |{ C -> (Cycle<C, G> ∧ Vertex<A, C>)[C] }| > 0`
+> `Feedback <A, G> :: |{ C -> (Cycle[C][G] ∧ Vertex[A][C])[C] }| > 0`
 
 *NOTE*: `G` is the `Graph` of `Couplings` between `Participants`. Positive `Feedback` amplifies divergence from a `State`; negative `Feedback` restores it.
 
@@ -112,7 +112,7 @@ Feedback *(Vodguk)*
 Emergence
 : a `Behavior` of a `System` not present in any individual `Participant`.
 
-> `Emergence<S> :: Behavior<S> ⊄ ⋃<COD<{ P -> (P ∈ S)[Behavior<P>] }>>`
+> `Emergence <S> :: Behavior[S] ⊄ ⋃[COD[{ P -> (P ∈ S)[Behavior[P]] }]]`
 
 *NOTE*: the signature of `System`s: the whole exhibits properties no part can. Not predictable from the `State` of individual `Participants` alone — it must be observed under `Communication`.
 
@@ -121,7 +121,7 @@ Emergence
 Equilibrium *(Roynja\*)*
 : a `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
 
-> `Equilibrium<s> :: C[s] = δ<s>`
+> `Equilibrium <s> :: C[s] = δ[s]`
 
 *NOTE*: the system-level `Halt`. Disturbance by external `Communication` yields either return to the same `Equilibrium` (stable), drift to a different one (metastable), or unbounded divergence (unstable).
 
@@ -130,7 +130,7 @@ Equilibrium *(Roynja\*)*
 Entropy
 : a measure of the uncertainty in the `State` of a `System` `S` at `Step` `i` — the count of micro-configurations of `Participant`s consistent with one observed macro-`State`.
 
-> `Entropy<S,i> := Σx ∈ State<S,i>: P[x] · log[1 / P[x]]`
+> `Entropy <S,i> := Σx ∈ State[S][i]: P[x] · log[1 / P[x]]`
 
 *NOTE*: high `Entropy` means many indistinguishable `State`s, so the macro-`State` carries little information about the micro-`State`. The Boltzmann (counting) and Shannon (information) forms coincide when every micro-`State` is equally likely. Maximal at `Equilibrium`.
 
@@ -139,7 +139,7 @@ Entropy
 Order *(Lad\*)*
 : the complement of `Entropy`, counted from the greatest `Entropy` `S` reaches over its `Step`s — the degree to which a `System`'s macro-`State` constrains the `State` of its `Participant`s.
 
-> `Order<S,i> := (max j: Entropy<S,j>) − Entropy<S,i>`
+> `Order <S,i> := (max j: Entropy[S][j]) − Entropy[S][i]`
 
 *NOTE*: structure, pattern, distinguishability — what makes a `System` more than noise. Sometimes called *negentropy*. Sustained only against `Dissipation`.
 
@@ -148,7 +148,7 @@ Order *(Lad\*)*
 Dissipation *(Rassejvanne\*)*
 : the tendency of an isolated `System` — one with no `Environment` — to lose `Order` across `Step`s.
 
-> `Dissipation<S> :: Environment<S> IS Z ⟹ Entropy<S, i + 1> ≥ Entropy<S,i>`
+> `Dissipation <S> :: Environment[S] IS Z ⟹ Entropy[S][i + 1] ≥ Entropy[S][i]`
 
 *NOTE*: the Second Law as a `Flow` property: with no external `Communication`, `Order` never increases and the `System` drifts toward `Equilibrium`. This is the `System`-level arrow of time.
 
@@ -157,6 +157,6 @@ Dissipation *(Rassejvanne\*)*
 Self-Organization *(Samaarganizacyja\*)*
 : a local decrease of `Entropy` in an open `System`, paid for by a greater increase of `Entropy` in its `Environment`.
 
-> `Self-Organization<S,i> :: Entropy<S, i + 1> < Entropy<S,i> ∧ Entropy<S ∪ Environment<S>, i> < Entropy<S ∪ Environment<S>, i + 1>`
+> `Self-Organization <S,i> :: Entropy[S][i + 1] < Entropy[S][i] ∧ Entropy[S ∪ Environment[S]][i] < Entropy[S ∪ Environment[S]][i + 1]`
 
 *NOTE*: the mechanism behind `Emergence` of `Order` — life, learning, every durable structure. Not a violation of `Dissipation`: `Order` is imported from the `Environment` and `Entropy` is exported back to it.

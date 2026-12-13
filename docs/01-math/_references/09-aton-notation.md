@@ -23,7 +23,7 @@ The grammar is TypeScript in the book's source: [aton.ts](https://github.com/arr
 | --- | --- |
 | `{ p₁ \| p₂ -> r₁ \| r₂ }` | a literal: patterns are tried left to right, and the first that matches gives the response at its position |
 | `N { … }` | the literal named `N` |
-| `N<P,Q> { … }` | a family of `Atons`, one per choice of the parameters; `N<a,b>` is one member (`IS<A>`, `Arr<s,U>`) |
+| `N <P,Q> { … }` | a family of `Atons`, one per choice of the parameters; `N[a][b]` is one member (`IS[A]`, `Arr[s][U]`) |
 | `A[x]` | the response of `A` to `x`; `A[x][y]` applies that response to `y`, and `{ … }[x]` applies an unnamed literal in place |
 
 What a literal holds:
@@ -54,9 +54,9 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
 | `\|S\|` | the `Cardinality` of `S` (see [Numerals](../03-numerals.md#sequences)) |
-| `A: X ⇒ Y` | `DOM<A> ⊆ X, COD<A> ⊆ Y`: `A` goes *from* `X` *into* `Y` |
+| `A: X ⇒ Y` | `DOM[A] ⊆ X, COD[A] ⊆ Y`: `A` goes *from* `X` *into* `Y` |
 
-An infix operator is a reserved name, defined on its own page as a family: `∧<P,Q>`, `∈<S>`.
+An infix operator is a reserved name, defined on its own page as a family: `∧[P][Q]`, `∈[S]`.
 
 ## Binders
 
@@ -79,7 +79,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 | no `Element` of `S` | `\|S ∩ E\| < 1` | `\|S ∩ E\| < 1` |
 | exactly one | `\|S ∩ E\| IS 1` | `\|S ∩ E\| IS 1` |
 
-`E` is the `Set` where `e` holds, `{ x -> (e)[x] }`. A native construction is preferred where one exists: the `Args` that `A` sends to `y` are `DOM<@<y>.A>`, so `COD<A> { y -> #[DOM<@<y>.A>][y] }` needs no count at all.
+`E` is the `Set` where `e` holds, `{ x -> (e)[x] }`. A native construction is preferred where one exists: the `Args` that `A` sends to `y` are `DOM[@[y].A]`, so `COD <A> { y -> #[DOM[@[y].A]][y] }` needs no count at all.
 
 ## Laws
 
@@ -91,9 +91,9 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 | `A = B` | `Equality`: both of the above; also the plain equation of a law |
 | `P ⟺ Q` | both hold or neither does |
 | `law, law` | both laws hold |
-| `N := e` | `N` *is defined as* `e`, the whole law after it (`∉<S> := !S`) |
+| `N := e` | `N` *is defined as* `e`, the whole law after it (`∉ <S> := !S`) |
 | `N :: law` | `N` is the `Aton` for which the law holds (`Id :: Id.A = A.Id = A`) |
-| `N<A> :: law` | `A` has the property `N` when the law holds (`Endogenous<A> :: DOM<A> == COD<A>`) |
+| `N <A> :: law` | `A` has the property `N` when the law holds (`Endogenous <A> :: DOM[A] == COD[A]`) |
 
 A comparison (`∈`, `⊆`, `<`, …) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`=`, `==`, `===`, `⟺`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 

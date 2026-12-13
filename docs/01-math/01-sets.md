@@ -25,7 +25,7 @@ belongs to
 
 > `∈ <S> { x -> #[S[x]] }`
 
-*NOTE*: for a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈<S>[x]`.
+*NOTE*: for a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈[S][x]`.
 
 ---
 
@@ -39,7 +39,7 @@ not belongs to
 contains
 : the converse, said of the `Set` toward the `Element`.
 
-> `∋<x> { S -> (x ∈ S)[S] }`
+> `∋ <x> { S -> (x ∈ S)[S] }`
 
 *NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `fixed` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
 
@@ -65,7 +65,7 @@ Sub *(Qastka)*
 Diff
 : `Sub` of all `Elements` from `A` that are not in `B`.
 
-> `∖ <A,B> := DOM<!B>.A`
+> `∖ <A,B> := DOM[!B].A`
 
 ## Domain and Codomain
 
@@ -81,16 +81,16 @@ Domain *(Pryjom)*
 Codomain *(Vydaqa)*
 : `Set` of the `valent` `Sponds` of an `Aton`.
 
-> `COD<A> { y -> #[DOM<@<y>.A>][y] }`
+> `COD <A> { y -> #[DOM[@[y].A]][y] }`
 
-*NOTE*: `DOM<@<y>.A>` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
+*NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
 
 ---
 
 Endogenous
 : an `Aton` whose `Domain` and `Codomain` coincide.
 
-> `Endogenous<A> :: DOM<A> == COD<A>`
+> `Endogenous <A> :: DOM[A] == COD[A]`
 
 *NOTE*: any `Set` is `Endogenous`.
 
@@ -99,23 +99,23 @@ Endogenous
 Endemic
 : `Atons` sharing both `Domain` and `Codomain`.
 
-> `Endemic<A₁,A₂> :: DOM<A₁> == DOM<A₂>, COD<A₁> == COD<A₂>`
+> `Endemic <A₁,A₂> :: DOM[A₁] == DOM[A₂], COD[A₁] == COD[A₂]`
 
-*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM<A> ⇒ COD<A>`. In general `A: X ⇒ Y` says `DOM<A> ⊆ X, COD<A> ⊆ Y`.
+*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
 
 ---
 
 Injective *(Adnaznaqnae\*)*
 : `Aton` whose distinct `Args` never get the same `Spond`.
 
-> `Injective<A> :: ({x, y} ⊆ DOM<A> ∧ A[x] IS A[y]) ⟹ x IS y`
+> `Injective <A> :: ({x, y} ⊆ DOM[A] ∧ A[x] IS A[y]) ⟹ x IS y`
 
 ---
 
 Surjective *(Nakryvalnae\*)*
 : `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
 
-> `Surjective<A,S> :: COD<A> == S`
+> `Surjective <A,S> :: COD[A] == S`
 
 *NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Aton` is `Surjective` onto its own `Codomain`.
 
@@ -124,7 +124,7 @@ Surjective *(Nakryvalnae\*)*
 Presence
 : `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.
 
-> `APPEAR<a> { X -> (a ∈ DOM<X> ∨ a ∈ COD<X>)[X] }`
+> `APPEAR <a> { X -> (a ∈ DOM[X] ∨ a ∈ COD[X])[X] }`
 
 *NOTE*: the existential scope of an entity — every context in which it participates.
 
@@ -133,7 +133,7 @@ Presence
 Universe
 : `Set` closed under `Presence`.
 
-> `Universe<P> :: k ∈ P ⟹ APPEAR<k> ⊆ P`
+> `Universe <P> :: k ∈ P ⟹ APPEAR[k] ⊆ P`
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
@@ -144,7 +144,7 @@ Universe
 Complement *(Reshta)*
 : `Set` of all `Elements` of an enclosing `Set` that do NOT belong to the reference `Set`.
 
-> `∁<P,S> := P ∖ S`
+> `∁ <P,S> := P ∖ S`
 
 *NOTE*: always relative to the enclosing `Set` `P`: a `Universe`, or a narrower `Set` such as a `SampleSpace`.
 
@@ -153,7 +153,7 @@ Complement *(Reshta)*
 Absence *(Nigda)*
 : `Set` of all `Atons` that do NOT belong to the `Universe`.
 
-> `Absence<P> { x -> (x ∉ P)[x] }`
+> `Absence <P> { x -> (x ∉ P)[x] }`
 
 *NOTE*: `Complement` is complement *within* `P`; `Absence` is complement *of* `P` — the impossible relative to a given `Universe` of discourse.
 
@@ -169,39 +169,39 @@ Collection *(Kupa)*
 Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Set` of the `Collection`.
 
-> `⋂<K> { x -> ![K ∖ ∋<x>][x] }`
+> `⋂ <K> { x -> ![K ∖ ∋[x]][x] }`
 
 ---
 
 non-intersecting
 : a `Collection` no two of whose `Sets` share an `Element`.
 
-> `non-intersecting<K> :: ({S₁, S₂} ⊆ K ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂`
+> `non-intersecting <K> :: ({S₁, S₂} ⊆ K ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂`
 
-**DEF**: for two `Set`s, `∩<A,B> := ⋂<{A, B}>` — short `A ∩ B`, the binary form used where a `Collection` is not needed.
+**DEF**: for two `Set`s, `∩ <A,B> := ⋂[{A, B}]` — short `A ∩ B`, the binary form used where a `Collection` is not needed.
 
 ---
 
 Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
-> `⋃ <K> { x -> #[K ∩ ∋<x>][x] }`
+> `⋃ <K> { x -> #[K ∩ ∋[x]][x] }`
 
 ---
 
 saturated to S
 : a `Collection` whose `Union` *is* the reference `Set`.
 
-> `saturated <K,S> :: ⋃<K> = S`
+> `saturated <K,S> :: ⋃[K] = S`
 
-**DEF**: for two `Set`s, `∪<A,B> := ⋃<{A, B}>` — short `A ∪ B`, the binary form
+**DEF**: for two `Set`s, `∪ <A,B> := ⋃[{A, B}]` — short `A ∪ B`, the binary form
 
 ---
 
 Set-Difference *(Dapasok)*
 : `Set` of `Elements` in the `Union` of the `Collection` but NOT in the reference `Set`.
 
-> `SetDiff <K,S> := ⋃<K> ∖ S`
+> `SetDiff <K,S> := ⋃[K] ∖ S`
 
 ---
 
@@ -215,15 +215,15 @@ PowerSet *(Gurba)*
 Cluster *(Kryga)*
 : a `Collection` of (`Sets` =: **`Fragment`**) that is `non-intersecting` AND saturated to a reference `Set`.
 
-> `Cluster <K,S> :: non-intersecting<K>, saturated<K,S>`
+> `Cluster <K,S> :: non-intersecting[K], saturated[K][S]`
 
 *NOTE*: a partition — mutually disjoint `Sets` whose `Union` covers the reference `Set`.
 
-*NOTE*: `{∁<P,S>, S}` is a `Cluster` saturated to the `Universe` `P`: `Cluster<{∁<P,S>, S}, P>`.
+*NOTE*: `{∁[P][S], S}` is a `Cluster` saturated to the `Universe` `P`: `Cluster[{∁[P][S], S}][P]`.
 
 ---
 
 Taxon
 : a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
-> `Taxon <K,A> :: Cluster<K, DOM<A>>, (F ∈ K ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ K ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`
+> `Taxon <K,A> :: Cluster[K][DOM[A]], (F ∈ K ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ K ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`

@@ -150,7 +150,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `= <A,B> := ===<A,B> ∧ ==<A,B>`
+> `= <A,B> := ===[A][B] ∧ ==[A][B]`
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Aton` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
 
