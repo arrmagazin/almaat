@@ -68,7 +68,7 @@ Region *(Ramka)*
 EndoSpace
 : `Space` whose `Axes` are all one `Set`.
 
-> `EndoSpace <A,n> := { i -> A }.Interval[n]`
+> `EndoSpace <A,n> { i -> (i < n)[A] }`
 
 ---
 
