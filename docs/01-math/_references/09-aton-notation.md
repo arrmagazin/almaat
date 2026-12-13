@@ -45,15 +45,11 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 
 | Form | Defined as |
 | --- | --- |
-| `A.B` | `{ x -> A[B[x]] }`: the response of `B` fed to `A`, right to left as the classical `A ∘ B` |
-| `A^n`, `A²` | `A` composed with itself `n` times |
-| `0`, `1`, `n` | `Plus^n`, so `0` is `Proston` (see [Numerals](../04-numerals.md)) |
 | `(a, b)` | `{ 0 \| 1 \| * -> a \| b \| Z }` |
 | `(a,)` | `{ 0 \| * -> a \| Z }`: the one-element `Tuple` |
 | `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Atons` |
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
-| `\|S\|` | the `Cardinality` of `S` (see [Numerals](../04-numerals.md#sequences)) |
 | `A: X ⇒ Y` | `DOM[A] ⊆ X, COD[A] ⊆ Y`: `A` goes *from* `X` *into* `Y` |
 
 An infix operator is a reserved name, defined on its own page as a family: `∧[P][Q]`, `∈[S]`.
@@ -85,14 +81,8 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 
 | Form | Reading |
 | --- | --- |
-| `a IS b` | `a` and `b` are the same `Aton` (`Sameness`) |
-| `A === B` | `Intensional Equality`: every probe responds alike to `A` and `B` |
-| `A == B` | `Extensional Equality`: `A` and `B` respond alike to every `Arg` |
-| `A = B` | `Equality`: both of the above; also the plain equation of a law |
 | `P ⟺ Q` | both hold or neither does |
 | `law, law` | both laws hold |
-| `N := e` | `Definition`: `N` *is defined as* `e`, the whole law after it (`∉ <S> := !S`) |
-| `D :: E` | `Law`: `D` obeys the law `E`, an `Aton` that takes `D`, so `E[D] == ⊤` |
 | `N :: law` | at the head of a definition, `N` is the `Aton` that obeys the law, which names it `N` (`Id :: Id.A = A.Id = A`); a `::` name used as an `Aton` (`Plus^n`, `Id.A`) stands for one fixed member of its `Set` |
 | `N <p> :: law`, `N` inside the law | the `Set` of the `Atons` that obey the law, each in place of `N`: `N <p> := { D -> (D :: { N -> law })[D] }`; `x ∈ N[p]` says `x` is one (`Tuple <N> :: DOM[Tuple] == Interval[N]`, then `(a, b) ∈ Tuple[2]`); `<p>` may be absent (`Endogenous :: DOM[Endogenous] == COD[Endogenous]`) |
 
