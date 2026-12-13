@@ -72,10 +72,19 @@ Invertor
 
 ## Connectives
 
+Connective
+: a bi-predicate factory: it builds a `Predicate` from `P` and `Q`, applying `F` to `#P`, then the result to `#Q`.
+
+> `Connective <P, Q, F> { x -> F[#P[x]][#Q[x]] }`
+
+*NOTE*: `F` is the truth table. `Conjunction`, `Disjunction` and `Implication` differ only in `F`.
+
+---
+
 Conjunction
 : `Predicate` that responds with `#Q` where `#P` holds, and `empty` elsewhere.
 
-> `∧ <P, Q> { x -> #P[x][#Q[x]] }` — short `P ∧ Q`
+> `∧ <P, Q> := Connective<P, Q, U>` — short `P ∧ Q`
 
 *NOTE*: `Conjunction` is **`commutative`**.
 
@@ -84,7 +93,7 @@ Conjunction
 Disjunction
 : `Predicate` that responds with `Proston` where `#P` holds, and with `#Q` elsewhere.
 
-> `∨ <P, Q> { x -> { Z | U -> U | ⊤ }[#P[x]][#Q[x]] }` — short `P ∨ Q`
+> `∨ <P, Q> := Connective<P, Q, { Z | U -> U | ⊤ }>` — short `P ∨ Q`
 
 *NOTE*: `Disjunction` is **`commutative`**.
 
@@ -93,7 +102,7 @@ Disjunction
 Implication
 : `Predicate` that responds with `#Q` where `#P` holds, and with `Proston` elsewhere.
 
-> `⟹ <P, Q> { x -> { Z | U -> ⊤ | U }[#P[x]][#Q[x]] }` — short `P ⟹ Q`
+> `⟹ <P, Q> := Connective<P, Q, { Z | U -> ⊤ | U }>` — short `P ⟹ Q`
 
 ## Sameness and Equality
 
