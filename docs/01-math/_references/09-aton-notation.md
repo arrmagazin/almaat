@@ -93,11 +93,9 @@ Each entry of the text around the formulas follows one layout:
 
 | Element | Markdown | Example |
 | --- | --- | --- |
-| term, with its native name | definition-list term, native name in italics | `Puston *(Puston)*` |
-| native name under consideration | `\*` after the name | `Nil *(Nishto\*)*` |
+| term, with its aliases | definition-list term, aliases | `Puston (Z, Zero)` |
 | meaning | definition line `: …` | `: Aton that always responds with itself.` |
 | role name | `(Term =: **Name**)` inside the meaning | (`Aton` =: **`Arg`**): the `Aton` in that role is called `Arg` from here on |
 | formula | blockquote of one code span | `` > `Z { * -> Z }` `` |
 | derived term or rule | `**DEF**:` paragraph | `**DEF**: response with Puston called empty` |
 | remark | `*NOTE*:` paragraph | |
-| next entry | `---` | |
