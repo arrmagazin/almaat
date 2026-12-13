@@ -79,9 +79,9 @@ Connective
 
 *NOTE*: a named `Connective` is written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
 
-*NOTE*: `F` is the truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`. So there are sixteen, by the values of `#P[x]` and `#Q[x]`; a row is **`commutative`** where its `U, Z` and `Z, U` columns agree:
+*NOTE*: `F` is the truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`. So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`); a row is **`commutative`** where its `🟩, 🔴` and `🔴, 🟩` columns agree:
 
-| Predicate | `F` | `U, U` | `U, Z` | `Z, U` | `Z, Z` |
+| Predicate | `F` | `🟩, 🟩` | `🟩, 🔴` | `🔴, 🟩` | `🔴, 🔴` |
 | --- | --- | --- | --- | --- | --- |
 | **Contradiction** | `{ Z \| U -> Z \| Z }` | `Z` | `Z` | `Z` | `Z` |
 | **Joint Denial** | `{ Z \| U -> ! \| Z }` | `Z` | `Z` | `Z` | `U` |
