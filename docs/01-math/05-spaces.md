@@ -8,7 +8,7 @@ keywords: [math, spaces]
 Space *(Shyr\*)*
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
-> `Space<S,K> :: Tuple<S, |DOM<S>|>, COD<S> ⊆ K`
+> `Space<K> := { S -> (Tuple<S, |DOM<S>|> ∧ COD<S> ⊆ K)[S] }`
 
 *NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSpace` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
 
