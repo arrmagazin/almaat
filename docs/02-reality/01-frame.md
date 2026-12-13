@@ -5,8 +5,8 @@ keywords: [reality, frame, attribute, schema]
 ---
 ## Definitions
 
-Attribute *(Ulastivost\*)*
-: `Aton` *from* a (`Set` =: **`Basis`** *(Asnova\*)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
+Attribute *(Ulastivost)*
+: `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
 > `Attribute<A, Basis, Palette> :: DOM<A> == Basis, COD<A> ∈ Palette`
 
@@ -35,14 +35,14 @@ Attribution
 
 ---
 
-Entity *(Asobnik\*)*
+Entity *(Asobnik)*
 : `Element` of the `Basis` of the `Frame`.
 
 > `Entity<E, Basis> :: E ∈ Basis`
 
 ---
 
-Form *(Forma\*)*
+Form *(Forma)*
 : `Subset` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
 
 > `Form<F, M> :: F ⊆ Field<M>`

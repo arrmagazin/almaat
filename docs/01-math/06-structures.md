@@ -3,7 +3,7 @@ title: "Structures"
 description: "The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them."
 keywords: [math, structures]
 ---
-Dependency *(Zalezhnost)*
+Dependency *(Zavisimost)*
 : `Aton` that responds
 
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
@@ -24,7 +24,7 @@ KeyMask *(Zrez Kliuchow\*)*
 
 ---
 
-Key *(Kliuch\*)*
+Key *(Kluq)*
 : `Slice` of a `Point` under a `KeyMask`.
 
 > `Key<M,Origin,p> := p.M, KeyMask<M,Origin>, p ∈ Origin`
@@ -33,7 +33,7 @@ Key *(Kliuch\*)*
 
 ---
 
-Operation *(Aperacyja\*)*
+Operation *(Aperacya)*
 : `Dependency` *from* `S×ⁿ` *into* `S`.
 
 > `Operation<O,S,n> :: O: S×ⁿ ⇒ S`
@@ -47,7 +47,7 @@ Operation *(Aperacyja\*)*
 
 ---
 
-Law *(Zakon\*)*
+Law *(Zakon)*
 : `Predicate` on an `Operation` and its `Set`: it holds when its formula holds for every choice of `Elements`.
 
 > `Law<L> :: COD<L> ⊆ {U}` — short `L<O,S>` for `L[(O, S)]`

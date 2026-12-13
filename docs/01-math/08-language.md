@@ -3,6 +3,7 @@ title: "Formal Language"
 description: "How a Language is built from binary Code up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar."
 keywords: [math, language]
 ---
+
 ## Codes and Words
 
 Code *(Kod)*
@@ -109,21 +110,21 @@ Language *(Mova)*
 
 ## Classification of Grammars
 
-Unrestricted Grammar *(Volny Pravapis\*)*
+Unrestricted Grammar *(Volny Pravapis)*
 : `Grammar` that constrains its `Rules` in no way.
 
 > `Unrestricted<G,D> :: G ⊆ Rule<D>`
 
 ---
 
-Context-sensitive Grammar *(Kantekstny Pravapis\*)*
+Context-sensitive Grammar *(Kantekstny Pravapis)*
 : `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
 > `Context-sensitive<G,D> :: Unrestricted<G,D>, (r ∈ G ∧ T ∈ DOM<r>) ⟹ |DOM<T>| ≤ |DOM<r[T]>|`
 
 ---
 
-Context-free Grammar *(Bezkantekstny Pravapis\*)*
+Context-free Grammar *(Bezkantekstny Pravapis)*
 : `Grammar` whose every `Rule` takes a single non-`Terminal` `Code` as its `Subject`.
 
 > `Context-free<G,D> :: Unrestricted<G,D>, (r ∈ G ∧ T ∈ DOM<r>) ⟹ |DOM<T>| IS 1`

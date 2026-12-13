@@ -5,7 +5,7 @@ keywords: [math, spaces]
 ---
 ## Space, Point, Volume
 
-Space *(Shyr\*)*
+Space *(Prastora)*
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
 > `Space<K> := { S -> (Tuple<S, |DOM<S>|> ∧ COD<S> ⊆ K)[S] }`
@@ -44,7 +44,7 @@ View *(Vid)*
 
 ---
 
-Subspace *(Padshyr\*)*
+Subspace *(Padshyr)*
 : `Slice` of a `Space`.
 
 > `Subspace<S,M> := S.M`
@@ -63,7 +63,7 @@ Region *(Ramka)*
 
 > `Region<Z,S> := Volume<Z>, Zone<Z,S>`
 
-## Endo-space
+---
 
 EndoSpace
 : `Space` whose `Axes` are all one `Set`.
