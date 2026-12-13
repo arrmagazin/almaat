@@ -133,7 +133,7 @@ R-Identity
 Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
-> `Id <A> :: Id.A = A.Id = A`
+> `Id <A> :: Id.A == A.Id == A`
 
 *NOTE*: `Proston` is the *universal* `Identity`.
 
@@ -142,7 +142,7 @@ Identity
 Nil
 : `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
-> `Nil :: { A -> Nil.A = A.Nil = Nil }`
+> `Nil :: { A -> Nil.A == A.Nil == Nil }`
 
 *NOTE*: `Puston` is the *universal* left `Nil`: `Z.A == Z`. It is no right `Nil`: `(⊤.Z)[x]` is `⊤[Z]`, that is `U`.
 

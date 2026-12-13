@@ -40,7 +40,7 @@ describe("the page's claims", () => {
     expect(eq(dot(dot(Z, U), TOP), dot(Z, dot(U, TOP)), S)).toBe(false);
   });
 
-  test("Proston is an Identity on either side, extensionally", () => {
+  test("Proston is the universal Identity: Id.A == A.Id == A", () => {
     for (const A of S) {
       expect(extEq(dot(U, A), A, S)).toBe(true);
       expect(extEq(dot(A, U), A, S)).toBe(true);
