@@ -22,7 +22,7 @@ Induction<A>
 
 > `Induction<A> :: U ∈ Induction<A>, x ∈ Induction<A> ⟹ A.x ∈ Induction<A>`
 
-*NOTE*: *least*: a `Subset` of every `Set` with both properties. Its `Elements` are `U`, `A`, `A.A`, `A.A.A`, and so on.
+*NOTE*: *least*: a `Sub` of every `Set` with both properties. Its `Elements` are `U`, `A`, `A.A`, `A.A.A`, and so on.
 
 ---
 

@@ -15,7 +15,7 @@ Below, `W` is the `Universe` of discourse, and a `Predicate` stands for its `Set
 | **Conjunction** | `Intersection` | `A ∩ B` |
 | **Disjunction** | `Union` | `A ∪ B` |
 | **Negation** | `Complement` in `W` | `∁<W,A>` |
-| **Implication** | `Subset` | `A ⊆ B` |
+| **Implication** | `Sub` | `A ⊆ B` |
 | **Biconditional** | `Extensional Equality` | `A == B` |
 | **Universal** | the `Set` lies inside the `Predicate` | `A ⊆ P` |
 | **Existential** | the `Set` meets the `Predicate` | `\|A ∩ P\| > 0` |

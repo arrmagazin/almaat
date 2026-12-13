@@ -43,7 +43,7 @@ Entity *(Asobnik)*
 ---
 
 Form *(Forma)*
-: `Subset` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
+: `Sub` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
 
 > `Form<F, M> :: F ⊆ Field<M>`
 

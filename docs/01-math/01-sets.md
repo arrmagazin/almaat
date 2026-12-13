@@ -63,7 +63,7 @@ Sub *(Qastka)*
 ---
 
 Diff
-: `Subset` of all `Elements` from `A` that are not in `B`.
+: `Sub` of all `Elements` from `A` that are not in `B`.
 
 > `∖ <A,B> := DOM<!B>.A`
 
@@ -206,7 +206,7 @@ Set-Difference *(Dapasok)*
 ---
 
 PowerSet *(Gurba)*
-: the `Collection` of all `Subset` of the reference `Set`.
+: the `Collection` of all `Sub` of the reference `Set`.
 
 > `2^ <S> { Q -> (Q ⊆ S)[Q] }`
 

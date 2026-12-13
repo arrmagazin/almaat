@@ -22,7 +22,7 @@ Outcome *(Vynik\*)*
 ---
 
 Event *(Zjava)*
-: a `Subset` of a `SampleSpace`.
+: a `Sub` of a `SampleSpace`.
 
 > `Event<A> :: A ⊆ SampleSpace`
 
@@ -36,7 +36,7 @@ Event *(Zjava)*
 | **A and B** | `Intersection` | `A ∩ B` |
 | **A or B** | `Union` | `A ∪ B` |
 | **not A** | `Complement` | `∁<SampleSpace,A>` |
-| **A implies B** | `Subset` | `A ⊆ B` |
+| **A implies B** | `Sub` | `A ⊆ B` |
 | **mutually exclusive** | `non-intersecting` | `A ∩ B IS Z` |
 | **exhaustive** | saturated to the `SampleSpace` | `saturated<K,SampleSpace>` |
 | **complete group of events** | `Cluster` | `Cluster<K,SampleSpace>` |
@@ -89,7 +89,7 @@ Probability Measure / P *(Mera Veragodnasci\*)*
 | **Additivity** | `A ∩ B IS Z ⟹ P[A ∪ B] = P[A] + P[B]` |
 | **Countable additivity** | `non-intersecting<K> ⟹ P[⋃<K>] = ΣA ∈ K: P[A]` |
 
-*NOTE*: Kolmogorov's axioms. On a discrete `SampleSpace` every `Subset` is measurable, so the `PowerSet` plays the σ-algebra. Countable additivity does not follow from the finite one on an infinite `SampleSpace`: the Geometric and Poisson `Distributions` below need it. What follows from them:
+*NOTE*: Kolmogorov's axioms. On a discrete `SampleSpace` every `Sub` is measurable, so the `PowerSet` plays the σ-algebra. Countable additivity does not follow from the finite one on an infinite `SampleSpace`: the Geometric and Poisson `Distributions` below need it. What follows from them:
 
 | Rule | Formula |
 | --- | --- |
@@ -204,7 +204,7 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 
 > `Independent<A,B> :: P[A ∩ B] = P[A] · P[B]` — equivalently `P<B>[A] = P[A]` when `P[B] > 0`
 
-*NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] · P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Subset` of it; pairwise independence does not suffice.
+*NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] · P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
 
 ---
 

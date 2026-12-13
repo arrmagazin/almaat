@@ -40,7 +40,7 @@ Combination
 ---
 
 Binomial Coefficient
-: the count of `Subset` of size `k` of `Interval<n>`.
+: the count of `Sub` of size `k` of `Interval<n>`.
 
 > `C(n, k) = |{S ⊆ Interval<n> : |S| = k}|`
 
@@ -86,7 +86,7 @@ Partition-of-Number
   - is it *surjective*? (every target hit)
   - is the source *quotiented by permutation*? (order ignored)
   - is the target *quotiented by permutation*? (labels ignored)
-- **Pascal's identity** `C(n, k) = C(n−1, k−1) + C(n−1, k)` corresponds to partitioning the `Subset` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Sets](../01-sets.md)) of the `PowerSet` indexed by membership.
+- **Pascal's identity** `C(n, k) = C(n−1, k−1) + C(n−1, k)` corresponds to partitioning the `Sub` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Sets](../01-sets.md)) of the `PowerSet` indexed by membership.
 - **Bijective proof.** Equalities between counts (`C(n, k) = C(n, n−k)`, the binomial theorem) are most naturally expressed as bijective `Tuple` between the two `Set` being counted — staying inside the framework rather than appealing to algebraic manipulation.
 
 *SEE ALSO*:
