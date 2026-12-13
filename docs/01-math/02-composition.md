@@ -1,28 +1,8 @@
 ---
 title: "Composition"
-description: "The properties of Composition: Identity and Nil, Fitted and Bijective Atons, Currying and Partial Application."
+description: "The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application."
 keywords: [math, composition]
 ---
-
-## Neutrality and Annihilating
-
-Identity
-: `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
-
-> `Id <A> :: Id.A = A.Id = A`
-
-*NOTE*: `Proston` is the *universal* `Identity`. For one `A` it may be narrowed to `DOM[A]` on the right and `COD[A]` on the left: `A.DOM[A] = COD[A].A = A`.
-
-**DEF**: an `Aton` `F` with `F.A == A`, on the left alone, *called* a **`Left Identity`** of `A`.
-
----
-
-Nil *(Nishto\*)*
-: `Aton` that `Composition` with any `Aton` turns into itself, on either side.
-
-> `Nil :: Nil.A = A.Nil = Nil`
-
-*NOTE*: `Puston` is the *universal* `Nil`.
 
 ## Properties
 

@@ -13,7 +13,7 @@ The core: the structures built directly on the `Aton`.
 
 - [Aton](01-math/00-aton.md) — Aton is the sole primitive of the entire framework.
 - [Sets](01-math/01-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
-- [Composition](01-math/02-composition.md) — The properties of Composition: Identity and Nil, Fitted and Bijective Atons, Currying and Partial Application.
+- [Composition](01-math/02-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application.
 - [Numerals](01-math/03-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
 - [Graph](01-math/04-graphs.md) — Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Spaces](01-math/05-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.

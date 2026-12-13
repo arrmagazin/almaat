@@ -46,6 +46,26 @@ Composition *(Tvor)*
 
 *NOTE*: the `.` may be dropped after a one-character symbol (`#`, `!`): `#P` is `#.P`.
 
+---
+
+Identity
+: `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
+
+> `Id <A> :: Id.A = A.Id = A`
+
+*NOTE*: `Proston` is the *universal* `Identity`.
+
+**DEF**: an `Aton` `F` with `F.A == A`, on the left alone, *called* a **`Left Identity`** of `A`.
+
+---
+
+Nil *(Nishto\*)*
+: `Aton` that `Composition` with any `Aton` turns into itself, on either side.
+
+> `Nil :: Nil.A = A.Nil = Nil`
+
+*NOTE*: `Puston` is the *universal* `Nil`.
+
 ## Binary Predicates
 
 Indicator
