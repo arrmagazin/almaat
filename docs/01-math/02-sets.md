@@ -188,7 +188,7 @@ non-intersecting
 
 > `non-intersecting :: { (S₁, S₂, x) -> ({S₁, S₂} ⊆ non-intersecting ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂ }`
 
-**DEF**: for two `Set`s, `∩ <A,B> := ⋂[{A, B}]` — short `A ∩ B`, the binary form used where a `Collection` is not needed.
+**DEF**: for two `Set`s, `∩ <A,B> := A.B` — short `A ∩ B`: `B` passes on its `Elements`, and `A` keeps those it holds too. Not `⋂[{A, B}]`: `Puston` is no `Element`, so `{Z, B}` is `{B}` and an empty `A` would drop out.
 
 ---
 
@@ -202,7 +202,7 @@ Union *(Sojma)*
 saturated to S
 : a `Collection` whose `Union` *is* the reference `Set`.
 
-> `saturated <S> :: ⋃[saturated] = S`
+> `saturated <S> :: ⋃[saturated] == S`
 
 **DEF**: for two `Set`s, `∪ <A,B> := ⋃[{A, B}]` — short `A ∪ B`, the binary form
 
