@@ -86,6 +86,15 @@ Equality *(Pownaja Rownost)*
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
 
+---
+
+Law *(Zakon)*
+: `Aton` that tests whether a given `Aton` obeys a law: the law, given it, is a tautology.
+
+> `Law <D, E> { E[D] == ⊤ }` — short `D :: E`
+
+*NOTE*: a definition `N :: { D -> … }` names an `Aton` that obeys the law, `D` standing for it. The full form is in [Aton Notation](_references/09-aton-notation.md).
+
 ## Composition
 
 Composition *(Tvor)*
@@ -103,8 +112,6 @@ L-Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
 
 > `LId <A> :: LId.A == A`
-
-*NOTE*: `::` is syntactic sugar: `N :: f(N)` is `N <D> { f(D) == ⊤ }`, so `N` takes each `D` for which the law is a tautology: it equals `Verum` (`⊤`, below). Here `LId <A, D> { (D.A == A) == ⊤ }`. The full form is in [Aton Notation](_references/09-aton-notation.md).
 
 ---
 

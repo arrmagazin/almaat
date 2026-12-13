@@ -12,6 +12,7 @@ type TON = "@";
 type INTENSIONAL_EQUALITY = "===";
 type EXTENSIONAL_EQUALITY = "==";
 type EQUALITY = "=";
+type LAW = "::";
 type MEMBERSHIP = "∈";
 type NON_MEMBERSHIP = "∉";
 type CONTAINMENT = "∋";
@@ -46,6 +47,7 @@ export type RESERVED_WORD =
     | INTENSIONAL_EQUALITY
     | EXTENSIONAL_EQUALITY
     | EQUALITY
+    | LAW
     | MEMBERSHIP
     | NON_MEMBERSHIP
     | CONTAINMENT
@@ -68,7 +70,7 @@ export type RESERVED_WORD =
 
 export const RESERVED_WORDS = new Set<RESERVED_WORD>([
     "Z", "U", "#", "!", "⊤", ".", "∧", "∨", "⟹", "@",
-    "===", "==", "=", "∈", "∉", "∋", "⊆", "DOM", "COD",
+    "===", "==", "=", "::", "∈", "∉", "∋", "⊆", "DOM", "COD",
     "∩", "⋂", "∪", "⋃", "∁", "∖", "+", "−", "·", "/", "⧺", "<", "≤", ">", "≥",
 ]);
 

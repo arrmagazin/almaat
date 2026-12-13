@@ -24,7 +24,7 @@ Setoid
 
 > `Setoid <R> :: Equivalence[R][Setoid]`
 
-*NOTE*: `Setoid` and `POSet` differ by one `Law`: Symmetric gives equivalence, Antisymmetric gives partial order.
+*NOTE*: `Setoid` and `POSet` differ by one law: Symmetric gives equivalence, Antisymmetric gives partial order.
 
 ## Magma and Descendants
 
@@ -36,7 +36,7 @@ Magma / Groupoid
 ---
 
 Quasi-group
-: `Magma` under the Latin square `Law`.
+: `Magma` under the Latin square law.
 
 > `Quasi-group <O> :: Quasi-group ∈ Magma[O], LatinSquare[O][Quasi-group]`
 
