@@ -96,6 +96,8 @@ Endogenous
 
 > `Endogenous :: DOM[Endogenous] == COD[Endogenous]`
 
+*NOTE*: `::` is syntactic sugar: `N :: f(N)` is `N <D> { f(D) == taut }`, so `N` takes each `D` for which the law is `taut`. Here `Endogenous <D> { (DOM[D] == COD[D]) == taut }`.
+
 *NOTE*: any `Set` is `Endogenous`.
 
 ---
