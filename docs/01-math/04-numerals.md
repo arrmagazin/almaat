@@ -179,9 +179,9 @@ Tuple *(Radok)*
 Cardinality *(Mahutnasc\*)*
 : the length `n` of an `Injective` `Tuple` whose `Codomain` is the `Set`.
 
-> `|S| := n :: T ∈ Tuple[n], T ∈ Injective, COD[T] == S`
+> `|S| := n :: S ∈ COD[{ T -> COD[T] }.(Tuple[n] ∩ Injective)]`
 
-*NOTE*: every such `Tuple` gives the same `n`, so `T` may be any of them. A `Set` with none is infinite and has no `Cardinality` here.
+*NOTE*: every `Injective` `Tuple` onto one `Set` has the same length, so `n` is unique. A `Set` that is the `Codomain` of none is infinite and has no `Cardinality` here.
 
 ---
 
