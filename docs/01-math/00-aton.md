@@ -10,6 +10,8 @@ Aton
 
 *NOTE*: the patterns stand left of `->` and the responses right of it, paired by position and tried left to right. `-` matches nothing, so `N` is never given. `x` matches the parameter `x` alone, which gets `A[x]`. `*` matches any other `Aton` and gets `B` applied to it. The full grammar is in [Aton Notation](_references/09-aton-notation.md).
 
+*NOTE*: a parameter is syntactic sugar: `A <x> { … }` is `A { x -> { … } }`, and `A <x, y> { … }` is `A { x -> y -> { … } }`. So `A<a>` is `A[a]`.
+
 **DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
 
 **DEF**: a `Spond` reached in finitely many steps *called* **`constructive`**, *otherwise* **`divergent`**.
