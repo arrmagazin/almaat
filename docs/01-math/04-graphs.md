@@ -59,7 +59,7 @@ Path *(Cug)*
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `Cycle <G> :: Cycle ∈ Path[G], COD[Cycle[|DOM[Cycle]| − 1]] IS DOM[Cycle[0]]`
+> `Cycle <G> :: Cycle ∈ Path[G], COD[Cycle[|DOM[Cycle]| − 1]] == DOM[Cycle[0]]`
 
 *NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@[a],)` is the minimal `Cycle`.
 

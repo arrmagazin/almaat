@@ -90,7 +90,7 @@ Codomain *(Vydaqa)*
 Endogenous
 : an `Aton` whose `Domain` and `Codomain` coincide.
 
-> `Endogenous :: DOM[Endogenous] IS COD[Endogenous]`
+> `Endogenous :: DOM[Endogenous] == COD[Endogenous]`
 
 *NOTE*: any `Set` is `Endogenous`.
 
@@ -99,7 +99,7 @@ Endogenous
 Endemic
 : `Atons` sharing both `Domain` and `Codomain`.
 
-> `Endemic <A₁,A₂> :: DOM[A₁] IS DOM[A₂], COD[A₁] IS COD[A₂]`
+> `Endemic <A₁,A₂> :: DOM[A₁] == DOM[A₂], COD[A₁] == COD[A₂]`
 
 *NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
 
@@ -115,7 +115,7 @@ Injective *(Adnaznaqnae\*)*
 Surjective *(Nakryvalnae\*)*
 : `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
 
-> `Surjective <S> :: COD[Surjective] IS S`
+> `Surjective <S> :: COD[Surjective] == S`
 
 *NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Aton` is `Surjective` onto its own `Codomain`.
 

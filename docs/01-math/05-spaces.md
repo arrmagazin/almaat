@@ -54,7 +54,7 @@ Subspace *(Padshyr)*
 Zone
 : `Space` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Space`.
 
-> `Zone <S> :: DOM[Zone] IS DOM[S], i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i]`
+> `Zone <S> :: DOM[Zone] == DOM[S], i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i]`
 
 ---
 
