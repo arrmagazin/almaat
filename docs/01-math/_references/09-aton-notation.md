@@ -47,10 +47,8 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 | --- | --- |
 | `(a, b)` | `{ 0 \| 1 \| * -> a \| b \| Z }` |
 | `(a,)` | `{ 0 \| * -> a \| Z }`: the one-element `Tuple` |
-| `{a, b}` | `{ a \| b \| * -> a \| b \| Z }`: the `Set` of the listed `Atons` |
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
-| `A: X ⇒ Y` | `DOM[A] ⊆ X, COD[A] ⊆ Y`: `A` goes *from* `X` *into* `Y` |
 
 An infix operator is a reserved name, defined on its own page as a family: `∧[P][Q]`, `∈[S]`.
 
@@ -83,8 +81,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 | --- | --- |
 | `P ⟺ Q` | both hold or neither does |
 | `law, law` | both laws hold |
-| `N :: law` | at the head of a definition, `N` is the `Aton` that obeys the law, which names it `N` (`Id :: Id.A = A.Id = A`); a `::` name used as an `Aton` (`Plus^n`, `Id.A`) stands for one fixed member of its `Set` |
-| `N <p> :: law`, `N` inside the law | the `Set` of the `Atons` that obey the law, each in place of `N`: `N <p> := { D -> (D :: { N -> law })[D] }`; `x ∈ N[p]` says `x` is one (`Tuple <N> :: DOM[Tuple] == Interval[N]`, then `(a, b) ∈ Tuple[2]`); `<p>` may be absent (`Endogenous :: DOM[Endogenous] == COD[Endogenous]`) |
+| `N <p> :: law` | at the head of a definition: the `Set` of the `Atons` that obey the law, which names them `N` (the formula is under `Law` in [Aton → Sameness and Equality](../00-aton.md#sameness-and-equality)); `x ∈ N[p]` says `x` is one (`Tuple <N> :: DOM[Tuple] == Interval[N]`, then `(a, b) ∈ Tuple[2]`); a `::` name used as an `Aton` (`Plus^n`, `Id.A`) stands for one fixed member of its `Set`; `<p>` may be absent |
 
 A comparison (`∈`, `⊆`, `<`, …) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`=`, `==`, `===`, `⟺`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 
