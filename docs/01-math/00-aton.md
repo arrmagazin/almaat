@@ -77,34 +77,17 @@ Connective
 
 > `Connective <P, Q, F> { x -> F[#P[x]][#Q[x]] }`
 
-*NOTE*: `F` is the truth table. `Conjunction`, `Disjunction` and `Implication` differ only in `F`.
+*NOTE*: a named `Connective` is written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
 
-*NOTE*: each is written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
+*NOTE*: `F` is the truth table. The three in common use follow, by the values of `#P[x]` and `#Q[x]`; `Conjunction` and `Disjunction` are **`commutative`**:
 
----
-
-Conjunction
-: `Predicate` that responds with `#Q` where `#P` holds, and `empty` elsewhere.
-
-> `∧ <P, Q> := Connective<P, Q, U>`
-
-*NOTE*: `Conjunction` is **`commutative`**.
-
----
-
-Disjunction
-: `Predicate` that responds with `Proston` where `#P` holds, and with `#Q` elsewhere.
-
-> `∨ <P, Q> := Connective<P, Q, { Z | U -> U | ⊤ }>`
-
-*NOTE*: `Disjunction` is **`commutative`**.
-
----
-
-Implication
-: `Predicate` that responds with `#Q` where `#P` holds, and with `Proston` elsewhere.
-
-> `⟹ <P, Q> := Connective<P, Q, { Z | U -> ⊤ | U }>`
+| `#P[x]` | `#Q[x]` | Conjunction `P ∧ Q` | Disjunction `P ∨ Q` | Implication `P ⟹ Q` |
+| --- | --- | --- | --- | --- |
+| **`U`** | `U` | `U` | `U` | `U` |
+| **`U`** | `Z` | `Z` | `U` | `Z` |
+| **`Z`** | `U` | `Z` | `U` | `U` |
+| **`Z`** | `Z` | `Z` | `Z` | `U` |
+| **`F`** | | `U` | `{ Z \| U -> U \| ⊤ }` | `{ Z \| U -> ⊤ \| U }` |
 
 ## Sameness and Equality
 
