@@ -35,6 +35,55 @@ Proston (short `U`)
 
 **DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
 
+## Sameness and Equality
+
+Sameness
+: two names denote one `Aton`: the match every pattern makes, taken as given.
+
+> `IS <a> { a | * -> U | Z }` — short `b IS a`
+
+*NOTE*: `Sameness` is built from nothing else, so the `Equalities` below can be built from it.
+
+---
+
+Ton
+: the `Aton` that responds with its `param` to `param`, otherwise `empty`.
+
+> `@ <p> { p | * -> p | Z }`
+
+---
+
+Intensional Equality *(Sutnaja Rownost)*
+: every `Aton`-probe responds to `A` and `B` with coinciding responses.
+
+> `=== <A,B> { x -> x[A] IS x[B] }`
+
+*NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Aton` probes, not over a separate universe of predicates.
+
+*NOTE*: its negation, *intensional distinguishability*, holds when some probe tells `A` from `B`.
+
+---
+
+Extensional Equality *(Zmestavaja Rownost)*
+: every `Aton` receives coinciding responses from `A` and `B`.
+
+> `== <A,B> { x -> A[x] IS B[x] }`
+
+*NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
+
+*NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
+
+*NOTE*: For a `Set` the two coincide, since membership *is* the response: `z ∈ S :: S[z] IS z`.
+
+---
+
+Equality *(Pownaja Rownost)*
+: both `Intensional Equality` and `Extensional Equality` hold.
+
+> `= <A,B> := ===[A][B] ∧ ==[A][B]`
+
+*NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Aton` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
+
 ## Composition
 
 Composition *(Tvor)*
@@ -141,55 +190,6 @@ So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`):
 | **Tautology** | `{ * -> ⊤ }` | 🟩 | 🟩 | 🟩 | 🟩 |
 
 *NOTE*: a row is **`commutative`** where its 🟩🔴 and 🔴🟩 columns agree:
-
-## Sameness and Equality
-
-Sameness
-: two names denote one `Aton`: the match every pattern makes, taken as given.
-
-> `IS <a> { a | * -> U | Z }` — short `b IS a`
-
-*NOTE*: `Sameness` is built from nothing else, so the `Equalities` below can be built from it.
-
----
-
-Ton
-: the `Aton` that responds with its `param` to `param`, otherwise `empty`.
-
-> `@ <p> { p | * -> p | Z }`
-
----
-
-Intensional Equality *(Sutnaja Rownost)*
-: every `Aton`-probe responds to `A` and `B` with coinciding responses.
-
-> `=== <A,B> { x -> x[A] IS x[B] }`
-
-*NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Aton` probes, not over a separate universe of predicates.
-
-*NOTE*: its negation, *intensional distinguishability*, holds when some probe tells `A` from `B`.
-
----
-
-Extensional Equality *(Zmestavaja Rownost)*
-: every `Aton` receives coinciding responses from `A` and `B`.
-
-> `== <A,B> { x -> A[x] IS B[x] }`
-
-*NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
-
-*NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
-
-*NOTE*: For a `Set` the two coincide, since membership *is* the response: `z ∈ S :: S[z] IS z`.
-
----
-
-Equality *(Pownaja Rownost)*
-: both `Intensional Equality` and `Extensional Equality` hold.
-
-> `= <A,B> := ===[A][B] ∧ ==[A][B]`
-
-*NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Aton` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
 
 ## SEE ALSO
 
