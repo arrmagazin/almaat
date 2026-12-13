@@ -3,8 +3,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Formula, Formulas, Heading, Note, Page, Rule, Term } from "./page";
 import { parsePage } from "./parsePage";
+import { MATH_DIR as DIR } from "./readPages";
 
-const DIR = join(import.meta.dir, "../../docs/01-math");
 const pages = readdirSync(DIR, { recursive: true, encoding: "utf8" })
   .filter((f) => f.endsWith(".md"))
   .map((f) => [f, readFileSync(join(DIR, f), "utf8")] as const);
