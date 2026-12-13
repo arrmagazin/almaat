@@ -81,7 +81,7 @@ export const powerSet =
   (Q) =>
     truth(subsetOf(Q, S, universe))(Q);
 
-// Literals (00-aton.md).
+// Literals, Tuples and Currying (00-aton.md, 03-composition.md, 04-numerals.md).
 
 /** A pattern: an Aton matches itself alone, `*` matches every Aton, `-` none. */
 export type Pattern = Aton | "*" | "-";
@@ -92,3 +92,21 @@ export const literal =
     for (const [pattern, response] of binds) if (pattern === "*" || pattern === x) return response(x);
     return Z;
   };
+const successors = new Map<Aton, Aton>();
+/** Plus, `1`: one new Aton per Arg, so it is `Injective` and never responds `U`, the `0`. */
+export const PLUS: Aton = (x) => {
+  const known = successors.get(x);
+  if (known) return known;
+  const next: Aton = () => next;
+  successors.set(x, next);
+  return next;
+};
+/** The Tuple `(a, b)`: `{ 0 | 1 | * -> a | b | Z }`, where `0` is `U` and `1` is `PLUS`. */
+export const tuple = (first: Aton, second: Aton): Aton =>
+  literal([U, () => first], [PLUS, () => second], ["*", () => Z]);
+/** Currying: `curry <A<(x,y)>> { x -> y -> A[(x, y)] }`. */
+export const curry =
+  (A: Aton): Aton =>
+  (x) =>
+  (y) =>
+    A(tuple(x, y));

@@ -3,6 +3,7 @@
 
 import {
   type Aton,
+  curry,
   DOM,
   diff,
   dot,
@@ -16,10 +17,12 @@ import {
   literal,
   NOT,
   notElementOf,
+  PLUS,
   powerSet,
   subsetOf,
   TOP,
   ton,
+  tuple,
   U,
   universeOf,
   Z,
@@ -53,6 +56,34 @@ const setPairs = subsets.flatMap((A) => subsets.map((B) => [A, B] as const));
 const has = (members: readonly Aton[], x: Aton) => members.includes(x);
 const holds = (A: Aton, members: readonly Aton[]) => points.every((x) => (A(x) === x) === has(members, x));
 const sub = (am: readonly Aton[], bm: readonly Aton[]) => am.every((x) => has(bm, x));
+
+// The Composition page: every partial map from the three points into them, 4³ = 64.
+const targets = [...points, undefined];
+const maps = targets.flatMap((ta) =>
+  targets.flatMap((tb) =>
+    targets.map((tc) => {
+      const graph = (
+        [
+          [a, ta],
+          [b, tb],
+          [c, tc],
+        ] as const
+      ).flatMap(([x, y]) => (y ? [[x, y] as const] : []));
+      return [literal(...graph.map(([x, y]) => [x, () => y] as const), ["*", () => Z]), graph] as const;
+    })
+  )
+);
+const mapPairs = maps.flatMap((A) => maps.map((B) => [A, B] as const));
+/** `Fitted <A,B> := COD[B] == DOM[A]`. */
+const fitted = (A: Aton, B: Aton) => extEq(world.COD(B), DOM(A), points);
+/** `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`: some map is an `Inverse` of `A`. */
+const hasInverse = (A: Aton) =>
+  maps.some(([G]) => extEq(dot(G, A), DOM(A), points) && extEq(dot(A, G), world.COD(A), points));
+/** The graph of a map as a Predicate over Tuples: `{ (x, y) -> f[x] IS y }`. */
+const graphOf =
+  (f: Aton): Aton =>
+  (t) =>
+    IS(t(PLUS))(f(t(U)));
 
 // The equalities and the Law as Atons, read off their formulas.
 /** `== <A,B> { x -> A[x] IS B[x] }`. */
@@ -307,5 +338,53 @@ export const CLAIMS: readonly Claim[] = [
     term: "PowerSet",
     says: "`2^S` holds exactly the `Subs` of `S`",
     holds: () => setPairs.every(([[T, tm], [Q, qm]]) => powerSet(T, points)(Q) === (sub(qm, tm) ? Q : Z)),
+  },
+  {
+    term: "Plus",
+    says: "`Plus ∈ Injective, COD[Plus] ⊆ DOM[Plus]`, and `U`, the `0`, is in its `Domain` but not its `Codomain`",
+    holds: () => {
+      const args = [...S, ...points];
+      const next = args.map(PLUS);
+      return (
+        new Set(next).size === args.length && next.every((n) => PLUS(n) !== Z) && PLUS(U) !== Z && !next.includes(U)
+      );
+    },
+  },
+  {
+    term: "Fitted",
+    says: "when `COD[B] == DOM[A]`, `A.B` keeps every `Arg` of `B` and every `Spond` of `A`",
+    holds: () =>
+      mapPairs.every(
+        ([[A], [B]]) =>
+          !fitted(A, B) || (extEq(DOM(dot(A, B)), DOM(B), points) && extEq(world.COD(dot(A, B)), world.COD(A), points))
+      ),
+  },
+  {
+    term: "Bijective",
+    says: "an `Aton` has an `Inverse` exactly when it is `Injective`",
+    holds: () => maps.every(([A, graph]) => hasInverse(A) === (new Set(graph.map(([, y]) => y)).size === graph.length)),
+  },
+  {
+    term: "Currying",
+    says: "`curry[A][x][y] IS A[(x, y)]`, and the `Tuple` `(x, y)` gives `x` to `0` and `y` to `1`",
+    holds: () =>
+      maps.every(([f]) =>
+        points.every((x) =>
+          points.every((y) => {
+            const pair = tuple(x, y);
+            return (
+              pair(U) === x &&
+              pair(PLUS) === y &&
+              curry(graphOf(f))(x)(y) === graphOf(f)(pair) &&
+              graphOf(f)(pair) === (f(x) === y ? U : Z)
+            );
+          })
+        )
+      ),
+  },
+  {
+    term: "Partial Application",
+    says: "`PartialApp <A,x> := curry[A][x]` awaits `y`: for a map's graph it is `IS[f[x]]`",
+    holds: () => maps.every(([f]) => points.every((x) => extEq(curry(graphOf(f))(x), IS(f(x)), points))),
   },
 ];
