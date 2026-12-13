@@ -22,7 +22,9 @@ Alphabet *(Bukvar)*
 Word *(Slogva)*
 : `Tuple` of `Codes` of given `Alphabet`.
 
-> `Word<Alphabet> := { w -> (Tuple<w, |DOM<w>|> ∧ COD<w> ⊆ Alphabet)[w] }`
+> `Word<Alphabet> := Space<Alphabet>`
+
+*NOTE*: the formula of a [`Space`](05-spaces.md#space-point-volume), with `Codes` in place of `Axes`.
 
 ---
 
