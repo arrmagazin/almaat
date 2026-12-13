@@ -13,6 +13,8 @@ Identity
 
 *NOTE*: `Proston` is the *universal* `Identity`. For one `A` it may be narrowed to `DOM[A]` on the right and `COD[A]` on the left: `A.DOM[A] = COD[A].A = A`.
 
+**DEF**: an `Aton` `F` with `F.A == A`, on the left alone, *called* a **`Left Identity`** of `A`.
+
 ---
 
 Nil *(Nishto\*)*

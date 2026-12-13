@@ -56,7 +56,7 @@ Indicator
 ---
 
 Predicate
-: `Aton` that `Indicator` passes unchanged, so it responds only with `Proston` or `Puston`.
+: `Aton` that has `Indicator` as its `Left Identity`, so it responds only with `Proston` or `Puston`.
 
 > `Predicate :: #.Predicate == Predicate`
 
