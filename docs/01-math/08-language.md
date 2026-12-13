@@ -25,7 +25,7 @@ Word *(Slogva)*
 
 > `Word<Alphabet> := Space<Alphabet>`
 
-*NOTE*: the formula of a [`Space`](05-spaces.md#space-point-volume), with `Codes` in place of `Axes`.
+*NOTE*: the formula of a `Space`, with `Codes` in place of `Axes`.
 
 ---
 
