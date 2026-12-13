@@ -325,8 +325,11 @@ export const LANGUAGE_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Context-free Grammar",
-    says: "a `Grammar` is `Context-free` exactly when every `Subject` is one `Letter`",
-    holds: () => grammars.every((G) => contextFree(G) === G.every(([a]) => a.length === 1)),
+    says: "a `Grammar` is `Context-free` exactly when every `Subject` is one `Letter`; as no `Object` is the empty `Word`, each is `Context-sensitive`",
+    holds: () =>
+      grammars.every(
+        (G) => contextFree(G) === G.every(([a]) => a.length === 1) && (!contextFree(G) || contextSensitive(G))
+      ) && !isRule(strelka(wordOf("x"), Z), setOf(...words.filter((w) => w !== Z))),
   },
   {
     term: "Regular Grammar",

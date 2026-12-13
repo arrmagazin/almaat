@@ -146,4 +146,4 @@ Regular Grammar *(Regularny Pravapis\*)*
 | **Context-free** | a pushdown automaton | balanced brackets, `aⁿbⁿ` |
 | **Regular** | a finite automaton | `a*b*` |
 
-*NOTE*: the four nest as `Languages` — `Regular ⊂ Context-free ⊂ Context-sensitive ⊂ Unrestricted`. The nesting is one-way: each step buys expressive power and gives up decidability. As `Grammars` the middle pair cross, since a `Context-free Grammar` may respond with the `empty` `Word` and a `Context-sensitive` one may not.
+*NOTE*: the four nest as `Languages` — `Regular ⊂ Context-free ⊂ Context-sensitive ⊂ Unrestricted`. The nesting is one-way: each step buys expressive power and gives up decidability. As `Grammars` they nest the same way: a `Rule`'s `Object` is never the `empty` `Word`, which is `Z`, so a `Context-free` `Rule` never shortens its `Subject`.
