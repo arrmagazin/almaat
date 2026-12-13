@@ -1,0 +1,123 @@
+/// <reference types="node" />
+// Fails on a law that leaves a variable free. Run in a book repo, as its `npm run check:laws`:
+//
+//   git ls-files 'docs/*.md' | xargs bun ../almaat/scripts/check-laws.ts [--also <dir>]...
+//
+// A law is a `> \`HEAD :: law\`` formula line whose head has no `:=`. A variable is a name of one
+// letter, with optional subscripts or primes (`x`, `S₁`, `P'`); longer names are named Atons.
+// A variable is bound when the law names it:
+// - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`;
+// - the pattern of an enclosing literal (`{ (x, y) -> … }`);
+// - an index (`Σk ∈ K: …`, `∃c: …`), to the end of its group;
+// - a single-letter head of another formula on the same page (`P: 2^SampleSpace ⇒ Probability`);
+// - a single-letter term of either book (`Point Mass / δ`); `--also <dir>` reads a dir's pages for these.
+
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const LAW_RE = /^> `([^`]+? :: [^`]+)`/;
+const HEAD_RE = /^> `([\p{L}][₀-₉']*)\s*(?:[:<{]|:=)/u;
+const TOKEN_RE = /[\p{L}][\p{L}\p{N}₀-₉ₙₖᵢ'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*)*/gu;
+const VARIABLE_RE = /^[\p{Lu}\p{Ll}][₀-₉ₙₖᵢ']*$/u;
+const INDEX_RE = /(?:[ΣΠ∃]|\b(?:max|min|argmax|argmin) )\s*([\p{L}][₀-₉']*(?:,\s*[\p{L}][₀-₉']*)*)/gu;
+const RESERVED = new Set(["U", "Z", "ℕ", "ℤ", "ℚ", "ℝ"]);
+const OPEN = "([{";
+const CLOSE = ")]}";
+
+const namesIn = (text: string): string[] => text.match(TOKEN_RE) ?? [];
+
+/** The index of the `->` at the top level of the group that opens at `start`, or -1. */
+function arrowOf(text: string, start: number): number {
+  let depth = 0;
+  for (let i = start + 1; i < text.length; i++) {
+    if (OPEN.includes(text[i])) depth++;
+    else if (CLOSE.includes(text[i])) {
+      if (depth === 0) return -1;
+      depth--;
+    } else if (depth === 0 && text.startsWith("->", i)) return i;
+  }
+  return -1;
+}
+
+/** The variables `law` names outside every binder in scope at their place. */
+function freeIn(law: string, bound: Set<string>): string[] {
+  const free = new Set<string>();
+  const scopes: Set<string>[] = [new Set()];
+  const inScope = (name: string) => bound.has(name) || scopes.some((scope) => scope.has(name));
+  for (let i = 0; i < law.length; ) {
+    const ch = law[i];
+    if (OPEN.includes(ch)) {
+      const arrow = ch === "{" ? arrowOf(law, i) : -1;
+      scopes.push(new Set(arrow < 0 ? [] : namesIn(law.slice(i + 1, arrow))));
+      i = arrow < 0 ? i + 1 : arrow + 2;
+      continue;
+    }
+    if (CLOSE.includes(ch)) {
+      if (scopes.length > 1) scopes.pop();
+      i++;
+      continue;
+    }
+    INDEX_RE.lastIndex = i;
+    const index = INDEX_RE.exec(law);
+    if (index?.index === i) {
+      for (const name of namesIn(index[1])) scopes[scopes.length - 1].add(name);
+      i += index[0].length;
+      continue;
+    }
+    TOKEN_RE.lastIndex = i;
+    const token = TOKEN_RE.exec(law);
+    if (token?.index === i) {
+      const name = token[0];
+      if (VARIABLE_RE.test(name) && !RESERVED.has(name) && !inScope(name)) free.add(name);
+      i += name.length;
+      continue;
+    }
+    i++;
+  }
+  return [...free];
+}
+
+/** The single-letter terms of a page: `δ` in a definition `Point Mass / δ *(…)*`. */
+const termsIn = (lines: string[]): string[] =>
+  lines.flatMap((line, n) =>
+    lines[n + 1]?.startsWith(": ")
+      ? line
+          .replace(/\s*\*\(.*$/, "")
+          .split(" / ")
+          .map((name) => name.trim())
+          .filter((name) => VARIABLE_RE.test(name))
+      : []
+  );
+
+const markdownIn = (dir: string): string[] =>
+  readdirSync(dir, { recursive: true, encoding: "utf8" })
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => join(dir, f));
+
+const args = process.argv.slice(2);
+const files = args.filter((arg, i) => arg !== "--also" && args[i - 1] !== "--also");
+const others = args.flatMap((arg, i) => (args[i - 1] === "--also" ? markdownIn(arg) : []));
+const read = (file: string) => readFileSync(file, "utf8").split("\n");
+const terms = new Set([...files, ...others].flatMap((file) => termsIn(read(file))));
+
+let laws = 0;
+const errors: string[] = [];
+for (const file of files) {
+  const lines = read(file);
+  const pageNames = lines.flatMap((line) => HEAD_RE.exec(line)?.[1] ?? []);
+  lines.forEach((line, n) => {
+    const span = LAW_RE.exec(line)?.[1];
+    if (!span) return;
+    const [head, ...rest] = span.split(" :: ");
+    if (head.includes(":=")) return;
+    laws++;
+    const params = head.match(/<(.*)>/)?.[1] ?? "";
+    const heads = namesIn(head.replace(/<.*>/, "").replace(/⁻¹/g, " "));
+    const bound = new Set([...terms, ...pageNames, ...heads, ...namesIn(params)]);
+    const free = freeIn(rest.join(" :: "), bound);
+    if (free.length) errors.push(`${file}:${n + 1}: free ${free.join(", ")} in \`${span}\``);
+  });
+}
+for (const error of errors) console.error(`❌ ${error}`);
+if (errors.length) process.exit(1);
+console.log(`✅ check-laws: ${laws} law(s), no free variable`);
