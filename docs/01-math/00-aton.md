@@ -25,8 +25,6 @@ Puston (short `Z`)
 
 **DEF**: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
-*NOTE*: `Puston` is the only `Aton` whose every response is `empty`: an `Aton` that responds `empty` to every `Arg` *is* `Puston`.
-
 ---
 
 Proston (short `U`)
@@ -44,6 +42,8 @@ Sameness
 > `IS <a> { a | * -> U | Z }` — infix `b IS a`
 
 *NOTE*: `Sameness` is built from nothing else, so the `Equalities` below can be built from it.
+
+*NOTE*: `Puston` is the only `Aton` whose every response is `empty`: an `Aton` that responds `empty` to every `Arg` *is* `Puston`.
 
 ---
 
