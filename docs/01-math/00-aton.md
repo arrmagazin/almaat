@@ -93,7 +93,7 @@ Law *(Zakon)*
 
 > `Law <D, E> { E[D] == ⊤ }` — short `D :: E`
 
-*NOTE*: a definition `N :: { D -> … }` names an `Aton` that obeys the law, `D` standing for it. The full form is in [Aton Notation](_references/09-aton-notation.md).
+*NOTE*: at the head of a definition `::` binds the name in the law: `N <p> :: law` is `N <p> := { D -> (D :: { N -> law })[D] }`, the `Atons` that obey the law, each in place of `N`. The full form is in [Aton Notation](_references/09-aton-notation.md).
 
 ## Composition
 
