@@ -4,7 +4,7 @@ description: "The formal apparatus that carries a Thesis to a Proof — formalis
 keywords: [mind, proof, logic, types]
 ---
 Proof *(Dokaz)*
-: a [`Conclusion`](../01-math/08-language.md#rules-and-grammar) that yields `Thesis` under a given `Theory`.
+: a `Conclusion` that yields `Thesis` under a given `Theory`.
 
 > `Proof<P, a, Grammar> :: P ∈ Conclusion<Grammar>, Axiom<a, Grammar>, Expression<a, P> ∈ Thesis`
 
@@ -94,6 +94,6 @@ The *Curry–Howard correspondence*: a proposition is a type, and a proof of it 
 | `A` and `B` | product `A × B`: a pair of the two proofs |
 | `A` or `B` | sum `A + B`: a proof of one side, tagged with which |
 
-In practice the type plays the role of a [`Specification`](07-computation.md#algorithm-and-correctness), and type-checking proves `Correctness` before the program runs. With dependent types the checker can prove exact properties — a list's length, an index in range — and so rule out whole classes of bugs. Proof assistants such as Lean, Agda and Coq check every step of a proof this way.
+In practice the type plays the role of a `Specification`, and type-checking proves `Correctness` before the program runs. With dependent types the checker can prove exact properties — a list's length, an index in range — and so rule out whole classes of bugs. Proof assistants such as Lean, Agda and Coq check every step of a proof this way.
 
 *NOTE*: *Homotopy type theory* reads a type as a space and a proof of `a = b` as a path from `a` to `b`, which gives equality its own structure.

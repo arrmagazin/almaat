@@ -37,7 +37,7 @@ Scientific Process *(Navukovy Praces\*)*
 
 1. **Characterizations** — observations, definitions, and measurements of the subject of inquiry.
 2. **Hypotheses** — theoretical, hypothetical explanations of observations and measurements.
-3. **Predictions** — inductive and deductive [`Reasoning`](08-reasoning.md) from the hypothesis or theory.
+3. **Predictions** — inductive and deductive `Reasoning` from the hypothesis or theory.
 4. **Experiments** — tests of the predictions under described conditions.
 5. **Review** — independent scrutiny of all of the above.
 

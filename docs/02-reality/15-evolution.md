@@ -77,7 +77,7 @@ Breakthrough *(Dxarna)*
 ## Branching
 
 Crisis *(Zlam\*)*
-: a `State` at a [`Bifurcation`](02-process.md#landmarks-of-a-flow): the existing `Paradigm` `P` is inadequate to current `Circumstances` `C` — its `Potency` is at most a tolerance `ε` — AND no replacement `Paradigm` in the `Set` `A` of attainable ones does better.
+: a `State` at a `Bifurcation`: the existing `Paradigm` `P` is inadequate to current `Circumstances` `C` — its `Potency` is at most a tolerance `ε` — AND no replacement `Paradigm` in the `Set` `A` of attainable ones does better.
 
 > `Crisis<P,C,A,ε> :: Potency<P,C> ≤ ε ∧ |A ∩ { x -> (Potency<x,C> > Potency<P,C>)[x] }| < 1`
 

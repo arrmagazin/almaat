@@ -85,7 +85,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 
 | Form | Reading |
 | --- | --- |
-| `a IS b` | `a` and `b` are the same `Aton` ([`Sameness`](../00-aton.md#sameness-and-equality)) |
+| `a IS b` | `a` and `b` are the same `Aton` (`Sameness`) |
 | `A === B` | `Intensional Equality`: every probe responds alike to `A` and `B` |
 | `A == B` | `Extensional Equality`: `A` and `B` respond alike to every `Arg` |
 | `A = B` | `Equality`: both of the above; also the plain equation of a law |

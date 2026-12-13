@@ -5,7 +5,7 @@ keywords: [appendices, data-structures, array, tree, map]
 ---
 The concrete data structures used in computing — each an `Aton` already available from [Aton](../00-aton.md), [Sets](../01-sets.md), [Graphs](../04-graphs.md) and [Numerals](../03-numerals.md), narrowed by a constraint.
 
-Five carriers are defined upstream and are *not* redefined here: [`Set`](../01-sets.md), [`Graph`](../04-graphs.md), [`Path`](../04-graphs.md), [`Cycle`](../04-graphs.md) and [`Tree`](../04-graphs.md).
+Five carriers are defined upstream and are *not* redefined here: `Set`, `Graph`, `Path`, `Cycle` and `Tree`.
 
 *NOTE*: the CS-sense FIFO is named `Fifo` here, because `Queue` is already taken — in the framework a `Queue` is an `Aton` over a `Ray`, an unbounded sequence, not a discipline of ends.
 
@@ -52,7 +52,7 @@ Map<K,V>
 
 > `Map<M,K,V> :: M: K ⇒ V`
 
-*NOTE*: `K` must carry a [`KeyMask`](../06-structures.md) — no two entries share a `Key`. An `Array` is the `Map` whose `K` is an `Interval`; a dictionary is the `Map` whose `K` is a `Set` of `Words`.
+*NOTE*: `K` must carry a `KeyMask` — no two entries share a `Key`. An `Array` is the `Map` whose `K` is an `Interval`; a dictionary is the `Map` whose `K` is a `Set` of `Words`.
 
 ---
 

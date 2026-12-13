@@ -17,7 +17,7 @@ Trajectory<Thing> *(Trajektoria)*
 
 > `Trajectory<R, X> :: DOM<R> == DOM<X>, i ∈ DOM<X> ⟹ State<R[i], X, i>`
 
-*NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the [`Circuit`](02-process.md#parts-of-a-process)'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
+*NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
 ## System and Participant
 
@@ -119,7 +119,7 @@ Emergence
 ---
 
 Equilibrium *(Roynja\*)*
-: a `State` of the `System` at which all `Communication` among `Participants` balance, yielding a [`Halt`](02-process.md#landmarks-of-a-flow) for the whole.
+: a `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
 
 > `Equilibrium<s> :: C[s] = δ<s>`
 
@@ -128,11 +128,11 @@ Equilibrium *(Roynja\*)*
 ---
 
 Entropy
-: a measure of the uncertainty in the `State` of a `System` `S` at `Step` `i` — the count of micro-configurations of [`Participant`](07-system.md#system-and-participant)s consistent with one observed macro-`State`.
+: a measure of the uncertainty in the `State` of a `System` `S` at `Step` `i` — the count of micro-configurations of `Participant`s consistent with one observed macro-`State`.
 
 > `Entropy<S,i> := Σx ∈ State<S,i>: P[x] · log[1 / P[x]]`
 
-*NOTE*: high `Entropy` means many indistinguishable `State`s, so the macro-`State` carries little information about the micro-`State`. The Boltzmann (counting) and Shannon (information) forms coincide when every micro-`State` is equally likely. Maximal at [`Equilibrium`](07-system.md#the-whole).
+*NOTE*: high `Entropy` means many indistinguishable `State`s, so the macro-`State` carries little information about the micro-`State`. The Boltzmann (counting) and Shannon (information) forms coincide when every micro-`State` is equally likely. Maximal at `Equilibrium`.
 
 ---
 
@@ -155,8 +155,8 @@ Dissipation *(Rassejvanne\*)*
 ---
 
 Self-Organization *(Samaarganizacyja\*)*
-: a local decrease of `Entropy` in an open `System`, paid for by a greater increase of `Entropy` in its [`Environment`](07-system.md#coupling).
+: a local decrease of `Entropy` in an open `System`, paid for by a greater increase of `Entropy` in its `Environment`.
 
 > `Self-Organization<S,i> :: Entropy<S, i + 1> < Entropy<S,i> ∧ Entropy<S ∪ Environment<S>, i> < Entropy<S ∪ Environment<S>, i + 1>`
 
-*NOTE*: the mechanism behind [`Emergence`](07-system.md#the-whole) of `Order` — life, learning, every durable structure. Not a violation of `Dissipation`: `Order` is imported from the `Environment` and `Entropy` is exported back to it.
+*NOTE*: the mechanism behind `Emergence` of `Order` — life, learning, every durable structure. Not a violation of `Dissipation`: `Order` is imported from the `Environment` and `Entropy` is exported back to it.

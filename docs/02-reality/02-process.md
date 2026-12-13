@@ -6,7 +6,7 @@ keywords: [reality, process, time, flow, circuit, ergodic]
 ## Time and Flow
 
 Time *(Chasis\*)*
-: `Ray` whose (`Numbers` =: **`Steps`**) order the [`Frames`](01-frame.md#definitions) of a `Flow`.
+: `Ray` whose (`Numbers` =: **`Steps`**) order the `Frames` of a `Flow`.
 
 > `Time := Ray<0>, t ∈ Time`
 
@@ -64,7 +64,7 @@ Circuit *(Dvigun)*
 
 > `Circuit<C> :: CompleteGroup<C>, Normalization<C>`
 
-*NOTE*: a [`Conditional Distribution`](../01-math/09-probability.md#conditioning) whose conditions are the `Contexts` of one length `n` — the `Circuit` responds to the last `n` `Words` with a `PD` over the next. The `Chain Rule` turns it into a `Probability Measure` over whole `Flows`.
+*NOTE*: a `Conditional Distribution` whose conditions are the `Contexts` of one length `n` — the `Circuit` responds to the last `n` `Words` with a `PD` over the next. The `Chain Rule` turns it into a `Probability Measure` over whole `Flows`.
 
 memoryless
 : a `Circuit` whose distribution depends only on the present `State`, not on prior history.
@@ -78,12 +78,12 @@ memoryless
 context-free
 : a `Circuit` whose distribution does not depend on the `Context` at all — for all `Conditional Events` with the same `Event`, the `Probability` is the same.
 
-*NOTE*: its `Flow` is a [`Sample`](../01-math/10-randomness.md#limit-laws): `Independent` draws from one `Distribution`, to which the `Law of Large Numbers` and `Central Limit Theorem` apply directly. A context-free `Circuit` is `memoryless` with nothing to remember.
+*NOTE*: its `Flow` is a `Sample`: `Independent` draws from one `Distribution`, to which the `Law of Large Numbers` and `Central Limit Theorem` apply directly. A context-free `Circuit` is `memoryless` with nothing to remember.
 
 ---
 
 TransitionMatrix *(Mantra Perexodaw\*)*
-: a [`Stochastic Matrix`](../01-math/09-probability.md#measure-mera) of transition probabilities between `State`s.
+: a `Stochastic Matrix` of transition probabilities between `State`s.
 
 > `TransitionMatrix<T> :: T[i][j] = P<i>[j], i ∈ DOM<T> ⟹ (Σk ∈ DOM<T[i]>: T[i][k]) IS 1`
 
@@ -92,7 +92,7 @@ TransitionMatrix *(Mantra Perexodaw\*)*
 ---
 
 deterministic
-: a `Circuit` whose distribution is a [`Point Mass`](../01-math/09-probability.md#measure-mera) — one `State` carries all the probability.
+: a `Circuit` whose distribution is a `Point Mass` — one `State` carries all the probability.
 
 > `deterministic<C> :: |support<C[i]>| IS 1`
 
@@ -138,11 +138,11 @@ Halt / Absorbing State *(Krant)*
 ---
 
 Bifurcation *(Razvoda\*)*
-: a `State` whose `Circuit` distribution has more than one `State` in its [`Support`](../01-math/09-probability.md#measure-mera).
+: a `State` whose `Circuit` distribution has more than one `State` in its `Support`.
 
 > `Bifurcation<s> :: |support<C[s]>| > 1`
 
-*NOTE*: a weighted branch — the `Circuit` assigns each next `State` its transition probability. The realized choice samples from that distribution; `Communication` from outside the `State` biases the weights. [`Crisis`](15-evolution.md) is a `State` at a `Bifurcation`.
+*NOTE*: a weighted branch — the `Circuit` assigns each next `State` its transition probability. The realized choice samples from that distribution; `Communication` from outside the `State` biases the weights. `Crisis` is a `State` at a `Bifurcation`.
 
 ## Long-Run Behavior
 
@@ -169,7 +169,7 @@ Stationary Distribution *(Stalae Razmerkavanne\*)*
 
 > `Stationary<π, T> :: j ∈ DOM<π> ⟹ (Σi ∈ DOM<π>: π[i] · T[i][j]) IS π[j], Σi ∈ DOM<π>: π[i] = 1`
 
-*NOTE*: the stochastic [`Equilibrium`](07-system.md#the-whole): applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
+*NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
 
 ---
 

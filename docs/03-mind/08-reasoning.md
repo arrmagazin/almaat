@@ -11,7 +11,7 @@ Reasoning *(Razvazhanne\*)*
 Inference *(Vysnova\*)*
 : a path of `Reasoning` that either validates a given `Opinion` or constructs a new valid `Opinion`.
 
-*NOTE*: the mechanism by which [`Proof`](06-proof.md) is assembled.
+*NOTE*: the mechanism by which `Proof` is assembled.
 
 ---
 

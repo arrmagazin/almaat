@@ -41,13 +41,13 @@ Reality *(Realia)*
 
 ## One Consciousness
 
-**The brain is the appearance of `Consciousness`, not its cause.** From outside, a `Consciousness` looks like a brain — tissue and firing neurons. From inside, the same process is [`Thought`](../03-mind/12-mind.md#the-substrate), feeling, and memory.
+**The brain is the appearance of `Consciousness`, not its cause.** From outside, a `Consciousness` looks like a brain — tissue and firing neurons. From inside, the same process is `Thought`, feeling, and memory.
 
 These are one event seen from two sides. This keeps every neuroscientific result intact: a drug or injury changes experience because it changes the underlying mental chain whose appearance is the brain.
 
 **One `Consciousness`, many dissociations.** There is a single field of `Consciousness`. Separate selves are not separate minds but dissociated parts of it — as in dissociative identity, scaled up to nature.
 
-Each [`Agent`](../03-mind/09-teleos.md#the-agent) is the whole observing itself from one point of view. Appearances exist only where there is a boundary between observer and observed; without the boundary there is no outside, so nothing appears.
+Each `Agent` is the whole observing itself from one point of view. Appearances exist only where there is a boundary between observer and observed; without the boundary there is no outside, so nothing appears.
 
 This is not solipsism: the manifest is `Being` disclosing itself, shared and mutually agreed across these points of view.
 
@@ -65,7 +65,7 @@ No one can know it in advance: a `System` complex enough is [computationally irr
 
 An infant is shown the world; only later does the `Mind` name it "universe" and bind it into a picture. Your adult perception is that same given, now labeled — you see no more than the infant, you only know more.
 
-- **The world you perceive is small; the universe is inferred.** What is directly given is the space immediately around you, bounded by your own life: the part of `Reality` your [`Sensor`](../03-mind/12-mind.md#the-substrate)s render. The far cosmos, the deep past, the far future are not perceived but assembled from science, testimony, and habit — transcendent in the plain sense of out of range, not supernatural.
+- **The world you perceive is small; the universe is inferred.** What is directly given is the space immediately around you, bounded by your own life: the part of `Reality` your `Sensor`s render. The far cosmos, the deep past, the far future are not perceived but assembled from science, testimony, and habit — transcendent in the plain sense of out of range, not supernatural.
 - **Its age is your age — or a few hours.** The manifest world appears when you become self-aware and ends when you depart. On this reading it is remade after each sleep, which interrupts the given.
 - **Causality is imposed, not found.** Direct experience contains only phenomena; the causal links that let us infer a vast external world are added by the `Mind`. The mind-independent, billion-year universe is therefore a mental construct — and consensus is not truth.
 - **The evidence of the past is on the screen.** Chronicles, fossils, and artifacts do not sit *beside* you as independent proof; you perceive them *now*, as part of the present given, so they cannot serve as independent confirmation of it. There is one viewer: you.

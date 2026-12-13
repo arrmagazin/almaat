@@ -19,7 +19,7 @@ Self-Efficacy *(Ragna)*
 
 > `Self-Efficacy :: Opinion(Agent → Future)`
 
-*NOTE*: the `Agent`'s belief about its own causal capacity. Distinct from [`Potency`](../02-reality/02-process.md#landmarks-of-a-flow): `Self-Efficacy` is opinion about *self* as cause; `Potency` is opinion about *`Plan`* (or `Paradigm`, `Goal`) feasibility. `Self-Efficacy` is itself causal — believed efficacy shapes actual efficacy through `Will`.
+*NOTE*: the `Agent`'s belief about its own causal capacity. Distinct from `Potency`: `Self-Efficacy` is opinion about *self* as cause; `Potency` is opinion about *`Plan`* (or `Paradigm`, `Goal`) feasibility. `Self-Efficacy` is itself causal — believed efficacy shapes actual efficacy through `Will`.
 
 ---
 
@@ -64,7 +64,7 @@ Decision-Context *(Ataqenne Rashennia\*)*
 
 > `Decision-Context := (Core-Need, Drive, Self-Efficacy, Potency, Resources)`
 
-*NOTE*: what an `Agent` surveys before committing; a `Solution` taken without all five is partial. Distinct from [`Circumstances`](../02-reality/02-process.md#landmarks-of-a-flow), which is the situation the `Agent` does not set.
+*NOTE*: what an `Agent` surveys before committing; a `Solution` taken without all five is partial. Distinct from `Circumstances`, which is the situation the `Agent` does not set.
 
 ## Goal and Means
 
@@ -166,7 +166,7 @@ Free-Will *(Svabodnaja Volia\*)*
 ---
 
 Determinism *(Pradvyznaqanasc\*)*
-: every [`Transition`](../02-reality/07-system.md#thing-and-trajectory), including a `Solution`, follows necessarily from the prior `State` under fixed law.
+: every `Transition`, including a `Solution`, follows necessarily from the prior `State` under fixed law.
 
 > `Determinism :: State(t) ⟹ State(t+1)`
 
@@ -216,7 +216,7 @@ Why carry an `Authorship-Illusion` at all? A `System` whose parts each act on mo
 
 To bind a constantly-renewing process to its own future, one part must hold a unified, time-extended view and feel itself to be the whole that persists. The felt single `Agent` is that locus: the thing for which consequences land, so that long-range `Core-Value` can outrank short-range impulse.
 
-This makes the illusion functionally real. Believing one is the author strengthens the control and motivation that produce better `Solution` — the same point as [`Self-Efficacy`](09-teleos.md#the-agent) being itself causal.
+This makes the illusion functionally real. Believing one is the author strengthens the control and motivation that produce better `Solution` — the same point as `Self-Efficacy` being itself causal.
 
 So even if `Free-Will` is not metaphysically given, it earns its keep: an illusion that reliably shapes `Behavior` is, on the plane where the `Agent` lives, real. Compare the idealist framing in [Metaphysics](../02-reality/22-metaphysics.md), where the choice is yours because it follows from what you are.
 

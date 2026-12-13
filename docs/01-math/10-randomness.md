@@ -6,7 +6,7 @@ keywords: [math, probability, random variable]
 ## Random Variables
 
 Random Variable / RV *(Vypadkovaja Veliqynia\*)*
-: `Aton` *from* the [`SampleSpace`](09-probability.md#sample-space-and-events) *into* the `Rationals`.
+: `Aton` *from* the `SampleSpace` *into* the `Rationals`.
 
 > `RandomVariable<X> :: X: SampleSpace ⇒ ℚ`
 

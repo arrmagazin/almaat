@@ -4,7 +4,7 @@ description: "Reasoning mechanized: Data carried through Transformers by a Runti
 keywords: [mind, computation]
 ---
 Computation *(Liqenne\*)*
-: the process of [`Reasoning`](08-reasoning.md) by executing `Dataflow` on given input by some real `Runtime` until the outcome is evaluated.
+: the process of `Reasoning` by executing `Dataflow` on given input by some real `Runtime` until the outcome is evaluated.
 
 ## Data and Transformers
 

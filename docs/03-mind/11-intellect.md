@@ -6,13 +6,13 @@ keywords: [mind, intellect]
 ## What Intellect Is
 
 Intellect *(Rozum)*
-: the capacity of a [`Mind`](12-mind.md) to form, validate, and apply its own [`Reality`](../02-reality/22-metaphysics.md#reality).
+: the capacity of a `Mind` to form, validate, and apply its own `Reality`.
 
 *NOTE*: the sections below name its parts — `Cognition` forms, `Validation` corrects, `Learning` retains, `Skill` applies, and `Rationale` carries it under insufficient `Knowledge`.
 
 ## Reality and Experience
 
-[`Reality`](../02-reality/22-metaphysics.md#reality) is defined with `Being` — the representation `Consciousness` builds from `Sensation`. [`Knowledge`](05-knowledge.md) is what a `Mind` builds from it to predict and act.
+`Reality` is defined with `Being` — the representation `Consciousness` builds from `Sensation`. `Knowledge` is what a `Mind` builds from it to predict and act.
 
 **Objective Reality** is the intersection of `Knowledge` across a community of knowers — the shared subset on which `Communication` is reliable.
 
@@ -83,7 +83,7 @@ Skill *(Navyk)*
 ---
 
 Bias *(Naxil)*
-: a systematic distortion in a `Mind`'s [`Codebook`](12-mind.md) that produces consistent mis-mapping of `Signal` to `Thought`.
+: a systematic distortion in a `Mind`'s `Codebook` that produces consistent mis-mapping of `Signal` to `Thought`.
 
 > `Bias :: systematic offset in Codebook(Signal) ≠ ground-truth Thought`
 
@@ -91,7 +91,7 @@ Bias *(Naxil)*
 
 ---
 
-A `Mind` realizes its [`Paradigm`](../02-reality/02-process.md#landmarks-of-a-flow) as a method of using `Knowledge`: the apparatus that converts `Knowledge` into `Solution`, built from empirical `Knowledge`, scientific method, and proven `Experience`.
+A `Mind` realizes its `Paradigm` as a method of using `Knowledge`: the apparatus that converts `Knowledge` into `Solution`, built from empirical `Knowledge`, scientific method, and proven `Experience`.
 
 ## Under Uncertainty
 
@@ -129,8 +129,8 @@ Wisdom *(Mudra\*)*
 ---
 
 Predictive-Perception *(Napieradnae Uspryjmanne\*)*
-: Perception as a running [`Prediction`](11-intellect.md) built from past `Experience` and corrected by sensory data, rather than assembled from sensory data alone.
+: Perception as a running `Prediction` built from past `Experience` and corrected by sensory data, rather than assembled from sensory data alone.
 
 > `Predictive-Perception :: Prediction(Experience) + error(Signal) ⇒ Thought`
 
-*NOTE*: what reaches awareness is the model, not the `Signal`. The `Signal`'s role is to correct the model, so much of what is experienced as given is supplied by the `Mind` — the mechanism behind [`Bias`](11-intellect.md) and the reason `Memory` is [reconstruction rather than retrieval](12-mind.md#the-substrate).
+*NOTE*: what reaches awareness is the model, not the `Signal`. The `Signal`'s role is to correct the model, so much of what is experienced as given is supplied by the `Mind` — the mechanism behind `Bias` and the reason `Memory` is [reconstruction rather than retrieval](12-mind.md#the-substrate).

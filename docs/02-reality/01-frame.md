@@ -17,7 +17,7 @@ Frame *(Kadr)*
 
 > `Frame<M, n, Basis, Palette> :: DOM<M> == Interval<n>, i ∈ Interval<n> ⟹ Attribute<M[i], Basis, Palette>`
 
-*NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a [`Flow`](02-process.md#time-and-flow) of `Frames`.
+*NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a `Flow` of `Frames`.
 
 ---
 
