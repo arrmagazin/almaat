@@ -73,6 +73,11 @@
         "source": "/01-math/06-structures.md",
         "destination": "/01-math/07-structures.md",
         "type": 301
+      },
+      {
+        "source": "/01-math/_references/01-set-to-predicates.md",
+        "destination": "/01-math/01-predicates.md",
+        "type": 301
       }
     ],
     "rewrites": [
