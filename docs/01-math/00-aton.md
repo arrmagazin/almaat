@@ -83,22 +83,22 @@ Connective
 
 | Predicate | `F` | 🟩, 🟩 | 🟩, 🔴 | 🔴, 🟩 | 🔴, 🔴 |
 | --- | --- | --- | --- | --- | --- |
-| **Contradiction** | `{ Z \| U -> Z \| Z }` | 🔴 | 🔴 | 🔴 | 🔴 |
+| **Contradiction** | `{ * -> Z }` | 🔴 | 🔴 | 🔴 | 🔴 |
 | **Joint Denial** | `{ Z \| U -> ! \| Z }` | 🔴 | 🔴 | 🔴 | 🟩 |
 | **Converse Nonimplication** | `{ Z \| U -> U \| Z }` | 🔴 | 🔴 | 🟩 | 🔴 |
 | **Negation** of `P` | `{ Z \| U -> ⊤ \| Z }` | 🔴 | 🔴 | 🟩 | 🟩 |
 | **Nonimplication** | `{ Z \| U -> Z \| ! }` | 🔴 | 🟩 | 🔴 | 🔴 |
-| **Negation** of `Q` | `{ Z \| U -> ! \| ! }` | 🔴 | 🟩 | 🔴 | 🟩 |
+| **Negation** of `Q` | `{ * -> ! }` | 🔴 | 🟩 | 🔴 | 🟩 |
 | **Exclusive Disjunction** | `{ Z \| U -> U \| ! }` | 🔴 | 🟩 | 🟩 | 🔴 |
 | **Alternative Denial** | `{ Z \| U -> ⊤ \| ! }` | 🔴 | 🟩 | 🟩 | 🟩 |
 | **Conjunction** `P ∧ Q` | `{ Z \| U -> Z \| U }` | 🟩 | 🔴 | 🔴 | 🔴 |
 | **Biconditional** | `{ Z \| U -> ! \| U }` | 🟩 | 🔴 | 🔴 | 🟩 |
-| **Projection** of `Q` | `{ Z \| U -> U \| U }` | 🟩 | 🔴 | 🟩 | 🔴 |
+| **Projection** of `Q` | `{ * -> U }` | 🟩 | 🔴 | 🟩 | 🔴 |
 | **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | 🟩 | 🔴 | 🟩 | 🟩 |
 | **Projection** of `P` | `{ Z \| U -> Z \| ⊤ }` | 🟩 | 🟩 | 🔴 | 🔴 |
 | **Converse Implication** | `{ Z \| U -> ! \| ⊤ }` | 🟩 | 🟩 | 🔴 | 🟩 |
 | **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | 🟩 | 🟩 | 🟩 | 🔴 |
-| **Tautology** | `{ Z \| U -> ⊤ \| ⊤ }` | 🟩 | 🟩 | 🟩 | 🟩 |
+| **Tautology** | `{ * -> ⊤ }` | 🟩 | 🟩 | 🟩 | 🟩 |
 
 ## Sameness and Equality
 
