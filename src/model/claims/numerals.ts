@@ -1,10 +1,10 @@
-import { type Aton, dot, extEq, PLUS, TOP, truth, tuple, U, Z } from "../functions";
-import { NumberWorld } from "../NumberWorld";
+import { type Aton, dot, extEq, PLUS, TOP, tuple, U, Z } from "../functions";
+import { type Integer, NumberWorld } from "../NumberWorld";
 import { a, b, c, maps, points, S, subsets } from "./consts";
 import type { Claim } from "./index";
 
 // Numbers up to 24 cover the sums and products below; `R`, up to 200, the cross-products of Rational
-// Arithmetic. `small` and `tiny` keep the loops short.
+// Arithmetic over Integers. `small` and `tiny` keep the loops short.
 const W = new NumberWorld(24);
 const R = new NumberWorld(200);
 const n = (k: number) => W.num(k);
@@ -19,30 +19,50 @@ const injective = (t: readonly Aton[]) => new Set(t).size === t.length;
 const at = (xs: readonly Aton[], i: number) => xs[i] ?? Z;
 /** The Tuple of `xs` reads `xs` at every Number. */
 const reads = (T: Aton, xs: readonly Aton[]) => W.nums().every((i) => T(i) === at(xs, W.value(i)));
-/** Proportion: `≃ <r,s> { (p, q) | * -> p · s IS r · q | Z }`. */
-const proportion =
-  (r: Aton, s: Aton): Aton =>
-  (t) =>
-    truth(R.same(R.times(t(U), s), R.times(r, t(PLUS))))(t);
-/** Rational: `Rational <p,q> { (r, s) -> (p · s IS r · q)[(r, s)] }`. */
-const rational = (p: Aton, q: Aton) => proportion(p, q);
-const ratios = tiny.flatMap((p) => tiny.slice(1).map((q) => [p, q] as const));
-const equivalent = ([p, q]: readonly [number, number], [r, s]: readonly [number, number]) =>
-  proportion(R.num(r), R.num(s))(tuple(R.num(p), R.num(q))) !== Z;
-/** Rational Arithmetic, each formula as a Ratio of Numbers. */
-const plusRatio = ([p, q]: readonly [number, number], [r, s]: readonly [number, number]) =>
-  [W.value(W.add(W.times(n(p), n(s)), W.times(n(r), n(q)))), W.value(W.times(n(q), n(s)))] as const;
-const timesRatio = ([p, q]: readonly [number, number], [r, s]: readonly [number, number]) =>
-  [W.value(W.times(n(p), n(r))), W.value(W.times(n(q), n(s)))] as const;
-const overRatio = ([p, q]: readonly [number, number], [r, s]: readonly [number, number]) =>
-  [W.value(W.times(n(p), n(s))), W.value(W.times(n(q), n(r)))] as const;
-const respects = (op: typeof plusRatio, ok: (y: readonly [number, number]) => boolean) =>
+/** Integers `Integer[p][q]` for `p`, `q` up to 2, so the values −2 to 2, most by several pairs. */
+const ints: Integer[] = range(3).flatMap((p) => range(3).map((q) => [R.num(p), R.num(q)] as const));
+const ZERO: Integer = [U, U];
+const signed = ([p, q]: Integer) => R.value(p) - R.value(q);
+type Ratio = readonly [Integer, Integer];
+/** Ratio: `(p, q), ![q IS 0]`, of the Integers `xs`. */
+const ratiosOf = (xs: readonly Integer[]): Ratio[] =>
+  xs.flatMap((p) => xs.filter((q) => !R.integerSame(q, ZERO)).map((q) => [p, q] as const));
+const ratios = ratiosOf(ints);
+/** The Ratios of `−1`, `0` and `1`: the second operand of Rational Arithmetic, to keep the products small. */
+const units = ratiosOf(ints.filter(([p, q]) => R.value(p) < 2 && R.value(q) < 2));
+/** `p / q` holds the fraction `n / d`: `p · d` and `n · q` agree as signed values. */
+const isFraction = ([p, q]: Ratio, n: number, d: number) => signed(p) * d === n * signed(q);
+const known = new Map<string, boolean>();
+/** Proportion: `≃ <r,s> { (p, q) | * -> p · s IS r · q | Z }`, by Integer Arithmetic. */
+const equivalent = (x: Ratio, y: Ratio) => {
+  const key = [...x, ...y].flatMap((i) => i.map((k) => R.value(k))).join();
+  const hit = known.get(key);
+  if (hit !== undefined) return hit;
+  const holds = R.integerSame(R.integerTimes(x[0], y[1]), R.integerTimes(y[0], x[1]));
+  known.set(key, holds);
+  return holds;
+};
+/** Rational Arithmetic, each formula over Integers. */
+const plusRatio = ([p, q]: Ratio, [r, s]: Ratio): Ratio => [
+  R.integerAdd(R.integerTimes(p, s), R.integerTimes(r, q)),
+  R.integerTimes(q, s),
+];
+const timesRatio = ([p, q]: Ratio, [r, s]: Ratio): Ratio => [R.integerTimes(p, r), R.integerTimes(q, s)];
+const overRatio = ([p, q]: Ratio, [r, s]: Ratio): Ratio => [R.integerTimes(p, s), R.integerTimes(q, r)];
+/** `op` keeps `Proportion` and gives the fraction `exact` asks for, on every `y` that `ok` lets in. */
+const respects = (
+  op: (x: Ratio, y: Ratio) => Ratio,
+  exact: (a: number, b: number, c: number, d: number) => readonly [number, number],
+  ok: (y: Ratio) => boolean
+) =>
   ratios.every((x) =>
-    ratios.every((x2) =>
-      ratios.every(
-        (y) => !equivalent(x, x2) || !ok(y) || equivalent(op(x, y) as [number, number], op(x2, y) as [number, number])
+    units
+      .filter(ok)
+      .every(
+        (y) =>
+          isFraction(op(x, y), ...exact(signed(x[0]), signed(x[1]), signed(y[0]), signed(y[1]))) &&
+          ratios.every((x2) => !equivalent(x, x2) || equivalent(op(x, y), op(x2, y)))
       )
-    )
   );
 
 export const NUMERALS_CLAIMS: readonly Claim[] = [
@@ -133,11 +153,8 @@ export const NUMERALS_CLAIMS: readonly Claim[] = [
         range(3).every((q) =>
           range(3).every((r) =>
             range(3).every((s) => {
-              const sum = W.integer(W.add(n(p), n(r)), W.add(n(q), n(s)));
-              const product = W.integer(
-                W.add(W.times(n(p), n(r)), W.times(n(q), n(s))),
-                W.add(W.times(n(p), n(s)), W.times(n(q), n(r)))
-              );
+              const sum = W.integer(...W.integerAdd([n(p), n(q)], [n(r), n(s)]));
+              const product = W.integer(...W.integerTimes([n(p), n(q)], [n(r), n(s)]));
               return small.every((x) =>
                 small.every(
                   (y) =>
@@ -152,12 +169,16 @@ export const NUMERALS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Ratio",
-    says: "`p / q` is the `Tuple` `(p, q)`",
-    holds: () => ratios.every(([p, q]) => tuple(n(p), n(q))(U) === n(p) && tuple(n(p), n(q))(PLUS) === n(q)),
+    says: "`p / q` is the `Tuple` `(p, q)` of two `Integers`, and `q IS 0` picks out exactly the `Integers` of value `0`",
+    holds: () =>
+      ratios.every(([p, q]) => {
+        const [P, Q] = [R.integer(...p), R.integer(...q)];
+        return tuple(P, Q)(U) === P && tuple(P, Q)(PLUS) === Q;
+      }) && ints.every((q) => R.integerSame(q, ZERO) === (signed(q) === 0)),
   },
   {
     term: "Proportion",
-    says: "`≃` is an `Equivalence` of `Ratios`: reflexive, symmetric, transitive",
+    says: "`≃` is an `Equivalence` of `Ratios` of `Integers`: reflexive, symmetric, transitive",
     holds: () =>
       ratios.every(
         (x) =>
@@ -171,17 +192,29 @@ export const NUMERALS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Rational",
-    says: "`Rational[p][q]` holds `(r, s)` exactly when `r / s` and `p / q` are one fraction",
+    says: "`Rational[p][q]` holds `(r, s)` exactly when `r / s` and `p / q` are one fraction, signs included",
     holds: () =>
-      ratios.every(([p, q]) =>
-        ratios.every(([r, s]) => (rational(n(p), n(q))(tuple(n(r), n(s))) !== Z) === (r * q === p * s))
-      ),
+      ratios.every((x) => ratios.every((y) => equivalent(x, y) === isFraction(y, signed(x[0]), signed(x[1])))),
   },
   {
     term: "Rational Arithmetic",
-    says: "`Proportion`-equivalent `Ratios` give `Proportion`-equivalent sums, products and quotients",
+    says: "on `Ratios` of `Integers`, `+`, `·` and `/` give the sum, product and quotient, and keep `Proportion`",
     holds: () =>
-      respects(plusRatio, () => true) && respects(timesRatio, () => true) && respects(overRatio, ([r]) => r !== 0),
+      respects(
+        plusRatio,
+        (a, b, c, d) => [a * d + c * b, b * d],
+        () => true
+      ) &&
+      respects(
+        timesRatio,
+        (a, b, c, d) => [a * c, b * d],
+        () => true
+      ) &&
+      respects(
+        overRatio,
+        (a, b, c, d) => [a * d, b * c],
+        ([r]) => !R.integerSame(r, ZERO)
+      ),
   },
   {
     term: "Interval",

@@ -1,4 +1,7 @@
-import { type Aton, DOM, dot, HASH, literal, NOT, PLUS, ton, truth, U, Z } from "./functions";
+import { type Aton, DOM, dot, HASH, literal, NOT, PLUS, ton, truth, tuple, U, Z } from "./functions";
+
+/** An Integer by its two Numbers: `(p, q)` stands for `Integer[p][q]`. */
+export type Integer = readonly [Aton, Aton];
 
 /**
  * The Numbers of 04-numerals.md as Atons: `n` is `Plus` composed `n` times, `0` is `U`. Two
@@ -25,9 +28,10 @@ export class NumberWorld {
 
   /** The `k` with `A` answering both probes as `Plus^k` does, or `-1`. */
   value(A: Aton): number {
+    const zero = A(U);
     let step = U;
     for (let k = 0; k <= this.limit; k++, step = PLUS(step)) {
-      if (A(U) !== step) continue;
+      if (zero !== step) continue;
       let p = this.probe;
       for (let i = 0; i < k; i++) p = PLUS(p);
       return A(this.probe) === p ? k : -1;
@@ -39,6 +43,13 @@ export class NumberWorld {
   canon(A: Aton): Aton {
     const k = this.value(A);
     return k < 0 ? A : this.num(k);
+  }
+
+  /** The numeral of a Number `A`; past the limit it throws, as a check would read it as no Number. */
+  private numeral(A: Aton): Aton {
+    const k = this.value(A);
+    if (k < 0) throw new Error(`a Number past the world's limit ${this.limit}`);
+    return this.num(k);
   }
 
   /** `IS` for Numbers: one value. */
@@ -78,6 +89,24 @@ export class NumberWorld {
   /** Integer: `Integer <p,q> { (r, s) -> (p + s IS r + q)[(r, s)] }`. */
   integer(p: Aton, q: Aton): Aton {
     return (t) => truth(this.same(this.add(p, t(PLUS)), this.add(t(U), q)))(t);
+  }
+
+  /** Integer Arithmetic: `Integer[p][q] + Integer[r][s] := Integer[p + r][q + s]`, an Integer as its `(p, q)`. */
+  integerAdd([p, q]: Integer, [r, s]: Integer): Integer {
+    return [this.numeral(this.add(p, r)), this.numeral(this.add(q, s))];
+  }
+
+  /** Integer Arithmetic: `Integer[p][q] · Integer[r][s] := Integer[p · r + q · s][p · s + q · r]`. */
+  integerTimes([p, q]: Integer, [r, s]: Integer): Integer {
+    return [
+      this.numeral(this.add(this.times(p, r), this.times(q, s))),
+      this.numeral(this.add(this.times(p, s), this.times(q, r))),
+    ];
+  }
+
+  /** `IS` for Integers: `Integer[p][q]` holds `(r, s)`. */
+  integerSame([p, q]: Integer, [r, s]: Integer): boolean {
+    return this.integer(p, q)(tuple(r, s)) !== Z;
   }
 
   /** Interval: `Interval <N> { n -> (n < N)[n] }`. */
