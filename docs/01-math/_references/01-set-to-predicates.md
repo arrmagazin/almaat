@@ -3,7 +3,7 @@ title: "Correspondence from Sets to Logic of Predicates"
 description: "Predicate logic recovered from Set: a Predicate as a truth-test, and the connectives and quantifiers as Set operations."
 keywords: [appendices, predicates, logic, quantifiers]
 ---
-Predicate logic is recovered from `Set`. A [`Predicate`](../00-aton.md#predicates) answers `Proston` or `Puston`; the `Set` `{ x -> (P)[x] }` passes the `Args` where it holds and absorbs the rest. Truth is the *survival* of the `Arg` and falsity its *erasure*, so no separate Boolean type is needed.
+Predicate logic is recovered from `Set`. A [`Predicate`](../00-aton.md#binary-predicates) answers `Proston` or `Puston`; the `Set` `{ x -> (P)[x] }` passes the `Args` where it holds and absorbs the rest. Truth is the *survival* of the `Arg` and falsity its *erasure*, so no separate Boolean type is needed.
 
 Below, `W` is the `Universe` of discourse, and a `Predicate` stands for its `Set`.
 

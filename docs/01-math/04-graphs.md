@@ -41,7 +41,7 @@ A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in
 Graph *(Tiaga)*
 : `Mesh` that holds none of its own `Vertex`: no `Strelka` of it is also its `Subject` or `Object`.
 
-> `Graph<G> :: Mesh<G>, v ∈ Vertex<G> ⟹ v ∉ G`
+> `Graph<G> := Mesh<G> :: v ∈ Vertex<G> ⟹ v ∉ G`
 
 ---
 

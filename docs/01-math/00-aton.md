@@ -3,6 +3,7 @@ title: "Aton"
 description: "Aton is the sole primitive of the entire framework."
 keywords: [math, aton]
 ---
+
 Aton
 : dependencies between `Atons` defined by setting pattern-matching formula.
 
@@ -10,7 +11,7 @@ Aton
 
 *NOTE*: the patterns stand left of `->` and the responses right of it, paired by position and tried left to right. `-` matches nothing, so `N` is never given. `x` matches the parameter `x` alone, which gets `A[x]`. `*` matches any other `Aton` and gets `B` applied to it. The full grammar is in [Aton Notation](_references/09-aton-notation.md).
 
-*NOTE*: a parameter is syntactic sugar: `A <x> { … }` is `A { x -> { … } }`, and `A <x, y> { … }` is `A { x -> y -> { … } }`. So `A<a>` is `A[a]`.
+*NOTE*: a parameter is syntactic sugar: `A <x> { … }` is `A { x -> { … } }`, and `A <x, y> { … }` is `A { x -> y -> { … } }`.
 
 **DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
 
@@ -45,45 +46,45 @@ Composition *(Tvor)*
 
 *NOTE*: the `.` may be dropped after a one-character symbol (`#`, `!`): `#P` is `#.P`.
 
-## Predicates
+## Binary Predicates
 
-**DEF**: an `Aton` that responds only with `Proston` or `Puston` called **`Binar`**
+**DEF**: an `Aton` that responds only with `Proston` or `Puston` called **`Predicate`**
 
-**DEF**: a `Binar` with one or more parameters also called **`Predicate`**
-
-*NOTE*: `Puston` is a `Binar` by definition.
+*NOTE*: `Puston` is a `Predicate` by definition.
 
 Verum (short `T`)
-: `Binar` that *always* responds with `Proston`.
+: `Predicate` that *always* responds with `Proston`.
 
 > `⊤ { * -> U }`
 
 ---
 
 Indicator
-: `Binar` that responds `empty` only to `Puston`.
+: `Predicate` that responds `empty` only to `Puston`.
 
 > `# { Z | * -> Z | U }`
 
 ---
 
 Invertor
-: `Binar` that responds with `Proston` only to `Puston`.
+: `Predicate` that responds with `Proston` only to `Puston`.
 
 > `! { Z | * -> U | Z }`
 
-## Connectives
+---
 
-Connective
-: a bi-predicate factory: it builds a `Predicate` from `P` and `Q`, applying `F` to `#P`, then the result to `#Q`.
+Logitron
+: it builds a `Predicate` from `P` and `Q`, applying `TT` to `#P`, then the result to `#Q`.
 
-> `Connective <P, Q, F> { x -> F[#P[x]][#Q[x]] }`
+> `Logitron <P, Q, TT> { x -> TT[#P[x]][#Q[x]] }`
 
-*NOTE*: a named `Connective` is written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
+*NOTE*: a named `Logitron` can be written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
 
-*NOTE*: `F` is the truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`. So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`); a row is **`commutative`** where its 🟩, 🔴 and 🔴, 🟩 columns agree:
+*NOTE*: `TT` is the one from truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`.
 
-| Predicate | `F` | 🟩, 🟩 | 🟩, 🔴 | 🔴, 🟩 | 🔴, 🔴 |
+So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`):
+
+| Predicate | `TT` | 🟩🟩 | 🟩🔴 | 🔴🟩 | 🔴🔴 |
 | --- | --- | --- | --- | --- | --- |
 | **Contradiction** | `{ * -> Z }` | 🔴 | 🔴 | 🔴 | 🔴 |
 | **Joint Denial** | `{ Z \| U -> ! \| Z }` | 🔴 | 🔴 | 🔴 | 🟩 |
@@ -102,12 +103,14 @@ Connective
 | **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | 🟩 | 🟩 | 🟩 | 🔴 |
 | **Tautology** | `{ * -> ⊤ }` | 🟩 | 🟩 | 🟩 | 🟩 |
 
+*NOTE*: a row is **`commutative`** where its 🟩🔴 and 🔴🟩 columns agree:
+
 ## Sameness and Equality
 
 Sameness
 : two names denote one `Aton`: the match every pattern makes, taken as given.
 
-> `IS<a> { a | * -> U | Z }` — short `b IS a`
+> `IS <a> { a | * -> U | Z }` — short `b IS a`
 
 *NOTE*: `Sameness` is built from nothing else, so the `Equalities` below can be built from it.
 
@@ -136,7 +139,11 @@ Extensional Equality *(Zmestavaja Rownost)*
 
 > `== <A,B> { x -> A[x] IS B[x] }`
 
-*NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`, and type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`. For a `Set` the two coincide, since membership *is* the response: `z ∈ S :: S[z] IS z`.
+*NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
+
+*NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
+
+*NOTE*: For a `Set` the two coincide, since membership *is* the response: `z ∈ S :: S[z] IS z`.
 
 ---
 

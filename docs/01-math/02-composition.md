@@ -3,6 +3,7 @@ title: "Composition"
 description: "The properties of Composition: Identity and Nil, Fitted and Bijective Atons, Currying and Partial Application."
 keywords: [math, composition]
 ---
+
 ## Neutrality and Annihilating
 
 Identity
@@ -23,7 +24,7 @@ Nil *(Nishto\*)*
 
 ## Properties
 
-Fitted *(Prygnany\*)*
+Fitted *(Shtyvnost)*
 : a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
 > `Fitted<A,B> :: COD<B> == DOM<A>`
@@ -32,7 +33,7 @@ Fitted *(Prygnany\*)*
 
 ---
 
-Bijective *(Uzaemna Adnaznaqnae\*)*
+Bijective
 : `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
 
 > `A⁻¹ :: A⁻¹.A == DOM<A>, A.A⁻¹ == COD<A>`
@@ -41,16 +42,16 @@ Bijective *(Uzaemna Adnaznaqnae\*)*
 
 ## Currying
 
-Currying *(Karyng\*)*
+Currying
 : `Aton` that turns an `Aton` over `Tuples` `(x, y)` into one that responds to `x` with another `Aton` awaiting `y`.
 
-> `curry<A> { x -> y -> A[(x, y)] }`
+> `curry <A<(x,y)>> { x -> y -> A[(x, y)] }`
 
 *NOTE*: both forms give the same `Spond`: `curry<A>[x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
 
 ---
 
-Partial Application *(Qastkovae Padavanne\*)*
+Partial Application
 : the `Aton` obtained by supplying some, but not all, of the `Args` a curried `Aton` expects.
 
 > `PartialApp<A,x> := curry<A>[x]`

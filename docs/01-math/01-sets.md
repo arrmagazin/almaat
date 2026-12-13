@@ -3,6 +3,7 @@ title: "Sets"
 description: "Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster."
 keywords: [math, sets]
 ---
+
 ## Sets
 
 Set *(Sito)*
@@ -22,7 +23,7 @@ Element *(Druska)*
 belongs to
 : an `Element` is *inside* a `Set`, not *outside*.
 
-> `∈<S> { x -> #[S[x]] }` — short `x ∈ S`
+> `∈ <S> { x -> #[S[x]] }`
 
 *NOTE*: for a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈<S>[x]`.
 
@@ -31,14 +32,14 @@ belongs to
 not belongs to
 : the negation of `belongs to`.
 
-> `∉<S> := !S` — short `x ∉ S`
+> `∉ <S> := !S`
 
 ---
 
 contains
 : the converse, said of the `Set` toward the `Element`.
 
-> `∋<x> { S -> (x ∈ S)[S] }` — short `S ∋ x`
+> `∋<x> { S -> (x ∈ S)[S] }`
 
 *NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `fixed` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
 
@@ -50,10 +51,10 @@ contains
 
 ## Subset and Difference
 
-Subset *(Qastka)*
+Sub *(Qastka)*
 : a `Set` that is equal to its composition with reference `Set`.
 
-> `⊆<Hover>{ Sub -> Hover.Sub == Sub }` - short `Subset ⊆ Hover`
+> `⊆ <Hover> { Sub -> Hover.Sub == Sub }`
 
 *NOTE*: passing through `Hover` changes nothing `Sub` lets out. The same is `Sub ∖ Hover IS Z`: nothing of `Sub` is left outside `Hover`.
 
@@ -61,17 +62,17 @@ Subset *(Qastka)*
 
 ---
 
-Difference *(Roznost)*
+Diff
 : `Subset` of all `Elements` from `A` that are not in `B`.
 
-> `∖<A,B> := DOM<!B>.A` — short `A ∖ B`
+> `∖ <A,B> := DOM<!B>.A`
 
 ## Domain and Codomain
 
 Domain *(Pryjom)*
 : `Set` of the `Args` that get a `valent` `Spond` from an `Aton`.
 
-> `DOM<A> { x -> #A[x][x] }`
+> `DOM <A> { x -> #A[x][x] }`
 
 *NOTE*: `#A` is `A`'s own test: `Proston` where `A` gives a `valent` `Spond`, `Puston` elsewhere. Applied to the `Arg` once more, it passes the `Arg` on or absorbs it.
 
@@ -184,14 +185,14 @@ non-intersecting
 Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
-> `⋃<K> { x -> #[K ∩ ∋<x>][x] }`
+> `⋃ <K> { x -> #[K ∩ ∋<x>][x] }`
 
 ---
 
 saturated to S
 : a `Collection` whose `Union` *is* the reference `Set`.
 
-> `saturated<K,S> :: ⋃<K> = S`
+> `saturated <K,S> :: ⋃<K> = S`
 
 **DEF**: for two `Set`s, `∪<A,B> := ⋃<{A, B}>` — short `A ∪ B`, the binary form
 
@@ -200,21 +201,21 @@ saturated to S
 Set-Difference *(Dapasok)*
 : `Set` of `Elements` in the `Union` of the `Collection` but NOT in the reference `Set`.
 
-> `SetDiff<K,S> := ⋃<K> ∖ S`
+> `SetDiff <K,S> := ⋃<K> ∖ S`
 
 ---
 
 PowerSet *(Gurba)*
 : the `Collection` of all `Subset` of the reference `Set`.
 
-> `2^S { Q -> (Q ⊆ S)[Q] }`
+> `2^ <S> { Q -> (Q ⊆ S)[Q] }`
 
 ---
 
 Cluster *(Kryga)*
 : a `Collection` of (`Sets` =: **`Fragment`**) that is `non-intersecting` AND saturated to a reference `Set`.
 
-> `Cluster<K,S> :: non-intersecting<K>, saturated<K,S>`
+> `Cluster <K,S> :: non-intersecting<K>, saturated<K,S>`
 
 *NOTE*: a partition — mutually disjoint `Sets` whose `Union` covers the reference `Set`.
 
@@ -225,4 +226,4 @@ Cluster *(Kryga)*
 Taxon
 : a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
-> `Taxon<K,A> :: Cluster<K, DOM<A>>, (F ∈ K ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ K ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`
+> `Taxon <K,A> :: Cluster<K, DOM<A>>, (F ∈ K ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ K ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`
