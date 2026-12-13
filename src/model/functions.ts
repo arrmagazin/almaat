@@ -80,3 +80,15 @@ export const powerSet =
   (S: Aton, universe: Aton[]): Aton =>
   (Q) =>
     truth(subsetOf(Q, S, universe))(Q);
+
+// Literals (00-aton.md).
+
+/** A pattern: an Aton matches itself alone, `*` matches every Aton, `-` none. */
+export type Pattern = Aton | "*" | "-";
+/** A literal `{ p₁ | p₂ | … -> r₁ | r₂ | … }`: tried left to right; a response may read the Arg. No match responds `Z`. */
+export const literal =
+  (...binds: readonly (readonly [Pattern, (x: Aton) => Aton])[]): Aton =>
+  (x) => {
+    for (const [pattern, response] of binds) if (pattern === "*" || pattern === x) return response(x);
+    return Z;
+  };

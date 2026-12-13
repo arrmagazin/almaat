@@ -13,6 +13,7 @@ import {
   IS,
   intEq,
   isSet,
+  literal,
   NOT,
   notElementOf,
   powerSet,
@@ -23,6 +24,7 @@ import {
   universeOf,
   Z,
 } from "./functions";
+import { readPages } from "./readPages";
 import { SetWorld } from "./SetWorld";
 
 export type Claim = {
@@ -51,6 +53,45 @@ const setPairs = subsets.flatMap((A) => subsets.map((B) => [A, B] as const));
 const has = (members: readonly Aton[], x: Aton) => members.includes(x);
 const holds = (A: Aton, members: readonly Aton[]) => points.every((x) => (A(x) === x) === has(members, x));
 const sub = (am: readonly Aton[], bm: readonly Aton[]) => am.every((x) => has(bm, x));
+
+// The equalities and the Law as Atons, read off their formulas.
+/** `== <A,B> { x -> A[x] IS B[x] }`. */
+const extEqAton =
+  (A: Aton, B: Aton): Aton =>
+  (x) =>
+    IS(B(x))(A(x));
+/** `=== <A,B> { x -> x[A] IS x[B] }`. */
+const intEqAton =
+  (A: Aton, B: Aton): Aton =>
+  (x) =>
+    IS(x(B))(x(A));
+/** `= <A,B> { x -> (A === B)[x][(A == B)[x]] }`. */
+const eqAton =
+  (A: Aton, B: Aton): Aton =>
+  (x) =>
+    intEqAton(A, B)(x)(extEqAton(A, B)(x));
+/** `:: <D> { E<D> -> E[D] == ⊤ }`. */
+const law = (D: Aton, E: Aton, universe: Aton[]) => extEq(E(D), TOP, universe);
+/** The Set law as an Aton: `{ x -> (@[x].Set)[x] IS Set[x] }` for a given `Set`. */
+const setLaw: Aton = (D) => (x) => IS(D(x))(dot(ton(x), D)(x));
+const isPredicate = (P: Aton) => S.every((x) => P(x) === U || P(x) === Z);
+
+// The Logitron table of 01-predicates.md, read from the page: each row's `TT` and its four cells.
+const TRUTHS: Record<string, Aton> = { Z, U, "!": NOT, "⊤": TOP };
+const ROW_RE = /`(\{.+?\})` \| (🟩|🔴) \| (🟩|🔴) \| (🟩|🔴) \| (🟩|🔴) \|$/u;
+const ttOf = (code: string): Aton => {
+  const [, patterns, responses] = /^\{ (.+) -> (.+) \}$/.exec(code) ?? [];
+  const rs = responses.split(" \\| ");
+  return literal(...patterns.split(" \\| ").map((p, i) => [p === "*" ? "*" : TRUTHS[p], () => TRUTHS[rs[i]]] as const));
+};
+const logitronRows = () =>
+  readPages()
+    .flatMap(([, page]) => page.terms.filter((term) => term.name === "Logitron"))
+    .flatMap((term) => term.parts.flatMap((part) => String(part).split("\n")))
+    .flatMap((line) => {
+      const row = ROW_RE.exec(line);
+      return row ? [row] : [];
+    });
 
 export const CLAIMS: readonly Claim[] = [
   { term: "Puston", says: "`Z { * -> Z }`", holds: () => S.every((x) => Z(x) === Z) },
@@ -98,6 +139,62 @@ export const CLAIMS: readonly Claim[] = [
     holds: () => !extEq(dot(TOP, Z), Z, S) && dot(TOP, Z)(Z) === U,
   },
   {
+    term: "Aton",
+    says: "`F <x,N,A,B> { - | x | * -> N | A[x] | B[*] }`: `-` matches nothing, `x` gives `A[x]`, the rest `B[*]`",
+    holds: () => {
+      const N: Aton = () => N;
+      return triples.every(([x, A, B]) => {
+        const F = literal(["-", () => N], [x, () => A(x)], ["*", (y) => B(y)]);
+        return S.every((y) => F(y) === (y === x ? A(x) : B(y)));
+      });
+    },
+  },
+  {
+    term: "Definition",
+    says: "`:= { N -> e -> N IS e }` holds when `N` and `e` are one `Aton`, and fails otherwise",
+    holds: () =>
+      pairs.every(([N, e]) => ((define) => define(N)(e))((n: Aton) => (x: Aton) => IS(x)(n)) === (N === e ? U : Z)),
+  },
+  {
+    term: "Extensional Equality",
+    says: "`A == B` equals `⊤` exactly when `A` and `B` answer every `Arg` alike",
+    holds: () => pairs.every(([A, B]) => extEq(extEqAton(A, B), TOP, S) === extEq(A, B, S)),
+  },
+  {
+    term: "Extensional Equality",
+    says: "for a `Set` it coincides with `Intensional Equality`",
+    holds: () => setPairs.every(([[A], [B]]) => extEq(A, B, points) === intEq(A, B, [...world.universe])),
+  },
+  {
+    term: "Equality",
+    says: "`(A === B)[x]` applied to `(A == B)[x]` gives `U` exactly where both give `U`",
+    holds: () =>
+      pairs.every(([A, B]) =>
+        S.every((x) => (eqAton(A, B)(x) === U) === (intEqAton(A, B)(x) === U && extEqAton(A, B)(x) === U))
+      ),
+  },
+  {
+    term: "Equality",
+    says: "it is `Sameness`",
+    holds: () => pairs.every(([A, B]) => eq(A, B, S) === (A === B)),
+  },
+  {
+    term: "Law",
+    says: "`D :: E` is `E[D] == ⊤`: the `Set` law read so holds for the literals, `U` and `Z`, not for `⊤`",
+    holds: () => [...subsets.map(([T]) => T), U, Z, TOP].every((D) => law(D, setLaw, points) === isSet(D, points)),
+  },
+  {
+    term: "L-Identity",
+    says: "`LId.A == A`: `Proston` is one for every `A`, `Indicator` for every `Predicate`",
+    holds: () =>
+      S.every((A) => extEq(dot(U, A), A, S)) && S.filter(isPredicate).every((P) => extEq(dot(HASH, P), P, S)),
+  },
+  {
+    term: "R-Identity",
+    says: "`A.RId == A`: `Proston` is one for every `A`, and a `Set` for itself",
+    holds: () => S.every((A) => extEq(dot(A, U), A, S)) && subsets.every(([T]) => extEq(dot(T, T), T, points)),
+  },
+  {
     term: "Indicator",
     says: "`# { Z | * -> Z | U }`",
     holds: () => S.every((x) => HASH(x) === (x === Z ? Z : U)),
@@ -106,6 +203,30 @@ export const CLAIMS: readonly Claim[] = [
     term: "Invertor",
     says: "`! { Z | * -> U | Z }`",
     holds: () => S.every((x) => NOT(x) === (x === Z ? U : Z)),
+  },
+  {
+    term: "Predicate",
+    says: "`#Predicate == Predicate` holds for exactly the `Atons` that respond `U` or `Z`",
+    holds: () => S.every((P) => extEq(dot(HASH, P), P, S) === isPredicate(P)),
+  },
+  {
+    term: "Logitron",
+    says: "each of the sixteen `TT` rows gives its table cells: `TT[#P[x]][#Q[x]]`",
+    holds: () => {
+      const rows = logitronRows();
+      const cells = [
+        [TOP, TOP],
+        [TOP, Z],
+        [Z, TOP],
+        [Z, Z],
+      ] as const;
+      return (
+        rows.length === 16 &&
+        rows.every(([, code, ...marks]) =>
+          cells.every(([P, Q], i) => ttOf(code)(HASH(P(a)))(HASH(Q(a))) === (marks[i] === "🟩" ? U : Z))
+        )
+      );
+    },
   },
   {
     term: "Ton",
