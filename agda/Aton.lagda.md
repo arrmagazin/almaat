@@ -1,6 +1,6 @@
 # Aton in Agda
 
-The pilot proof of [Aton](../docs/01-math/00-aton.md). The page's formulas are the fields of the record `Model`: any `Aton` world that obeys them is a model. The page's claims are theorems in the module `Theory`, so each one holds in every model. `agda agda/Aton.lagda.md` checks every proof; Agda refuses a proof with a hole.
+The pilot proof of [Aton](../docs/01-math/00-aton.md). The page's formulas are the fields of the record `Model`: any `Aton` world that obeys them is a model. The page's claims are theorems in the module `Theory`, so each one holds in every model. `npm run check:agda` checks every proof; Agda refuses a proof with a hole.
 
 ```agda
 module Aton where
