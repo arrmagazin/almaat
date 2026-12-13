@@ -13,6 +13,8 @@ Aton
 
 *NOTE*: a parameter is syntactic sugar: `A <x> { … }` is `A { x -> { … } }`, and `A <x, y> { … }` is `A { x -> y -> { … } }`.
 
+*NOTE*: `:=` names an expression: `N := e` says `N` is `e`, and `N <p> := e` is `N { p -> e }`, so `N[p]` is `e` with `p` filled in.
+
 **DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
 
 **DEF**: a `Spond` reached in finitely many steps *called* **`constructive`**, *otherwise* **`divergent`**.
