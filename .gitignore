@@ -10,5 +10,3 @@ firebase-debug*.log
 www/dist/
 www/index.json
 www/sitemap.xml
-_build/
-*.agdai
