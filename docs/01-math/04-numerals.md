@@ -3,7 +3,6 @@ title: "Numerals"
 description: "Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices."
 keywords: [math, numerals]
 ---
-
 ## Natural Numbers
 
 Plus

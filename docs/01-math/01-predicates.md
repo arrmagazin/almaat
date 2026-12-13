@@ -3,7 +3,6 @@ title: "Binary Predicates"
 description: "Indicator and Predicate, the Invertor, and the Logitron that builds the sixteen binary Predicates from a truth table."
 keywords: [math, predicates]
 ---
-
 Indicator
 : `Aton` that responds `empty` only to `Puston`, otherwise `Proston`.
 

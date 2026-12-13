@@ -3,7 +3,6 @@ title: "Aton"
 description: "Aton is the sole primitive of the entire framework."
 keywords: [math, aton]
 ---
-
 Aton
 : dependencies between `Atons` defined by setting pattern-matching formula.
 

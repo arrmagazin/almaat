@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { type Aton, dot, eq, extEq, IS, intEq, TOP, U, universeOf, Z } from "./aton";
+import { type Aton, dot, eq, extEq, IS, intEq, TOP, U, universeOf, Z } from "./functions";
 
 const S = universeOf([Z, U, TOP]);
 const pairs = S.flatMap((A) => S.map((B) => [A, B] as const));

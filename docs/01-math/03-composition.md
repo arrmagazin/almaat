@@ -3,7 +3,6 @@ title: "Composition"
 description: "The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application."
 keywords: [math, composition]
 ---
-
 ## Properties
 
 Fitted *(Shtyvnost)*
