@@ -101,9 +101,9 @@ Law *(Zakon)*
 : `Aton` that checks whether a given `Aton` always satisfies a rule: applying the rule to that input always equals `Verum`.
 
 > `:: <D, E> := E[D] == ⊤` — infix `D :: E`
-> `:: <D<p>, E> := E[D[p]] == ⊤` — infix `D :: E`
-> `:: <D, E<q>> := E[q][D] == ⊤` — infix `D :: E`
-> `:: <D<p>, E<q>> := E[q][D[p]] == ⊤` — infix `D :: E`
+> `:: <D<p>, E> := E[D[p]] == ⊤` — infix `D<p> :: E`
+> `:: <D, E<q>> := E[q][D] == ⊤` — infix `D :: E<q>`
+> `:: <D<p>, E<q>> := E[q][D[p]] == ⊤` — infix `D<p> :: E<q>`
 
 ## Composition
 
