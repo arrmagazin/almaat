@@ -12,7 +12,7 @@ In a `System`, a source is any `Aton` characterized primarily by the values it p
 Mind *(Razvaga)*
 : a `System` of `Neuron` and `Sensor`.
 
-> `Mind := System over {Neuron, Sensor}`
+> `Mind :: { D -> D ∈ System, P ∈ D ⟹ (P ∈ Neuron ∨ P ∈ Sensor) }`
 
 *NOTE*: a `Mind` is a `System` whose **`State`** is `Thought` (the distribution of weights across `Neuron`s), whose internal **`Communication`** is the weighted signals between `Neuron`s, and whose **`Behavior`** is the projection of `Thought` into actions or expressed words (speech, motor output, writing).
 
@@ -30,7 +30,7 @@ Sensor *(Datqyk)*
 Neuron *(Nejron)*
 : a source that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
-> `Neuron(N) := ∑ wᵢ · Nᵢ` over Context
+> `Neuron <w, C> := Σi ∈ DOM[C]: w[i] · C[i]` — `C` is the Context, `w` its weights
 
 *NOTE*: each `Neuron` is a tiny weighted `Composition` over its Context.
 
@@ -67,8 +67,6 @@ Codebook *(Kodavik\*)*
 
 Message *(Vestka)*
 : a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
-
-> `Message := Signal under (sender intent, receiver Codebook)`
 
 *NOTE*: the unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.
 

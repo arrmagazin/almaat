@@ -21,8 +21,6 @@ Intellect *(Rozum)*
 Experience *(Dosved)*
 : `Knowledge` obtained through observation — whether everyday lived experience or deliberate experimentation.
 
-> `Experience := Knowledge derived from Trajectory`
-
 *NOTE*: the empirical counterweight to `Thesis`: `Experience` grounds `Knowledge` in actually-traversed `Trajectory`.
 
 ## Cognitive Skills
@@ -66,8 +64,6 @@ Learning *(Vuqba\*)*
 
 Prediction *(Vesqun\*)*
 : a `Thought` projected forward in `Step` according to current `Knowledge`.
-
-> `Prediction(State, Knowledge) := expected State' under Knowledge's model of the System`
 
 *NOTE*: `Prediction` quality is what `Validation` measures and what `Learning` improves.
 

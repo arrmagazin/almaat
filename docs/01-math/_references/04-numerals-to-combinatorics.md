@@ -19,7 +19,7 @@ Permutation
 Factorial
 : the count of `Permutation` of `Interval[n]`.
 
-> `n! := |{π : Interval[n] → Interval[n] bijective}|`
+> `n! := |{ f -> (f ∈ Tuple[n] ∧ f ∈ Injective ∧ COD[f] ⊆ Interval[n])[f] }|`
 
 *NOTE*: Recurrence: `0! := 1`, `succ(n)! := succ(n) × n!`.
 

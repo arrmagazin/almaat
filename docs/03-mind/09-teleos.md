@@ -38,16 +38,12 @@ Core-Value *(Skarb)*
 Core-Need *(Patreba)*
 : what is deemed necessary for satisfying `Core-Value`.
 
-> `Core-Need := necessary conditions for Core-Value-aligned Future`
-
 *NOTE*: the derived non-negotiables — concrete conditions that make a `Core-Value`-aligned `Future` attainable.
 
 ---
 
 Drive *(Prugna)*
 : a tension between evaluations of Being (actual) and Needed (required).
-
-> `Drive := evaluation(Being) − evaluation(Needed)`
 
 *NOTE*: the gap between current `State` and required `State` — the fundamental deficit that drives action.
 
@@ -64,8 +60,6 @@ Decision-Context *(Ataqenne Rashennia\*)*
 
 Goal *(Ajmeta)*
 : an image of a `Future` selected for achievement, given `Drive` and `Potency` across alternative `Plan`.
-
-> `Goal := argmax_{Future} (Potency · alignment with Drive)`
 
 *NOTE*: a top-level declaration of conditions to satisfy in a given Context.
 
@@ -92,16 +86,12 @@ Quality-Attribute *(Jakost)*
 Resources *(Majno)*
 : a series of Entities available for use according to their `Purpose`.
 
-> `Resources := Row(Entity) consumed along Plan`
-
 *NOTE*: Matter of any sort in possession, *consumed* along a `Plan`. `Resources` are a flow concept (drained across `Step`), not a static possession.
 
 ## Commitment and Outcome
 
 Solution *(Rashenne)*
 : a commitment to a specific `Plan`, chosen by trading expected `Core-Value`-satisfaction across `Potency`-weighted `Futures` against anticipated `Resources` `Cost` and accepted risk under `Circumstances`.
-
-> `Solution := argmax_{Plan} (Core-Value-utility × Potency − Cost − Risk | Circumstances)`
 
 *NOTE*: the concrete commitment — `Solution` converts `Potency` (possibility) into action.
 
@@ -136,8 +126,6 @@ Synergy *(Gorazd)*
 Cost *(Cana\*)*
 : the `Resources` consumed in executing a `Solution`.
 
-> `Cost(Solution) := ΔResources`
-
 *NOTE*: deducted when evaluating whether an `Outcome` is `Success`. `Cost` is the bridge between `Resources` (a stock) and `Outcome` (a flow).
 
 Whether the `Agent` authored the `Solution` at all is taken up below, in `Free-Will`.
@@ -163,7 +151,7 @@ Authorship-Illusion *(Maroka Dzejstva\*)*
 
 *NOTE*: most `Cognition` runs below awareness. The conscious `Agent` is shown a finished result and reads it as its own command.
 
-- Choosing between options (tea or coffee) is a contest between competing `Neuron` ensembles with **no internal judge** that surveys and decides — which is exactly the `Solution := argmax_{Plan}(…)` form, an optimization with no homunculus. Subjectively this contest is felt as "agonizing over the choice"; mechanically nothing was chosen, the stronger pull won.
+- Choosing between options (tea or coffee) is a contest between competing `Neuron` ensembles with **no internal judge** that surveys and decides — which is exactly how a `Solution` is chosen: a trade-off over `Plans`, an optimization with no homunculus. Subjectively this contest is felt as "agonizing over the choice"; mechanically nothing was chosen, the stronger pull won.
 
 ---
 

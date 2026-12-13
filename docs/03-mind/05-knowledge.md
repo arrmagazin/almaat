@@ -18,7 +18,7 @@ Doubt *(Sumlev\*)*
 Thesis *(Domysl)*
 : a `Set` of `Opinion` in Logic.
 
-> `Thesis := {Opinion}` in Logic
+> `Thesis :: { D -> D ⊆ Opinion }`
 
 *NOTE*: `Knowledge` derived from pure reason alone — a heuristic conjecture awaiting `Validation`.
 
@@ -48,8 +48,6 @@ Concept *(Paniatte)*
 
 Knowledge *(Veda)*
 : a `Set` of `Opinions` that a `Mind` uses to predict and act upon `Reality`.
-
-> `Knowledge := {Theory, Concept, Opinion}_validated`
 
 *NOTE*: `Knowledge` is not Being itself — only its representation. Well-formed `Knowledge` has four properties:
 
