@@ -121,7 +121,7 @@ Emergence
 Equilibrium *(Roynja\*)*
 : a `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
 
-> `Equilibrium :: C[Equilibrium] = δ[Equilibrium]`
+> `Equilibrium :: Circuit[Equilibrium] = δ[Equilibrium]`
 
 *NOTE*: the system-level `Halt`. Disturbance by external `Communication` yields either return to the same `Equilibrium` (stable), drift to a different one (metastable), or unbounded divergence (unstable).
 

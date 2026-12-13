@@ -15,7 +15,7 @@ Attribute *(Ulastivost)*
 Frame *(Kadr)*
 : `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-> `Frame <n, Basis, Palette> :: DOM[Frame] == Interval[n], i ∈ Interval[n] ⟹ Frame[i] ∈ Attribute[Basis][Palette]`
+> `Frame <n, Basis, Palette> :: { i -> DOM[Frame] == Interval[n], i ∈ Interval[n] ⟹ Frame[i] ∈ Attribute[Basis][Palette] }`
 
 *NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a `Flow` of `Frames`.
 

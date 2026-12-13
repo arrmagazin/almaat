@@ -15,7 +15,7 @@ Time *(Chasis\*)*
 Flow *(Rux)*
 : the `Queue` of `Frames` over `Time`, all with the same `Basis` and `Palette`.
 
-> `Flow <n, Basis, Palette> :: DOM[Flow] == Time, t ∈ Time ⟹ Flow[t] ∈ Frame[n][Basis][Palette]`
+> `Flow <n, Basis, Palette> :: { t -> DOM[Flow] == Time, t ∈ Time ⟹ Flow[t] ∈ Frame[n][Basis][Palette] }`
 
 ---
 
@@ -131,7 +131,7 @@ Future<State> *(Majbutnee)*
 Halt / Absorbing State *(Krant)*
 : a `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
 
-> `Halt :: C[Halt] = δ[Halt], Pc[Halt][Halt] = 1, T[Halt][Halt] = 1`
+> `Halt :: Circuit[Halt] = δ[Halt], Pc[Halt][Halt] = 1, TransitionMatrix[Halt][Halt] = 1`
 
 *NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.
 
@@ -140,7 +140,7 @@ Halt / Absorbing State *(Krant)*
 Bifurcation *(Razvoda\*)*
 : a `State` whose `Circuit` distribution has more than one `State` in its `Support`.
 
-> `Bifurcation :: |support[C[Bifurcation]]| > 1`
+> `Bifurcation :: |support[Circuit[Bifurcation]]| > 1`
 
 *NOTE*: a weighted branch — the `Circuit` assigns each next `State` its transition probability. The realized choice samples from that distribution; `Communication` from outside the `State` biases the weights. `Crisis` is a `State` at a `Bifurcation`.
 

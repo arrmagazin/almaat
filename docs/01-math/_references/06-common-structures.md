@@ -124,7 +124,7 @@ Boolean Ring
 Algebraic Field
 : commutative `Ring` with a multiplicative `inverse` for every nonzero element.
 
-> `AlgebraicField <add, mul> :: AlgebraicField ∈ Ring[add][mul], Commutative[mul][AlgebraicField], (a ∈ AlgebraicField ∧ ![a IS 0]) ⟹ |AlgebraicField ∩ { b -> (mul[(a, b)] IS 1)[b] }| > 0`
+> `AlgebraicField <add, mul> :: { a -> AlgebraicField ∈ Ring[add][mul], Commutative[mul][AlgebraicField], (a ∈ AlgebraicField ∧ ![a IS 0]) ⟹ |AlgebraicField ∩ { b -> (mul[(a, b)] IS 1)[b] }| > 0 }`
 
 ## Lattice Structures
 
