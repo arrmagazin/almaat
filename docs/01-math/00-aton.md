@@ -80,7 +80,9 @@ Extensional Equality *(Zmestavaja Rownost)*
 Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `= <A,B> := ===[A][B] ∧ ==[A][B]`
+> `= <A,B> { x -> (A === B)[x][(A == B)[x]] }`
+
+*NOTE*: `(A === B)[x]` is `U` or `Z`, so applied to `(A == B)[x]` it passes it on or absorbs it: both must give `U`.
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Aton` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
 
