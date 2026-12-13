@@ -100,8 +100,8 @@ Verum (Tautology, short `T`)
 Law *(Zakon)*
 : `Aton` that checks whether a given `Aton` always satisfies a rule: applying the rule to that input always equals `Verum`.
 
-> `:: { D -> E -> E[D] == ⊤ }` — infix `D :: E`
-> `:: { D<p> -> E -> E[D[p]] == ⊤ }` — infix `D<p> :: E`
+> `:: <D> { E<D> -> E[D] == ⊤ }` — infix `D :: E<D>`
+> `:: <D<p>> { E<D<p>> -> E[D[p]] == ⊤ }` — infix `D<p> :: E<D<p>>`
 
 ## Composition
 
