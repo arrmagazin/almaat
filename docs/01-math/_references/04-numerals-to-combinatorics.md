@@ -21,35 +21,35 @@ Factorial
 
 > `n! := |{ f -> (f ∈ Tuple[n] ∧ f ∈ Injective ∧ COD[f] ⊆ Interval[n])[f] }|`
 
-*NOTE*: Recurrence: `0! := 1`, `succ(n)! := succ(n) × n!`.
+*NOTE*: Recurrence: `0! := 1`, `succ[n]! := succ[n] · n!`.
 
 ---
 
 Arrangement
 : a `Mask` of length `k` into `Interval[n]` (order matters).
 
-> `A(n, k) := n! / (n − k)!`
+> `A <n, k> := n! / (n − k)!`
 
 ---
 
 Combination
 : a `Mask` of length `k` into `Interval[n]` taken modulo permutation of the source.
 
-> `C(n, k) := A(n, k) / k! = n! / (k! × (n − k)!)`
+> `C <n, k> := A[n][k] / k! = n! / (k! · (n − k)!)`
 
 ---
 
 Binomial Coefficient
 : the count of `Sub` of size `k` of `Interval[n]`.
 
-> `C(n, k) = |{S ⊆ Interval[n] : |S| = k}|`
+> `C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }|`
 
 ---
 
 Power-Count
 : the `Cardinality` of the `PowerSet` of a finite `Set` (see [Sets](../01-sets.md)).
 
-> `|2^S| = 2^|S| = ∑_{k=0}^n C(n, k)`
+> `|2^S| = 2^|S| = Σk ∈ Interval[n + 1]: C[n][k]`
 
 ---
 
@@ -74,7 +74,7 @@ Composition-of-Number
 Partition-of-Number
 : a `Multiset` of positive `Number` summing to `n`.
 
-> `M : ∑(k · M(k)) = n, k > 0`
+> `(Σk ∈ DOM[M]: k · M[k]) = n, k ∈ DOM[M] ⟹ k > 0`
 
 *NOTE*: an unordered partition of `n`.
 
@@ -86,8 +86,8 @@ Partition-of-Number
   - is it *surjective*? (every target hit)
   - is the source *quotiented by permutation*? (order ignored)
   - is the target *quotiented by permutation*? (labels ignored)
-- **Pascal's identity** `C(n, k) = C(n−1, k−1) + C(n−1, k)` corresponds to partitioning the `Sub` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Sets](../01-sets.md)) of the `PowerSet` indexed by membership.
-- **Bijective proof.** Equalities between counts (`C(n, k) = C(n, n−k)`, the binomial theorem) are most naturally expressed as bijective `Tuple` between the two `Set` being counted — staying inside the framework rather than appealing to algebraic manipulation.
+- **Pascal's identity** `C[n][k] = C[n − 1][k − 1] + C[n − 1][k]` corresponds to partitioning the `Sub` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Sets](../01-sets.md)) of the `PowerSet` indexed by membership.
+- **Bijective proof.** Equalities between counts (`C[n][k] = C[n][n − k]`, the binomial theorem) are most naturally expressed as bijective `Tuple` between the two `Set` being counted — staying inside the framework rather than appealing to algebraic manipulation.
 
 *SEE ALSO*:
 

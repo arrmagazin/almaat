@@ -80,8 +80,8 @@ Covariance *(Kavaryjacyja\*)*
 | Distribution | Support | `P[{X = k}]` | `E[X]` | `Var[X]` | Models |
 | --- | --- | --- | --- | --- | --- |
 | **Uniform** `(n)` | `{1, …, n}` | `1/n` | `(n+1)/2` | `(n²−1)/12` | a fair die; Laplace's equally likely `Outcomes` |
-| **Bernoulli** `(p)` | `{0, 1}` | `p^k · (1−p)^(1−k)` | `p` | `p(1−p)` | one trial with two `Outcomes`; the `Indicator Variable` of an `Event` with `P[A] = p` |
-| **Binomial** `(n, p)` | `{0, …, n}` | `C(n, k) · p^k · (1−p)^(n−k)` | `np` | `np(1−p)` | count of successes in a `Sample` of `n` Bernoulli trials |
+| **Bernoulli** `(p)` | `{0, 1}` | `p^k · (1−p)^(1−k)` | `p` | `p · (1−p)` | one trial with two `Outcomes`; the `Indicator Variable` of an `Event` with `P[A] = p` |
+| **Binomial** `(n, p)` | `{0, …, n}` | `C[n][k] · p^k · (1−p)^(n−k)` | `n · p` | `n · p · (1−p)` | count of successes in a `Sample` of `n` Bernoulli trials |
 | **Geometric** `(p)` | `{1, 2, …}` | `(1−p)^(k−1) · p` | `1/p` | `(1−p)/p²` | trials until the first success; memoryless |
 | **Poisson** `(λ)` | `{0, 1, …}` | `e^(−λ) · λ^k / k!` | `λ` | `λ` | count of rare `Independent` occurrences at rate `λ`; the limit of Binomial as `n → ∞`, `np → λ` |
 | **Normal** `(μ, σ²)` | `ℝ` | density `e^(−(x−μ)²/2σ²) / √(2πσ²)` | `μ` | `σ²` | the limit of a `Sample Mean` (`Central Limit Theorem`) |
@@ -120,6 +120,6 @@ Law of Large Numbers / LLN *(Zakon Vialikix Likaw\*)*
 Central Limit Theorem / CLT *(Centralnaja Graniqnaja Tearema\*)*
 : for a `Sample` of finite `Variance`, the standardized `Sample Mean` approaches the standard normal distribution as the `Sample` grows.
 
-> `√n · (X̄ₙ − E[X]) / SD[X] → Normal(0, 1)` as `n → ∞`
+> `√n · (X̄ₙ − E[X]) / SD[X] → Normal[0][1]` as `n → ∞`
 
 *NOTE*: the conditions carry the theorem. Without independence, or without finite `Variance`, the limit need not be normal. The error of the `Sample Mean` shrinks as `1/√n` whatever the shape of the `Distribution` — which is why the normal appears wherever many small `Independent` effects add up.

@@ -17,21 +17,21 @@ Arithmetic is not introduced as a new primitive — it is *recovered* from `Plus
 Successor
 : `Composition` of `Plus` with a `Number`.
 
-> `succ(n) := Plus.n`
+> `succ <n> := Plus.n`
 
 ---
 
 1
 : the successor of `0`, which is `Plus` itself.
 
-> `1 := succ(0) = Plus`
+> `1 := succ[0] = Plus`
 
 ---
 
 Predecessor
 : the `Inverse` of `Successor` on a non-zero `Number`.
 
-> `pred(n) := m :: { D -> succ(D) = n, pred(0) = 0 }`
+> `pred <n> := m :: { D -> succ[D] = n, pred[0] = 0 }`
 
 ---
 
