@@ -17,7 +17,7 @@ Trajectory<Thing> *(Trajektoria)*
 
 > `Trajectory<R, X> :: DOM<R> == DOM<X>, i ∈ DOM<X> ⟹ State<R[i], X, i>`
 
-*NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectorys` is the [`Circuit`](02-process.md#parts-of-a-process)'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
+*NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the [`Circuit`](02-process.md#parts-of-a-process)'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
 ## System and Participant
 
