@@ -17,7 +17,7 @@ Random Variable / RV *(Vypadkovaja Veliqynia\*)*
 Indicator Variable *(Indykatarnaja Veliqynia\*)*
 : `Random Variable` responding with 1 on an `Event` and 0 outside it.
 
-> `1 <A> { ω -> { U | Z -> 1 | 0 }[ω ∈ A] }`
+> `1 <A> { ω -> (ω ∈ SampleSpace)[{ U | Z -> 1 | 0 }[ω ∈ A]] }`
 
 *NOTE*: the bridge from `Events` to `Random Variables`: `E[1[A]] = P[A]`.
 

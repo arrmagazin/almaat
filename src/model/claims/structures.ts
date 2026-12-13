@@ -1,4 +1,4 @@
-import { type Aton, dot, tuplesOf, Z } from "../functions";
+import { type Aton, dot, literal, truth, tuplesOf, Z } from "../functions";
 import { NumberWorld } from "../NumberWorld";
 import { points } from "./consts";
 import type { Claim } from "./index";
@@ -136,13 +136,27 @@ export const STRUCTURES_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Operation",
-    says: "`O: S×² ⇒ S`: `add` and `mul` mod 3 have their `Domain` in `S×²` and `Codomain` in `S`; `+` cut to `S×²` leaves `S`",
+    says: "`O: S×² ⇒ S`: `add` and `mul` mod 3 have their `Domain` in `S×²` and `Codomain` in `S`; `+` cut to `S×²` leaves `S`; the table's examples answer `Z` outside `S`",
     holds: () => {
       const args = tuplesOf([...S3, n(3), ...points], 2).map(([x, y]) => pair(x, y));
       const square = tuplesOf(S3, 2).map(([x, y]) => pair(x, y));
       const isOperation = (O: Aton) =>
         args.every((t) => O(t) === Z || square.includes(t)) && square.every((t) => inS(O(t)));
-      return isOperation(add) && isOperation(mul) && !isOperation(op((x, y) => x + y));
+      // The table's examples on S = the Numbers 0 to 7: `inc { a -> (a ∈ S)[a + 1] }`,
+      // `add { (a, b) -> ({a, b} ⊆ S)[a + b] }`, and `unit { Z | * -> 1 | Z }` on the empty Tuple alone.
+      const inN = (a: Aton) => W.value(a) >= 0 && W.value(a) < 8;
+      const inc: Aton = (a) => truth(inN(a))(W.add(a, n(1)));
+      const plus: Aton = (t) => truth(W.length(t) === 2 && inN(at(t, 0)) && inN(at(t, 1)))(W.add(at(t, 0), at(t, 1)));
+      const unit = literal([Z, () => n(1)], ["*", () => Z]);
+      const nums = W.nums(8);
+      const examples =
+        [...nums, ...points].every(
+          (a) => (inc(a) === Z) === !inN(a) && (!inN(a) || W.value(inc(a)) === W.value(a) + 1)
+        ) &&
+        args.every((t) => (plus(t) === Z) === !(inN(at(t, 0)) && inN(at(t, 1)))) &&
+        unit(Z) === n(1) &&
+        [...nums, ...points].every((a) => unit(a) === Z);
+      return isOperation(add) && isOperation(mul) && !isOperation(op((x, y) => x + y)) && examples;
     },
   },
   {

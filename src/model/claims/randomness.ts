@@ -1,4 +1,4 @@
-import { type Aton, DOM, dot, elementOf, literal, ton, tuplesOf, U, Z } from "../functions";
+import { type Aton, DOM, dot, elementOf, literal, ton, truth, tuplesOf, U, Z } from "../functions";
 import { NumberWorld } from "../NumberWorld";
 import {
   cluster,
@@ -32,6 +32,7 @@ const spaceOf = (w: readonly number[]): Space => ({ outcomes: points, P: measure
 const weights = tuplesOf([0, 1, 2], 3).filter((w) => w.some(Boolean));
 const spaces = weights.map(spaceOf);
 const minus = (x: Fraction, y: Fraction) => plus(x, times(fr(-1), y));
+const Ω = subsetList[subsetList.length - 1];
 
 /** The Random Variable answering `outcomes[i]` with `vals[i]`, and `Z` outside them. */
 const rv = (outcomes: readonly Aton[], vals: readonly Fraction[]): Aton =>
@@ -113,7 +114,6 @@ export const RANDOMNESS_CLAIMS: readonly Claim[] = [
     term: "Random Variable / RV",
     says: "an `Aton` from `Ω` into `ℚ` is a `Random Variable`, and its `Taxon` `{X = x}` is a `Cluster` of `Ω`",
     holds: () => {
-      const Ω = subsetList[subsetList.length - 1];
       const d: Aton = () => d;
       const S = spaces[0];
       return singles(S).every((X) => {
@@ -125,17 +125,23 @@ export const RANDOMNESS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Indicator Variable",
-    says: "`E[1[A]] = P[A]` for every `Event` and measure",
+    says: "`E[1[A]] = P[A]` for every `Event` and measure, and `1[A]` answers `Z` outside `Ω`",
     holds: () =>
       spaces.every((S) =>
         subsetList.every((A) => {
-          const indicator = (ω: Aton) => literal([U, () => q(ONE)], [Z, () => q(ZERO)])(elementOf(A)(ω));
-          return eq(
-            E(
-              S,
-              map(S, (ω) => at(indicator, ω))
-            ),
-            S.P(A)
+          /** Indicator: `1 <A> { ω -> (ω ∈ SampleSpace)[{ U | Z -> 1 | 0 }[ω ∈ A]] }`. */
+          const indicator: Aton = (ω) =>
+            truth(elementOf(Ω)(ω) === U)(literal([U, () => q(ONE)], [Z, () => q(ZERO)])(elementOf(A)(ω)));
+          const d: Aton = () => d;
+          return (
+            indicator(d) === Z &&
+            eq(
+              E(
+                S,
+                map(S, (ω) => at(indicator, ω))
+              ),
+              S.P(A)
+            )
           );
         })
       ),

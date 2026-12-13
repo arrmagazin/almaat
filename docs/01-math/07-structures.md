@@ -40,9 +40,9 @@ Operation *(Aperacya)*
 
 | Term | Arity | Signature | Examples |
 | --- | --- | --- | --- |
-| **Constant** | `0-ary` | `O ∈ Operation[S][0]` | `unit { * -> 1 }`, `zero { * -> 0 }` |
-| **Unary** | `1-ary` | `O: S ⇒ S` | `inc { a -> a + 1 }`, `neg { a -> 0 − a }`, `inv { a -> 1 / a }`, `⊥ { a -> ![a] }` |
-| **Binary** | `2-ary` | `O: S × S ⇒ S` | `add { (a, b) -> a + b }`, `mul { (a, b) -> a · b }`, `∧`, `∨` |
+| **Constant** | `0-ary` | `O ∈ Operation[S][0]` | `unit { Z | * -> 1 | Z }`, `zero { Z | * -> 0 | Z }` |
+| **Unary** | `1-ary` | `O: S ⇒ S` | `inc { a -> (a ∈ S)[a + 1] }`, `neg { a -> (a ∈ S)[0 − a] }`, `inv { a -> (a ∈ S)[1 / a] }`, `⊥ { a -> ![a] }` |
+| **Binary** | `2-ary` | `O: S × S ⇒ S` | `add { (a, b) -> ({a, b} ⊆ S)[a + b] }`, `mul { (a, b) -> ({a, b} ⊆ S)[a · b] }`, `∧`, `∨` |
 | **n-ary** | `n-ary` | `O ∈ Operation[S][n]` | `combine` over a `Tuple` of `n` operands |
 
 ---
