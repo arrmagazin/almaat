@@ -81,7 +81,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 | --- | --- |
 | `P ⟺ Q` | both hold or neither does |
 | `law, law` | both laws hold |
-| `N <p> :: law` | at the head of a definition: the `Set` of the `Atons` that obey the law, which names them `N` (the formula is under `Law` in [Aton → Sameness and Equality](../00-aton.md#sameness-and-equality)); `x ∈ N[p]` says `x` is one (`Tuple <N> :: DOM[Tuple] == Interval[N]`, then `(a, b) ∈ Tuple[2]`); a `::` name used as an `Aton` (`Plus^n`, `Id.A`) stands for one fixed member of its `Set`; `<p>` may be absent |
+| `N <p> :: law` | at the head of a definition: the `Set` of the `Atons` that obey the law, which names them `N`: `N <p> := { D -> (D :: { N -> law })[D] }`, with `::` from [Aton → Law](../00-aton.md#law); `x ∈ N[p]` says `x` is one (`Tuple <N> :: DOM[Tuple] == Interval[N]`, then `(a, b) ∈ Tuple[2]`); a `::` name used as an `Aton` (`Plus^n`, `Id.A`) stands for one fixed member of its `Set`; `<p>` may be absent |
 
 A comparison (`∈`, `⊆`, `<`, …) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`=`, `==`, `===`, `⟺`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 
