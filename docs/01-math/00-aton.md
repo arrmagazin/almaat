@@ -110,7 +110,7 @@ Composition *(Tvor)*
 
 > `. { A -> B -> x -> A[B[x]] }` — infix `A.B`
 
-*NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C = A.(B.C)`.
+*NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C == A.(B.C)`.
 
 *NOTE*: the `.` may be dropped after a one-character punctuation symbol (`#`, and `!` below): `#P` is `#.P`.
 
@@ -144,7 +144,7 @@ Nil
 
 > `Nil :: { A -> Nil.A = A.Nil = Nil }`
 
-*NOTE*: `Puston` is the *universal* `Nil`.
+*NOTE*: `Puston` is the *universal* left `Nil`: `Z.A == Z`. It is no right `Nil`: `(⊤.Z)[x]` is `⊤[Z]`, that is `U`.
 
 ## SEE ALSO
 

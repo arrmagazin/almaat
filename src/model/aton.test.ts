@@ -36,7 +36,7 @@ describe("the page's claims", () => {
     for (const [A, B, C] of triples(S.slice(0, 12))) expect(extEq(dot(dot(A, B), C), dot(A, dot(B, C)), S)).toBe(true);
   });
 
-  test("Composition is not associative under = : each Composition is a new Aton", () => {
+  test("Composition is associative only extensionally: each Composition is a new Aton", () => {
     expect(eq(dot(dot(Z, U), TOP), dot(Z, dot(U, TOP)), S)).toBe(false);
   });
 
