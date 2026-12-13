@@ -25,6 +25,8 @@ Puston (short `Z`)
 
 **DEF**: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
+*NOTE*: `Puston` is the only `Aton` whose every response is `empty`: an `Aton` that responds `empty` to every `Arg` *is* `Puston`.
+
 ---
 
 Proston (short `U`)

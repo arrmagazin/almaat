@@ -3,7 +3,7 @@ import { type Aton, containing, DOM, diff, dot, HASH, NOT, setOf, ton, Z } from 
 /**
  * A finite world of Atons where an Aton that answers `Z` to every Aton of the world *is* `Z`
  * (empty is Puston). `COD`, `⋂` and `⋃` test a Set for emptiness by applying `#` or `!` to the
- * Set itself, so they hold only under this assumption, which 02-sets.md does not state.
+ * Set itself, so they hold only under this assumption, the note on `Puston` in 00-aton.md.
  * The world builds each Set literal and each `∋[x]` once, so a literal's Sameness is its members'.
  */
 export class SetWorld {
