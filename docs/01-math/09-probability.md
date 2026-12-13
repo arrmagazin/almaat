@@ -17,14 +17,14 @@ SampleSpace *(Prastor Vynikaw\*)*
 Outcome *(Vynik\*)*
 : a `Word` of the `SampleSpace` — what one trial yields.
 
-> `Outcome :: Outcome ∈ SampleSpace`
+> `Outcome :: { D -> D ∈ SampleSpace }`
 
 ---
 
 Event *(Zjava)*
 : a `Sub` of a `SampleSpace`.
 
-> `Event :: Event ⊆ SampleSpace`
+> `Event :: { D -> D ⊆ SampleSpace }`
 
 *NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Sets](01-sets.md#collections), with the `SampleSpace` as the enclosing `Set` of every `Complement`:
 
@@ -46,7 +46,7 @@ Event *(Zjava)*
 Context *(Ataqenne\*)*
 : the `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
 
-> `Context :: Context ∈ Text[SampleSpace] ∨ Context IS Z`
+> `Context :: { D -> D ∈ Text[SampleSpace] ∨ D IS Z }`
 
 ---
 
@@ -123,7 +123,7 @@ Normalization *(Narmavanne\*)*
 Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 : `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
-> `PD <K> :: PD: K ⇒ Probability, K ∈ Cluster[SampleSpace], (ΣA ∈ K: PD[A]) = 1`
+> `PD <K> :: { D -> D: K ⇒ Probability, K ∈ Cluster[SampleSpace], (ΣA ∈ K: D[A]) = 1 }`
 
 *NOTE*: the restriction of `P` to one `Cluster` — a *probability mass function*. Over a `CompleteGroup` it is a conditional one (see `Conditional Distribution`). Conversely, a `PD` over the finest `Cluster` (`Tons` of `Outcomes`) determines `P` by summation.
 
@@ -132,7 +132,7 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 Stochastic Vector *(Staxastyqny Vektar\*)*
 : `Tuple` of `Probabilities` whose entries sum to 1.
 
-> `StochasticVector <n> :: StochasticVector ∈ Tuple[n], COD[StochasticVector] ⊆ Probability, (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
+> `StochasticVector <n> :: { D -> D ∈ Tuple[n], COD[D] ⊆ Probability, (Σi ∈ Interval[n]: D[i]) = 1 }`
 
 *NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Aton` in `Tuple` form.
 
@@ -141,7 +141,7 @@ Stochastic Vector *(Staxastyqny Vektar\*)*
 Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 : `Matrix` whose every row is a `Stochastic Vector`.
 
-> `StochasticMatrix <n> :: StochasticMatrix ∈ Matrix[n], i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|]`
+> `StochasticMatrix <n> :: { D -> D ∈ Matrix[n], i ∈ Interval[n] ⟹ D[i] ∈ StochasticVector[|DOM[D[i]]|] }`
 
 *NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] · M[i][j] }`.
 
@@ -202,7 +202,7 @@ Bayes' Theorem *(Tearema Bajesa\*)*
 Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 : `Events` whose joint `Probability` is the product of their `Probabilities`.
 
-> `Independent <A,B> :: P[A ∩ B] = P[A] · P[B]` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
+> `Independent <A,B> :: { D -> P[A ∩ B] = P[A] · P[B] }` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
 
 *NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] · P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
 
@@ -211,6 +211,6 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
 : `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
 
-> `Kernel <C, K> :: c ∈ C ⟹ (Kernel[c] ∈ PD[K] ∧ Kernel[c][A] = Pc[c][A])`
+> `Kernel <C, K> :: { D -> c ∈ C ⟹ (D[c] ∈ PD[K] ∧ D[c][A] = Pc[c][A]) }`
 
 *NOTE*: the *transition kernel*. Where `C` is a `Set` of `Contexts`, it assigns each `CompleteGroup` its `PD`; where `C` and the `Cluster` are indexed by the same `Interval`, it is a `Stochastic Matrix`. The `Chain Rule` unrolls a `Kernel` into a `Probability Measure` over `Texts`.

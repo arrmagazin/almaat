@@ -8,14 +8,14 @@ keywords: [reality, system, participant, communication]
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
-> `Transition <X, i, a, b> :: a ∈ State[X][i], b ∈ State[X][i + 1]`
+> `Transition <X, i, a, b> :: { D -> a ∈ State[X][i], b ∈ State[X][i + 1] }`
 
 ---
 
 Trajectory<Thing> *(Trajektoria)*
 : the track of a `Thing`'s `States` across its `Step`s.
 
-> `Trajectory <X> :: DOM[Trajectory] == DOM[X], i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i]`
+> `Trajectory <X> :: { D -> DOM[D] == DOM[X], i ∈ DOM[X] ⟹ D[i] ∈ State[X][i] }`
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
@@ -24,14 +24,14 @@ Trajectory<Thing> *(Trajektoria)*
 System *(Svarga)*
 : a `Set` of `Participants` coupled by mutual `Communication`.
 
-> `System :: P ∈ System ⟹ (P ∈ Participant ∧ |Environment[P][System]| > 0)`
+> `System :: { D -> P ∈ D ⟹ (P ∈ Participant ∧ |Environment[P][D]| > 0) }`
 
 ---
 
 Participant *(Udelnik)*
 : a `Thing` that produces `Communication` toward another `Thing`.
 
-> `Participant :: |{ (F, E) -> (Participant IS Thing[F][E])[*] }| > 0, |{ Q -> (![Q IS Participant] ∧ ![Communication[Participant][Q] IS Z])[Q] }| > 0`
+> `Participant :: { D -> |{ (F, E) -> (D IS Thing[F][E])[*] }| > 0, |{ Q -> (![Q IS D] ∧ ![Communication[D][Q] IS Z])[Q] }| > 0 }`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
 
@@ -40,7 +40,7 @@ Participant *(Udelnik)*
 State of a Participant *(Stan Udelnika\*)*
 : the `State` of a `Participant` at a given `Step`.
 
-> `State <U, i> :: U[i] ∈ State`
+> `State <U, i> :: { D -> U[i] ∈ D }`
 
 *NOTE*: read over the `Views` of `U` at that `Step`; what `Behavior` projects outward and what `Attention` of others receives.
 
@@ -103,7 +103,7 @@ Coupling *(Spluq)*
 Feedback *(Vodguk)*
 : a `Composition` in which a `Participant`'s `Behavior` flows, through other `Participant`s, back into its own `Attention`.
 
-> `Feedback <A, G> :: |{ C -> (C ∈ Cycle[G] ∧ Vertex[A][C])[C] }| > 0`
+> `Feedback <A, G> :: { D -> |{ C -> (C ∈ Cycle[G] ∧ Vertex[A][C])[C] }| > 0 }`
 
 *NOTE*: `G` is the `Graph` of `Couplings` between `Participants`. Positive `Feedback` amplifies divergence from a `State`; negative `Feedback` restores it.
 
@@ -112,7 +112,7 @@ Feedback *(Vodguk)*
 Emergence
 : a `Behavior` of a `System` not present in any individual `Participant`.
 
-> `Emergence <S> :: Behavior[S] ⊄ ⋃[COD[{ P -> (P ∈ S)[Behavior[P]] }]]`
+> `Emergence <S> :: { D -> Behavior[S] ⊄ ⋃[COD[{ P -> (P ∈ S)[Behavior[P]] }]] }`
 
 *NOTE*: the signature of `System`s: the whole exhibits properties no part can. Not predictable from the `State` of individual `Participants` alone — it must be observed under `Communication`.
 
@@ -121,7 +121,7 @@ Emergence
 Equilibrium *(Roynja\*)*
 : a `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
 
-> `Equilibrium :: C[Equilibrium] = δ[Equilibrium]`
+> `Equilibrium :: { D -> C[D] = δ[D] }`
 
 *NOTE*: the system-level `Halt`. Disturbance by external `Communication` yields either return to the same `Equilibrium` (stable), drift to a different one (metastable), or unbounded divergence (unstable).
 
@@ -148,7 +148,7 @@ Order *(Lad\*)*
 Dissipation *(Rassejvanne\*)*
 : the tendency of an isolated `System` — one with no `Environment` — to lose `Order` across `Step`s.
 
-> `Dissipation <S> :: Environment[S] IS Z ⟹ Entropy[S][i + 1] ≥ Entropy[S][i]`
+> `Dissipation <S> :: { D -> Environment[S] IS Z ⟹ Entropy[S][i + 1] ≥ Entropy[S][i] }`
 
 *NOTE*: the Second Law as a `Flow` property: with no external `Communication`, `Order` never increases and the `System` drifts toward `Equilibrium`. This is the `System`-level arrow of time.
 
@@ -157,6 +157,6 @@ Dissipation *(Rassejvanne\*)*
 Self-Organization *(Samaarganizacyja\*)*
 : a local decrease of `Entropy` in an open `System`, paid for by a greater increase of `Entropy` in its `Environment`.
 
-> `Self-Organization <S,i> :: Entropy[S][i + 1] < Entropy[S][i] ∧ Entropy[S ∪ Environment[S]][i] < Entropy[S ∪ Environment[S]][i + 1]`
+> `Self-Organization <S,i> :: { D -> Entropy[S][i + 1] < Entropy[S][i] ∧ Entropy[S ∪ Environment[S]][i] < Entropy[S ∪ Environment[S]][i + 1] }`
 
 *NOTE*: the mechanism behind `Emergence` of `Order` — life, learning, every durable structure. Not a violation of `Dissipation`: `Order` is imported from the `Environment` and `Entropy` is exported back to it.

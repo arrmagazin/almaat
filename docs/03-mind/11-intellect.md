@@ -40,7 +40,7 @@ Experience *(Dosved)*
 Cognition *(Paznanne)*
 : the process of creating new or accessing existing `Knowledge`.
 
-> `Cognition :: (Signal, Knowledge) ⇒ Knowledge'`
+> `Cognition :: { D -> D: (Signal, Knowledge) ⇒ Knowledge' }`
 
 *NOTE*: Being is vastly more complex than our capacity for `Cognition`; no `Knowledge` can be simultaneously universal, final, complete, and non-contradictory. `Cognition` is open-ended — it requires constant verification and refinement.
 
@@ -49,7 +49,7 @@ Cognition *(Paznanne)*
 Validation *(Dostip)*
 : the rational transformation of existing `Knowledge` toward improvement.
 
-> `Validation :: Knowledge ⇒ Knowledge' refined`
+> `Validation :: { D -> D: Knowledge ⇒ Knowledge' refined }`
 
 *NOTE*: relies on openness, flexibility, unconventional perspectives, and tolerance of paradox. The active answer to `Doubt`.
 
@@ -58,7 +58,7 @@ Validation *(Dostip)*
 Learning *(Vuqba\*)*
 : the update of `Memory` — and thereby of `Knowledge` and `Skill` — driven by `Validation` against `Experience`.
 
-> `Learning :: (Knowledge, Experience) ⇒ Knowledge'` where `Knowledge'` better predicts further `Experience`
+> `Learning :: { D -> D: (Knowledge, Experience) ⇒ Knowledge' }` where `Knowledge'` better predicts further `Experience`
 
 *NOTE*: the dynamic that makes `Evolution` possible at the cognitive level; complements `Validation`. Applied side: Learning.
 
@@ -76,7 +76,7 @@ Prediction *(Vesqun\*)*
 Skill *(Navyk)*
 : `Knowledge` operationalized through `Experience` into reliable `Behavior` under varying `Circumstances`.
 
-> `Skill :: Knowledge + Experience ⇒ Behavior reliable under Circumstances`
+> `Skill :: { D -> D: Knowledge + Experience ⇒ Behavior reliable under Circumstances }`
 
 *NOTE*: `Skill` lives in the *structure* of the `Mind` — modified `Neuron` weights, i.e., `Memory` shaped by `Learning`. Verified by execution under novel conditions, not by description. `Skill` is at the `Behavior` scope; **`Mastery`** (in Mastery) is the corresponding `Paradigm`-scope concept.
 
@@ -85,7 +85,7 @@ Skill *(Navyk)*
 Bias *(Naxil)*
 : a systematic distortion in a `Mind`'s `Codebook` that produces consistent mis-mapping of `Signal` to `Thought`.
 
-> `Bias :: systematic offset in Codebook(Signal) ≠ ground-truth Thought`
+> `Bias :: { D -> systematic offset in Codebook(Signal) ≠ ground-truth Thought }`
 
 *NOTE*: the shadow of `Memory` — biases are stabilized weight patterns that no longer match the current `Environment`. **Invisible from within** the affected `Mind` — but detectable via `Validation` across diverse `Circumstances`, or via cross-`Mind` `Communication` where alternative `Codebooks` make the discrepancy visible. `Bias` at the `Codebook` level corresponds to **`Stagnation`** at the `Paradigm` level (in [Evolution](../02-reality/15-evolution.md)).
 
@@ -98,7 +98,7 @@ A `Mind` realizes its `Paradigm` as a method of using `Knowledge`: the apparatus
 Rationale *(Racyja)*
 : a set of universal principles for making `Solution` under conditions of insufficient `Knowledge`.
 
-> `Rationale :: insufficient Knowledge ⇒ Solution heuristic`
+> `Rationale :: { D -> D: insufficient Knowledge ⇒ Solution heuristic }`
 
 *NOTE*: the default heuristics applied when `Validation` cannot be completed in time. Pragmatic shortcuts grounded in accumulated `Experience` — the "good enough" function when full `Cognition` is too costly.
 
@@ -107,14 +107,14 @@ Rationale *(Racyja)*
 Paradigm *(Vega)*
 : a method that generates `Plans` for a `System`.
 
-> `Paradigm :: System ⇒ {Plan}`
+> `Paradigm :: { D -> D: System ⇒ {Plan} }`
 
 ---
 
 Strategy *(Strategia)*
 : a method of making `Solution` within `Communication` considering external `Circumstances`.
 
-> `Strategy :: Communication × external-Circumstances ⇒ Solution-shape`
+> `Strategy :: { D -> D: Communication × external-Circumstances ⇒ Solution-shape }`
 
 *NOTE*: a set of abstract approaches to interacting within a `System` with respect to the broader Context. `Strategy` operates one level above tactical `Solution` — it shapes *which* problems get solved, not only *how*.
 
@@ -123,7 +123,7 @@ Strategy *(Strategia)*
 Wisdom *(Mudra\*)*
 : the integration of `Knowledge`, `Experience`, and `Rationale` into reliable `Solution` across diverse `Circumstances`.
 
-> `Wisdom :: (Knowledge, Experience, Rationale) ⇒ reliable Solution across Circumstances`
+> `Wisdom :: { D -> D: (Knowledge, Experience, Rationale) ⇒ reliable Solution across Circumstances }`
 
 *NOTE*: the capacity to apply the right principle — one's own `Truth` — in the right situation. Bound to the `Agent`'s lived path, not transferable as `Information`. Verified by performance across unfamiliar Contexts, not within familiar ones
 ---
@@ -131,6 +131,6 @@ Wisdom *(Mudra\*)*
 Predictive-Perception *(Napieradnae Uspryjmanne\*)*
 : Perception as a running `Prediction` built from past `Experience` and corrected by sensory data, rather than assembled from sensory data alone.
 
-> `Predictive-Perception :: Prediction(Experience) + error(Signal) ⇒ Thought`
+> `Predictive-Perception :: { D -> D: Prediction(Experience) + error(Signal) ⇒ Thought }`
 
 *NOTE*: what reaches awareness is the model, not the `Signal`. The `Signal`'s role is to correct the model, so much of what is experienced as given is supplied by the `Mind` — the mechanism behind `Bias` and the reason `Memory` is [reconstruction rather than retrieval](12-mind.md#the-substrate).

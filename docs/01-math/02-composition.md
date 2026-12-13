@@ -9,7 +9,7 @@ keywords: [math, composition]
 Fitted *(Shtyvnost)*
 : a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
-> `Fitted <A,B> :: COD[B] == DOM[A]`
+> `Fitted <A,B> :: { D -> COD[B] == DOM[A] }`
 
 *NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ B ∈ Surjective[DOM[A]]`.
 
@@ -18,7 +18,7 @@ Fitted *(Shtyvnost)*
 Bijective
 : `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
 
-> `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
+> `A⁻¹ :: { D -> D.A == DOM[A], A.D == COD[A] }`
 
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 

@@ -73,7 +73,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 
 *NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
 
-*NOTE*: For a `Set` the two coincide, since membership *is* the response: `z ∈ S :: S[z] IS z`.
+*NOTE*: For a `Set` the two coincide, since membership *is* the response: `z ∈ S ⟺ S[z] IS z`.
 
 ---
 
@@ -111,21 +111,21 @@ Composition *(Tvor)*
 L-Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
 
-> `LId <A> :: LId.A == A`
+> `LId <A> :: { D -> D.A == A }`
 
 ---
 
 R-Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
 
-> `RId <A> :: A.RId == A`
+> `RId <A> :: { D -> A.D == A }`
 
 ---
 
 Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
-> `Id <A> :: Id.A = A.Id = A`
+> `Id <A> :: { D -> D.A = A.D = A }`
 
 *NOTE*: `Proston` is the *universal* `Identity`.
 
@@ -134,7 +134,7 @@ Identity
 Nil *(Nishto\*)*
 : `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
-> `Nil :: Nil.A = A.Nil = Nil`
+> `Nil :: { D -> D.A = A.D = D }`
 
 *NOTE*: `Puston` is the *universal* `Nil`.
 
@@ -150,7 +150,7 @@ Indicator
 Predicate
 : `Aton` that has `Indicator` as its `L-Identity`, so it responds only with `Proston` or `Puston`.
 
-> `Predicate :: #.Predicate == Predicate`
+> `Predicate :: { D -> #.D == D }`
 
 *NOTE*: `Puston` is a `Predicate` by definition, and so is `Indicator`: `#.# == #`.
 

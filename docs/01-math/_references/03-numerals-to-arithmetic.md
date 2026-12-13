@@ -31,7 +31,7 @@ Successor
 Predecessor
 : the `Inverse` of `Successor` on a non-zero `Number`.
 
-> `pred(n) := m :: succ(m) = n, pred(0) = 0`
+> `pred(n) := m :: { D -> succ(D) = n, pred(0) = 0 }`
 
 ---
 
@@ -45,7 +45,7 @@ Addition
 Subtraction
 : the `Number` that `Addition` to `a` turns into `b`, defined only when `a ≤ b`.
 
-> `b − a := c :: a + c = b`
+> `b − a := c :: { D -> a + D = b }`
 
 *NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Numerals](../03-numerals.md#integers)).
 

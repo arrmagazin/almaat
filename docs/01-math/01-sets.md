@@ -16,7 +16,7 @@ Ton
 Set *(Sito)*
 : `Aton` whose `Sponds` are `constructive` and pass unchanged through the `Ton` of their `Arg`.
 
-> `Set :: (@[x].Set)[x] IS Set[x]`
+> `Set :: { D -> (@[x].D)[x] IS D[x] }`
 
 *NOTE*: so Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
@@ -101,7 +101,7 @@ Codomain *(Vydaqa)*
 Endogenous
 : an `Aton` whose `Domain` and `Codomain` coincide.
 
-> `Endogenous :: DOM[Endogenous] == COD[Endogenous]`
+> `Endogenous :: { D -> DOM[D] == COD[D] }`
 
 *NOTE*: any `Set` is `Endogenous`.
 
@@ -110,7 +110,7 @@ Endogenous
 Endemic
 : `Atons` sharing both `Domain` and `Codomain`.
 
-> `Endemic <A₁,A₂> :: DOM[A₁] == DOM[A₂], COD[A₁] == COD[A₂]`
+> `Endemic <A₁,A₂> :: { D -> DOM[A₁] == DOM[A₂], COD[A₁] == COD[A₂] }`
 
 *NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
 
@@ -119,14 +119,14 @@ Endemic
 Injective *(Adnaznaqnae\*)*
 : `Aton` whose distinct `Args` never get the same `Spond`.
 
-> `Injective :: ({x, y} ⊆ DOM[Injective] ∧ Injective[x] IS Injective[y]) ⟹ x IS y`
+> `Injective :: { D -> ({x, y} ⊆ DOM[D] ∧ D[x] IS D[y]) ⟹ x IS y }`
 
 ---
 
 Surjective *(Nakryvalnae\*)*
 : `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
 
-> `Surjective <S> :: COD[Surjective] == S`
+> `Surjective <S> :: { D -> COD[D] == S }`
 
 *NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Aton` is `Surjective` onto its own `Codomain`.
 
@@ -144,7 +144,7 @@ Presence
 Universe
 : `Set` closed under `Presence`.
 
-> `Universe :: k ∈ Universe ⟹ APPEAR[k] ⊆ Universe`
+> `Universe :: { D -> k ∈ D ⟹ APPEAR[k] ⊆ D }`
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
@@ -187,7 +187,7 @@ Intersection *(Vseqa)*
 non-intersecting
 : a `Collection` no two of whose `Sets` share an `Element`.
 
-> `non-intersecting :: ({S₁, S₂} ⊆ non-intersecting ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂`
+> `non-intersecting :: { D -> ({S₁, S₂} ⊆ D ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂ }`
 
 **DEF**: for two `Set`s, `∩ <A,B> := ⋂[{A, B}]` — short `A ∩ B`, the binary form used where a `Collection` is not needed.
 
@@ -203,7 +203,7 @@ Union *(Sojma)*
 saturated to S
 : a `Collection` whose `Union` *is* the reference `Set`.
 
-> `saturated <S> :: ⋃[saturated] = S`
+> `saturated <S> :: { D -> ⋃[D] = S }`
 
 **DEF**: for two `Set`s, `∪ <A,B> := ⋃[{A, B}]` — short `A ∪ B`, the binary form
 
@@ -226,7 +226,7 @@ PowerSet *(Gurba)*
 Cluster *(Kryga)*
 : a `Collection` of (`Sets` =: **`Fragment`**) that is `non-intersecting` AND saturated to a reference `Set`.
 
-> `Cluster <S> :: Cluster ∈ non-intersecting, Cluster ∈ saturated[S]`
+> `Cluster <S> :: { D -> D ∈ non-intersecting, D ∈ saturated[S] }`
 
 *NOTE*: a partition — mutually disjoint `Sets` whose `Union` covers the reference `Set`.
 
@@ -237,4 +237,4 @@ Cluster *(Kryga)*
 Taxon
 : a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
-> `Taxon <A> :: Taxon ∈ Cluster[DOM[A]], (F ∈ Taxon ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ Taxon ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`
+> `Taxon <A> :: { D -> D ∈ Cluster[DOM[A]], (F ∈ D ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ D ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂ }`

@@ -8,7 +8,7 @@ keywords: [math, probability, random variable]
 Random Variable / RV *(Vypadkovaja Veliqynia\*)*
 : `Aton` *from* the `SampleSpace` *into* the `Rationals`.
 
-> `RandomVariable :: RandomVariable: SampleSpace ⇒ ℚ`
+> `RandomVariable :: { D -> D: SampleSpace ⇒ ℚ }`
 
 *NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Aton` is not. For `X ∈ RandomVariable`, its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `CompleteGroup` of the `Events` `DOM[@[x].X]`, short `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Aton` is measurable.
 
@@ -93,7 +93,7 @@ Covariance *(Kavaryjacyja\*)*
 Sample *(Vybarka\*)*
 : `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `Sample <n, X> :: Sample ∈ Tuple[n], i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X]`
+> `Sample <n, X> :: { D -> D ∈ Tuple[n], i ∈ Interval[n] ⟹ Dist[D[i]] = Dist[X] }`
 
 *NOTE*: *independent and identically distributed* (i.i.d.); the independence is mutual, as for `Independent Events` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 

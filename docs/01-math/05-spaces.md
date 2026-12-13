@@ -17,14 +17,14 @@ Space *(Prastora)*
 Point *(Kropka)*
 : `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Space`.
 
-> `Point <S> :: Point ∈ Tuple[|DOM[S]|], i ∈ DOM[S] ⟹ Point[i] ∈ S[i]`
+> `Point <S> :: { D -> D ∈ Tuple[|DOM[S]|], i ∈ DOM[S] ⟹ D[i] ∈ S[i] }`
 
 ---
 
 Place *(Mesto)*
 : `Set` of `Points` of one `Space`.
 
-> `Place <S> :: q ∈ Place ⟹ q ∈ Point[S]`
+> `Place <S> :: { D -> q ∈ D ⟹ q ∈ Point[S] }`
 
 ---
 
@@ -54,7 +54,7 @@ Subspace *(Padshyr)*
 Zone
 : `Space` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Space`.
 
-> `Zone <S> :: DOM[Zone] == DOM[S], i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i]`
+> `Zone <S> :: { D -> DOM[D] == DOM[S], i ∈ DOM[S] ⟹ D[i] ⊆ S[i] }`
 
 ---
 

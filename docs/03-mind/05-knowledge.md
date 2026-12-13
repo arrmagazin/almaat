@@ -8,14 +8,14 @@ keywords: [mind, knowledge]
 Opinion *(Merkovanne)*
 : an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
 
-> `Opinion :: Expression ⇒ (View × Place ⇒ {0, 1})`
+> `Opinion :: { D -> D: Expression ⇒ (View × Place ⇒ {0, 1}) }`
 
 ---
 
 Doubt *(Sumlev\*)*
 : a suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
 
-> `Doubt :: Opinion → suspended`
+> `Doubt :: { D -> D: Opinion → suspended }`
 
 ---
 
@@ -35,7 +35,7 @@ Thesis *(Domysl)*
 Name *(Jmia)*
 : an `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
 
-> `Name :: Expression ⇒ View`
+> `Name :: { D -> D: Expression ⇒ View }`
 
 *NOTE*: picks out particular instances. Complement: `Concept`.
 
@@ -44,7 +44,7 @@ Name *(Jmia)*
 Concept *(Paniatte)*
 : an `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
 
-> `Concept :: Expression ⇒ Place`
+> `Concept :: { D -> D: Expression ⇒ Place }`
 
 *NOTE*: denotes categories rather than instances.
 

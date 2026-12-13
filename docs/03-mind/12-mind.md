@@ -21,7 +21,7 @@ Mind *(Razvaga)*
 Sensor *(Datqyk)*
 : a source that outputs a numerical Weight in response to external `Communication`.
 
-> `Sensor :: external-Communication ⇒ Weight ∈ Number`
+> `Sensor :: { D -> D: external-Communication ⇒ Weight ∈ Number }`
 
 *NOTE*: within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
 
@@ -41,7 +41,7 @@ Neuron *(Nejron)*
 Thought *(Dumka)*
 : a distribution of Weight across `Neuron`s.
 
-> `Thought :: Neuron ⇒ Weight`
+> `Thought :: { D -> D: Neuron ⇒ Weight }`
 
 *NOTE*: the internal representation — the pattern of activation across the network. `Thought` is the `Mind`'s `State`, not its `Behavior`.
 
@@ -50,7 +50,7 @@ Thought *(Dumka)*
 Signal *(Zyk\*)*
 : a distribution of Weight across `Sensor`s.
 
-> `Signal :: Sensor ⇒ Weight`
+> `Signal :: { D -> D: Sensor ⇒ Weight }`
 
 *NOTE*: the external stimulus pattern — the input projection from the `Environment` into the `Mind`.
 
@@ -59,7 +59,7 @@ Signal *(Zyk\*)*
 Codebook *(Kodavik\*)*
 : the mapping a `Mind` holds between `Signal` and `Thought`.
 
-> `Codebook :: Signal ↔ Thought`
+> `Codebook :: { D -> D: Signal ↔ Thought }`
 
 *NOTE*: what encodes a `Thought` for transmission and decodes an arriving `Signal`. Two `Minds` communicate reliably only where their `Codebooks` agree.
 
@@ -77,7 +77,7 @@ Message *(Vestka)*
 Memory *(Pamiac)*
 : a persistent modification of `Neuron` weights such that prior `Thought` can be re-evoked by partial `Signal`.
 
-> `Memory :: Signal_partial ⇒ Thought_re-evoked`
+> `Memory :: { D -> D: Signal_partial ⇒ Thought_re-evoked }`
 
 *NOTE*: Compression of past `Signals` into the structure of the `Mind` itself. `Memory` is not storage of past `Thought` — it is the *disposition to reproduce them*. Re-evocation is reconstruction, not retrieval.
 
