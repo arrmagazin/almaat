@@ -3,6 +3,7 @@ import { COMPOSITION_CLAIMS } from "./composition";
 import { GRAPHS_CLAIMS } from "./graphs";
 import { LANGUAGE_CLAIMS } from "./language";
 import { NUMERALS_CLAIMS } from "./numerals";
+import { PROBABILITY_CLAIMS } from "./probability";
 import { SETS_CLAIMS } from "./sets";
 import { SPACES_CLAIMS } from "./spaces";
 import { STRUCTURES_CLAIMS } from "./structures";
@@ -26,4 +27,5 @@ export const CLAIMS: readonly Claim[] = [
   ...SPACES_CLAIMS,
   ...STRUCTURES_CLAIMS,
   ...LANGUAGE_CLAIMS,
+  ...PROBABILITY_CLAIMS,
 ];
