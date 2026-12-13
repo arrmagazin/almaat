@@ -1,0 +1,157 @@
+import { type Aton, dot, eq, extEq, HASH, IS, intEq, isSet, literal, NOT, TOP, U, Z } from "../functions";
+import {
+  a,
+  eqAton,
+  extEqAton,
+  intEqAton,
+  isPredicate,
+  law,
+  logitronRows,
+  pairs,
+  points,
+  S,
+  setLaw,
+  setPairs,
+  subsets,
+  triples,
+  ttOf,
+  world,
+} from "./consts";
+import type { Claim } from "./index";
+
+export const ATON_CLAIMS: readonly Claim[] = [
+  { term: "Puston", says: "`Z { * -> Z }`", holds: () => S.every((x) => Z(x) === Z) },
+  { term: "Proston", says: "`U { * -> * }`", holds: () => S.every((x) => U(x) === x) },
+  { term: "Proston", says: "`Proston` is not `Puston`", holds: () => U !== Z },
+  {
+    term: "Sameness",
+    says: "`IS a` answers `U` to `a` alone",
+    holds: () => pairs.every(([x, y]) => (IS(x)(y) === U) === (x === y)),
+  },
+  {
+    term: "Intensional Equality",
+    says: "it is `Sameness`: the probe `IS A` tells `A` from every other `Aton`",
+    holds: () => pairs.every(([A, B]) => intEq(A, B, S) === (A === B)),
+  },
+  { term: "Verum", says: "`⊤ { * -> U }`", holds: () => S.every((x) => TOP(x) === U) },
+  {
+    term: "Composition",
+    says: "`. { A -> B -> x -> A[B[x]] }`",
+    holds: () => pairs.every(([A, B]) => S.every((x) => dot(A, B)(x) === A(B(x)))),
+  },
+  {
+    term: "Composition",
+    says: "`(A.B).C == A.(B.C)`",
+    holds: () => triples.every(([A, B, C]) => extEq(dot(dot(A, B), C), dot(A, dot(B, C)), S)),
+  },
+  {
+    term: "Composition",
+    says: "each `Composition` is a new `Aton`, so `=` tells `(A.B).C` from `A.(B.C)`",
+    holds: () => !eq(dot(dot(Z, U), TOP), dot(Z, dot(U, TOP)), S),
+  },
+  {
+    term: "Identity",
+    says: "`Proston` is the universal `Identity`: `U.A == A.U == A`",
+    holds: () => S.every((A) => extEq(dot(U, A), A, S) && extEq(dot(A, U), A, S)),
+  },
+  {
+    term: "Nil",
+    says: "`Puston` is the universal left `Nil`: `Z.A == Z`",
+    holds: () => S.every((A) => extEq(dot(Z, A), Z, S)),
+  },
+  {
+    term: "Nil",
+    says: "`Puston` is no right `Nil`: `(⊤.Z)[x]` is `U`",
+    holds: () => !extEq(dot(TOP, Z), Z, S) && dot(TOP, Z)(Z) === U,
+  },
+  {
+    term: "Aton",
+    says: "`F <x,N,A,B> { - | x | * -> N | A[x] | B[*] }`: `-` matches nothing, `x` gives `A[x]`, the rest `B[*]`",
+    holds: () => {
+      const N: Aton = () => N;
+      return triples.every(([x, A, B]) => {
+        const F = literal(["-", () => N], [x, () => A(x)], ["*", (y) => B(y)]);
+        return S.every((y) => F(y) === (y === x ? A(x) : B(y)));
+      });
+    },
+  },
+  {
+    term: "Definition",
+    says: "`:= { N -> e -> N IS e }` holds when `N` and `e` are one `Aton`, and fails otherwise",
+    holds: () =>
+      pairs.every(([N, e]) => ((define) => define(N)(e))((n: Aton) => (x: Aton) => IS(x)(n)) === (N === e ? U : Z)),
+  },
+  {
+    term: "Extensional Equality",
+    says: "`A == B` equals `⊤` exactly when `A` and `B` answer every `Arg` alike",
+    holds: () => pairs.every(([A, B]) => extEq(extEqAton(A, B), TOP, S) === extEq(A, B, S)),
+  },
+  {
+    term: "Extensional Equality",
+    says: "for a `Set` it coincides with `Intensional Equality`",
+    holds: () => setPairs.every(([[A], [B]]) => extEq(A, B, points) === intEq(A, B, [...world.universe])),
+  },
+  {
+    term: "Equality",
+    says: "`(A === B)[x]` applied to `(A == B)[x]` gives `U` exactly where both give `U`",
+    holds: () =>
+      pairs.every(([A, B]) =>
+        S.every((x) => (eqAton(A, B)(x) === U) === (intEqAton(A, B)(x) === U && extEqAton(A, B)(x) === U))
+      ),
+  },
+  {
+    term: "Equality",
+    says: "it is `Sameness`",
+    holds: () => pairs.every(([A, B]) => eq(A, B, S) === (A === B)),
+  },
+  {
+    term: "Law",
+    says: "`D :: E` is `E[D] == ⊤`: the `Set` law read so holds for the literals, `U` and `Z`, not for `⊤`",
+    holds: () => [...subsets.map(([T]) => T), U, Z, TOP].every((D) => law(D, setLaw, points) === isSet(D, points)),
+  },
+  {
+    term: "L-Identity",
+    says: "`LId.A == A`: `Proston` is one for every `A`, `Indicator` for every `Predicate`",
+    holds: () =>
+      S.every((A) => extEq(dot(U, A), A, S)) && S.filter(isPredicate).every((P) => extEq(dot(HASH, P), P, S)),
+  },
+  {
+    term: "R-Identity",
+    says: "`A.RId == A`: `Proston` is one for every `A`, and a `Set` for itself",
+    holds: () => S.every((A) => extEq(dot(A, U), A, S)) && subsets.every(([T]) => extEq(dot(T, T), T, points)),
+  },
+  {
+    term: "Indicator",
+    says: "`# { Z | * -> Z | U }`",
+    holds: () => S.every((x) => HASH(x) === (x === Z ? Z : U)),
+  },
+  {
+    term: "Invertor",
+    says: "`! { Z | * -> U | Z }`",
+    holds: () => S.every((x) => NOT(x) === (x === Z ? U : Z)),
+  },
+  {
+    term: "Predicate",
+    says: "`#Predicate == Predicate` holds for exactly the `Atons` that respond `U` or `Z`",
+    holds: () => S.every((P) => extEq(dot(HASH, P), P, S) === isPredicate(P)),
+  },
+  {
+    term: "Logitron",
+    says: "each of the sixteen `TT` rows gives its table cells: `TT[#P[x]][#Q[x]]`",
+    holds: () => {
+      const rows = logitronRows();
+      const cells = [
+        [TOP, TOP],
+        [TOP, Z],
+        [Z, TOP],
+        [Z, Z],
+      ] as const;
+      return (
+        rows.length === 16 &&
+        rows.every(([, code, ...marks]) =>
+          cells.every(([P, Q], i) => ttOf(code)(HASH(P(a)))(HASH(Q(a))) === (marks[i] === "🟩" ? U : Z))
+        )
+      );
+    },
+  },
+];

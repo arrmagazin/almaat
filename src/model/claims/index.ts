@@ -1,0 +1,16 @@
+import { ATON_CLAIMS } from "./aton";
+import { COMPOSITION_CLAIMS } from "./composition";
+import { NUMERALS_CLAIMS } from "./numerals";
+import { SETS_CLAIMS } from "./sets";
+
+// What the 01-math pages claim, each tied to its `Term` and checked on the model. A check runs over
+// a finite universe, so a failure is a counterexample and a pass is evidence, not proof.
+
+export type Claim = {
+  /** The `Term` the claim belongs to, by its name on the page. */
+  readonly term: string;
+  readonly says: string;
+  readonly holds: () => boolean;
+};
+
+export const CLAIMS: readonly Claim[] = [...ATON_CLAIMS, ...SETS_CLAIMS, ...COMPOSITION_CLAIMS, ...NUMERALS_CLAIMS];

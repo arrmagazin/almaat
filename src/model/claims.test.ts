@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { CLAIMS } from "./claims";
+import { CLAIMS } from "./claims/index";
 import { readPages } from "./readPages";
 
 describe("every claim holds on the model", () => {

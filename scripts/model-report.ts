@@ -1,7 +1,7 @@
 // Which 01-math terms with a formula the model checks: `npm run model:report`.
-// A term counts as checked when some claim in src/model/claims.ts names it and holds.
+// A term counts as checked when some claim in src/model/claims/ names it and holds.
 
-import { CLAIMS } from "../src/model/claims";
+import { CLAIMS } from "../src/model/claims/index";
 import { readPages } from "../src/model/readPages";
 
 let total = 0;
