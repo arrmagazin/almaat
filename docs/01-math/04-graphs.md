@@ -48,9 +48,9 @@ Graph *(Tiaga)*
 Path *(Cug)*
 : `Tuple` of `Strelkaw` of a `Graph`, each starting where the one before ends.
 
-> `Path <G> := { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`
+> `Paths <G> := { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`
 >
-> `Path <G,A,B> := { p -> (p ∈ Path[G] ∧ DOM[p[0]] ⊆ A ∧ COD[p[|DOM[p]| − 1]] ⊆ B)[p] }`
+> `Path <G,A,B> := { p -> (p ∈ Paths[G] ∧ DOM[p[0]] ⊆ A ∧ COD[p[|DOM[p]| − 1]] ⊆ B)[p] }`
 
 *NOTE*: the `Tuple` chains exactly when its `Composition` is `valent`; `|DOM[p]|` is its length, and `Path[G][A][B]` starts in `A` and ends in `B`.
 
@@ -59,7 +59,7 @@ Path *(Cug)*
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `Cycle <G> :: Cycle ∈ Path[G], COD[Cycle[|DOM[Cycle]| − 1]] == DOM[Cycle[0]]`
+> `Cycle <G> :: Cycle ∈ Paths[G], COD[Cycle[|DOM[Cycle]| − 1]] == DOM[Cycle[0]]`
 
 *NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@[a],)` is the minimal `Cycle`.
 

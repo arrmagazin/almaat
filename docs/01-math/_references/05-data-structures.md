@@ -23,7 +23,7 @@ Array<X>
 Linked List<X>
 : `Path` whose `Vertex` are `Elements` of a `Set`.
 
-> `LinkedList <X> :: LinkedList ∈ Path[COD[LinkedList]], Vertex[COD[LinkedList]] ⊆ X, V ∈ Vertex[COD[LinkedList]] ⟹ |out[V]| ≤ 1`
+> `LinkedList <X> :: LinkedList ∈ Paths[COD[LinkedList]], Vertex[COD[LinkedList]] ⊆ X, V ∈ Vertex[COD[LinkedList]] ⟹ |out[V]| ≤ 1`
 
 *NOTE*: the same order as an `Array`, reached differently — the `Domain` is not an `Interval`, so an `Element` is found by walking `Strelkaw`. Length is not fixed in advance, which is what makes it the carrier of `Stack` and `Fifo`.
 

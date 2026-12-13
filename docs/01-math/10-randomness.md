@@ -26,7 +26,7 @@ Indicator Variable *(Indykatarnaja Veliqynia\*)*
 Distribution *(Razmerkavanne\*)*
 : the `Probability Distribution` a `Random Variable` induces over its `Taxon`.
 
-> `PD <X> { x -> P[{X = x}] }`
+> `Dist <X> { x -> P[{X = x}] }`
 
 *NOTE*: the *law* of X — the pushforward of `P` along X. Two `Random Variables` on different `SampleSpaces` may share a `Distribution`; everything below depends on the `Distribution` alone.
 
@@ -35,7 +35,7 @@ Distribution *(Razmerkavanne\*)*
 Joint Distribution *(Sumesnae Razmerkavanne\*)*
 : the `Distribution` of a `Tuple` of `Random Variables`, over the pairwise `Intersections` of their `Taxons`.
 
-> `PD <X,Y> { (x, y) -> P[{X = x} ∩ {Y = y}] }`
+> `JointDist <X,Y> { (x, y) -> P[{X = x} ∩ {Y = y}] }`
 
 *NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] = Σy ∈ COD[Y]: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.
 
@@ -93,7 +93,7 @@ Covariance *(Kavaryjacyja\*)*
 Sample *(Vybarka\*)*
 : `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `Sample <n, X> :: Sample ∈ Tuple[n], i ∈ Interval[n] ⟹ PD[Sample[i]] = PD[X]`
+> `Sample <n, X> :: Sample ∈ Tuple[n], i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X]`
 
 *NOTE*: *independent and identically distributed* (i.i.d.); the independence is mutual, as for `Independent Events` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 

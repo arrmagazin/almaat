@@ -69,9 +69,9 @@ Circuit *(Dvigun)*
 memoryless
 : a `Circuit` whose distribution depends only on the present `State`, not on prior history.
 
-> `memoryless :: P[⋂[COD[{ j -> (j ≤ i)[memoryless[j]] }]]][memoryless[i + 1]] = P[memoryless[i]][memoryless[i + 1]]`
+> `memoryless :: Pc[⋂[COD[{ j -> (j ≤ i)[memoryless[j]] }]]][memoryless[i + 1]] = Pc[memoryless[i]][memoryless[i + 1]]`
 
-*NOTE*: `memoryless[i]` is the `State` at `Step` `i`, and `P[B][A]` is the probability of `A` given `B`. Any finite-history process is recovered by enlarging the `State` to encode it.
+*NOTE*: `memoryless[i]` is the `State` at `Step` `i`, and `Pc[B][A]` is the probability of `A` given `B`. Any finite-history process is recovered by enlarging the `State` to encode it.
 
 ---
 
@@ -85,7 +85,7 @@ context-free
 TransitionMatrix *(Mantra Perexodaw\*)*
 : a `Stochastic Matrix` of transition probabilities between `State`s.
 
-> `TransitionMatrix :: TransitionMatrix[i][j] = P[i][j], i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1`
+> `TransitionMatrix :: TransitionMatrix[i][j] = Pc[i][j], i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1`
 
 *NOTE*: a Markov kernel — the transition rule of a `memoryless` `Flow`. Where the `Circuit` is `memoryless`, the `Flow` is a Markov chain: the `Circuit` is the kernel, the `Flow` is the process it unrolls. Multi-`State` evolution is matrix power — the `k`-step distribution is `T^k`.
 
@@ -117,7 +117,7 @@ Circumstances *(Varunki)*
 Potency *(Magna)*
 : an evaluation of a `Plan`, under given `Circumstances`.
 
-*NOTE*: written `Potency[Plan][Circumstances]` for one `Plan`, `Potency[Paradigm][Circumstances]` for the `Paradigm` as a whole, and `Potency[Plan][Paradigm][Circumstances]` where a `Plan` is evaluated within a specific `Paradigm`.
+*NOTE*: written `Potency[Plan][Circumstances]` for one `Plan`, `Potency[Paradigm][Circumstances]` for the `Paradigm` as a whole, and `PotencyIn[Plan][Paradigm][Circumstances]` where a `Plan` is evaluated within a specific `Paradigm`.
 
 ---
 
@@ -131,7 +131,7 @@ Future<State> *(Majbutnee)*
 Halt / Absorbing State *(Krant)*
 : a `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
 
-> `Halt :: C[Halt] = δ[Halt], P[Halt][Halt] = 1, T[Halt][Halt] = 1`
+> `Halt :: C[Halt] = δ[Halt], Pc[Halt][Halt] = 1, T[Halt][Halt] = 1`
 
 *NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.
 
@@ -149,7 +149,7 @@ Bifurcation *(Razvoda\*)*
 Recurrent *(Zvarotny\*)*
 : a `State` returned to with probability 1.
 
-> `Recurrent :: P[Recurrent][Return[Recurrent]] = 1`
+> `Recurrent :: Pc[Recurrent][Return[Recurrent]] = 1`
 
 *NOTE*: `Return[s]` is the `Event` that the `Flow` comes back to the `State` `s`.
 
@@ -158,7 +158,7 @@ Recurrent *(Zvarotny\*)*
 Transient *(Perexodny\*)*
 : a `State` eventually abandoned — returned to with probability less than 1.
 
-> `Transient :: P[Transient][Return[Transient]] < 1`
+> `Transient :: Pc[Transient][Return[Transient]] < 1`
 
 *NOTE*: recurrent `State` are the long-run support of the `Flow`; the stochastic generalization of a `Circuit`. Transient `State` carry only the approach.
 

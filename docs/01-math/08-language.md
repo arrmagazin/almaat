@@ -71,7 +71,7 @@ Rewriting *(Perapis\*)*
 Conclusion *(Vyvod)*
 : `Composition` of some `Path` in the `Rewriting` of a given `Grammar`.
 
-> `Conclusion <Grammar> := COD[{ p -> p[|DOM[p]| − 1].….p[0] }.Path[Rewriting[Grammar]]]`
+> `Conclusion <Grammar> := COD[{ p -> p[|DOM[p]| − 1].….p[0] }.Paths[Rewriting[Grammar]]]`
 
 ## Theories
 

@@ -8,7 +8,7 @@ keywords: [reality, evolution, adaptation, freedom, constraint, excellence, brea
 Evolution *(Razvoj)*
 : a change of `Paradigm` `P` into `Q` toward strictly greater `Potency` across some `Plan`s, with no `Plan` worsened, under given `Circumstances` `C`.
 
-> `Evolution <P,Q,C> :: Potency[p][Q][C] ≥ Potency[p][P][C], |{ x -> (Potency[x][Q][C] > Potency[x][P][C])[x] }| > 0`
+> `Evolution <P,Q,C> :: PotencyIn[p][Q][C] ≥ PotencyIn[p][P][C], |{ x -> (PotencyIn[x][Q][C] > PotencyIn[x][P][C])[x] }| > 0`
 
 ---
 
@@ -52,7 +52,7 @@ Constraint *(Skuta)*
 Excellence *(Daskanalost)*
 : the ceiling of `Potency` achievable within a given `Paradigm` `P`, under `Circumstances` `C`.
 
-> `Excellence <P,C> := max p ∈ Plans[P]: Potency[p][P][C]`
+> `Excellence <P,C> := max p ∈ Plans[P]: PotencyIn[p][P][C]`
 
 **DEF**: the `Plan`s a `Paradigm` generates, for any `System`: `Plans <P> := ⋃[COD[P]]`.
 
@@ -63,7 +63,7 @@ Excellence *(Daskanalost)*
 Improvement *(Dhivna)*
 : intention toward `Excellence` *within* the bounds of the current `Paradigm` `P`: from a `Plan` `p` to a better `Plan` `q` of the same `Paradigm`, under `Circumstances` `C`.
 
-> `Improvement <P,p,q,C> :: {p, q} ⊆ Plans[P], Potency[p][P][C] < Potency[q][P][C] ≤ Excellence[P][C]`
+> `Improvement <P,p,q,C> :: {p, q} ⊆ Plans[P], PotencyIn[p][P][C] < PotencyIn[q][P][C] ≤ Excellence[P][C]`
 
 *NOTE*: incremental refinement: it produces depth, not novelty.
 
