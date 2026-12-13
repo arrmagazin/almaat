@@ -77,7 +77,7 @@ Bloom Filter
 ## Tree-shaped
 
 Trie
-: `Tree` whose `Strelkaw` are labeled by `Codes` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
+: `Tree` whose `Strelkaw` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
 
 > `Trie <Alphabet> :: Trie ∈ Tree, label: Trie ⇒ Alphabet, P ∈ Path[Trie][{Root}][Vertex[Trie]] ⟹ label.P ∈ Word[Alphabet]`
 
@@ -153,7 +153,7 @@ Fenwick Tree
 
 > `Fenwick <S> { i -> Σj ∈ Range[i − lowbit[i]][i]: S[j] }`
 
-*NOTE*: the `Tree` is implied by the binary `Code` of the index and stores no `Strelkaw` at all — descent is bit arithmetic on `i`. Half the space of a `Segment Tree`, at the cost of supporting only invertible `Operations`: prefix sums, running counts.
+*NOTE*: the `Tree` is implied by the binary digits of the index and stores no `Strelkaw` at all — descent is bit arithmetic on `i`. Half the space of a `Segment Tree`, at the cost of supporting only invertible `Operations`: prefix sums, running counts.
 
 ---
 

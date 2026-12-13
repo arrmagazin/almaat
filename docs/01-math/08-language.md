@@ -1,31 +1,31 @@
 ---
 title: "Formal Language"
-description: "How a Language is built from binary Code up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar."
+description: "How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar."
 keywords: [math, language]
 ---
 
-## Codes and Words
+## Texts
 
-Code *(Kod)*
+Letter *(Bukva)*
 : finite `Tuple` of `0` and `1`.
 
-> `Code <N> := { c -> (c ∈ Tuple[N] ∧ COD[c] ⊆ {0, 1})[c] }`
+> `Letter <N> := { c -> (c ∈ Tuple[N] ∧ COD[c] ⊆ {0, 1})[c] }`
 
 ---
 
 Alphabet *(Bukvar)*
-: finite `Set` of same-length `Code`s.
+: finite `Set` of all `Letters` of same length.
 
-> `Alphabet[N] ⊆ Code[N]`
+> `Alphabet <N> := Set[Letter[N]]`
 
 ---
 
 Word *(Slogva)*
-: `Tuple` of `Codes` of given `Alphabet`.
+: `Tuple` of `Letters` of given `Alphabet`.
 
 > `Word <Alphabet> := Space[Alphabet]`
 
-*NOTE*: the formula of a `Space`, with `Codes` in place of `Axes`.
+*NOTE*: the formula of a `Space`, with `Letters` in place of `Axes`.
 
 ---
 
@@ -125,7 +125,7 @@ Context-sensitive Grammar *(Kantekstny Pravapis)*
 ---
 
 Context-free Grammar *(Bezkantekstny Pravapis)*
-: `Grammar` whose every `Rule` takes a single non-`Terminal` `Code` as its `Subject`.
+: `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
 
 > `Context-free <D> :: Context-free ∈ Unrestricted[D], (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1`
 
@@ -134,7 +134,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 ---
 
 Regular Grammar *(Regularny Pravapis\*)*
-: `Context-free Grammar` whose `Object` carries `Terminal` `Codes` and at most one non-`Terminal`, always at the same end.
+: `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
 
 > `Regular <D> :: Regular ∈ Context-free[D], (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]])))`
 
