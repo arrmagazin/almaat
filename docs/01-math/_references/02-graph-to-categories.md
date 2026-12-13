@@ -6,7 +6,7 @@ keywords: [appendices, categories, morphism, functor]
 Category
 : a `Set` of `Atons` closed under `Composition`, holding an `Identity` for each `Domain` and `Codomain` of its members.
 
-> `Category <C> :: ({A, B} ⊆ C ∧ COD[B] ⊆ DOM[A]) ⟹ A.B ∈ C, X ∈ Obj[C] ⟹ X ∈ C`
+> `Category :: ({A, B} ⊆ Category ∧ COD[B] ⊆ DOM[A]) ⟹ A.B ∈ Category, X ∈ Obj[Category] ⟹ X ∈ Category`
 
 ---
 

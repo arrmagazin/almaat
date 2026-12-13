@@ -9,7 +9,7 @@ keywords: [math, numerals]
 Plus
 : an `Injective` `Aton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
 
-> `Plus :: Injective[Plus], COD[Plus] ⊆ DOM[Plus], ![DOM[Plus] ⊆ COD[Plus]]`
+> `Plus :: Plus ∈ Injective, COD[Plus] ⊆ DOM[Plus], ![DOM[Plus] ⊆ COD[Plus]]`
 
 *NOTE*: `{ S -> @[S] }` is one such `Aton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
 
@@ -38,7 +38,7 @@ Numerals *(Liqby)*
 Number *(Lik)*
 : `Element` of `Numerals`.
 
-> `Number <n> :: n ∈ Numerals`
+> `Number :: Number ∈ Numerals`
 
 ---
 
@@ -172,14 +172,14 @@ Range *(Adrezok)*
 Tuple *(Radok)*
 : `Aton` over `Interval`.
 
-> `Tuple <A,N> :: DOM[A] IS Interval[N]`
+> `Tuple <N> :: DOM[Tuple] IS Interval[N]`
 
 ---
 
 Cardinality *(Mahutnasc\*)*
 : the length `n` of an `Injective` `Tuple` whose `Codomain` is the `Set`.
 
-> `|S| := n :: Tuple[T][n], Injective[T], COD[T] IS S`
+> `|S| := n :: T ∈ Tuple[n], T ∈ Injective, COD[T] IS S`
 
 *NOTE*: every such `Tuple` gives the same `n`, so `T` may be any of them. A `Set` with none is infinite and has no `Cardinality` here.
 
@@ -197,28 +197,28 @@ Concatenation *(Zluqenne\*)*
 Queue *(Qerga)*
 : `Aton` over `Ray`.
 
-> `Queue <A,N> :: DOM[A] IS Ray[N]`
+> `Queue <N> :: DOM[Queue] IS Ray[N]`
 
 ---
 
 Scoring *(Padlik\*)*
 : `Aton` into `Numerals`.
 
-> `Scoring <A> :: COD[A] ⊆ Numerals`
+> `Scoring :: COD[Scoring] ⊆ Numerals`
 
 ---
 
 Vector *(Vektar\*)*
 : `Scoring` `Tuple`.
 
-> `Vector <A,N> :: Scoring[A], Tuple[A][N]`
+> `Vector <N> :: Vector ∈ Scoring, Vector ∈ Tuple[N]`
 
 ## Slice
 
 Mask *(Maska)*
 : `Injective` `Tuple` of length `n` into an `Interval` of length `m ≥ n`.
 
-> `Mask <A,n,m> :: Tuple[A][n], Injective[A], A: Interval[n] ⇒ Interval[m], m ≥ n`
+> `Mask <n, m> :: Mask ∈ Tuple[n], Mask ∈ Injective, Mask: Interval[n] ⇒ Interval[m], m ≥ n`
 
 ---
 
@@ -232,11 +232,11 @@ Slice *(Zrez)*
 Matrix (2D-array) *(Mantra)*
 : a `Tuple` of `Tuples`.
 
-> `Matrix <A,n> :: Tuple[A][n], i ∈ Interval[n] ⟹ Tuple[A[i]][|DOM[A[i]]|]`
+> `Matrix <n> :: Matrix ∈ Tuple[n], i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|]`
 
 ---
 
 Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
-> `⊕ <M> := M[0] ⧺ M[1] ⧺ … ⧺ M[n − 1], Matrix[M][n]`
+> `⊕ <M> := M[0] ⧺ M[1] ⧺ … ⧺ M[n − 1], M ∈ Matrix[n]`

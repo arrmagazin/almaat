@@ -17,7 +17,7 @@ Strelka
 Mesh *(Klubok)*
 : `Set` of `Strelkaw`.
 
-> `Mesh <G> :: g ∈ G ⟹ |DOM[g]| ≤ 1`
+> `Mesh :: g ∈ Mesh ⟹ |DOM[g]| ≤ 1`
 
 ---
 
@@ -41,14 +41,14 @@ A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in
 Graph *(Tiaga)*
 : `Mesh` that holds none of its own `Vertex`: no `Strelka` of it is also its `Subject` or `Object`.
 
-> `Graph <G> := Mesh[G] :: v ∈ Vertex[G] ⟹ v ∉ G`
+> `Graph :: Graph ∈ Mesh, v ∈ Vertex[Graph] ⟹ v ∉ Graph`
 
 ---
 
 Path *(Cug)*
 : `Tuple` of `Strelkaw` of a `Graph`, each starting where the one before ends.
 
-> `Path <G> := { p -> (Tuple[p][|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`
+> `Path <G> := { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`
 >
 > `Path <G,A,B> := { p -> (p ∈ Path[G] ∧ DOM[p[0]] ⊆ A ∧ COD[p[|DOM[p]| − 1]] ⊆ B)[p] }`
 
@@ -59,7 +59,7 @@ Path *(Cug)*
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `Cycle <P,G> :: P ∈ Path[G], COD[P[|DOM[P]| − 1]] IS DOM[P[0]]`
+> `Cycle <G> :: Cycle ∈ Path[G], COD[Cycle[|DOM[Cycle]| − 1]] IS DOM[Cycle[0]]`
 
 *NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@[a],)` is the minimal `Cycle`.
 
@@ -68,18 +68,18 @@ Cycle *(Kola)*
 Tree *(Dreva)*
 : `Graph` with exactly one `Root`, and exactly one ingoing `Strelka` into every other `Vertex`.
 
-> `Tree <G> :: |Vertex[G] ∖ ⋃[COD[{ a -> COD[a] }.G]]| IS 1, ({a, b} ⊆ G ∧ COD[a] ⊆ COD[b]) ⟹ a IS b`
+> `Tree :: |Vertex[Tree] ∖ ⋃[COD[{ a -> COD[a] }.Tree]]| IS 1, ({a, b} ⊆ Tree ∧ COD[a] ⊆ COD[b]) ⟹ a IS b`
 
 ---
 
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Strelka` joins the parts.
 
-> `Connected <G> :: (S ⊆ Vertex[G] ∧ |S| > 0 ∧ |Vertex[G] ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM[a] ∪ COD[a]) ∩ S| > 0 ∧ ![DOM[a] ∪ COD[a] ⊆ S])[a] }| > 0`
+> `Connected :: (S ⊆ Vertex[Connected] ∧ |S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ |Connected ∩ { a -> (|(DOM[a] ∪ COD[a]) ∩ S| > 0 ∧ ![DOM[a] ∪ COD[a] ⊆ S])[a] }| > 0`
 
 ---
 
 Functional Graph (Mapping)
 : `Graph` without `Fan-Outs`; it *is* the `Aton` responding to each `x` with single `y`.
 
-> `Functional <G> :: ({a, b} ⊆ G ∧ DOM[a] ⊆ DOM[b]) ⟹ a IS b`
+> `Functional :: ({a, b} ⊆ Functional ∧ DOM[a] ⊆ DOM[b]) ⟹ a IS b`

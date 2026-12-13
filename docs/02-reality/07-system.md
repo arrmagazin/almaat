@@ -8,14 +8,14 @@ keywords: [reality, system, participant, communication]
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
-> `Transition <X, i, a, b> :: State[a][X][i], State[b][X][i + 1]`
+> `Transition <X, i, a, b> :: a ∈ State[X][i], b ∈ State[X][i + 1]`
 
 ---
 
 Trajectory<Thing> *(Trajektoria)*
 : the track of a `Thing`'s `States` across its `Step`s.
 
-> `Trajectory <R, X> :: DOM[R] IS DOM[X], i ∈ DOM[X] ⟹ State[R[i]][X][i]`
+> `Trajectory <X> :: DOM[Trajectory] IS DOM[X], i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i]`
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
@@ -24,14 +24,14 @@ Trajectory<Thing> *(Trajektoria)*
 System *(Svarga)*
 : a `Set` of `Participants` coupled by mutual `Communication`.
 
-> `System <S> :: P ∈ S ⟹ (Participant[P] ∧ |Environment[P][S]| > 0)`
+> `System :: P ∈ System ⟹ (P ∈ Participant ∧ |Environment[P][System]| > 0)`
 
 ---
 
 Participant *(Udelnik)*
 : a `Thing` that produces `Communication` toward another `Thing`.
 
-> `Participant <P> :: |{ (F, E) -> (P IS Thing[F][E])[*] }| > 0, |{ Q -> (![Q IS P] ∧ ![Communication[P][Q] IS Z])[Q] }| > 0`
+> `Participant :: |{ (F, E) -> (Participant IS Thing[F][E])[*] }| > 0, |{ Q -> (![Q IS Participant] ∧ ![Communication[Participant][Q] IS Z])[Q] }| > 0`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
 
@@ -40,7 +40,7 @@ Participant *(Udelnik)*
 State of a Participant *(Stan Udelnika\*)*
 : the `State` of a `Participant` at a given `Step`.
 
-> `State <S, U, i> :: U[i] ∈ S`
+> `State <U, i> :: U[i] ∈ State`
 
 *NOTE*: read over the `Views` of `U` at that `Step`; what `Behavior` projects outward and what `Attention` of others receives.
 
@@ -103,7 +103,7 @@ Coupling *(Spluq)*
 Feedback *(Vodguk)*
 : a `Composition` in which a `Participant`'s `Behavior` flows, through other `Participant`s, back into its own `Attention`.
 
-> `Feedback <A, G> :: |{ C -> (Cycle[C][G] ∧ Vertex[A][C])[C] }| > 0`
+> `Feedback <A, G> :: |{ C -> (C ∈ Cycle[G] ∧ Vertex[A][C])[C] }| > 0`
 
 *NOTE*: `G` is the `Graph` of `Couplings` between `Participants`. Positive `Feedback` amplifies divergence from a `State`; negative `Feedback` restores it.
 
@@ -121,7 +121,7 @@ Emergence
 Equilibrium *(Roynja\*)*
 : a `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
 
-> `Equilibrium <s> :: C[s] = δ[s]`
+> `Equilibrium :: C[Equilibrium] = δ[Equilibrium]`
 
 *NOTE*: the system-level `Halt`. Disturbance by external `Communication` yields either return to the same `Equilibrium` (stable), drift to a different one (metastable), or unbounded divergence (unstable).
 

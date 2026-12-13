@@ -29,7 +29,7 @@ Fitted *(Shtyvnost)*
 
 > `Fitted <A,B> :: COD[B] IS DOM[A]`
 
-*NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ Surjective[B][DOM[A]]`.
+*NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ B ∈ Surjective[DOM[A]]`.
 
 ---
 
@@ -38,7 +38,7 @@ Bijective
 
 > `A⁻¹ :: A⁻¹.A IS DOM[A], A.A⁻¹ IS COD[A]`
 
-*NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ Injective[A]`. Being `Bijective` onto a given `Set` `S` adds `Surjective[A][S]`, which `Fitted` states for a `Composition`.
+*NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 
 ## Currying
 

@@ -9,7 +9,7 @@ keywords: [math, language]
 Code *(Kod)*
 : finite `Tuple` of `0` and `1`.
 
-> `Code <N> := { c -> (Tuple[c][N] ∧ COD[c] ⊆ {0, 1})[c] }`
+> `Code <N> := { c -> (c ∈ Tuple[N] ∧ COD[c] ⊆ {0, 1})[c] }`
 
 ---
 
@@ -92,42 +92,42 @@ Theory *(Vyznanne)*
 Axiom *(Padvalina\*)*
 : `Word` that no `Rewriting` of the given `Grammar` yields.
 
-> `Axiom <A, Grammar> :: r ∈ Rewriting[Grammar] ⟹ A ∉ COD[r]`
+> `Axiom <Grammar> :: r ∈ Rewriting[Grammar] ⟹ Axiom ∉ COD[r]`
 
 ---
 
 Terminal *(Nazva)*
 : `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-> `Terminal <T, Grammar> :: r ∈ Rewriting[Grammar] ⟹ T ∉ DOM[r]`
+> `Terminal <Grammar> :: r ∈ Rewriting[Grammar] ⟹ Terminal ∉ DOM[r]`
 
 ---
 
 Language *(Mova)*
 : `Dictionary` of all `Terminals` expressed from given `Axioms` within given `Grammar`.
 
-> `Language <Axioms, Grammar> := { t -> (Terminal[t][Grammar])[t] } ∩ ⋃[COD[{ a -> Theory[a][Grammar] }.Axioms]]`
+> `Language <Axioms, Grammar> := { t -> (t ∈ Terminal[Grammar])[t] } ∩ ⋃[COD[{ a -> Theory[a][Grammar] }.Axioms]]`
 
 ## Classification of Grammars
 
 Unrestricted Grammar *(Volny Pravapis)*
 : `Grammar` that constrains its `Rules` in no way.
 
-> `Unrestricted <G,D> :: G ⊆ Rule[D]`
+> `Unrestricted <D> :: Unrestricted ⊆ Rule[D]`
 
 ---
 
 Context-sensitive Grammar *(Kantekstny Pravapis)*
 : `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
-> `Context-sensitive <G,D> :: Unrestricted[G][D], (r ∈ G ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]|`
+> `Context-sensitive <D> :: Context-sensitive ∈ Unrestricted[D], (r ∈ Context-sensitive ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]|`
 
 ---
 
 Context-free Grammar *(Bezkantekstny Pravapis)*
 : `Grammar` whose every `Rule` takes a single non-`Terminal` `Code` as its `Subject`.
 
-> `Context-free <G,D> :: Unrestricted[G][D], (r ∈ G ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1`
+> `Context-free <D> :: Context-free ∈ Unrestricted[D], (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1`
 
 *NOTE*: a `Subject` is never a `Terminal`, since a `Rule` takes it.
 
@@ -136,7 +136,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 Regular Grammar *(Regularny Pravapis\*)*
 : `Context-free Grammar` whose `Object` carries `Terminal` `Codes` and at most one non-`Terminal`, always at the same end.
 
-> `Regular <G,D> :: Context-free[G][D], (r ∈ G ∧ T ∈ DOM[r]) ⟹ (Terminal[(r[T][0],)][G] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![Terminal[(r[T][1],)][G]])))`
+> `Regular <D> :: Regular ∈ Context-free[D], (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]])))`
 
 *NOTE*: mirroring every `Object` to `(N, t)` gives the left-linear form and the same `Language`.
 

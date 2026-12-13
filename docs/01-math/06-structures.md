@@ -9,7 +9,7 @@ Dependency *(Zavisimost)*
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
 
-> `Dependency <D,Origin,SourceMask,TargetMask> :: p ∈ Origin ⟹ D[p.SourceMask] IS p.TargetMask`
+> `Dependency <Origin, SourceMask, TargetMask> :: p ∈ Origin ⟹ Dependency[p.SourceMask] IS p.TargetMask`
 
 *NOTE*: the `Origin` (see [Spaces](05-spaces.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
@@ -18,16 +18,16 @@ Dependency *(Zavisimost)*
 KeyMask *(Zrez Kliuchow\*)*
 : `Mask` whose `Slice` responds *back* with its own `Point`, for *every* `Point` of the `Origin`.
 
-> `KeyMask <M,Origin> :: |{ D -> (|Origin ∖ { p -> (D[p.M] IS p)[p] }| < 1)[D] }| > 0`
+> `KeyMask <Origin> :: |{ D -> (|Origin ∖ { p -> (D[p.KeyMask] IS p)[p] }| < 1)[D] }| > 0`
 
-*NOTE*: equivalently, `Dependency[D][Origin][M][Id]` holds for some `D` — the `Slice` determines the whole `Point`. Hence the `Mask` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
+*NOTE*: equivalently, `D ∈ Dependency[Origin][M][Id]` holds for some `D` — the `Slice` determines the whole `Point`. Hence the `Mask` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
 
 ---
 
 Key *(Kluq)*
 : `Slice` of a `Point` under a `KeyMask`.
 
-> `Key <M,Origin,p> := p.M, KeyMask[M][Origin], p ∈ Origin`
+> `Key <M,Origin,p> := p.M, M ∈ KeyMask[Origin], p ∈ Origin`
 
 *NOTE*: a `Key` identifies its `Point` — no two `Points` of the `Origin` carry the same `Key`, and the `View` under a `KeyMask` is the `Set` of all `Keys` of the `Origin`.
 
@@ -36,21 +36,21 @@ Key *(Kluq)*
 Operation *(Aperacya)*
 : `Dependency` *from* `S×ⁿ` *into* `S`.
 
-> `Operation <O,S,n> :: O: S×ⁿ ⇒ S`
+> `Operation <S, n> :: Operation: S×ⁿ ⇒ S`
 
 | Term | Arity | Signature | Examples |
 | --- | --- | --- | --- |
-| **Constant** | `0-ary` | `Operation[O][S][0]` | `unit { * -> 1 }`, `zero { * -> 0 }` |
+| **Constant** | `0-ary` | `O ∈ Operation[S][0]` | `unit { * -> 1 }`, `zero { * -> 0 }` |
 | **Unary** | `1-ary` | `O: S ⇒ S` | `inc { a -> a + 1 }`, `neg { a -> 0 − a }`, `inv { a -> 1 / a }`, `⊥ { a -> ![a] }` |
 | **Binary** | `2-ary` | `O: S × S ⇒ S` | `add { (a, b) -> a + b }`, `mul { (a, b) -> a · b }`, `∧`, `∨` |
-| **n-ary** | `n-ary` | `Operation[O][S][n]` | `combine` over a `Tuple` of `n` operands |
+| **n-ary** | `n-ary` | `O ∈ Operation[S][n]` | `combine` over a `Tuple` of `n` operands |
 
 ---
 
 Law *(Zakon)*
 : `Predicate` on an `Operation` and its `Set`: it holds when its formula holds for every choice of `Elements`.
 
-> `Law <L> :: COD[L] ⊆ {U}` — short `L[O][S]` for `L[(O, S)]`
+> `Law :: COD[Law] ⊆ {U}` — a `Law` `L` is written `L[O][S]` for `L[(O, S)]`
 
 *NOTE*: in the table `O` is the `Operation` (or relation) a `Law` constrains and `P` a second one; `O[(a, b)]` is the response to the `Tuple` `(a, b)`, and a free `a`, `b` or `c` ranges over `S`. A row's name, as a family over its `Operations` and the `Set` `S` (`Associative[O][S]`, `Distributive[O][P][S]`), states its formula; a name of two words is written as one (`PartialOrder`, `AbelianGroup`).
 
@@ -77,7 +77,7 @@ Law *(Zakon)*
 Structure *(Stroj)*
 : `Set` of `Dependencies` under the `Law`.
 
-> `Structure <S,L> :: L[S] IS U`
+> `Structure <L> :: L[Structure] IS U`
 
 ## SEE ALSO
 

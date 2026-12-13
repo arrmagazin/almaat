@@ -8,14 +8,14 @@ keywords: [reality, frame, attribute, schema]
 Attribute *(Ulastivost)*
 : `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
-> `Attribute <A, Basis, Palette> :: DOM[A] IS Basis, COD[A] ∈ Palette`
+> `Attribute <Basis, Palette> :: DOM[Attribute] IS Basis, COD[Attribute] ∈ Palette`
 
 ---
 
 Frame *(Kadr)*
 : `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-> `Frame <M, n, Basis, Palette> :: DOM[M] IS Interval[n], i ∈ Interval[n] ⟹ Attribute[M[i]][Basis][Palette]`
+> `Frame <n, Basis, Palette> :: DOM[Frame] IS Interval[n], i ∈ Interval[n] ⟹ Frame[i] ∈ Attribute[Basis][Palette]`
 
 *NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a `Flow` of `Frames`.
 
@@ -38,14 +38,14 @@ Attribution
 Entity *(Asobnik)*
 : `Element` of the `Basis` of the `Frame`.
 
-> `Entity <E, Basis> :: E ∈ Basis`
+> `Entity <Basis> :: Entity ∈ Basis`
 
 ---
 
 Form *(Forma)*
 : `Sub` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
 
-> `Form <F, M> :: F ⊆ Field[M]`
+> `Form <M> :: Form ⊆ Field[M]`
 
 ---
 
@@ -61,7 +61,7 @@ Content *(Zmest)*
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 : `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
 
-> `KeyAttribute <K, Basis, Palette> :: Attribute[K][Basis][Palette], ({a, b} ⊆ Basis ∧ K[a] IS K[b]) ⟹ a IS b`
+> `KeyAttribute <Basis, Palette> :: KeyAttribute ∈ Attribute[Basis][Palette], ({a, b} ⊆ Basis ∧ KeyAttribute[a] IS KeyAttribute[b]) ⟹ a IS b`
 
 ---
 

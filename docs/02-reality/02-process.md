@@ -15,7 +15,7 @@ Time *(Chasis\*)*
 Flow *(Rux)*
 : the `Queue` of `Frames` over `Time`, all with the same `Basis` and `Palette`.
 
-> `Flow <F, n, Basis, Palette> :: DOM[F] IS Time, t ∈ Time ⟹ Frame[F[t]][n][Basis][Palette]`
+> `Flow <n, Basis, Palette> :: DOM[Flow] IS Time, t ∈ Time ⟹ Flow[t] ∈ Frame[n][Basis][Palette]`
 
 ---
 
@@ -29,21 +29,21 @@ Thing<Entity> *(Shtuka)*
 static
 : a `Flow` whose `Frames` are all the same.
 
-> `static <F> :: {s, t} ⊆ Time ⟹ F[s] IS F[t]`
+> `static :: {s, t} ⊆ Time ⟹ static[s] IS static[t]`
 
 ## Parts of a Process
 
 Process *(Praces\*)*
 : `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
-> `Process <Q, G, n> :: DOM[Q] IS Time, i ∈ Time ⟹ Q[i + n + 1] IS G[{ j -> (j ≤ n)[Q[i + j]] }]`
+> `Process <G, n> :: DOM[Process] IS Time, i ∈ Time ⟹ Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }]`
 
 ---
 
 State *(Stan)*
 : the `Event` a `Process` is in at a given `t ∈ Time`.
 
-> `State <S, Q, t> :: Q[t] ∈ S`
+> `State <Q, t> :: Q[t] ∈ State`
 
 ---
 
@@ -55,23 +55,23 @@ Ingress *(Uvod\*)*
 Generator
 : an `Aton` that responds to a `Ingress` with a next `Frame`.
 
-> `Generator <G> :: G: Ingress ⇒ Frame`
+> `Generator :: Generator: Ingress ⇒ Frame`
 
 ---
 
 Circuit *(Dvigun)*
 : `Set` of `CompleteGroup` with same-sized `Contexts` under `Normalization`.
 
-> `Circuit <C> :: CompleteGroup[C], Normalization[C]`
+> `Circuit :: CompleteGroup[Circuit], Normalization[Circuit]`
 
 *NOTE*: a `Conditional Distribution` whose conditions are the `Contexts` of one length `n` — the `Circuit` responds to the last `n` `Words` with a `PD` over the next. The `Chain Rule` turns it into a `Probability Measure` over whole `Flows`.
 
 memoryless
 : a `Circuit` whose distribution depends only on the present `State`, not on prior history.
 
-> `memoryless <S> :: P[⋂[COD[{ j -> (j ≤ i)[S[j]] }]]][S[i + 1]] = P[S[i]][S[i + 1]]`
+> `memoryless :: P[⋂[COD[{ j -> (j ≤ i)[memoryless[j]] }]]][memoryless[i + 1]] = P[memoryless[i]][memoryless[i + 1]]`
 
-*NOTE*: `S[i]` is the `State` at `Step` `i`, and `P[B][A]` is the probability of `A` given `B`. Any finite-history process is recovered by enlarging the `State` to encode it.
+*NOTE*: `memoryless[i]` is the `State` at `Step` `i`, and `P[B][A]` is the probability of `A` given `B`. Any finite-history process is recovered by enlarging the `State` to encode it.
 
 ---
 
@@ -85,7 +85,7 @@ context-free
 TransitionMatrix *(Mantra Perexodaw\*)*
 : a `Stochastic Matrix` of transition probabilities between `State`s.
 
-> `TransitionMatrix <T> :: T[i][j] = P[i][j], i ∈ DOM[T] ⟹ (Σk ∈ DOM[T[i]]: T[i][k]) IS 1`
+> `TransitionMatrix :: TransitionMatrix[i][j] = P[i][j], i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1`
 
 *NOTE*: a Markov kernel — the transition rule of a `memoryless` `Flow`. Where the `Circuit` is `memoryless`, the `Flow` is a Markov chain: the `Circuit` is the kernel, the `Flow` is the process it unrolls. Multi-`State` evolution is matrix power — the `k`-step distribution is `T^k`.
 
@@ -94,16 +94,16 @@ TransitionMatrix *(Mantra Perexodaw\*)*
 deterministic
 : a `Circuit` whose distribution is a `Point Mass` — one `State` carries all the probability.
 
-> `deterministic <C> :: |support[C[i]]| IS 1`
+> `deterministic :: |support[deterministic[i]]| IS 1`
 
 ---
 
 periodic
 : a `Circuit` that is a `Flow` composed of infinite repetitions of a `Plan`.
 
-> `periodic <S> :: |{ (m, k) -> (|Ray[k + 1] ∖ { n -> (S[m + n] IS S[n])[n] }| < 1)[*] }| > 0`
+> `periodic :: |{ (m, k) -> (|Ray[k + 1] ∖ { n -> (periodic[m + n] IS periodic[n])[n] }| < 1)[*] }| > 0`
 
-*NOTE*: `S[i]` is the `State` at `Step` `i`, as in `memoryless`.
+*NOTE*: `periodic[i]` is the `State` at `Step` `i`, as in `memoryless`.
 
 ## Landmarks of a Flow
 
@@ -131,7 +131,7 @@ Future<State> *(Majbutnee)*
 Halt / Absorbing State *(Krant)*
 : a `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
 
-> `Halt <s> :: C[s] = δ[s], P[s][s] = 1, T[s][s] = 1`
+> `Halt :: C[Halt] = δ[Halt], P[Halt][Halt] = 1, T[Halt][Halt] = 1`
 
 *NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.
 
@@ -140,7 +140,7 @@ Halt / Absorbing State *(Krant)*
 Bifurcation *(Razvoda\*)*
 : a `State` whose `Circuit` distribution has more than one `State` in its `Support`.
 
-> `Bifurcation <s> :: |support[C[s]]| > 1`
+> `Bifurcation :: |support[C[Bifurcation]]| > 1`
 
 *NOTE*: a weighted branch — the `Circuit` assigns each next `State` its transition probability. The realized choice samples from that distribution; `Communication` from outside the `State` biases the weights. `Crisis` is a `State` at a `Bifurcation`.
 
@@ -149,16 +149,16 @@ Bifurcation *(Razvoda\*)*
 Recurrent *(Zvarotny\*)*
 : a `State` returned to with probability 1.
 
-> `Recurrent <s> :: P[s][Return[s]] = 1`
+> `Recurrent :: P[Recurrent][Return[Recurrent]] = 1`
 
-*NOTE*: `Return[s]` is the `Event` that the `Flow` comes back to `s`.
+*NOTE*: `Return[s]` is the `Event` that the `Flow` comes back to the `State` `s`.
 
 ---
 
 Transient *(Perexodny\*)*
 : a `State` eventually abandoned — returned to with probability less than 1.
 
-> `Transient <s> :: P[s][Return[s]] < 1`
+> `Transient :: P[Transient][Return[Transient]] < 1`
 
 *NOTE*: recurrent `State` are the long-run support of the `Flow`; the stochastic generalization of a `Circuit`. Transient `State` carry only the approach.
 
@@ -167,7 +167,7 @@ Transient *(Perexodny\*)*
 Stationary Distribution *(Stalae Razmerkavanne\*)*
 : a `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
 
-> `Stationary <π, T> :: j ∈ DOM[π] ⟹ (Σi ∈ DOM[π]: π[i] · T[i][j]) IS π[j], Σi ∈ DOM[π]: π[i] = 1`
+> `Stationary <T> :: j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] · T[i][j]) IS Stationary[j], Σi ∈ DOM[Stationary]: Stationary[i] = 1`
 
 *NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
 
@@ -176,7 +176,7 @@ Stationary Distribution *(Stalae Razmerkavanne\*)*
 Ergodic *(Ergadyqny\*)*
 : the `Flow` converges to a unique `Stationary Distribution` regardless of the starting `State`.
 
-> `Ergodic <T, π> :: i ∈ DOM[T] ⟹ Lim[{ k -> T^k[i] }] IS π`
+> `Ergodic <π> :: i ∈ DOM[Ergodic] ⟹ Lim[{ k -> Ergodic^k[i] }] IS π`
 
 *NOTE*: `Lim[Q]` is the value a `Queue` `Q` converges to; `i` ranges over every initial `State`.
 

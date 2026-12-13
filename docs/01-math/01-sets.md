@@ -90,7 +90,7 @@ Codomain *(Vydaqa)*
 Endogenous
 : an `Aton` whose `Domain` and `Codomain` coincide.
 
-> `Endogenous <A> :: DOM[A] IS COD[A]`
+> `Endogenous :: DOM[Endogenous] IS COD[Endogenous]`
 
 *NOTE*: any `Set` is `Endogenous`.
 
@@ -108,14 +108,14 @@ Endemic
 Injective *(Adnaznaqnae\*)*
 : `Aton` whose distinct `Args` never get the same `Spond`.
 
-> `Injective <A> :: ({x, y} ⊆ DOM[A] ∧ A[x] IS A[y]) ⟹ x IS y`
+> `Injective :: ({x, y} ⊆ DOM[Injective] ∧ Injective[x] IS Injective[y]) ⟹ x IS y`
 
 ---
 
 Surjective *(Nakryvalnae\*)*
 : `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
 
-> `Surjective <A,S> :: COD[A] IS S`
+> `Surjective <S> :: COD[Surjective] IS S`
 
 *NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Aton` is `Surjective` onto its own `Codomain`.
 
@@ -133,7 +133,7 @@ Presence
 Universe
 : `Set` closed under `Presence`.
 
-> `Universe <P> :: k ∈ P ⟹ APPEAR[k] ⊆ P`
+> `Universe :: k ∈ Universe ⟹ APPEAR[k] ⊆ Universe`
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
@@ -176,7 +176,7 @@ Intersection *(Vseqa)*
 non-intersecting
 : a `Collection` no two of whose `Sets` share an `Element`.
 
-> `non-intersecting <K> :: ({S₁, S₂} ⊆ K ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂`
+> `non-intersecting :: ({S₁, S₂} ⊆ non-intersecting ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂`
 
 **DEF**: for two `Set`s, `∩ <A,B> := ⋂[{A, B}]` — short `A ∩ B`, the binary form used where a `Collection` is not needed.
 
@@ -192,7 +192,7 @@ Union *(Sojma)*
 saturated to S
 : a `Collection` whose `Union` *is* the reference `Set`.
 
-> `saturated <K,S> :: ⋃[K] = S`
+> `saturated <S> :: ⋃[saturated] = S`
 
 **DEF**: for two `Set`s, `∪ <A,B> := ⋃[{A, B}]` — short `A ∪ B`, the binary form
 
@@ -215,15 +215,15 @@ PowerSet *(Gurba)*
 Cluster *(Kryga)*
 : a `Collection` of (`Sets` =: **`Fragment`**) that is `non-intersecting` AND saturated to a reference `Set`.
 
-> `Cluster <K,S> :: non-intersecting[K], saturated[K][S]`
+> `Cluster <S> :: Cluster ∈ non-intersecting, Cluster ∈ saturated[S]`
 
 *NOTE*: a partition — mutually disjoint `Sets` whose `Union` covers the reference `Set`.
 
-*NOTE*: `{∁[P][S], S}` is a `Cluster` saturated to the `Universe` `P`: `Cluster[{∁[P][S], S}][P]`.
+*NOTE*: `{∁[P][S], S}` is a `Cluster` saturated to the `Universe` `P`: `{∁[P][S], S} ∈ Cluster[P]`.
 
 ---
 
 Taxon
 : a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
-> `Taxon <K,A> :: Cluster[K][DOM[A]], (F ∈ K ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ K ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`
+> `Taxon <A> :: Taxon ∈ Cluster[DOM[A]], (F ∈ Taxon ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ Taxon ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`

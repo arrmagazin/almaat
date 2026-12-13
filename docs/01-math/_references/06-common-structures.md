@@ -15,14 +15,14 @@ Pointed Unary System
 POSet
 : partially ordered `Set`.
 
-> `POSet <S,R> :: PartialOrder[R][S]`
+> `POSet <R> :: PartialOrder[R][POSet]`
 
 ---
 
 Setoid
 : `Set` with Equivalence.
 
-> `Setoid <S,R> :: Equivalence[R][S]`
+> `Setoid <R> :: Equivalence[R][Setoid]`
 
 *NOTE*: `Setoid` and `POSet` differ by one `Law`: Symmetric gives equivalence, Antisymmetric gives partial order.
 
@@ -31,28 +31,28 @@ Setoid
 Magma / Groupoid
 : `Structure` with a single binary `Operation`.
 
-> `Magma <S,O> :: O: S × S ⇒ S`
+> `Magma <O> :: O: Magma × Magma ⇒ Magma`
 
 ---
 
 Quasi-group
 : `Magma` under the Latin square `Law`.
 
-> `Quasi-group <S,O> :: Magma[S][O], LatinSquare[O][S]`
+> `Quasi-group <O> :: Quasi-group ∈ Magma[O], LatinSquare[O][Quasi-group]`
 
 ---
 
 Loop
 : `Quasi-group` with identity.
 
-> `Loop <S,O> :: Quasi-group[S][O], Neutral[O][S]`
+> `Loop <O> :: Loop ∈ Quasi-group[O], Neutral[O][Loop]`
 
 ---
 
 Semi-group
 : `associative` `Magma`.
 
-> `Semi-group <S,O> :: Magma[S][O], Associative[O][S]`
+> `Semi-group <O> :: Semi-group ∈ Magma[O], Associative[O][Semi-group]`
 
 *NOTE*: `Composition` is one: `combine { (a, b) -> a.b }`.
 
@@ -61,109 +61,109 @@ Semi-group
 Semi-lattice
 : idempotent and commutative `Semi-group`.
 
-> `Semi-lattice <S,O> :: Semi-group[S][O], Idempotent[O][S], Commutative[O][S]`
+> `Semi-lattice <O> :: Semi-lattice ∈ Semi-group[O], Idempotent[O][Semi-lattice], Commutative[O][Semi-lattice]`
 
 ---
 
 Monoid
 : `Semi-group` with an `Identity` on both sides.
 
-> `Monoid <S,O> :: Semi-group[S][O], Neutral[O][S]`
+> `Monoid <O> :: Monoid ∈ Semi-group[O], Neutral[O][Monoid]`
 
 ---
 
 Group
 : `Monoid` with an `inverse` (LR-inverse).
 
-> `Group <S,O> :: Monoid[S][O], Inverse[O][S]`
+> `Group <O> :: Group ∈ Monoid[O], Inverse[O][Group]`
 
 ---
 
 Abelian Group
 : `Group` with commutative `sum`.
 
-> `AbelianGroup <S,O> :: Group[S][O], Commutative[O][S]`
+> `AbelianGroup <O> :: AbelianGroup ∈ Group[O], Commutative[O][AbelianGroup]`
 
 ## Ringoid Structures
 
 Ringoid
 : `Set` with `add` and `multiply`, multiplication distributing over addition.
 
-> `Ringoid <S,add,mul> :: Distributive[mul][add][S]`
+> `Ringoid <add, mul> :: Distributive[mul][add][Ringoid]`
 
 ---
 
 Semiring
 : `Ringoid` that is also a `Monoid` under each `Operation`.
 
-> `Semiring <S,add,mul> :: Ringoid[S][add][mul], Monoid[S][add], Monoid[S][mul]`
+> `Semiring <add, mul> :: Semiring ∈ Ringoid[add][mul], Semiring ∈ Monoid[add], Semiring ∈ Monoid[mul]`
 
 ---
 
 Near-ring
 : `Set` whose `add` is a `Group` and whose `multiply` is a `Semi-group`, distributing on one side only.
 
-> `Near-ring <S,add,mul> :: Group[S][add], Semi-group[S][mul], mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])]`
+> `Near-ring <add, mul> :: Near-ring ∈ Group[add], Near-ring ∈ Semi-group[mul], mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])]`
 
 ---
 
 Ring
 : `Semiring` whose `add` is an `Abelian Group`.
 
-> `Ring <S,add,mul> :: Semiring[S][add][mul], AbelianGroup[S][add]`
+> `Ring <add, mul> :: Ring ∈ Semiring[add][mul], Ring ∈ AbelianGroup[add]`
 
 ---
 
 Boolean Ring
 : commutative `Ring` with idempotent multiplication.
 
-> `BooleanRing <S,add,mul> :: Ring[S][add][mul], Commutative[mul][S], Idempotent[mul][S]`
+> `BooleanRing <add, mul> :: BooleanRing ∈ Ring[add][mul], Commutative[mul][BooleanRing], Idempotent[mul][BooleanRing]`
 
 ---
 
 Field
 : commutative `Ring` with a multiplicative `inverse` for every nonzero element.
 
-> `Field <S,add,mul> :: Ring[S][add][mul], Commutative[mul][S], (a ∈ S ∧ ![a IS 0]) ⟹ |S ∩ { b -> (mul[(a, b)] IS 1)[b] }| > 0`
+> `Field <add, mul> :: Field ∈ Ring[add][mul], Commutative[mul][Field], (a ∈ Field ∧ ![a IS 0]) ⟹ |Field ∩ { b -> (mul[(a, b)] IS 1)[b] }| > 0`
 
 ## Lattice Structures
 
 Lattice
 : `POSet` with `∧` (meet, infimum) and `∨` (join, supremum).
 
-> `Lattice <S,meet,join> :: Commutative[meet][S], Commutative[join][S], Associative[meet][S], Associative[join][S], Absorption[meet][join][S]`
+> `Lattice <meet, join> :: Commutative[meet][Lattice], Commutative[join][Lattice], Associative[meet][Lattice], Associative[join][Lattice], Absorption[meet][join][Lattice]`
 
 ---
 
 Complete Lattice
 : `Lattice` with arbitrary meets and joins.
 
-> `CompleteLattice <S,meet,join> :: Lattice[S][meet][join], K ⊆ S ⟹ (⋀[K] ∈ S ∧ ⋁[K] ∈ S)`
+> `CompleteLattice <meet, join> :: CompleteLattice ∈ Lattice[meet][join], K ⊆ CompleteLattice ⟹ (⋀[K] ∈ CompleteLattice ∧ ⋁[K] ∈ CompleteLattice)`
 
 ---
 
 Bounded Lattice
 : `Lattice` with `1` (greatest, top) and `0` (least, bottom).
 
-> `BoundedLattice <S,meet,join> :: Lattice[S][meet][join], x ∈ S ⟹ 0 ≤ x ≤ 1`
+> `BoundedLattice <meet, join> :: BoundedLattice ∈ Lattice[meet][join], x ∈ BoundedLattice ⟹ 0 ≤ x ≤ 1`
 
 ---
 
 Complemented Lattice
 : `Bounded Lattice` with unary `⊥` complementation.
 
-> `ComplementedLattice <S,meet,join,⊥> :: BoundedLattice[S][meet][join], join[(a, ⊥[a])] = 1, meet[(a, ⊥[a])] = 0`
+> `ComplementedLattice <meet, join, ⊥> :: ComplementedLattice ∈ BoundedLattice[meet][join], join[(a, ⊥[a])] = 1, meet[(a, ⊥[a])] = 0`
 
 ---
 
 Distributive Lattice
 : `Lattice` where meet and join distribute over each other.
 
-> `DistributiveLattice <S,meet,join> :: Lattice[S][meet][join], Distributive[meet][join][S]`
+> `DistributiveLattice <meet, join> :: DistributiveLattice ∈ Lattice[meet][join], Distributive[meet][join][DistributiveLattice]`
 
 ---
 
 Boolean Algebra
 : `Complemented Lattice` that is also a `Distributive Lattice`.
 
-> `BooleanAlgebra <S,meet,join,⊥> :: ComplementedLattice[S][meet][join][⊥], DistributiveLattice[S][meet][join]`
+> `BooleanAlgebra <meet, join, ⊥> :: BooleanAlgebra ∈ ComplementedLattice[meet][join][⊥], BooleanAlgebra ∈ DistributiveLattice[meet][join]`
