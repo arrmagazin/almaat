@@ -91,7 +91,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 | `A = B` | `Equality`: both of the above; also the plain equation of a law |
 | `P ⟺ Q` | both hold or neither does |
 | `law, law` | both laws hold |
-| `N := e` | `N` *is defined as* `e`, the whole law after it (`∉ <S> := !S`) |
+| `N := e` | `Definition`: `N` *is defined as* `e`, the whole law after it (`∉ <S> := !S`) |
 | `D :: E` | `Law`: `D` obeys the law `E`, an `Aton` that takes `D`, so `E[D] == ⊤` |
 | `N :: law` | at the head of a definition, `N` is the `Aton` that obeys the law, which names it `N` (`Id :: Id.A = A.Id = A`); a `::` name used as an `Aton` (`Plus^n`, `Id.A`) stands for one fixed member of its `Set` |
 | `N <p> :: law`, `N` inside the law | the `Set` of the `Atons` that obey the law, each in place of `N`: `N <p> := { D -> (D :: { N -> law })[D] }`; `x ∈ N[p]` says `x` is one (`Tuple <N> :: DOM[Tuple] == Interval[N]`, then `(a, b) ∈ Tuple[2]`); `<p>` may be absent (`Endogenous :: DOM[Endogenous] == COD[Endogenous]`) |
