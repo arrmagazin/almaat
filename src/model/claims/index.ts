@@ -1,5 +1,6 @@
 import { ATON_CLAIMS } from "./aton";
 import { COMPOSITION_CLAIMS } from "./composition";
+import { GRAPHS_CLAIMS } from "./graphs";
 import { NUMERALS_CLAIMS } from "./numerals";
 import { SETS_CLAIMS } from "./sets";
 
@@ -13,4 +14,10 @@ export type Claim = {
   readonly holds: () => boolean;
 };
 
-export const CLAIMS: readonly Claim[] = [...ATON_CLAIMS, ...SETS_CLAIMS, ...COMPOSITION_CLAIMS, ...NUMERALS_CLAIMS];
+export const CLAIMS: readonly Claim[] = [
+  ...ATON_CLAIMS,
+  ...SETS_CLAIMS,
+  ...COMPOSITION_CLAIMS,
+  ...NUMERALS_CLAIMS,
+  ...GRAPHS_CLAIMS,
+];
