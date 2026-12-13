@@ -165,7 +165,7 @@ Ray *(Promenj)*
 Range *(Adrezok)*
 : `Set` of all `Numbers` strictly greater than `N` and at most `M`, with `N < M`.
 
-> `Range <N,M> { n -> (N < n ≤ M)[n] }`
+> `Range <N, M> { n -> (N < n ≤ M)[n] }`
 
 ## Sequences
 
