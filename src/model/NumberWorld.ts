@@ -11,6 +11,8 @@ export type Integer = readonly [Aton, Aton];
 export class NumberWorld {
   private readonly numerals: Aton[] = [U];
   private readonly probe: Aton = () => this.probe;
+  private readonly ids = new Map<Aton, number>();
+  private readonly tuples = new Map<string, Aton>();
 
   /** `limit`: the largest value the world reads. */
   constructor(readonly limit: number) {}
@@ -124,9 +126,20 @@ export class NumberWorld {
     return (n) => truth(this.lt(N, n) && !this.lt(M, n))(n);
   }
 
-  /** The Tuple of `xs`: `{ 0 | 1 | … | * -> x₀ | x₁ | … | Z }`. */
+  /** The Tuple of `xs`: `{ 0 | 1 | … | * -> x₀ | x₁ | … | Z }`, one Aton per entry list; `()` is `Z`, the only empty Aton. */
   seq(...xs: Aton[]): Aton {
-    return literal(...xs.map((x, i) => [this.num(i), () => x] as const), ["*", () => Z]);
+    if (!xs.length) return Z;
+    const key = xs.map((x) => this.ids.get(x) ?? this.ids.set(x, this.ids.size).size - 1).join();
+    const known = this.tuples.get(key);
+    if (known) return known;
+    const T = literal(...xs.map((x, i) => [this.num(i), () => x] as const), ["*", () => Z]);
+    this.tuples.set(key, T);
+    return T;
+  }
+
+  /** The Tuple that `T` is entry by entry, as `seq` builds it: a Slice `T.M` read as one Aton. */
+  entries(T: Aton): Aton {
+    return this.seq(...this.nums(this.length(T)).map((i) => T(i)));
   }
 
   /** `|DOM[T]|`: how many Numbers `T` answers. */

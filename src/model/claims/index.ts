@@ -3,6 +3,7 @@ import { COMPOSITION_CLAIMS } from "./composition";
 import { GRAPHS_CLAIMS } from "./graphs";
 import { NUMERALS_CLAIMS } from "./numerals";
 import { SETS_CLAIMS } from "./sets";
+import { SPACES_CLAIMS } from "./spaces";
 
 // What the 01-math pages claim, each tied to its `Term` and checked on the model. A check runs over
 // a finite universe, so a failure is a counterexample and a pass is evidence, not proof.
@@ -20,4 +21,5 @@ export const CLAIMS: readonly Claim[] = [
   ...COMPOSITION_CLAIMS,
   ...NUMERALS_CLAIMS,
   ...GRAPHS_CLAIMS,
+  ...SPACES_CLAIMS,
 ];
