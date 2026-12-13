@@ -110,3 +110,14 @@ export const curry =
   (x) =>
   (y) =>
     A(tuple(x, y));
+/** Strelka: `Arr <s,J> { s | * -> J[s] | Z }`. */
+export const arr = (s: Aton, J: Aton): Aton => literal([s, () => J(s)], ["*", () => Z]);
+/** The Composition of a Tuple's entries, last first: `p[n − 1].….p[0]`. */
+export const composition = (p: readonly Aton[]) => p.reduce((acc, s) => dot(s, acc));
+
+// Counting helpers for the finite universes.
+/** How many Atons of `within` `A` answers `valent`. */
+export const count = (A: Aton, within: readonly Aton[]) => within.filter((x) => A(x) !== Z).length;
+/** Every list of `len` entries from `xs`. */
+export const tuplesOf = <T>(xs: readonly T[], len: number): T[][] =>
+  len ? tuplesOf(xs, len - 1).flatMap((t) => xs.map((x) => [...t, x])) : [[]];

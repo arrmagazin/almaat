@@ -1,4 +1,4 @@
-import { type Aton, dot, extEq, PLUS, TOP, tuple, U, Z } from "../functions";
+import { type Aton, dot, extEq, PLUS, TOP, tuple, tuplesOf, U, Z } from "../functions";
 import { type Integer, NumberWorld } from "../NumberWorld";
 import { a, b, c, maps, points, S, subsets } from "./consts";
 import type { Claim } from "./index";
@@ -13,8 +13,6 @@ const range = (k: number) => Array.from({ length: k }, (_, i) => i);
 const small = range(9);
 const tiny = range(4);
 /** Every Tuple of `length` over `xs`. */
-const tuplesOf = (xs: readonly Aton[], length: number): Aton[][] =>
-  length === 0 ? [[]] : tuplesOf(xs, length - 1).flatMap((t) => xs.map((x) => [...t, x]));
 const injective = (t: readonly Aton[]) => new Set(t).size === t.length;
 /** A list's entry `i`, or `Z` past its end. */
 const at = (xs: readonly Aton[], i: number) => xs[i] ?? Z;

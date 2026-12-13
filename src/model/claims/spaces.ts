@@ -1,4 +1,4 @@
-import { type Aton, DOM, dot, elementOf, extEq, setOf, subsetOf, truth, U, Z } from "../functions";
+import { type Aton, DOM, dot, elementOf, extEq, setOf, subsetOf, truth, tuplesOf, U, Z } from "../functions";
 import { NumberWorld } from "../NumberWorld";
 import { SetWorld } from "../SetWorld";
 import { cluster, collections, has, membersOf, points, subsetList, subsets } from "./consts";
@@ -11,8 +11,6 @@ import type { Claim } from "./index";
 const W = new NumberWorld(8);
 const full = subsets[subsets.length - 1][0];
 const axes = subsetList.filter((T) => T !== Z);
-const tuplesOf = (xs: readonly Aton[], len: number): Aton[][] =>
-  len ? tuplesOf(xs, len - 1).flatMap((t) => xs.map((x) => [...t, x])) : [[]];
 const upTo = (xs: readonly Aton[], max: number) => Array.from({ length: max }, (_, k) => tuplesOf(xs, k + 1)).flat();
 /** The Spaces of up to three Axes, as their entry lists and as Tuples. */
 const spaces = upTo(axes, 3).map((xs) => [W.seq(...xs), xs] as const);
