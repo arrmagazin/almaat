@@ -7,11 +7,15 @@ keywords: [math, sets]
 ## Sets
 
 Set *(Sito)*
-: `Aton` responds `constructively` with `fixed` or `empty`.
+: `Aton` whose `Sponds` are `constructive` and pass unchanged through the `Ton` of their `Arg`.
 
-> `Set { * -> ( * | Z ) }`
+> `Set :: (@[x].Set)[x] IS Set[x]`
 
 *NOTE*: so Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
+
+*NOTE*: `@[x]` passes only `x` and `Z`, so every `Spond` is `fixed` or `empty`.
+
+*NOTE*: Tons do not compose into a `Set`: `@[a].@[b]` is `Puston` unless `a IS b`. They join as alternatives: `{a, b}` is `{ a | b | * -> a | b | Z }`.
 
 ---
 

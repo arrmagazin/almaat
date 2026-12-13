@@ -48,21 +48,26 @@ Composition *(Tvor)*
 
 ## Binary Predicates
 
-**DEF**: an `Aton` that responds only with `Proston` or `Puston` called **`Predicate`**
+Indicator
+: `Aton` that responds `empty` only to `Puston`, otherwise `Proston`.
 
-*NOTE*: `Puston` is a `Predicate` by definition.
+> `# { Z | * -> Z | U }`
+
+---
+
+Predicate
+: `Aton` that `Indicator` passes unchanged, so it responds only with `Proston` or `Puston`.
+
+> `Predicate :: #.Predicate == Predicate`
+
+*NOTE*: `Puston` is a `Predicate` by definition, and so is `Indicator`: `#.# == #`.
+
+---
 
 Verum (short `T`)
 : `Predicate` that *always* responds with `Proston`.
 
 > `⊤ { * -> U }`
-
----
-
-Indicator
-: `Predicate` that responds `empty` only to `Puston`.
-
-> `# { Z | * -> Z | U }`
 
 ---
 
