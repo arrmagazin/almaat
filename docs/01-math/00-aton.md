@@ -111,21 +111,21 @@ Composition *(Tvor)*
 L-Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
 
-> `LId <A> :: { D -> D.A == A }`
+> `LId <A> :: LId.A == A`
 
 ---
 
 R-Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
 
-> `RId <A> :: { D -> A.D == A }`
+> `RId <A> :: A.RId == A`
 
 ---
 
 Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
-> `Id <A> :: { D -> D.A = A.D = A }`
+> `Id <A> :: Id.A = A.Id = A`
 
 *NOTE*: `Proston` is the *universal* `Identity`.
 
@@ -134,7 +134,7 @@ Identity
 Nil *(Nishto\*)*
 : `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
-> `Nil :: { D -> D.A = A.D = D }`
+> `Nil :: Nil.A = A.Nil = Nil`
 
 *NOTE*: `Puston` is the *universal* `Nil`.
 
@@ -150,7 +150,7 @@ Indicator
 Predicate
 : `Aton` that has `Indicator` as its `L-Identity`, so it responds only with `Proston` or `Puston`.
 
-> `Predicate :: { D -> #.D == D }`
+> `Predicate :: #.Predicate == Predicate`
 
 *NOTE*: `Puston` is a `Predicate` by definition, and so is `Indicator`: `#.# == #`.
 

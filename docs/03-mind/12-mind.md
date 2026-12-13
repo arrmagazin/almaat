@@ -12,7 +12,7 @@ In a `System`, a source is any `Aton` characterized primarily by the values it p
 Mind *(Razvaga)*
 : a `System` of `Neuron` and `Sensor`.
 
-> `Mind :: { D -> D ∈ System, P ∈ D ⟹ (P ∈ Neuron ∨ P ∈ Sensor) }`
+> `Mind :: Mind ∈ System, P ∈ Mind ⟹ (P ∈ Neuron ∨ P ∈ Sensor)`
 
 *NOTE*: a `Mind` is a `System` whose **`State`** is `Thought` (the distribution of weights across `Neuron`s), whose internal **`Communication`** is the weighted signals between `Neuron`s, and whose **`Behavior`** is the projection of `Thought` into actions or expressed words (speech, motor output, writing).
 
@@ -21,7 +21,7 @@ Mind *(Razvaga)*
 Sensor *(Datqyk)*
 : a source that outputs a numerical Weight in response to external `Communication`.
 
-> `Sensor :: { D -> D: Communication ⇒ Number }`
+> `Sensor :: Sensor: Communication ⇒ Number`
 
 *NOTE*: within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
 
@@ -41,7 +41,7 @@ Neuron *(Nejron)*
 Thought *(Dumka)*
 : a distribution of Weight across `Neuron`s.
 
-> `Thought :: { D -> D: Neuron ⇒ Number }`
+> `Thought :: Thought: Neuron ⇒ Number`
 
 *NOTE*: the internal representation — the pattern of activation across the network. `Thought` is the `Mind`'s `State`, not its `Behavior`.
 
@@ -50,7 +50,7 @@ Thought *(Dumka)*
 Signal *(Zyk\*)*
 : a distribution of Weight across `Sensor`s.
 
-> `Signal :: { D -> D: Sensor ⇒ Number }`
+> `Signal :: Signal: Sensor ⇒ Number`
 
 *NOTE*: the external stimulus pattern — the input projection from the `Environment` into the `Mind`.
 
@@ -59,7 +59,7 @@ Signal *(Zyk\*)*
 Codebook *(Kodavik\*)*
 : the mapping a `Mind` holds between `Signal` and `Thought`.
 
-> `Codebook :: { D -> D: Signal ⇒ Thought }`
+> `Codebook :: Codebook: Signal ⇒ Thought`
 
 *NOTE*: what encodes a `Thought` for transmission and decodes an arriving `Signal`. Two `Minds` communicate reliably only where their `Codebooks` agree.
 

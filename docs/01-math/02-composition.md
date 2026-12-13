@@ -18,7 +18,7 @@ Fitted *(Shtyvnost)*
 Bijective
 : `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
 
-> `A⁻¹ :: { D -> D.A == DOM[A], A.D == COD[A] }`
+> `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
 
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 

@@ -9,7 +9,7 @@ keywords: [math, numerals]
 Plus
 : an `Injective` `Aton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
 
-> `Plus :: { D -> D ∈ Injective, COD[D] ⊆ DOM[D], ![DOM[D] ⊆ COD[D]] }`
+> `Plus :: Plus ∈ Injective, COD[Plus] ⊆ DOM[Plus], ![DOM[Plus] ⊆ COD[Plus]]`
 
 *NOTE*: `{ S -> @[S] }` is one such `Aton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
 
@@ -20,7 +20,7 @@ Plus
 Induction<A>
 : the least `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
 
-> `Induction <A> :: { D -> U ∈ D[A], x ∈ D[A] ⟹ A.x ∈ D[A] }`
+> `Induction <A> :: U ∈ Induction[A], x ∈ Induction[A] ⟹ A.x ∈ Induction[A]`
 
 *NOTE*: *least*: a `Sub` of every `Set` with both properties. Its `Elements` are `U`, `A`, `A.A`, `A.A.A`, and so on.
 
@@ -38,7 +38,7 @@ Numerals *(Liqby)*
 Number *(Lik)*
 : `Element` of `Numerals`.
 
-> `Number :: { D -> D ∈ Numerals }`
+> `Number :: Number ∈ Numerals`
 
 ---
 
@@ -172,14 +172,14 @@ Range *(Adrezok)*
 Tuple *(Radok)*
 : `Aton` over `Interval`.
 
-> `Tuple <N> :: { D -> DOM[D] == Interval[N] }`
+> `Tuple <N> :: DOM[Tuple] == Interval[N]`
 
 ---
 
 Cardinality *(Mahutnasc\*)*
 : the length `n` of an `Injective` `Tuple` whose `Codomain` is the `Set`.
 
-> `|S| := n :: { D -> T ∈ Tuple[D], T ∈ Injective, COD[T] == S }`
+> `|S| := n :: T ∈ Tuple[n], T ∈ Injective, COD[T] == S`
 
 *NOTE*: every such `Tuple` gives the same `n`, so `T` may be any of them. A `Set` with none is infinite and has no `Cardinality` here.
 
@@ -197,28 +197,28 @@ Concatenation *(Zluqenne\*)*
 Queue *(Qerga)*
 : `Aton` over `Ray`.
 
-> `Queue <N> :: { D -> DOM[D] == Ray[N] }`
+> `Queue <N> :: DOM[Queue] == Ray[N]`
 
 ---
 
 Scoring *(Padlik\*)*
 : `Aton` into `Numerals`.
 
-> `Scoring :: { D -> COD[D] ⊆ Numerals }`
+> `Scoring :: COD[Scoring] ⊆ Numerals`
 
 ---
 
 Vector *(Vektar\*)*
 : `Scoring` `Tuple`.
 
-> `Vector <N> :: { D -> D ∈ Scoring, D ∈ Tuple[N] }`
+> `Vector <N> :: Vector ∈ Scoring, Vector ∈ Tuple[N]`
 
 ## Slice
 
 Mask *(Maska)*
 : `Injective` `Tuple` of length `n` into an `Interval` of length `m ≥ n`.
 
-> `Mask <n, m> :: { D -> D ∈ Tuple[n], D ∈ Injective, D: Interval[n] ⇒ Interval[m], m ≥ n }`
+> `Mask <n, m> :: Mask ∈ Tuple[n], Mask ∈ Injective, Mask: Interval[n] ⇒ Interval[m], m ≥ n`
 
 ---
 
@@ -232,7 +232,7 @@ Slice *(Zrez)*
 Matrix (2D-array) *(Mantra)*
 : a `Tuple` of `Tuples`.
 
-> `Matrix <n> :: { D -> D ∈ Tuple[n], i ∈ Interval[n] ⟹ D[i] ∈ Tuple[|DOM[D[i]]|] }`
+> `Matrix <n> :: Matrix ∈ Tuple[n], i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|]`
 
 ---
 

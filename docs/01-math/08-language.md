@@ -92,14 +92,14 @@ Theory *(Vyznanne)*
 Axiom *(Padvalina\*)*
 : `Word` that no `Rewriting` of the given `Grammar` yields.
 
-> `Axiom <Grammar> :: { D -> r ∈ Rewriting[Grammar] ⟹ D ∉ COD[r] }`
+> `Axiom <Grammar> :: r ∈ Rewriting[Grammar] ⟹ Axiom ∉ COD[r]`
 
 ---
 
 Terminal *(Nazva)*
 : `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-> `Terminal <Grammar> :: { D -> r ∈ Rewriting[Grammar] ⟹ D ∉ DOM[r] }`
+> `Terminal <Grammar> :: r ∈ Rewriting[Grammar] ⟹ Terminal ∉ DOM[r]`
 
 ---
 
@@ -113,21 +113,21 @@ Language *(Mova)*
 Unrestricted Grammar *(Volny Pravapis)*
 : `Grammar` that constrains its `Rules` in no way.
 
-> `Unrestricted <D> :: { X -> X ⊆ Rule[D] }`
+> `Unrestricted <D> :: Unrestricted ⊆ Rule[D]`
 
 ---
 
 Context-sensitive Grammar *(Kantekstny Pravapis)*
 : `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
-> `Context-sensitive <D> :: { X -> X ∈ Unrestricted[D], (r ∈ X ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]| }`
+> `Context-sensitive <D> :: Context-sensitive ∈ Unrestricted[D], (r ∈ Context-sensitive ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]|`
 
 ---
 
 Context-free Grammar *(Bezkantekstny Pravapis)*
 : `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
 
-> `Context-free <D> :: { X -> X ∈ Unrestricted[D], (r ∈ X ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1 }`
+> `Context-free <D> :: Context-free ∈ Unrestricted[D], (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1`
 
 *NOTE*: a `Subject` is never a `Terminal`, since a `Rule` takes it.
 
@@ -136,7 +136,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 Regular Grammar *(Regularny Pravapis\*)*
 : `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
 
-> `Regular <D> :: { X -> X ∈ Context-free[D], (r ∈ X ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[X] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[X]]))) }`
+> `Regular <D> :: Regular ∈ Context-free[D], (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]])))`
 
 *NOTE*: mirroring every `Object` to `(N, t)` gives the left-linear form and the same `Language`.
 
