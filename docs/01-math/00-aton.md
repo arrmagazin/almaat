@@ -45,6 +45,8 @@ Sameness
 
 *NOTE*: `Puston` is the only `Aton` whose every response is `empty`: an `Aton` that responds `empty` to every `Arg` *is* `Puston`.
 
+*NOTE*: `Proston` is the only `Aton` whose every response is `fixed`: an `Aton` that responds `fixed` to every `Arg` *is* `Proston`.
+
 ---
 
 Definition *(Vyznaqenne)*
