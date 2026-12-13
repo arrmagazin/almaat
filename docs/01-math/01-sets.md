@@ -22,7 +22,7 @@ Set *(Sito)*
 
 *NOTE*: `@[x]` passes only `x` and `Z`, so every `Spond` is `fixed` or `empty`.
 
-*NOTE*: Tons do not compose into a `Set`: `@[a].@[b]` is `Puston` unless `a IS b`. They join as alternatives: `{a, b}` is `{ a | b | * -> a | b | Z }`.
+*NOTE*: Tons can join as AlternativesSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
 
 ---
 

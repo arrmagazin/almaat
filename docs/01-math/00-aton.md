@@ -37,7 +37,7 @@ Proston (short `U`)
 
 ---
 
-Verum (short `T`)
+Verum (Tautology, short `T`)
 : `Predicate` that *always* responds with `Proston`.
 
 > `⊤ { * -> U }`
@@ -47,13 +47,13 @@ Verum (short `T`)
 Sameness
 : two names denote one `Aton`: the match every pattern makes, taken as given.
 
-> `IS <a> { a | * -> U | Z }` — short `b IS a`
+> `IS <a> { a | * -> U | Z }` — infix `b IS a`
 
 *NOTE*: `Sameness` is built from nothing else, so the `Equalities` below can be built from it.
 
 ---
 
-Definition *(Vyznaqenne\*)*
+Definition *(Vyznaqenne)*
 : `Sameness` stated as given: from here on the name `N` denotes the `Aton` `e`.
 
 > `:= { N -> e -> N IS e }` — infix `N := e`
@@ -98,9 +98,9 @@ Equality *(Pownaja Rownost)*
 ---
 
 Law *(Zakon)*
-: `Aton` that tests whether a given `Aton` obeys a law: the law, given it, is a tautology.
+: `Aton` that checks whether a given `Aton` always satisfies a rule: applying the rule to that input always evaluates to a `Tautology`.
 
-> `Law <D, E> { E[D] == ⊤ }` — short `D :: E`
+> `:: <D, E> := E[D] == ⊤` — infix `D :: E`
 
 *NOTE*: at the head of a definition `::` binds the name in the law: `N <p> :: law` is `N <p> := { D -> (D :: { N -> law })[D] }`, the `Atons` that obey the law, each in place of `N`. The full form is in [Aton Notation](_references/09-aton-notation.md).
 
@@ -109,7 +109,7 @@ Law *(Zakon)*
 Composition *(Tvor)*
 : the `Aton` that feeds the `Sponds` of one `Aton` to another as its `Args`.
 
-> `. { A -> B -> x -> A[B[x]] }` — short `A.B`
+> `. { A -> B -> x -> A[B[x]] }` — infix `A.B`
 
 *NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C = A.(B.C)`.
 
@@ -159,9 +159,9 @@ Indicator
 Predicate
 : `Aton` that has `Indicator` as its `L-Identity`, so it responds only with `Proston` or `Puston`.
 
-> `Predicate :: #.Predicate == Predicate`
+> `Predicate :: #Predicate == Predicate`
 
-*NOTE*: `Puston` is a `Predicate` by definition, and so is `Indicator`: `#.# == #`.
+*NOTE*: `Puston` is a `Predicate` by definition, and so is `Indicator`: `## == #`.
 
 ---
 
@@ -175,7 +175,7 @@ Invertor
 Logitron
 : it builds a `Predicate` from `P` and `Q`, applying `TT` to `#P`, then the result to `#Q`.
 
-> `Logitron <P, Q, TT> { x -> TT[#P[x]][#Q[x]] }`
+> `Logitron <TT, P, Q> { x -> TT[#P[x]][#Q[x]] }`
 
 *NOTE*: a named `Logitron` can be written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
 
@@ -202,7 +202,7 @@ So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`):
 | **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | 🟩 | 🟩 | 🟩 | 🔴 |
 | **Tautology** | `{ * -> ⊤ }` | 🟩 | 🟩 | 🟩 | 🟩 |
 
-*NOTE*: a row is **`commutative`** where its 🟩🔴 and 🔴🟩 columns agree:
+*NOTE*: a row is **`commutative`** where its 🟩🔴 and 🔴🟩 columns agree.
 
 ## SEE ALSO
 
