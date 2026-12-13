@@ -4,7 +4,8 @@ import { a, b, c, maps, points, S, subsets } from "./consts";
 import type { Claim } from "./index";
 
 // Numbers up to 24 cover the sums and products below; `R`, up to 200, the cross-products of Rational
-// Arithmetic over Integers. `small` and `tiny` keep the loops short.
+// Arithmetic over Integers. A Number reads by its value in either world, so the order `<`, whose formula
+// tries every Number below the limit, runs in `W`. `small` and `tiny` keep the loops short.
 const W = new NumberWorld(24);
 const R = new NumberWorld(200);
 const n = (k: number) => W.num(k);
@@ -41,6 +42,18 @@ const equivalent = (x: Ratio, y: Ratio) => {
   const holds = R.integerSame(R.integerTimes(x[0], y[1]), R.integerTimes(y[0], x[1]));
   known.set(key, holds);
   return holds;
+};
+/** `p / q < r / s ⟺ p · s < r · q` for `q`, `s` above `0`; a Ratio with a negative second is first read as `(−p) / (−q)`. */
+const below = (x: Ratio, y: Ratio) => {
+  const up = ([p, q]: Ratio): Ratio =>
+    W.integerLt(q, ZERO)
+      ? [
+          [p[1], p[0]],
+          [q[1], q[0]],
+        ]
+      : [p, q];
+  const [[p, q], [r, s]] = [up(x), up(y)];
+  return W.integerLt(W.integerTimes(p, s), W.integerTimes(r, q));
 };
 /** Rational Arithmetic, each formula over Integers. */
 const plusRatio = ([p, q]: Ratio, [r, s]: Ratio): Ratio => [
@@ -136,6 +149,18 @@ export const NUMERALS_CLAIMS: readonly Claim[] = [
       ) && small.every((k) => W.integer(n(k), n(0))(tuple(n(k), n(0))) !== Z),
   },
   {
+    term: "Integer",
+    says: "`Integer[p][q] < Integer[r][s] ⟺ p + s < r + q` is the order of `p − q` and `r − s`, and total",
+    holds: () =>
+      ints.every((x) =>
+        ints.every(
+          (y) =>
+            W.integerLt(x, y) === signed(x) < signed(y) &&
+            [W.integerLt(x, y), R.integerSame(x, y), W.integerLt(y, x)].filter(Boolean).length === 1
+        )
+      ),
+  },
+  {
     term: "Negation",
     says: "`−Integer[p][q]`, that is `Integer[q][p]`, holds `(r, s)` exactly when `r − s` is `q − p`",
     holds: () =>
@@ -195,6 +220,19 @@ export const NUMERALS_CLAIMS: readonly Claim[] = [
     says: "`Rational[p][q]` holds `(r, s)` exactly when `r / s` and `p / q` are one fraction, signs included",
     holds: () =>
       ratios.every((x) => ratios.every((y) => equivalent(x, y) === isFraction(y, signed(x[0]), signed(x[1])))),
+  },
+  {
+    term: "Rational",
+    says: "`Integer` `n` is `Rational[n][1]`, and the order of `Rationals`, negative seconds first turned, is the order of fractions and total",
+    holds: () =>
+      ints.every((i) => ratios.every((y) => equivalent([i, [R.num(1), U]], y) === isFraction(y, signed(i), 1))) &&
+      ratios.every((x) =>
+        ratios.every(
+          (y) =>
+            below(x, y) === signed(x[0]) / signed(x[1]) < signed(y[0]) / signed(y[1]) &&
+            [below(x, y), equivalent(x, y), below(y, x)].filter(Boolean).length === 1
+        )
+      ),
   },
   {
     term: "Rational Arithmetic",

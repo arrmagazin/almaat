@@ -111,6 +111,11 @@ export class NumberWorld {
     return this.integer(p, q)(tuple(r, s)) !== Z;
   }
 
+  /** The order of Integers: `Integer[p][q] < Integer[r][s] ⟺ p + s < r + q`. */
+  integerLt([p, q]: Integer, [r, s]: Integer): boolean {
+    return this.lt(this.add(p, s), this.add(r, q));
+  }
+
   /** Interval: `Interval <N> { n -> (n < N)[n] }`. */
   interval(N: Aton): Aton {
     return (n) => truth(this.lt(n, N))(n);
