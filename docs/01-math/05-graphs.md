@@ -66,9 +66,9 @@ Cycle *(Kola)*
 ---
 
 Tree *(Dreva)*
-: `Graph` with exactly one `Root`, and exactly one ingoing `Strelka` into every other `Vertex`.
+: `Graph` with exactly one `Root`, exactly one ingoing `Strelka` into every other `Vertex`, and no `Cycle`.
 
-> `Tree :: { (a, b) -> |Vertex[Tree] ∖ ⋃[COD[{ a -> COD[a] }.Tree]]| IS 1, ({a, b} ⊆ Tree ∧ COD[a] ⊆ COD[b]) ⟹ a IS b }`
+> `Tree :: { (a, b) -> |Vertex[Tree] ∖ ⋃[COD[{ a -> COD[a] }.Tree]]| IS 1, ({a, b} ⊆ Tree ∧ COD[a] ⊆ COD[b]) ⟹ a IS b, Cycle[Tree] IS Z }`
 
 ---
 
