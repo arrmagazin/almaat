@@ -20,13 +20,11 @@ const short = spaces.filter(([, xs]) => xs.length <= 2);
 const pointTuples = upTo(points, 3).map((xs) => W.seq(...xs));
 const indices = (T: Aton) => W.nums(W.length(T));
 const size = (T: Aton) => points.filter((x) => elementOf(T)(x) === U).length;
-/** `x ∈ Tuple[n]`: a Tuple whose `Domain` is `Interval[n]`. */
-const isTuple = (x: Aton, n: number) => extEq(DOM(x), W.interval(W.num(n)), W.nums());
 
 /** Space: `Space <K> := { S -> (S ∈ Tuple[|DOM[S]|] ∧ COD[S] ⊆ K)[S] }`. */
-const inSpace = (S: Aton, K: Aton) => isTuple(S, W.length(S)) && subsetOf(W.cod(S), K, subsetList);
+const inSpace = (S: Aton, K: Aton) => W.isTuple(S, W.length(S)) && subsetOf(W.cod(S), K, subsetList);
 /** Point: `Point <S> :: { i -> Point ∈ Tuple[|DOM[S]|], i ∈ DOM[S] ⟹ Point[i] ∈ S[i] }`. */
-const isPoint = (p: Aton, S: Aton) => isTuple(p, W.length(S)) && indices(S).every((i) => elementOf(S(i))(p(i)) === U);
+const isPoint = (p: Aton, S: Aton) => W.isTuple(p, W.length(S)) && indices(S).every((i) => elementOf(S(i))(p(i)) === U);
 /** Volume: `Volume <S> { p -> (p ∈ Point[S])[p] }`. */
 const volume =
   (S: Aton): Aton =>

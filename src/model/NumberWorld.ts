@@ -1,4 +1,4 @@
-import { type Aton, DOM, dot, HASH, literal, NOT, PLUS, ton, truth, tuple, U, Z } from "./functions";
+import { type Aton, DOM, dot, extEq, HASH, literal, NOT, PLUS, ton, truth, tuple, U, Z } from "./functions";
 
 /** An Integer by its two Numbers: `(p, q)` stands for `Integer[p][q]`. */
 export type Integer = readonly [Aton, Aton];
@@ -145,6 +145,11 @@ export class NumberWorld {
   /** The Tuple that `T` is entry by entry, as `seq` builds it: a Slice `T.M` read as one Aton. */
   entries(T: Aton): Aton {
     return this.seq(...this.nums(this.length(T)).map((i) => T(i)));
+  }
+
+  /** `x ∈ Tuple[n]`: a Tuple whose `Domain` is `Interval[n]`. */
+  isTuple(x: Aton, n: number): boolean {
+    return extEq(DOM(x), this.interval(this.num(n)), this.nums());
   }
 
   /** `|DOM[T]|`: how many Numbers `T` answers. */

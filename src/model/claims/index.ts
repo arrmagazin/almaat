@@ -1,6 +1,7 @@
 import { ATON_CLAIMS } from "./aton";
 import { COMPOSITION_CLAIMS } from "./composition";
 import { GRAPHS_CLAIMS } from "./graphs";
+import { LANGUAGE_CLAIMS } from "./language";
 import { NUMERALS_CLAIMS } from "./numerals";
 import { SETS_CLAIMS } from "./sets";
 import { SPACES_CLAIMS } from "./spaces";
@@ -24,4 +25,5 @@ export const CLAIMS: readonly Claim[] = [
   ...GRAPHS_CLAIMS,
   ...SPACES_CLAIMS,
   ...STRUCTURES_CLAIMS,
+  ...LANGUAGE_CLAIMS,
 ];
