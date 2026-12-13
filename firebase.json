@@ -38,6 +38,16 @@
         "source": "/02-reality/01-matter.md",
         "destination": "/02-reality/01-frame.md",
         "type": 301
+      },
+      {
+        "source": "/01-math/10-random-variables.md",
+        "destination": "/01-math/10-randomness.md",
+        "type": 301
+      },
+      {
+        "source": "/02-reality/14-entropy.md",
+        "destination": "/02-reality/07-system.md",
+        "type": 301
       }
     ],
     "rewrites": [

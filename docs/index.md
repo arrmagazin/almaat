@@ -14,13 +14,13 @@ The core: the structures built directly on the `Aton`.
 - [Aton](01-math/00-aton.md) — Aton is the sole primitive of the entire framework.
 - [Sets](01-math/01-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
 - [Composition](01-math/02-composition.md) — The properties of Composition: Identity and Nil, Fitted and Bijective Atons, Currying and Partial Application.
-- [Numerals](01-math/03-numerals.md) — Natural numbers (Number) and their order, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
+- [Numerals](01-math/03-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
 - [Graph](01-math/04-graphs.md) — Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Spaces](01-math/05-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
 - [Structures](01-math/06-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](01-math/08-language.md) — How a Language is built from binary Code up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
 - [Probability](01-math/09-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
-- [Random Variables](01-math/10-random-variables.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
+- [Random Variables](01-math/10-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
 
 ## 02 — Reality · Dynamics & Metaphysics
 
@@ -29,7 +29,6 @@ How static primitives become living systems that act, and how `Reality` itself i
 - [Frame](02-reality/01-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it.
 - [Dynamic Processes](02-reality/02-process.md) — Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps.
 - [Systems](02-reality/07-system.md) — Things as queues of presentations over a flow: the participants, the communication that couples them, and what the whole exhibits that no part does.
-- [Entropy](02-reality/14-entropy.md) — Entropy is the bridge between the State of a System and the passage of Steps: Order is never free, and a System holds Entropy back only by drawing Communication from its Environment.
 - [Evolution](02-reality/15-evolution.md) — Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes.
 - [Metaphysics](02-reality/22-metaphysics.md) — Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters.
 

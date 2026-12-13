@@ -1,8 +1,9 @@
 ---
 title: "Numerals"
-description: "Natural numbers (Number) and their order, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices."
+description: "Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices."
 keywords: [math, numerals]
 ---
+
 ## Natural Numbers
 
 Plus

@@ -159,7 +159,7 @@ Point Mass / δ *(Kropkavaja Masa\*)*
 
 > `δ<a> { A -> { U | Z -> 1 | 0 }[a ∈ A] }`
 
-*NOTE*: the *degenerate* distribution — certainty about one `Outcome` `a`. Every [`Random Variable`](10-random-variables.md#random-variables) under it has `Expected Value` `X[a]` and `Variance` 0.
+*NOTE*: the *degenerate* distribution — certainty about one `Outcome` `a`. Every [`Random Variable`](10-randomness.md#random-variables) under it has `Expected Value` `X[a]` and `Variance` 0.
 
 ## Conditioning
 
