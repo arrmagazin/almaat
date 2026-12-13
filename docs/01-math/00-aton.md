@@ -83,22 +83,22 @@ Connective
 
 | Predicate | `F` | `🟩, 🟩` | `🟩, 🔴` | `🔴, 🟩` | `🔴, 🔴` |
 | --- | --- | --- | --- | --- | --- |
-| **Contradiction** | `{ Z \| U -> Z \| Z }` | `Z` | `Z` | `Z` | `Z` |
-| **Joint Denial** | `{ Z \| U -> ! \| Z }` | `Z` | `Z` | `Z` | `U` |
-| **Converse Nonimplication** | `{ Z \| U -> U \| Z }` | `Z` | `Z` | `U` | `Z` |
-| **Negation** of `P` | `{ Z \| U -> ⊤ \| Z }` | `Z` | `Z` | `U` | `U` |
-| **Nonimplication** | `{ Z \| U -> Z \| ! }` | `Z` | `U` | `Z` | `Z` |
-| **Negation** of `Q` | `{ Z \| U -> ! \| ! }` | `Z` | `U` | `Z` | `U` |
-| **Exclusive Disjunction** | `{ Z \| U -> U \| ! }` | `Z` | `U` | `U` | `Z` |
-| **Alternative Denial** | `{ Z \| U -> ⊤ \| ! }` | `Z` | `U` | `U` | `U` |
-| **Conjunction** `P ∧ Q` | `{ Z \| U -> Z \| U }` | `U` | `Z` | `Z` | `Z` |
-| **Biconditional** | `{ Z \| U -> ! \| U }` | `U` | `Z` | `Z` | `U` |
-| **Projection** of `Q` | `{ Z \| U -> U \| U }` | `U` | `Z` | `U` | `Z` |
-| **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | `U` | `Z` | `U` | `U` |
-| **Projection** of `P` | `{ Z \| U -> Z \| ⊤ }` | `U` | `U` | `Z` | `Z` |
-| **Converse Implication** | `{ Z \| U -> ! \| ⊤ }` | `U` | `U` | `Z` | `U` |
-| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | `U` | `U` | `U` | `Z` |
-| **Tautology** | `{ Z \| U -> ⊤ \| ⊤ }` | `U` | `U` | `U` | `U` |
+| **Contradiction** | `{ Z \| U -> Z \| Z }` | `🔴` | `🔴` | `🔴` | `🔴` |
+| **Joint Denial** | `{ Z \| U -> ! \| Z }` | `🔴` | `🔴` | `🔴` | `🟩` |
+| **Converse Nonimplication** | `{ Z \| U -> U \| Z }` | `🔴` | `🔴` | `🟩` | `🔴` |
+| **Negation** of `P` | `{ Z \| U -> ⊤ \| Z }` | `🔴` | `🔴` | `🟩` | `🟩` |
+| **Nonimplication** | `{ Z \| U -> Z \| ! }` | `🔴` | `🟩` | `🔴` | `🔴` |
+| **Negation** of `Q` | `{ Z \| U -> ! \| ! }` | `🔴` | `🟩` | `🔴` | `🟩` |
+| **Exclusive Disjunction** | `{ Z \| U -> U \| ! }` | `🔴` | `🟩` | `🟩` | `🔴` |
+| **Alternative Denial** | `{ Z \| U -> ⊤ \| ! }` | `🔴` | `🟩` | `🟩` | `🟩` |
+| **Conjunction** `P ∧ Q` | `{ Z \| U -> Z \| U }` | `🟩` | `🔴` | `🔴` | `🔴` |
+| **Biconditional** | `{ Z \| U -> ! \| U }` | `🟩` | `🔴` | `🔴` | `🟩` |
+| **Projection** of `Q` | `{ Z \| U -> U \| U }` | `🟩` | `🔴` | `🟩` | `🔴` |
+| **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | `🟩` | `🔴` | `🟩` | `🟩` |
+| **Projection** of `P` | `{ Z \| U -> Z \| ⊤ }` | `🟩` | `🟩` | `🔴` | `🔴` |
+| **Converse Implication** | `{ Z \| U -> ! \| ⊤ }` | `🟩` | `🟩` | `🔴` | `🟩` |
+| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | `🟩` | `🟩` | `🟩` | `🔴` |
+| **Tautology** | `{ Z \| U -> ⊤ \| ⊤ }` | `🟩` | `🟩` | `🟩` | `🟩` |
 
 ## Sameness and Equality
 
