@@ -79,26 +79,26 @@ Connective
 
 *NOTE*: a named `Connective` is written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
 
-*NOTE*: `F` is the truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`. So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`); a row is **`commutative`** where its `🟩, 🔴` and `🔴, 🟩` columns agree:
+*NOTE*: `F` is the truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`. So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`); a row is **`commutative`** where its 🟩, 🔴 and 🔴, 🟩 columns agree:
 
-| Predicate | `F` | `🟩, 🟩` | `🟩, 🔴` | `🔴, 🟩` | `🔴, 🔴` |
+| Predicate | `F` | 🟩, 🟩 | 🟩, 🔴 | 🔴, 🟩 | 🔴, 🔴 |
 | --- | --- | --- | --- | --- | --- |
-| **Contradiction** | `{ Z \| U -> Z \| Z }` | `🔴` | `🔴` | `🔴` | `🔴` |
-| **Joint Denial** | `{ Z \| U -> ! \| Z }` | `🔴` | `🔴` | `🔴` | `🟩` |
-| **Converse Nonimplication** | `{ Z \| U -> U \| Z }` | `🔴` | `🔴` | `🟩` | `🔴` |
-| **Negation** of `P` | `{ Z \| U -> ⊤ \| Z }` | `🔴` | `🔴` | `🟩` | `🟩` |
-| **Nonimplication** | `{ Z \| U -> Z \| ! }` | `🔴` | `🟩` | `🔴` | `🔴` |
-| **Negation** of `Q` | `{ Z \| U -> ! \| ! }` | `🔴` | `🟩` | `🔴` | `🟩` |
-| **Exclusive Disjunction** | `{ Z \| U -> U \| ! }` | `🔴` | `🟩` | `🟩` | `🔴` |
-| **Alternative Denial** | `{ Z \| U -> ⊤ \| ! }` | `🔴` | `🟩` | `🟩` | `🟩` |
-| **Conjunction** `P ∧ Q` | `{ Z \| U -> Z \| U }` | `🟩` | `🔴` | `🔴` | `🔴` |
-| **Biconditional** | `{ Z \| U -> ! \| U }` | `🟩` | `🔴` | `🔴` | `🟩` |
-| **Projection** of `Q` | `{ Z \| U -> U \| U }` | `🟩` | `🔴` | `🟩` | `🔴` |
-| **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | `🟩` | `🔴` | `🟩` | `🟩` |
-| **Projection** of `P` | `{ Z \| U -> Z \| ⊤ }` | `🟩` | `🟩` | `🔴` | `🔴` |
-| **Converse Implication** | `{ Z \| U -> ! \| ⊤ }` | `🟩` | `🟩` | `🔴` | `🟩` |
-| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | `🟩` | `🟩` | `🟩` | `🔴` |
-| **Tautology** | `{ Z \| U -> ⊤ \| ⊤ }` | `🟩` | `🟩` | `🟩` | `🟩` |
+| **Contradiction** | `{ Z \| U -> Z \| Z }` | 🔴 | 🔴 | 🔴 | 🔴 |
+| **Joint Denial** | `{ Z \| U -> ! \| Z }` | 🔴 | 🔴 | 🔴 | 🟩 |
+| **Converse Nonimplication** | `{ Z \| U -> U \| Z }` | 🔴 | 🔴 | 🟩 | 🔴 |
+| **Negation** of `P` | `{ Z \| U -> ⊤ \| Z }` | 🔴 | 🔴 | 🟩 | 🟩 |
+| **Nonimplication** | `{ Z \| U -> Z \| ! }` | 🔴 | 🟩 | 🔴 | 🔴 |
+| **Negation** of `Q` | `{ Z \| U -> ! \| ! }` | 🔴 | 🟩 | 🔴 | 🟩 |
+| **Exclusive Disjunction** | `{ Z \| U -> U \| ! }` | 🔴 | 🟩 | 🟩 | 🔴 |
+| **Alternative Denial** | `{ Z \| U -> ⊤ \| ! }` | 🔴 | 🟩 | 🟩 | 🟩 |
+| **Conjunction** `P ∧ Q` | `{ Z \| U -> Z \| U }` | 🟩 | 🔴 | 🔴 | 🔴 |
+| **Biconditional** | `{ Z \| U -> ! \| U }` | 🟩 | 🔴 | 🔴 | 🟩 |
+| **Projection** of `Q` | `{ Z \| U -> U \| U }` | 🟩 | 🔴 | 🟩 | 🔴 |
+| **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | 🟩 | 🔴 | 🟩 | 🟩 |
+| **Projection** of `P` | `{ Z \| U -> Z \| ⊤ }` | 🟩 | 🟩 | 🔴 | 🔴 |
+| **Converse Implication** | `{ Z \| U -> ! \| ⊤ }` | 🟩 | 🟩 | 🔴 | 🟩 |
+| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | 🟩 | 🟩 | 🟩 | 🔴 |
+| **Tautology** | `{ Z \| U -> ⊤ \| ⊤ }` | 🟩 | 🟩 | 🟩 | 🟩 |
 
 ## Sameness and Equality
 
