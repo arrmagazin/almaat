@@ -1,4 +1,4 @@
-import { type Aton, diff, elementOf, literal, setOf, subsetOf, truth, tuplesOf, U, Z } from "../functions";
+import { type Aton, diff, elementOf, literal, setOf, subsetOf, TOP, truth, tuplesOf, U, Z } from "../functions";
 import { NumberWorld } from "../NumberWorld";
 import { SetWorld } from "../SetWorld";
 import {
@@ -68,7 +68,13 @@ const isStochastic = (V: Aton, len: number) =>
 const delta =
   (a: Aton): Aton =>
   (A) =>
-    literal([U, () => q(ONE)], [Z, () => q(ZERO)])(elementOf(A)(a));
+    truth(subsetOf(A, Ω, points))(literal([U, () => q(ONE)], [Z, () => q(ZERO)])(elementOf(A)(a)));
+/** Support: `Support <D,K> { A -> (A ∈ K ∧ D[A] > 0)[A] }`, as its Events. */
+const support = (P: Measure, K: readonly Aton[]) => {
+  const KS = setOf(...K);
+  const S: Aton = (A) => truth(KS(A) !== Z && cmp(P(A), ZERO) > 0)(A);
+  return events.filter((A) => S(A) !== Z);
+};
 
 export const PROBABILITY_CLAIMS: readonly Claim[] = [
   {
@@ -226,17 +232,17 @@ export const PROBABILITY_CLAIMS: readonly Claim[] = [
     says: "`Support[P][K]` holds exactly the `Events` of `K` with non-zero `Probability`",
     holds: () =>
       measures.every((P) =>
-        clusters.every((K) => {
-          const KS = setOf(...K);
-          const support: Aton = (A) => truth(KS(A) !== Z && cmp(P(A), ZERO) > 0)(A);
-          return events.every((A) => (support(A) !== Z) === (K.includes(A) && cmp(P(A), ZERO) > 0));
-        })
+        clusters.every((K) => events.every((A) => support(P, K).includes(A) === (K.includes(A) && cmp(P(A), ZERO) > 0)))
       ),
   },
   {
     term: "Point Mass / δ",
-    says: "`δ[a]` is a `PD` over every `Cluster`, and its `Support` is one `Event`: the one holding `a`",
+    says: "`δ[a]` is a `PD` over every `Cluster`, its `Support` is one `Event`, the one holding `a`, and it answers `Z` to an `Aton` that is no `Event`",
     holds: () =>
+      points.every((a) => {
+        const d: Aton = () => d;
+        return delta(a)(TOP) === Z && delta(a)(d) === Z;
+      }) &&
       points.every((a) =>
         clusters.every((K) => {
           const P = (A: Aton) => fractionOf(delta(a)(A)) ?? fr(-1);
@@ -267,20 +273,20 @@ export const PROBABILITY_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Law of Total Probability / LTP",
-    says: "`P[A] = ΣB ∈ K: Pc[B][A] · P[B]` over every `Cluster`, a `B` of zero `Probability` adding `0`",
+    says: "`P[A] = ΣB ∈ Support[P][K]: Pc[B][A] · P[B]` over every `Cluster`",
     holds: () =>
       measures.every((P) =>
-        clusters.every((K) =>
-          events.every((A) => eq(P(A), sum(K.map((B) => (cmp(P(B), ZERO) > 0 ? times(Pc(P, B)(A), P(B)) : ZERO)))))
-        )
+        clusters.every((K) => events.every((A) => eq(P(A), sum(support(P, K).map((B) => times(Pc(P, B)(A), P(B)))))))
       ),
   },
   {
     term: "Bayes' Theorem",
-    says: "`Pc[B][A] = Pc[A][B] · P[A] / P[B]` where `P[A]` and `P[B]` are not zero",
+    says: "`Pc[B][A] = Pc[A][B] · P[A] / P[B]` where `P[A]` and `P[B]` are not zero, with `P[B] = ΣH ∈ Support[P][K]: Pc[H][B] · P[H]`",
     holds: () =>
-      measures.every((P) =>
-        positive(P).every((A) => positive(P).every((B) => eq(Pc(P, B)(A), over(times(Pc(P, A)(B), P(A)), P(B)))))
+      measures.every(
+        (P) =>
+          positive(P).every((A) => positive(P).every((B) => eq(Pc(P, B)(A), over(times(Pc(P, A)(B), P(A)), P(B))))) &&
+          clusters.every((K) => events.every((B) => eq(P(B), sum(support(P, K).map((H) => times(Pc(P, H)(B), P(H)))))))
       ),
   },
   {

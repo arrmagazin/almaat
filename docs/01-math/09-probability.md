@@ -157,7 +157,7 @@ Support *(Nosbit\*)*
 Point Mass / δ *(Kropkavaja Masa\*)*
 : `PD` whose `Support` is a `Ton`.
 
-> `δ <a> { A -> { U | Z -> 1 | 0 }[a ∈ A] }`
+> `δ <a> { A -> (A ⊆ SampleSpace)[{ U | Z -> 1 | 0 }[a ∈ A]] }`
 
 *NOTE*: the *degenerate* distribution — certainty about one `Outcome` `a`. Every `Random Variable` under it has `Expected Value` `X[a]` and `Variance` 0.
 
@@ -182,9 +182,9 @@ Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 ---
 
 Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
-: the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over a `Cluster`, each weighted by the `Probability` of the condition.
+: the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over the `Events` of a `Cluster` with non-zero `Probability`, each weighted by the `Probability` of the condition.
 
-> `{ (K, A) -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ K: Pc[B][A] · P[B] } == ⊤`
+> `{ (K, A) -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ Support[P][K]: Pc[B][A] · P[B] } == ⊤`
 
 *NOTE*: the `Cluster` splits A into `non-intersecting` pieces `A ∩ B`; Additivity sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 
@@ -193,7 +193,7 @@ Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 Bayes' Theorem *(Tearema Bajesa\*)*
 : reverses a `Conditional Probability`: the `Probability` of a hypothesis A given evidence B, from the `Probability` of B given A.
 
-> `Pc[B][A] = Pc[A][B] · P[A] / P[B]`, with `P[B] = ΣH ∈ K: Pc[H][B] · P[H]` over a `Cluster` `K` of hypotheses
+> `Pc[B][A] = Pc[A][B] · P[A] / P[B]`, with `P[B] = ΣH ∈ Support[P][K]: Pc[H][B] · P[H]` over a `Cluster` `K` of hypotheses
 
 *NOTE*: the roles — `P[A]` the *prior*, `Pc[A][B]` the *likelihood*, `P[B]` the *evidence* (by the `Law of Total Probability`), `Pc[B][A]` the *posterior*. Applied step after step, the posterior of one observation is the prior of the next: this is how a `Probability Distribution` is updated by a `Text` of evidence.
 
