@@ -79,13 +79,26 @@ Connective
 
 *NOTE*: a named `Connective` is written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
 
-*NOTE*: `F` is the truth table. The three in common use follow, by the values of `#P[x]` and `#Q[x]`; `Conjunction` and `Disjunction` are **`commutative`**:
+*NOTE*: `F` is the truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`. So there are sixteen, by the values of `#P[x]` and `#Q[x]`; a row is **`commutative`** where its `U, Z` and `Z, U` columns agree:
 
 | Predicate | `F` | `U, U` | `U, Z` | `Z, U` | `Z, Z` |
 | --- | --- | --- | --- | --- | --- |
-| **Conjunction** `P ∧ Q` | `U` | `U` | `Z` | `Z` | `Z` |
-| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | `U` | `U` | `U` | `Z` |
+| **Contradiction** | `{ Z \| U -> Z \| Z }` | `Z` | `Z` | `Z` | `Z` |
+| **Joint Denial** | `{ Z \| U -> ! \| Z }` | `Z` | `Z` | `Z` | `U` |
+| **Converse Nonimplication** | `{ Z \| U -> U \| Z }` | `Z` | `Z` | `U` | `Z` |
+| **Negation** of `P` | `{ Z \| U -> ⊤ \| Z }` | `Z` | `Z` | `U` | `U` |
+| **Nonimplication** | `{ Z \| U -> Z \| ! }` | `Z` | `U` | `Z` | `Z` |
+| **Negation** of `Q` | `{ Z \| U -> ! \| ! }` | `Z` | `U` | `Z` | `U` |
+| **Exclusive Disjunction** | `{ Z \| U -> U \| ! }` | `Z` | `U` | `U` | `Z` |
+| **Alternative Denial** | `{ Z \| U -> ⊤ \| ! }` | `Z` | `U` | `U` | `U` |
+| **Conjunction** `P ∧ Q` | `{ Z \| U -> Z \| U }` | `U` | `Z` | `Z` | `Z` |
+| **Biconditional** | `{ Z \| U -> ! \| U }` | `U` | `Z` | `Z` | `U` |
+| **Projection** of `Q` | `{ Z \| U -> U \| U }` | `U` | `Z` | `U` | `Z` |
 | **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | `U` | `Z` | `U` | `U` |
+| **Projection** of `P` | `{ Z \| U -> Z \| ⊤ }` | `U` | `U` | `Z` | `Z` |
+| **Converse Implication** | `{ Z \| U -> ! \| ⊤ }` | `U` | `U` | `Z` | `U` |
+| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | `U` | `U` | `U` | `Z` |
+| **Tautology** | `{ Z \| U -> ⊤ \| ⊤ }` | `U` | `U` | `U` | `U` |
 
 ## Sameness and Equality
 
