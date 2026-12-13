@@ -79,12 +79,14 @@ Connective
 
 *NOTE*: `F` is the truth table. `Conjunction`, `Disjunction` and `Implication` differ only in `F`.
 
+*NOTE*: each is written infix, between its two `Predicates`: `∧ <P, Q>` is `P ∧ Q`.
+
 ---
 
 Conjunction
 : `Predicate` that responds with `#Q` where `#P` holds, and `empty` elsewhere.
 
-> `∧ <P, Q> := Connective<P, Q, U>` — short `P ∧ Q`
+> `∧ <P, Q> := Connective<P, Q, U>`
 
 *NOTE*: `Conjunction` is **`commutative`**.
 
@@ -93,7 +95,7 @@ Conjunction
 Disjunction
 : `Predicate` that responds with `Proston` where `#P` holds, and with `#Q` elsewhere.
 
-> `∨ <P, Q> := Connective<P, Q, { Z | U -> U | ⊤ }>` — short `P ∨ Q`
+> `∨ <P, Q> := Connective<P, Q, { Z | U -> U | ⊤ }>`
 
 *NOTE*: `Disjunction` is **`commutative`**.
 
@@ -102,7 +104,7 @@ Disjunction
 Implication
 : `Predicate` that responds with `#Q` where `#P` holds, and with `Proston` elsewhere.
 
-> `⟹ <P, Q> := Connective<P, Q, { Z | U -> ⊤ | U }>` — short `P ⟹ Q`
+> `⟹ <P, Q> := Connective<P, Q, { Z | U -> ⊤ | U }>`
 
 ## Sameness and Equality
 
