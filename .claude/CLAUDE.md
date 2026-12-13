@@ -18,7 +18,7 @@ Sections 04–08 continue in `../gumanitarium`. Its pages use the terms defined 
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | `_references` | A folder the book leaves out. The index inside it and the index of its section list its pages; the root index does not. |
 | Sources | A formal page states no statistics, so most pages have no `Sources` section. |
-| Model | [src/model](../src/model) holds the book as code. `functions.ts` runs the formulas, where an `Aton` is a function, and its test checks each claim on a finite universe; `page.ts` holds a page as entities (`Page`, `Term`, `Formula`, `Note`), which `parsePage` reads and `toString()` writes back. `npm run check:model`, in the gates, fails on a refuted claim or a `01-math` page off the page shape. |
+| Model | [src/model](../src/model) holds the book as code. `functions.ts` runs the formulas, where an `Aton` is a function, and `SetWorld` the ones that test a `Set` for emptiness; their tests check each claim on a finite universe; `page.ts` holds a page as entities (`Page`, `Term`, `Formula`, `Note`), which `parsePage` reads and `toString()` writes back. `npm run check:model`, in the gates, fails on a refuted claim or a `01-math` page off the page shape. |
 
 ## Gotchas
 

@@ -1,4 +1,4 @@
-// A runnable model of the Aton page (docs/01-math/00-aton.md): an Aton is a function from its
+// A runnable model of the 01-math formulas (00-aton.md onward): an Aton is a function from its
 // Arg to its Spond, and Sameness (`IS`) is reference identity. The checks run each law over every
 // Aton of a finite universe, so a failure is a counterexample and a pass is evidence, not proof.
 
@@ -33,3 +33,50 @@ export function universeOf(names: Aton[]): Aton[] {
   const base = [...names, ...names.map(IS)];
   return [...base, ...base.flatMap((A) => base.map((B) => dot(A, B)))];
 }
+
+// Predicates and Sets (01-predicates.md, 02-sets.md). A truth is `U` or `Z`.
+
+/** Indicator: `# { Z | * -> Z | U }`. */
+export const HASH: Aton = (x) => (x === Z ? Z : U);
+/** Invertor: `! { Z | * -> U | Z }`. */
+export const NOT: Aton = (x) => (x === Z ? U : Z);
+/** Ton: `@ <p> { p | * -> p | Z }`. */
+export const ton =
+  (p: Aton): Aton =>
+  (x) =>
+    x === p ? p : Z;
+/** A truth from a check: `U` or `Z`. */
+export const truth = (holds: boolean): Aton => (holds ? U : Z);
+/** A Set literal: `{a, b}` is `{ a | b | * -> a | b | Z }`. */
+export const setOf =
+  (...members: Aton[]): Aton =>
+  (x) =>
+    members.includes(x) ? x : Z;
+/** The Set law over `universe`: `Set :: { x -> (@[x].Set)[x] IS Set[x] }`. */
+export const isSet = (S: Aton, universe: Aton[]) => universe.every((x) => dot(ton(x), S)(x) === S(x));
+/** Membership: `∈ <S> { x -> #[S[x]] }`, so `x ∈ S` is `elementOf(S)(x)`. */
+export const elementOf =
+  (S: Aton): Aton =>
+  (x) =>
+    HASH(S(x));
+/** Non-membership: `∉ <S> := !S`. */
+export const notElementOf = (S: Aton): Aton => dot(NOT, S);
+/** Containment: `∋ <x> { S -> (x ∈ S)[S] }`. */
+export const containing =
+  (x: Aton): Aton =>
+  (S) =>
+    elementOf(S)(x)(S);
+/** Domain: `DOM <A> { x -> #A[x][x] }`. */
+export const DOM =
+  (A: Aton): Aton =>
+  (x) =>
+    dot(HASH, A)(x)(x);
+/** Diff: `∖ <A,B> := DOM[!B].A`. */
+export const diff = (A: Aton, B: Aton): Aton => dot(DOM(dot(NOT, B)), A);
+/** Sub: `⊆ <Hover> { Sub -> Hover.Sub == Sub }`, over `universe`. */
+export const subsetOf = (Sub: Aton, Hover: Aton, universe: Aton[]) => extEq(dot(Hover, Sub), Sub, universe);
+/** PowerSet: `2^ <S> { Q -> (Q ⊆ S)[Q] }`, over `universe`. */
+export const powerSet =
+  (S: Aton, universe: Aton[]): Aton =>
+  (Q) =>
+    truth(subsetOf(Q, S, universe))(Q);

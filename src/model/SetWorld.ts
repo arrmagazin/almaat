@@ -1,0 +1,77 @@
+import { type Aton, containing, DOM, diff, dot, HASH, NOT, setOf, ton, Z } from "./functions";
+
+/**
+ * A finite world of Atons where an Aton that answers `Z` to every Aton of the world *is* `Z`
+ * (empty is Puston). `COD`, `⋂` and `⋃` test a Set for emptiness by applying `#` or `!` to the
+ * Set itself, so they hold only under this assumption, which 02-sets.md does not state.
+ * The world builds each Set literal and each `∋[x]` once, so a literal's Sameness is its members'.
+ */
+export class SetWorld {
+  private readonly atons: Aton[] = [];
+  private readonly literals = new Map<string, Aton>();
+  private readonly holders = new Map<Aton, Aton>();
+
+  constructor(points: Aton[]) {
+    for (const p of points) this.add(p);
+  }
+
+  /** Every Aton of the world: its points, Set literals and `∋[x]`s. */
+  get universe(): readonly Aton[] {
+    return this.atons;
+  }
+
+  private add(A: Aton): Aton {
+    if (!this.atons.includes(A)) this.atons.push(A);
+    return A;
+  }
+
+  /** The Set literal `{a, b}`, one Aton per member list. */
+  set(...members: Aton[]): Aton {
+    for (const m of members) this.add(m);
+    const key = [...new Set(members.map((m) => this.atons.indexOf(m)))].sort((p, q) => p - q).join(",");
+    const known = this.literals.get(key);
+    if (known) return known;
+    const S = setOf(...members);
+    this.literals.set(key, S);
+    return this.add(S);
+  }
+
+  /** `∋[x]`, the Set of the Sets holding `x`, one Aton per `x`. */
+  holding(x: Aton): Aton {
+    const known = this.holders.get(x);
+    if (known) return known;
+    const H = containing(x);
+    this.holders.set(x, H);
+    return this.add(H);
+  }
+
+  /** `A`, or `Z` when `A` answers `Z` to every Aton of the world. */
+  normal(A: Aton): Aton {
+    return this.atons.every((x) => A(x) === Z) ? Z : A;
+  }
+
+  /** Codomain: `COD <A> { y -> #[DOM[@[y].A]][y] }`. */
+  COD(A: Aton): Aton {
+    return (y) => HASH(this.normal(DOM(dot(ton(y), A))))(y);
+  }
+
+  /** Intersection: `⋂ <K> { x -> ![K ∖ ∋[x]][x] }`. */
+  meet(K: Aton): Aton {
+    return (x) => NOT(this.normal(diff(K, this.holding(x))))(x);
+  }
+
+  /** Union: `⋃ <K> { x -> #[K ∩ ∋[x]][x] }`. */
+  join(K: Aton): Aton {
+    return (x) => HASH(this.normal(this.intersect(K, this.holding(x))))(x);
+  }
+
+  /** `∩ <A,B> := ⋂[{A, B}]`. */
+  intersect(A: Aton, B: Aton): Aton {
+    return this.meet(this.set(A, B));
+  }
+
+  /** `∪ <A,B> := ⋃[{A, B}]`. */
+  union(A: Aton, B: Aton): Aton {
+    return this.join(this.set(A, B));
+  }
+}
