@@ -35,6 +35,13 @@ Proston (short `U`)
 
 **DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
 
+---
+
+Verum (short `T`)
+: `Predicate` that *always* responds with `Proston`.
+
+> `⊤ { * -> U }`
+
 ## Sameness and Equality
 
 Sameness
@@ -43,13 +50,6 @@ Sameness
 > `IS <a> { a | * -> U | Z }` — short `b IS a`
 
 *NOTE*: `Sameness` is built from nothing else, so the `Equalities` below can be built from it.
-
----
-
-Ton
-: the `Aton` that responds with its `param` to `param`, otherwise `empty`.
-
-> `@ <p> { p | * -> p | Z }`
 
 ---
 
@@ -84,7 +84,7 @@ Equality *(Pownaja Rownost)*
 
 *NOTE*: `(A === B)[x]` is `U` or `Z`, so applied to `(A == B)[x]` it passes it on or absorbs it: both must give `U`.
 
-*NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension. They stay apart here because an `Aton` is both operand and mapping — probed by `x[a]`, probing by `a[x]`.
+*NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
 
 ## Composition
 
@@ -146,13 +146,6 @@ Predicate
 > `Predicate :: #.Predicate == Predicate`
 
 *NOTE*: `Puston` is a `Predicate` by definition, and so is `Indicator`: `#.# == #`.
-
----
-
-Verum (short `T`)
-: `Predicate` that *always* responds with `Proston`.
-
-> `⊤ { * -> U }`
 
 ---
 

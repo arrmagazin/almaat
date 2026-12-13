@@ -6,6 +6,13 @@ keywords: [math, sets]
 
 ## Sets
 
+---
+
+Ton
+: the `Aton` that responds `fixed` to `param`, otherwise `empty`.
+
+> `@ <p> { p | * -> p | Z }`
+
 Set *(Sito)*
 : `Aton` whose `Sponds` are `constructive` and pass unchanged through the `Ton` of their `Arg`.
 
