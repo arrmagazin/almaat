@@ -35,13 +35,6 @@ Proston (short `U`)
 
 **DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
 
----
-
-Verum (Tautology, short `T`)
-: `Aton` that *always* responds with `Proston`.
-
-> `⊤ { * -> U }`
-
 ## Sameness and Equality
 
 Sameness
@@ -95,14 +88,19 @@ Equality *(Pownaja Rownost)*
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
 
+## Law
+
+Verum (Tautology, short `T`)
+: `Aton` that *always* responds with `Proston`.
+
+> `⊤ { * -> U }`
+
 ---
 
 Law *(Zakon)*
 : `Aton` that checks whether a given `Aton` always satisfies a rule: applying the rule to that input always equals `Verum`.
 
 > `:: <D, E> := E[D] == ⊤` — infix `D :: E`
-
-*NOTE*: at the head of a definition `::` binds the name in the law: `N <p> :: law` is `N <p> := { D -> (D :: { N -> law })[D] }`, the `Atons` that obey the law, each in place of `N`. The full form is in [Aton Notation](_references/09-aton-notation.md).
 
 ## Composition
 
@@ -112,6 +110,8 @@ Composition *(Tvor)*
 > `. { A -> B -> x -> A[B[x]] }` — infix `A.B`
 
 *NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C = A.(B.C)`.
+
+*NOTE*: the `.` may be dropped after a one-character punctuation symbol (`#`, and `!` below): `#P` is `#.P`.
 
 ---
 
@@ -138,7 +138,7 @@ Identity
 
 ---
 
-Nil *(Nishto\*)*
+Nil
 : `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
 > `Nil :: Nil.A = A.Nil = Nil`

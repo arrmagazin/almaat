@@ -9,16 +9,14 @@ Indicator
 
 > `# { Z | * -> Z | U }`
 
-*NOTE*: the `.` may be dropped after a one-character symbol (`#`, and `!` below): `#P` is `#.P`.
+*NOTE*: `## == #`.
 
 ---
 
 Predicate
-: `Aton` that has `Indicator` as its `L-Identity`, so it responds only with `Proston` or `Puston`.
+: `Aton` with `Indicator` as its `L-Identity`.
 
 > `Predicate :: #Predicate == Predicate`
-
-*NOTE*: `Puston` is a `Predicate` by definition, and so is `Indicator`: `## == #`.
 
 ---
 
