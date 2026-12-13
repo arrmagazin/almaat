@@ -104,7 +104,7 @@ L-Identity
 
 > `LId <A> :: LId.A == A`
 
-*NOTE*: `::` is syntactic sugar: `N :: f(N)` is `N <D> { f(D) == taut }`, so `N` takes each `D` for which the law is `taut`. Here `LId <A, D> { (D.A == A) == taut }`. The full form is in [Aton Notation](_references/09-aton-notation.md).
+*NOTE*: `::` is syntactic sugar: `N :: f(N)` is `N <D> { f(D) == ⊤ }`, so `N` takes each `D` for which the law is a tautology: it equals `Verum` (`⊤`, below). Here `LId <A, D> { (D.A == A) == ⊤ }`. The full form is in [Aton Notation](_references/09-aton-notation.md).
 
 ---
 
