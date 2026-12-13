@@ -1,47 +1,34 @@
 import { type Aton, diff, elementOf, literal, setOf, subsetOf, truth, tuplesOf, U, Z } from "../functions";
 import { NumberWorld } from "../NumberWorld";
 import { SetWorld } from "../SetWorld";
-import { cluster, collections, membersOf, nonIntersecting, points, subsetList, world } from "./consts";
+import {
+  cluster,
+  cmp,
+  collections,
+  eq,
+  fr,
+  fractionOf,
+  type Measure,
+  measureOn,
+  membersOf,
+  nonIntersecting,
+  ONE,
+  over,
+  plus,
+  points,
+  probability,
+  q,
+  subsetList,
+  sum,
+  times,
+  world,
+  ZERO,
+} from "./consts";
 import type { Claim } from "./index";
 
 // The Probability page on the three points as Outcomes: the SampleSpace `Ω = {a, b, c}`, its 8
 // Events (the world's subsets), and every Probability Measure that weighs the Outcomes by 0, 1 or 2.
 // A Probability is an Aton, one per reduced fraction: `ℚ`'s arithmetic is checked on 04-numerals.
-
-/** An exact fraction `n / d`, `d > 0`. */
-type Fraction = readonly [number, number];
-const gcd = (x: number, y: number): number => (y ? gcd(y, x % y) : Math.abs(x) || 1);
-const fr = (n: number, d = 1): Fraction => {
-  const g = gcd(n, d) * Math.sign(d);
-  return [n / g, d / g];
-};
-const plus = ([a, b]: Fraction, [c, d]: Fraction) => fr(a * d + c * b, b * d);
-const times = ([a, b]: Fraction, [c, d]: Fraction) => fr(a * c, b * d);
-const over = ([a, b]: Fraction, [c, d]: Fraction) => fr(a * d, b * c);
-const cmp = ([a, b]: Fraction, [c, d]: Fraction) => Math.sign(a * d - c * b);
-const eq = (x: Fraction, y: Fraction) => cmp(x, y) === 0;
-const sum = (xs: readonly Fraction[]) => xs.reduce(plus, fr(0));
-const ZERO = fr(0);
-const ONE = fr(1);
-
-// Fractions as Atons: the Rational `n / d`, one Aton each.
-const atoms = new Map<string, Aton>();
-const values = new Map<Aton, Fraction>();
-const q = (x: Fraction): Aton => {
-  const key = x.join("/");
-  const known = atoms.get(key);
-  if (known) return known;
-  const A: Aton = () => A;
-  atoms.set(key, A);
-  values.set(A, x);
-  return A;
-};
-const fractionOf = (x: Aton) => values.get(x);
-/** Probability: `Probability { x -> (x ∈ ℚ ∧ 0 ≤ x ≤ 1)[x] }`. */
-const probability: Aton = (x) => {
-  const v = fractionOf(x);
-  return truth(v !== undefined && cmp(v, ZERO) >= 0 && cmp(v, ONE) <= 0)(x);
-};
 
 // The SampleSpace, its Events and the Set algebra on them, every result read back as a world literal.
 const Ω = subsetList[subsetList.length - 1];
@@ -52,15 +39,7 @@ const or = (A: Aton, B: Aton) => ev(world.union(A, B));
 const not = (A: Aton) => ev(diff(Ω, A));
 const clusters = collections.filter((K) => cluster(K, Ω));
 
-/** A Probability Measure by Outcome weights: `P[A] = Σω ∈ A: w[ω] / Σw`. */
-type Measure = (A: Aton) => Fraction;
-const measureOf =
-  (w: readonly number[]): Measure =>
-  (A) =>
-    fr(
-      points.reduce((s, x, i) => s + (elementOf(A)(x) === U ? w[i] : 0), 0),
-      w.reduce((s, x) => s + x, 0)
-    );
+const measureOf = (w: readonly number[]) => measureOn(points, w);
 const weights = tuplesOf([0, 1, 2], 3).filter((w) => w.some(Boolean));
 const measures = weights.map(measureOf);
 /** Conditional Probability: `Pc <B> { A -> P[A ∩ B] / P[B] }, P[B] > 0`. */

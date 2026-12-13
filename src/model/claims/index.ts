@@ -4,6 +4,7 @@ import { GRAPHS_CLAIMS } from "./graphs";
 import { LANGUAGE_CLAIMS } from "./language";
 import { NUMERALS_CLAIMS } from "./numerals";
 import { PROBABILITY_CLAIMS } from "./probability";
+import { RANDOMNESS_CLAIMS } from "./randomness";
 import { SETS_CLAIMS } from "./sets";
 import { SPACES_CLAIMS } from "./spaces";
 import { STRUCTURES_CLAIMS } from "./structures";
@@ -28,4 +29,5 @@ export const CLAIMS: readonly Claim[] = [
   ...STRUCTURES_CLAIMS,
   ...LANGUAGE_CLAIMS,
   ...PROBABILITY_CLAIMS,
+  ...RANDOMNESS_CLAIMS,
 ];

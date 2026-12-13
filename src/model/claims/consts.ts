@@ -11,6 +11,7 @@ import {
   PLUS,
   TOP,
   ton,
+  truth,
   U,
   universeOf,
   Z,
@@ -158,3 +159,49 @@ export const logitronRows = () =>
       const row = ROW_RE.exec(line);
       return row ? [row] : [];
     });
+
+// Probability: exact fractions, a Rational as one Aton per fraction, and measures by Outcome weights.
+/** An exact fraction `n / d`, `d > 0`. */
+export type Fraction = readonly [number, number];
+const gcd = (x: number, y: number): number => (y ? gcd(y, x % y) : Math.abs(x) || 1);
+export const fr = (n: number, d = 1): Fraction => {
+  const g = gcd(n, d) * Math.sign(d);
+  return [n / g, d / g];
+};
+export const plus = ([a, b]: Fraction, [c, d]: Fraction) => fr(a * d + c * b, b * d);
+export const times = ([a, b]: Fraction, [c, d]: Fraction) => fr(a * c, b * d);
+export const over = ([a, b]: Fraction, [c, d]: Fraction) => fr(a * d, b * c);
+export const cmp = ([a, b]: Fraction, [c, d]: Fraction) => Math.sign(a * d - c * b);
+export const eq = (x: Fraction, y: Fraction) => cmp(x, y) === 0;
+export const sum = (xs: readonly Fraction[]) => xs.reduce(plus, fr(0));
+export const ZERO = fr(0);
+export const ONE = fr(1);
+
+// Fractions as Atons: the Rational `n / d`, one Aton each.
+const atoms = new Map<string, Aton>();
+const values = new Map<Aton, Fraction>();
+export const q = (x: Fraction): Aton => {
+  const key = x.join("/");
+  const known = atoms.get(key);
+  if (known) return known;
+  const A: Aton = () => A;
+  atoms.set(key, A);
+  values.set(A, x);
+  return A;
+};
+export const fractionOf = (x: Aton) => values.get(x);
+/** Probability: `Probability { x -> (x ∈ ℚ ∧ 0 ≤ x ≤ 1)[x] }`. */
+export const probability: Aton = (x) => {
+  const v = fractionOf(x);
+  return truth(v !== undefined && cmp(v, ZERO) >= 0 && cmp(v, ONE) <= 0)(x);
+};
+
+/** A Probability Measure by Outcome weights: `P[A] = Σω ∈ A: w[ω] / Σw`, over any finite `outcomes`. */
+export type Measure = (A: Aton) => Fraction;
+export const measureOn =
+  (outcomes: readonly Aton[], w: readonly number[]): Measure =>
+  (A) =>
+    fr(
+      outcomes.reduce((s, x, i) => s + (elementOf(A)(x) === U ? w[i] : 0), 0),
+      w.reduce((s, x) => s + x, 0)
+    );
