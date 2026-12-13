@@ -8,14 +8,14 @@ keywords: [reality, frame, attribute, schema]
 Attribute *(Ulastivost)*
 : `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
-> `Attribute <A, Basis, Palette> :: DOM[A] == Basis, COD[A] ∈ Palette`
+> `Attribute <A, Basis, Palette> :: DOM[A] IS Basis, COD[A] ∈ Palette`
 
 ---
 
 Frame *(Kadr)*
 : `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-> `Frame <M, n, Basis, Palette> :: DOM[M] == Interval[n], i ∈ Interval[n] ⟹ Attribute[M[i]][Basis][Palette]`
+> `Frame <M, n, Basis, Palette> :: DOM[M] IS Interval[n], i ∈ Interval[n] ⟹ Attribute[M[i]][Basis][Palette]`
 
 *NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a `Flow` of `Frames`.
 

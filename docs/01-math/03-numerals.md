@@ -172,14 +172,14 @@ Range *(Adrezok)*
 Tuple *(Radok)*
 : `Aton` over `Interval`.
 
-> `Tuple <A,N> :: DOM[A] == Interval[N]`
+> `Tuple <A,N> :: DOM[A] IS Interval[N]`
 
 ---
 
 Cardinality *(Mahutnasc\*)*
 : the length `n` of an `Injective` `Tuple` whose `Codomain` is the `Set`.
 
-> `|S| := n :: Tuple[T][n], Injective[T], COD[T] == S`
+> `|S| := n :: Tuple[T][n], Injective[T], COD[T] IS S`
 
 *NOTE*: every such `Tuple` gives the same `n`, so `T` may be any of them. A `Set` with none is infinite and has no `Cardinality` here.
 
@@ -197,7 +197,7 @@ Concatenation *(Zluqenne\*)*
 Queue *(Qerga)*
 : `Aton` over `Ray`.
 
-> `Queue <A,N> :: DOM[A] == Ray[N]`
+> `Queue <A,N> :: DOM[A] IS Ray[N]`
 
 ---
 

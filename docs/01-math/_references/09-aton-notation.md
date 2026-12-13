@@ -93,7 +93,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 | `law, law` | both laws hold |
 | `N := e` | `N` *is defined as* `e`, the whole law after it (`∉ <S> := !S`) |
 | `N :: law` | `N` is the `Aton` for which the law holds (`Id :: Id.A = A.Id = A`) |
-| `N <A> :: law` | `A` has the property `N` when the law holds (`Endogenous <A> :: DOM[A] == COD[A]`) |
+| `N <A> :: law` | `A` has the property `N` when the law holds (`Endogenous <A> :: DOM[A] IS COD[A]`) |
 
 A comparison (`∈`, `⊆`, `<`, …) is a predicate: it gives `Proston` or `Puston` and may sit inside an expression. A relation (`=`, `==`, `===`, `⟺`) is a claim about every `Arg` or every probe and stays at the top of a law. A relation may define a comparison: `A ⊆ B ⟺ B.A == A` gives `Proston` exactly when the relation holds.
 

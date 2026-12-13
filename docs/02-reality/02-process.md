@@ -15,7 +15,7 @@ Time *(Chasis\*)*
 Flow *(Rux)*
 : the `Queue` of `Frames` over `Time`, all with the same `Basis` and `Palette`.
 
-> `Flow <F, n, Basis, Palette> :: DOM[F] == Time, t ∈ Time ⟹ Frame[F[t]][n][Basis][Palette]`
+> `Flow <F, n, Basis, Palette> :: DOM[F] IS Time, t ∈ Time ⟹ Frame[F[t]][n][Basis][Palette]`
 
 ---
 
@@ -36,7 +36,7 @@ static
 Process *(Praces\*)*
 : `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
-> `Process <Q, G, n> :: DOM[Q] == Time, i ∈ Time ⟹ Q[i + n + 1] IS G[{ j -> (j ≤ n)[Q[i + j]] }]`
+> `Process <Q, G, n> :: DOM[Q] IS Time, i ∈ Time ⟹ Q[i + n + 1] IS G[{ j -> (j ≤ n)[Q[i + j]] }]`
 
 ---
 

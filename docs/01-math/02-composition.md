@@ -27,7 +27,7 @@ Nil *(Nishto\*)*
 Fitted *(Shtyvnost)*
 : a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
-> `Fitted <A,B> :: COD[B] == DOM[A]`
+> `Fitted <A,B> :: COD[B] IS DOM[A]`
 
 *NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ Surjective[B][DOM[A]]`.
 
@@ -36,7 +36,7 @@ Fitted *(Shtyvnost)*
 Bijective
 : `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
 
-> `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
+> `A⁻¹ :: A⁻¹.A IS DOM[A], A.A⁻¹ IS COD[A]`
 
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ Injective[A]`. Being `Bijective` onto a given `Set` `S` adds `Surjective[A][S]`, which `Fitted` states for a `Composition`.
 

@@ -14,7 +14,7 @@ Five carriers are defined upstream and are *not* redefined here: `Set`, `Graph`,
 Array<X>
 : `Tuple` all of whose `Sponds` are `Elements` of a single `Set`.
 
-> `Array <A,X> :: DOM[A] == Interval[n], COD[A] ⊆ X`
+> `Array <A,X> :: DOM[A] IS Interval[n], COD[A] ⊆ X`
 
 *NOTE*: a `Tuple` is already indexed access; `Array` adds only homogeneity of the `Codomain`. Because the `Domain` is an `Interval`, an index locates its `Element` without traversal — the carrier of sorting and searching.
 
