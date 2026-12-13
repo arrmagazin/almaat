@@ -110,7 +110,7 @@ Endogenous
 Endemic
 : `Atons` sharing both `Domain` and `Codomain`.
 
-> `Endemic <A₁,A₂> :: { D -> DOM[A₁] == DOM[A₂], COD[A₁] == COD[A₂] }`
+> `Endemic <A₁,A₂> := DOM[A₁] == DOM[A₂], COD[A₁] == COD[A₂]`
 
 *NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
 

@@ -68,7 +68,7 @@ Hash Table
 Bloom Filter
 : `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
 
-> `add <B,x> :: { D -> i ∈ Interval[n] ⟹ B[hash[i][x]] IS U }`
+> `add <B,x> :: { D -> B[j] IS U ⟹ D[j] IS U, i ∈ Interval[n] ⟹ D[hash[i][x]] IS U }`
 >
 > `test <B> { x -> |Interval[n] ∖ { i -> (B[hash[i][x]] IS U)[i] }| < 1 }`
 

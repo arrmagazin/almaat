@@ -12,7 +12,7 @@ Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every 
 Permutation
 : a bijective `Tuple` from `Interval[n]` onto itself.
 
-> `π :: { D -> D: Interval[n] → Interval[n] }` bijective
+> `π :: { D -> D: Interval[n] ⇒ Interval[n], D ∈ Injective, D ∈ Surjective[Interval[n]] }`
 
 ---
 
@@ -56,7 +56,7 @@ Power-Count
 Multiset
 : a `Scoring` `Aton` over a `Set`: it counts the occurrences of each `Element`.
 
-> `M :: { D -> D: S → Number }`
+> `M :: { D -> D: S ⇒ Number }`
 
 *NOTE*: generalizes `Set` by allowing multiplicity.
 

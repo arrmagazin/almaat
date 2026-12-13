@@ -202,7 +202,7 @@ Bayes' Theorem *(Tearema Bajesa\*)*
 Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 : `Events` whose joint `Probability` is the product of their `Probabilities`.
 
-> `Independent <A,B> :: { D -> P[A ∩ B] = P[A] · P[B] }` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
+> `Independent <A,B> := P[A ∩ B] = P[A] · P[B]` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
 
 *NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] · P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
 

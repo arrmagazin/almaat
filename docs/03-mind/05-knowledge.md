@@ -8,14 +8,10 @@ keywords: [mind, knowledge]
 Opinion *(Merkovanne)*
 : an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
 
-> `Opinion :: { D -> D: Expression ⇒ (View × Place ⇒ {0, 1}) }`
-
 ---
 
 Doubt *(Sumlev\*)*
 : a suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
-
-> `Doubt :: { D -> D: Opinion → suspended }`
 
 ---
 

@@ -9,7 +9,7 @@ keywords: [math, composition]
 Fitted *(Shtyvnost)*
 : a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
-> `Fitted <A,B> :: { D -> COD[B] == DOM[A] }`
+> `Fitted <A,B> := COD[B] == DOM[A]`
 
 *NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ B ∈ Surjective[DOM[A]]`.
 

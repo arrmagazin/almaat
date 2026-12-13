@@ -8,7 +8,7 @@ keywords: [reality, system, participant, communication]
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
-> `Transition <X, i, a, b> :: { D -> a ∈ State[X][i], b ∈ State[X][i + 1] }`
+> `Transition <X, i, a, b> := a ∈ State[X][i], b ∈ State[X][i + 1]`
 
 ---
 
@@ -103,7 +103,7 @@ Coupling *(Spluq)*
 Feedback *(Vodguk)*
 : a `Composition` in which a `Participant`'s `Behavior` flows, through other `Participant`s, back into its own `Attention`.
 
-> `Feedback <A, G> :: { D -> |{ C -> (C ∈ Cycle[G] ∧ Vertex[A][C])[C] }| > 0 }`
+> `Feedback <A, G> := |{ C -> (C ∈ Cycle[G] ∧ Vertex[A][C])[C] }| > 0`
 
 *NOTE*: `G` is the `Graph` of `Couplings` between `Participants`. Positive `Feedback` amplifies divergence from a `State`; negative `Feedback` restores it.
 
@@ -112,7 +112,7 @@ Feedback *(Vodguk)*
 Emergence
 : a `Behavior` of a `System` not present in any individual `Participant`.
 
-> `Emergence <S> :: { D -> Behavior[S] ⊄ ⋃[COD[{ P -> (P ∈ S)[Behavior[P]] }]] }`
+> `Emergence <S> := Behavior[S] ⊄ ⋃[COD[{ P -> (P ∈ S)[Behavior[P]] }]]`
 
 *NOTE*: the signature of `System`s: the whole exhibits properties no part can. Not predictable from the `State` of individual `Participants` alone — it must be observed under `Communication`.
 
@@ -148,7 +148,7 @@ Order *(Lad\*)*
 Dissipation *(Rassejvanne\*)*
 : the tendency of an isolated `System` — one with no `Environment` — to lose `Order` across `Step`s.
 
-> `Dissipation <S> :: { D -> Environment[S] IS Z ⟹ Entropy[S][i + 1] ≥ Entropy[S][i] }`
+> `Dissipation <S> := Environment[S] IS Z ⟹ Entropy[S][i + 1] ≥ Entropy[S][i]`
 
 *NOTE*: the Second Law as a `Flow` property: with no external `Communication`, `Order` never increases and the `System` drifts toward `Equilibrium`. This is the `System`-level arrow of time.
 
@@ -157,6 +157,6 @@ Dissipation *(Rassejvanne\*)*
 Self-Organization *(Samaarganizacyja\*)*
 : a local decrease of `Entropy` in an open `System`, paid for by a greater increase of `Entropy` in its `Environment`.
 
-> `Self-Organization <S,i> :: { D -> Entropy[S][i + 1] < Entropy[S][i] ∧ Entropy[S ∪ Environment[S]][i] < Entropy[S ∪ Environment[S]][i + 1] }`
+> `Self-Organization <S,i> := Entropy[S][i + 1] < Entropy[S][i] ∧ Entropy[S ∪ Environment[S]][i] < Entropy[S ∪ Environment[S]][i + 1]`
 
 *NOTE*: the mechanism behind `Emergence` of `Order` — life, learning, every durable structure. Not a violation of `Dissipation`: `Order` is imported from the `Environment` and `Entropy` is exported back to it.

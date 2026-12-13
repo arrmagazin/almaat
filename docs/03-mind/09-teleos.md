@@ -8,16 +8,12 @@ keywords: [mind, teleos]
 Agent *(Dzejaq)*
 : a `Participant` able to commit to a projected `Goal`, to select a `Solution` reaching it, and to sustain that commitment via `Will`.
 
-> `Agent :: { D -> Participant able[Goal + Solution + Will] }`
-
 *NOTE*: extends `Participant` with **telos**: the `Behavior` of an `Agent` is not solely a function of present `Communication` but is shaped by an internal model of an intended Future.
 
 ---
 
 Self-Efficacy *(Ragna)*
 : `Opinion` about the possibility of an `Agent`'s personal influence on the Future.
-
-> `Self-Efficacy :: { D -> Opinion(Agent → Future) }`
 
 *NOTE*: the `Agent`'s belief about its own causal capacity. Distinct from `Potency`: `Self-Efficacy` is opinion about *self* as cause; `Potency` is opinion about *`Plan`* (or `Paradigm`, `Goal`) feasibility. `Self-Efficacy` is itself causal — believed efficacy shapes actual efficacy through `Will`.
 
@@ -26,8 +22,6 @@ Self-Efficacy *(Ragna)*
 Will *(Volia)*
 : the sustained commitment of an `Agent` to a `Goal` across shifting `Circumstances`.
 
-> `Will :: { D -> D: Goal → const across Circumstances → Circumstances' }`
-
 *NOTE*: the `Agent`'s resistance to `Communication` from the `Environment` that would re-evaluate `Drive` toward competing `Core-Need`.
 
 ## Value and Drive
@@ -35,7 +29,7 @@ Will *(Volia)*
 Core-Value *(Skarb)*
 : a criterion for ranking `Future` such that, if a `Future` violates it, continued participation in the `System` is rated worse than ceasing.
 
-> `Core-Value :: { D -> D: Future × Future ⇒ order }`
+> `Core-Value :: { D -> D: Future × Future ⇒ {U, Z} }`
 
 *NOTE*: the non-negotiable ranker over `Future` — not a `Future` state itself, but the rule by which `Futures` are compared. Identity is constituted by `Core-Value`: what an `Agent` ranks above survival defines who that `Agent` is.
 
@@ -80,7 +74,7 @@ Goal *(Ajmeta)*
 Purpose *(Pryznaqenne)*
 : a method of using a given Entity to achieve a `Goal`.
 
-> `Purpose :: { D -> D: Entity ⇒ role within Plan ⇒ Goal }`
+> `Purpose :: { D -> D: Entity ⇒ Goal }`
 
 *NOTE*: the role assigned to an Entity within a `Plan`. The same Entity may have many `Purposes` across different `Plan`s.
 
@@ -89,7 +83,7 @@ Purpose *(Pryznaqenne)*
 Quality-Attribute *(Jakost)*
 : an evaluation of an Entity's suitability for a given `Purpose`.
 
-> `Quality-Attribute :: { D -> D: (Entity, Purpose) ⇒ Grade }`
+> `Quality-Attribute :: { D -> D: Entity × Purpose ⇒ Number }`
 
 *NOTE*: always relative to a `Purpose` — there is no "quality" in the abstract, only fit-for-use.
 
@@ -121,8 +115,6 @@ Outcome *(Vynik)*
 Success *(Pospex)*
 : achievement of a `Goal` without worsening overall `Potency`.
 
-> `Success :: { D -> Goal achieved ∧ ΔPotency ≥ 0 }`
-
 *NOTE*: the baseline criterion for a sound `Solution` — a "success" that depletes future capability is not `Success`.
 
 ---
@@ -130,16 +122,12 @@ Success *(Pospex)*
 Victory *(Peremoga)*
 : a `Solution` whose `Success` is at the expense of other `Agent`s.
 
-> `Victory :: { D -> Success(self) ∧ ∃A_other: Failure(A_other) }`
-
 *NOTE*: Zero-sum by construction, and structurally fragile — those it costs become future `Communication` against the victor. Contrast `Synergy` below.
 
 ---
 
 Synergy *(Gorazd)*
 : a `Solution` whose `Success` is shared by all participating `Agent`s.
-
-> `Synergy :: { D -> ∀A ∈ Participants: Success(A) }`
 
 *NOTE*: positive-sum: mutual benefit. The highest-quality `Solution` within a multi-`Agent` `System`.
 
@@ -159,8 +147,6 @@ Whether the `Agent` authored the `Solution` at all is taken up below, in `Free-W
 Free-Will *(Svabodnaja Volia\*)*
 : the claimed capacity of an `Agent` to select a `Solution` independent of its prior `State`.
 
-> `Free-Will :: { D -> Solution chosen with ¬caused-by(prior State) }`
-
 *NOTE*: a free `Solution` in this strong sense requires a chooser exempt from physical law — a cause that is itself uncaused. The burden of proof rests on whoever asserts such a cause. No such uncaused cause has been demonstrated, so `Free-Will` taken literally is unsupported. What survives is a weaker, useful sense given below.
 
 ---
@@ -168,16 +154,12 @@ Free-Will *(Svabodnaja Volia\*)*
 Determinism *(Pradvyznaqanasc\*)*
 : every `Transition`, including a `Solution`, follows necessarily from the prior `State` under fixed law.
 
-> `Determinism :: { D -> State(t) ⟹ State(t+1) }`
-
 *NOTE*: the brain is a physical `System` and runs by the same law as the rest of the world. Given the exact same brain `State`, the same `Solution` results, however often it is rerun. The sense that one *could have done otherwise* compares the past `State` against present `Knowledge` the past `State` did not contain; with the actual prior `State`, no other branch was available. `Determinism` does not entail fatalism: see `Computational-Irreducibility` below.
 
 ---
 
 Authorship-Illusion *(Maroka Dzejstva\*)*
 : the conscious sense of being the source of a `Solution` that was in fact produced unconsciously.
-
-> `Authorship-Illusion :: { D -> report(Solution) mistaken for cause(Solution) }`
 
 *NOTE*: most `Cognition` runs below awareness. The conscious `Agent` is shown a finished result and reads it as its own command.
 
@@ -188,8 +170,6 @@ Authorship-Illusion *(Maroka Dzejstva\*)*
 Veto *(Zaborona\*)*
 : the proposed capacity to cancel an impulse after it surfaces — "free won't" rather than free will.
 
-> `Veto :: { D -> D: surfaced impulse → cancel }`
-
 *NOTE*: offered as a fallback once initiation was shown to be unconscious. But the cancellation, too, is initiated unconsciously before the `Agent` is aware of vetoing. Across initiation and veto alike, awareness reads as a live report of work already done, not the order that started it.
 
 ---
@@ -197,16 +177,12 @@ Veto *(Zaborona\*)*
 Forward-Responsibility *(Napieradnaja Adkaznasc\*)*
 : responsibility treated as a lever to change future `Behavior`, not as retributive blame for a freely chosen past act.
 
-> `Forward-Responsibility :: { D -> D: hold-to-account → modify future Behavior }`
-
 *NOTE*: dropping `Free-Will` does not abolish responsibility; it changes its purpose. If the aim is to assign ultimate blame, the only true culprit recedes to the first cause. If the aim is practical — to prevent recurrence — the `Agent` is still responsible in the way failed brakes are responsible for a crash: we isolate and repair what is dangerous without hating it. Reward and punishment remain valid as programming, shaping the `System` toward useful `Behavior`. This reframes punishment from suffering inflicted for its own sake toward rehabilitation.
 
 ---
 
 Computational-Irreducibility *(Nieskaratnasc Liku\*)*
 : the only way to learn what a `System` will do is to let it run; no shortcut predicts it.
-
-> `Computational-Irreducibility :: { D -> predict(State) ≈ run(State) }`
 
 *NOTE*: why `Determinism` need not feel like a sealed fate. A perfect predictor of every particle — a Laplace's demon — is not buildable: the brain's `Neuron` count and its links give a state space beyond enumeration, coupled to an environment that feeds back each instant. A determined future therefore stays practically unknowable. Moreover the universe may not be deterministic at all: at the smallest scale events appear genuinely random, and randomness can propagate upward (e.g. mutation). But randomness does not restore `Free-Will` — a `Solution` driven partly by chance is still not authored by the `Agent`; it is merely unpredetermined.
 
