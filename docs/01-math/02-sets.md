@@ -16,7 +16,7 @@ Ton
 Set *(Sito)*
 : `Aton` whose `Sponds` are `constructive` and pass unchanged through the `Ton` of their `Arg`.
 
-> `Set :: (@[x].Set)[x] IS Set[x]`
+> `Set :: { x -> (@[x].Set)[x] IS Set[x] }`
 
 *NOTE*: so Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
@@ -119,7 +119,7 @@ Endemic
 Injective *(Adnaznaqnae\*)*
 : `Aton` whose distinct `Args` never get the same `Spond`.
 
-> `Injective :: ({x, y} ⊆ DOM[Injective] ∧ Injective[x] IS Injective[y]) ⟹ x IS y`
+> `Injective :: { (x, y) -> ({x, y} ⊆ DOM[Injective] ∧ Injective[x] IS Injective[y]) ⟹ x IS y }`
 
 ---
 
@@ -144,7 +144,7 @@ Presence
 Universe
 : `Set` closed under `Presence`.
 
-> `Universe :: k ∈ Universe ⟹ APPEAR[k] ⊆ Universe`
+> `Universe :: { k -> k ∈ Universe ⟹ APPEAR[k] ⊆ Universe }`
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
@@ -187,7 +187,7 @@ Intersection *(Vseqa)*
 non-intersecting
 : a `Collection` no two of whose `Sets` share an `Element`.
 
-> `non-intersecting :: ({S₁, S₂} ⊆ non-intersecting ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂`
+> `non-intersecting :: { (S₁, S₂, x) -> ({S₁, S₂} ⊆ non-intersecting ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂ }`
 
 **DEF**: for two `Set`s, `∩ <A,B> := ⋂[{A, B}]` — short `A ∩ B`, the binary form used where a `Collection` is not needed.
 
@@ -237,4 +237,4 @@ Cluster *(Kryga)*
 Taxon
 : a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
-> `Taxon <A> :: Taxon ∈ Cluster[DOM[A]], (F ∈ Taxon ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ Taxon ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂`
+> `Taxon <A> :: { (F, F₁, F₂, a, b) -> Taxon ∈ Cluster[DOM[A]], (F ∈ Taxon ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ Taxon ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂ }`

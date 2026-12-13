@@ -20,7 +20,7 @@ Plus
 Induction<A>
 : the least `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
 
-> `Induction <A> :: U ∈ Induction[A], x ∈ Induction[A] ⟹ A.x ∈ Induction[A]`
+> `Induction <A> :: { x -> U ∈ Induction[A], x ∈ Induction[A] ⟹ A.x ∈ Induction[A] }`
 
 *NOTE*: *least*: a `Sub` of every `Set` with both properties. Its `Elements` are `U`, `A`, `A.A`, `A.A.A`, and so on.
 
@@ -63,7 +63,7 @@ less than
 Total Order *(Powny Lad)*
 : property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds.
 
-> `{a, b} ⊆ Numerals ⟹ (a < b ∨ a IS b ∨ b < a)`
+> `{ (a, b) -> {a, b} ⊆ Numerals ⟹ (a < b ∨ a IS b ∨ b < a) } == ⊤`
 
 ---
 
@@ -232,7 +232,7 @@ Slice *(Zrez)*
 Matrix (2D-array) *(Mantra)*
 : a `Tuple` of `Tuples`.
 
-> `Matrix <n> :: Matrix ∈ Tuple[n], i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|]`
+> `Matrix <n> :: { i -> Matrix ∈ Tuple[n], i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|] }`
 
 ---
 

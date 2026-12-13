@@ -12,7 +12,7 @@ Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every 
 Permutation
 : a bijective `Tuple` from `Interval[n]` onto itself.
 
-> `π :: π: Interval[n] ⇒ Interval[n], π ∈ Injective, π ∈ Surjective[Interval[n]]`
+> `π <n> :: π: Interval[n] ⇒ Interval[n], π ∈ Injective, π ∈ Surjective[Interval[n]]`
 
 ---
 
@@ -42,21 +42,21 @@ Combination
 Binomial Coefficient
 : the count of `Sub` of size `k` of `Interval[n]`.
 
-> `C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }|`
+> `{ (n, k) -> C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }| } == ⊤`
 
 ---
 
 Power-Count
 : the `Cardinality` of the `PowerSet` of a finite `Set` (see [Sets](../02-sets.md)).
 
-> `|2^S| = 2^|S| = Σk ∈ Interval[n + 1]: C[n][k]`
+> `{ S -> |2^S| = 2^|S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] } == ⊤`
 
 ---
 
 Multiset
 : a `Scoring` `Aton` over a `Set`: it counts the occurrences of each `Element`.
 
-> `M :: M: S ⇒ Number`
+> `M <S> :: M: S ⇒ Number`
 
 *NOTE*: generalizes `Set` by allowing multiplicity.
 
@@ -74,7 +74,7 @@ Composition-of-Number
 Partition-of-Number
 : a `Multiset` of positive `Number` summing to `n`.
 
-> `(Σk ∈ DOM[M]: k · M[k]) = n, k ∈ DOM[M] ⟹ k > 0`
+> `Partition <n> :: { j -> Partition ∈ M[Numerals], (Σk ∈ DOM[Partition]: k · Partition[k]) = n, j ∈ DOM[Partition] ⟹ j > 0 }`
 
 *NOTE*: an unordered partition of `n`.
 

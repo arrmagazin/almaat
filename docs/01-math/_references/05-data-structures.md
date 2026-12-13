@@ -14,7 +14,7 @@ Five carriers are defined upstream and are *not* redefined here: `Set`, `Graph`,
 Array<X>
 : `Tuple` all of whose `Sponds` are `Elements` of a single `Set`.
 
-> `Array <X> :: DOM[Array] == Interval[n], COD[Array] ⊆ X`
+> `Array <X> :: DOM[Array] ∈ COD[Interval], COD[Array] ⊆ X`
 
 *NOTE*: a `Tuple` is already indexed access; `Array` adds only homogeneity of the `Codomain`. Because the `Domain` is an `Interval`, an index locates its `Element` without traversal — the carrier of sorting and searching.
 
@@ -23,7 +23,7 @@ Array<X>
 Linked List<X>
 : `Path` whose `Vertex` are `Elements` of a `Set`.
 
-> `LinkedList <X> :: LinkedList ∈ Paths[COD[LinkedList]], Vertex[COD[LinkedList]] ⊆ X, V ∈ Vertex[COD[LinkedList]] ⟹ |out[V]| ≤ 1`
+> `LinkedList <X> :: { V -> LinkedList ∈ Paths[COD[LinkedList]], Vertex[COD[LinkedList]] ⊆ X, V ∈ Vertex[COD[LinkedList]] ⟹ |out[V]| ≤ 1 }`
 
 *NOTE*: the same order as an `Array`, reached differently — the `Domain` is not an `Interval`, so an `Element` is found by walking `Strelkaw`. Length is not fixed in advance, which is what makes it the carrier of `Stack` and `Fifo`.
 
@@ -32,7 +32,7 @@ Linked List<X>
 Stack
 : `Linked List` admitting insertion and removal at the same end.
 
-> `Stack <X> :: Stack ∈ LinkedList[X], x ∈ X ⟹ Root[push[Stack][x]] IS x, pop[Stack] IS Root[Stack]`
+> `Stack <X> :: { x -> Stack ∈ LinkedList[X], x ∈ X ⟹ Root[push[Stack][x]] IS x, pop[Stack] IS Root[Stack] }`
 
 *NOTE*: last in, first out. The single end makes the structure its own undo history — expression evaluation, backtracking, call frames.
 
@@ -41,7 +41,7 @@ Stack
 Fifo
 : `Linked List` admitting insertion at one end and removal at the other.
 
-> `Fifo <X> :: Fifo ∈ LinkedList[X], x ∈ X ⟹ Leaf[push[Fifo][x]] IS x, pop[Fifo] IS Root[Fifo]`
+> `Fifo <X> :: { x -> Fifo ∈ LinkedList[X], x ∈ X ⟹ Leaf[push[Fifo][x]] IS x, pop[Fifo] IS Root[Fifo] }`
 
 *NOTE*: first in, first out — arrival order is preserved, so the structure is fair. Task scheduling, event processing, waiting lists.
 
@@ -68,7 +68,7 @@ Hash Table
 Bloom Filter
 : `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
 
-> `add <B,x> :: B[j] IS U ⟹ add[j] IS U, i ∈ Interval[n] ⟹ add[hash[i][x]] IS U`
+> `add <B, hash, x> :: { (i, j) -> B[j] IS U ⟹ add[j] IS U, i ∈ DOM[hash] ⟹ add[hash[i][x]] IS U }`
 >
 > `test <B> { x -> |Interval[n] ∖ { i -> (B[hash[i][x]] IS U)[i] }| < 1 }`
 
@@ -79,7 +79,7 @@ Bloom Filter
 Trie
 : `Tree` whose `Strelkaw` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
 
-> `Trie <Alphabet> :: Trie ∈ Tree, label: Trie ⇒ Alphabet, P ∈ Path[Trie][{Root}][Vertex[Trie]] ⟹ label.P ∈ Word[Alphabet]`
+> `Trie <Alphabet> :: { P -> Trie ∈ Tree, label: Trie ⇒ Alphabet, P ∈ Path[Trie][{Root}][Vertex[Trie]] ⟹ label.P ∈ Word[Alphabet] }`
 
 *NOTE*: lookup cost follows `Word` length, not the count of stored `Words`, and a shared prefix is a shared `Path`. String matching, spell checkers, IP routing tables.
 
@@ -97,7 +97,7 @@ Suffix Tree
 Heap
 : `Tree` whose every `Vertex` precedes its children under a `Total Order`.
 
-> `Heap :: Heap ∈ Tree, C ∈ children[V] ⟹ V ≤ C`
+> `Heap :: { (C, V) -> Heap ∈ Tree, C ∈ children[V] ⟹ V ≤ C }`
 
 *NOTE*: the order binds parent to child only, never sibling to sibling — a `POSet`, not a sorted `Array`. The extremum sits at the `Root` and costs nothing to read, which is the whole point: priority queues, selection, heapsort.
 
@@ -106,7 +106,7 @@ Heap
 Balanced Tree<k>
 : `Tree` whose `Root`-to-`Leaf` `Paths` differ in length by at most `k`.
 
-> `BalancedTree <k> :: BalancedTree ∈ Tree, {P, P'} ⊆ Path[BalancedTree][{Root}][Leaf] ⟹ |DOM[P]| ≤ |DOM[P']| + k`
+> `BalancedTree <k> :: { (P, P') -> BalancedTree ∈ Tree, {P, P'} ⊆ Path[BalancedTree][{Root}][Leaf] ⟹ |DOM[P]| ≤ |DOM[P']| + k }`
 
 *NOTE*: bounding `Path` length is what keeps descent logarithmic in the number of `Vertex`; an unbalanced `Tree` degenerates into a `Linked List`. The three structures below are three disciplines for maintaining that bound under insertion.
 
@@ -115,7 +115,7 @@ Balanced Tree<k>
 B-tree<m>
 : `Balanced 0 ∈ Tree` whose `Fan-Out` lies between `m/2` and `m`.
 
-> `BTree <m> :: BTree ∈ BalancedTree[0], V ∈ Vertex[BTree] ∖ {Root} ⟹ m/2 ≤ |out[V]| ≤ m`
+> `BTree <m> :: { V -> BTree ∈ BalancedTree[0], V ∈ Vertex[BTree] ∖ {Root} ⟹ m/2 ≤ |out[V]| ≤ m }`
 
 *NOTE*: all `Leaves` sit at one depth, and a wide `Vertex` is sized to one disk block, so height falls logarithmically, base `m`, and each level costs a single read. The carrier of on-disk indexes and filesystems.
 
@@ -124,7 +124,7 @@ B-tree<m>
 AVL Tree
 : `Balanced 1 ∈ Tree` with binary `Fan-Out`, measured on subtree height.
 
-> `AVL :: AVL ∈ Tree, V ∈ Vertex[AVL] ⟹ (|out[V]| ≤ 2 ∧ height[left[V]] ≤ height[right[V]] + 1 ∧ height[right[V]] ≤ height[left[V]] + 1)`
+> `AVL :: { V -> AVL ∈ Tree, V ∈ Vertex[AVL] ⟹ (|out[V]| ≤ 2 ∧ height[left[V]] ≤ height[right[V]] + 1 ∧ height[right[V]] ≤ height[left[V]] + 1) }`
 
 *NOTE*: the tightest common bound, restored by rotation after each insertion — fast to search, costlier to write.
 
@@ -133,7 +133,7 @@ AVL Tree
 Red-Black Tree
 : binary `Tree` two-colored so that every `Root`-to-`Leaf` `Path` carries equally many black `Vertex`, and no red `Vertex` has a red parent.
 
-> `RB :: RB ∈ Tree, color: Vertex[RB] ⇒ {red, black}, {P, P'} ⊆ Path[RB][{Root}][Leaf] ⟹ |black[P]| IS |black[P']|, ![color[V] IS red ∧ color[parent[V]] IS red]`
+> `RB :: { (P, P', V) -> RB ∈ Tree, color: Vertex[RB] ⇒ {red, black}, {P, P'} ⊆ Path[RB][{Root}][Leaf] ⟹ |black[P]| IS |black[P']|, ![color[V] IS red ∧ color[parent[V]] IS red] }`
 
 *NOTE*: the two rules bound the longest `Path` at twice the shortest — weaker balance than an `AVL Tree`, bought with fewer rotations per write. The usual choice for in-memory ordered `Maps`.
 
@@ -142,7 +142,7 @@ Red-Black Tree
 Segment Tree<S, op>
 : `Tree` whose `Vertex` are `Ranges` — the `Root` the whole `Range`, each `Vertex` the `Union` of its children's — carrying `op` folded over its own `Range`.
 
-> `SegmentTree <S, op> :: SegmentTree ∈ Tree, Root = Range[0][n], V ∈ Vertex[SegmentTree] ⟹ (V IS ⋃[children[V]] ∧ value[V] IS op[S.V])`
+> `SegmentTree <S, op> :: { V -> SegmentTree ∈ Tree, Root = Range[0][|DOM[S]|], V ∈ Vertex[SegmentTree] ⟹ (V IS ⋃[children[V]] ∧ value[V] IS op[S.V]) }`
 
 *NOTE*: any `Range` decomposes into logarithmically many such `Vertex`, so a range query is a partial fold rather than a scan, and a point update repairs one `Path`. Range minimum, sum, and similar queries.
 
@@ -160,7 +160,7 @@ Fenwick Tree
 K-Tree<Space>
 : `Tree` over a `Space` in which each level splits its `Points` on one `Axis`, cycling through the `Axes`.
 
-> `KTree <Space> :: KTree ∈ Tree, d ∈ Interval[k] ⟹ split[level[d]] IS Axis[d], d ∈ Numerals ⟹ split[level[d + k]] IS split[level[d]]`
+> `KTree <Space> :: { d -> KTree ∈ Tree, d ∈ DOM[Space] ⟹ split[level[d]] IS Axis[d], d ∈ Numerals ⟹ split[level[d + |DOM[Space]|]] IS split[level[d]] }`
 
 *NOTE*: each `Vertex` owns a region of the `Space`, so a search prunes whole subtrees whose region lies farther than the best candidate found. Nearest-neighbor and range search in image processing and computer graphics.
 

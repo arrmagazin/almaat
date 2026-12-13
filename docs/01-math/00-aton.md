@@ -142,7 +142,7 @@ Identity
 Nil
 : `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
-> `Nil :: Nil.A = A.Nil = Nil`
+> `Nil :: { A -> Nil.A = A.Nil = Nil }`
 
 *NOTE*: `Puston` is the *universal* `Nil`.
 

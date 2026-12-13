@@ -93,7 +93,7 @@ Covariance *(Kavaryjacyja\*)*
 Sample *(Vybarka\*)*
 : `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `Sample <n, X> :: Sample ∈ Tuple[n], i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X]`
+> `Sample <n, X> :: { i -> Sample ∈ Tuple[n], i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X] }`
 
 *NOTE*: *independent and identically distributed* (i.i.d.); the independence is mutual, as for `Independent Events` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 

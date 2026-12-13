@@ -67,7 +67,7 @@ The notation has no quantifiers. *Every* and *some* come from the `Aton` itself:
 
 | Meaning | In a law | Inside a literal |
 | --- | --- | --- |
-| every `Aton` | a free name: `(A.B).C = A.(B.C)` holds for every `A`, `B`, `C` | — |
+| every `Aton` | a name the law binds as a literal: `{ (A, B, C) -> (A.B).C = A.(B.C) } == ⊤`; at a head, `N :: { x -> law }` | — |
 | every `Element` of `S` | `x ∈ S ⟹ e` | `\|S ∖ E\| < 1` |
 | some `Element` of `S` | `\|S ∩ E\| > 0` | `\|S ∩ E\| > 0` |
 | no `Element` of `S` | `\|S ∩ E\| < 1` | `\|S ∩ E\| < 1` |

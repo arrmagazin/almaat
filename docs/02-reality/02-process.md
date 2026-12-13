@@ -29,14 +29,14 @@ Thing<Entity> *(Shtuka)*
 static
 : a `Flow` whose `Frames` are all the same.
 
-> `static :: {s, t} ⊆ Time ⟹ static[s] IS static[t]`
+> `static :: { (s, t) -> {s, t} ⊆ Time ⟹ static[s] IS static[t] }`
 
 ## Parts of a Process
 
 Process *(Praces\*)*
 : `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
-> `Process <G, n> :: DOM[Process] == Time, i ∈ Time ⟹ Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }]`
+> `Process <G, n> :: { i -> DOM[Process] == Time, i ∈ Time ⟹ Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }] }`
 
 ---
 
@@ -69,7 +69,7 @@ Circuit *(Dvigun)*
 memoryless
 : a `Circuit` whose distribution depends only on the present `State`, not on prior history.
 
-> `memoryless :: Pc[⋂[COD[{ j -> (j ≤ i)[memoryless[j]] }]]][memoryless[i + 1]] = Pc[memoryless[i]][memoryless[i + 1]]`
+> `memoryless :: { i -> Pc[⋂[COD[{ j -> (j ≤ i)[memoryless[j]] }]]][memoryless[i + 1]] = Pc[memoryless[i]][memoryless[i + 1]] }`
 
 *NOTE*: `memoryless[i]` is the `State` at `Step` `i`, and `Pc[B][A]` is the probability of `A` given `B`. Any finite-history process is recovered by enlarging the `State` to encode it.
 
@@ -85,7 +85,7 @@ context-free
 TransitionMatrix *(Mantra Perexodaw\*)*
 : a `Stochastic Matrix` of transition probabilities between `State`s.
 
-> `TransitionMatrix :: TransitionMatrix[i][j] = Pc[i][j], i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1`
+> `TransitionMatrix :: { (i, j) -> TransitionMatrix[i][j] = Pc[i][j], i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 }`
 
 *NOTE*: a Markov kernel — the transition rule of a `memoryless` `Flow`. Where the `Circuit` is `memoryless`, the `Flow` is a Markov chain: the `Circuit` is the kernel, the `Flow` is the process it unrolls. Multi-`State` evolution is matrix power — the `k`-step distribution is `T^k`.
 
@@ -94,7 +94,7 @@ TransitionMatrix *(Mantra Perexodaw\*)*
 deterministic
 : a `Circuit` whose distribution is a `Point Mass` — one `State` carries all the probability.
 
-> `deterministic :: |support[deterministic[i]]| IS 1`
+> `deterministic :: { i -> |support[deterministic[i]]| IS 1 }`
 
 ---
 
@@ -167,7 +167,7 @@ Transient *(Perexodny\*)*
 Stationary Distribution *(Stalae Razmerkavanne\*)*
 : a `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
 
-> `Stationary <T> :: j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] · T[i][j]) IS Stationary[j], Σi ∈ DOM[Stationary]: Stationary[i] = 1`
+> `Stationary <T> :: { j -> j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] · T[i][j]) IS Stationary[j], Σi ∈ DOM[Stationary]: Stationary[i] = 1 }`
 
 *NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
 
@@ -176,7 +176,7 @@ Stationary Distribution *(Stalae Razmerkavanne\*)*
 Ergodic *(Ergadyqny\*)*
 : the `Flow` converges to a unique `Stationary Distribution` regardless of the starting `State`.
 
-> `Ergodic <π> :: i ∈ DOM[Ergodic] ⟹ Lim[{ k -> Ergodic^k[i] }] IS π`
+> `Ergodic <π> :: { i -> i ∈ DOM[Ergodic] ⟹ Lim[{ k -> Ergodic^k[i] }] IS π }`
 
 *NOTE*: `Lim[Q]` is the value a `Queue` `Q` converges to; `i` ranges over every initial `State`.
 

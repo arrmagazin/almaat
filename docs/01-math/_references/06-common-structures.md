@@ -103,7 +103,7 @@ Semiring
 Near-ring
 : `Set` whose `add` is a `Group` and whose `multiply` is a `Semi-group`, distributing on one side only.
 
-> `Near-ring <add, mul> :: Near-ring ∈ Group[add], Near-ring ∈ Semi-group[mul], mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])]`
+> `Near-ring <add, mul> :: { (a, b, c) -> Near-ring ∈ Group[add], Near-ring ∈ Semi-group[mul], mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])] }`
 
 ---
 
@@ -138,21 +138,21 @@ Lattice
 Complete Lattice
 : `Lattice` with arbitrary meets and joins.
 
-> `CompleteLattice <meet, join> :: CompleteLattice ∈ Lattice[meet][join], K ⊆ CompleteLattice ⟹ (⋀[K] ∈ CompleteLattice ∧ ⋁[K] ∈ CompleteLattice)`
+> `CompleteLattice <meet, join> :: { K -> CompleteLattice ∈ Lattice[meet][join], K ⊆ CompleteLattice ⟹ (⋀[K] ∈ CompleteLattice ∧ ⋁[K] ∈ CompleteLattice) }`
 
 ---
 
 Bounded Lattice
 : `Lattice` with `1` (greatest, top) and `0` (least, bottom).
 
-> `BoundedLattice <meet, join> :: BoundedLattice ∈ Lattice[meet][join], x ∈ BoundedLattice ⟹ 0 ≤ x ≤ 1`
+> `BoundedLattice <meet, join> :: { x -> BoundedLattice ∈ Lattice[meet][join], x ∈ BoundedLattice ⟹ 0 ≤ x ≤ 1 }`
 
 ---
 
 Complemented Lattice
 : `Bounded Lattice` with unary `⊥` complementation.
 
-> `ComplementedLattice <meet, join, ⊥> :: ComplementedLattice ∈ BoundedLattice[meet][join], join[(a, ⊥[a])] = 1, meet[(a, ⊥[a])] = 0`
+> `ComplementedLattice <meet, join, ⊥> :: { a -> ComplementedLattice ∈ BoundedLattice[meet][join], join[(a, ⊥[a])] = 1, meet[(a, ⊥[a])] = 0 }`
 
 ---
 

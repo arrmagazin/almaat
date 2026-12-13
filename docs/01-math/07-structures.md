@@ -9,7 +9,7 @@ Dependency *(Zavisimost)*
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
 
-> `Dependency <Origin, SourceMask, TargetMask> :: p ∈ Origin ⟹ Dependency[p.SourceMask] IS p.TargetMask`
+> `Dependency <Origin, SourceMask, TargetMask> :: { p -> p ∈ Origin ⟹ Dependency[p.SourceMask] IS p.TargetMask }`
 
 *NOTE*: the `Origin` (see [Spaces](06-spaces.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 

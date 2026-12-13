@@ -114,7 +114,7 @@ Probability Space *(Shyr Veragodnasci\*)*
 Normalization *(Narmavanne\*)*
 : the `Probability` values over a `Cluster` of the `SampleSpace` sum to 1.
 
-> `K ∈ Cluster[SampleSpace] ⟹ (ΣA ∈ K: P[A]) = 1`
+> `{ K -> K ∈ Cluster[SampleSpace] ⟹ (ΣA ∈ K: P[A]) = 1 } == ⊤`
 
 *NOTE*: Additivity applied to the certain event. Holds for every `CompleteGroup`. Not the `Law of Total Probability`, which is a statement about conditioning.
 
@@ -141,7 +141,7 @@ Stochastic Vector *(Staxastyqny Vektar\*)*
 Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 : `Matrix` whose every row is a `Stochastic Vector`.
 
-> `StochasticMatrix <n> :: StochasticMatrix ∈ Matrix[n], i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|]`
+> `StochasticMatrix <n> :: { i -> StochasticMatrix ∈ Matrix[n], i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
 
 *NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] · M[i][j] }`.
 
@@ -184,7 +184,7 @@ Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 : the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over a `Cluster`, each weighted by the `Probability` of the condition.
 
-> `K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ K: Pc[B][A] · P[B]`
+> `{ (K, A) -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ K: Pc[B][A] · P[B] } == ⊤`
 
 *NOTE*: the `Cluster` splits A into `non-intersecting` pieces `A ∩ B`; Additivity sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 
@@ -211,6 +211,6 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
 : `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
 
-> `Kernel <C, K> :: c ∈ C ⟹ (Kernel[c] ∈ PD[K] ∧ Kernel[c][A] = Pc[c][A])`
+> `Kernel <C, K> :: { (c, A) -> c ∈ C ⟹ (Kernel[c] ∈ PD[K] ∧ Kernel[c][A] = Pc[c][A]) }`
 
 *NOTE*: the *transition kernel*. Where `C` is a `Set` of `Contexts`, it assigns each `CompleteGroup` its `PD`; where `C` and the `Cluster` are indexed by the same `Interval`, it is a `Stochastic Matrix`. The `Chain Rule` unrolls a `Kernel` into a `Probability Measure` over `Texts`.

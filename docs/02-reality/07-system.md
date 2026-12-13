@@ -15,7 +15,7 @@ Transition<Thing> *(Perexod)*
 Trajectory<Thing> *(Trajektoria)*
 : the track of a `Thing`'s `States` across its `Step`s.
 
-> `Trajectory <X> :: DOM[Trajectory] == DOM[X], i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i]`
+> `Trajectory <X> :: { i -> DOM[Trajectory] == DOM[X], i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i] }`
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
@@ -24,7 +24,7 @@ Trajectory<Thing> *(Trajektoria)*
 System *(Svarga)*
 : a `Set` of `Participants` coupled by mutual `Communication`.
 
-> `System :: P ∈ System ⟹ (P ∈ Participant ∧ |Environment[P][System]| > 0)`
+> `System :: { P -> P ∈ System ⟹ (P ∈ Participant ∧ |Environment[P][System]| > 0) }`
 
 ---
 
