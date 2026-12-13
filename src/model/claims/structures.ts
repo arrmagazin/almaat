@@ -5,7 +5,7 @@ import type { Claim } from "./index";
 
 // The Structures page. Dependencies and Keys run over every Origin of the 9 Points of the Space
 // `(full, full)` on the three points, under every Mask of it; Operations and the laws of the table
-// over the Numbers 0, 1, 2 with arithmetic mod 3. Tuples are `W.seq`, one Aton per entry list.
+// over the Numbers 0, 1, 2 with arithmetic mod 3, Jacobi over the vectors of Z₂³. Tuples are `W.seq`, one Aton per entry list.
 
 const W = new NumberWorld(8);
 const n = (k: number) => W.num(k);
@@ -79,6 +79,31 @@ const LAWS: Record<string, (O: Aton, P: Aton) => boolean> = {
       (a, b) => S3.filter((x) => O2(O, a, x) === b).length === 1 && S3.filter((y) => O2(O, y, a) === b).length === 1
     ),
 };
+// Jacobi needs a `+` and a `0` of its own: over the vectors of Z₂³, `+` adds by place and `0` is
+// `(0, 0, 0)`. Mod 3 would not do, as a cyclic sum of three equal terms is 0 there for any `O`.
+const vec = (v: readonly number[]) => W.seq(...v.map(n));
+const V = Array.from({ length: 8 }, (_, k) => vec([k & 1, (k >> 1) & 1, (k >> 2) & 1]));
+const coords = (x: Aton) => [0, 1, 2].map((i) => value(at(x, i)));
+const vop =
+  (f: (x: number[], y: number[]) => number[]): Aton =>
+  (t) =>
+    W.length(t) === 2 && V.includes(at(t, 0)) && V.includes(at(t, 1))
+      ? vec(f(coords(at(t, 0)), coords(at(t, 1))).map((c) => ((c % 2) + 2) % 2))
+      : Z;
+const vadd = vop((x, y) => x.map((c, i) => c + y[i]));
+const cross = vop(([a1, a2, a3], [b1, b2, b3]) => [a2 * b3 - a3 * b2, a3 * b1 - a1 * b3, a1 * b2 - a2 * b1]);
+const byPlace = vop((x, y) => x.map((c, i) => c * y[i]));
+/** Jacobi: `O[(a, O[(b, c)])] + O[(b, O[(c, a)])] + O[(c, O[(a, b)])] = 0`, `a`, `b`, `c` ranging over `V`. */
+const jacobi = (O: Aton) =>
+  V.every((a) =>
+    V.every((b) =>
+      V.every(
+        (c) =>
+          O2(vadd, O2(vadd, O2(O, a, O2(O, b, c)), O2(O, b, O2(O, c, a))), O2(O, c, O2(O, a, b))) === vec([0, 0, 0])
+      )
+    )
+  );
+
 /** Each law with an Operation it holds on and one it fails on, both over `S3`. */
 const EXAMPLES: [string, [Aton, Aton], [Aton, Aton]][] = [
   ["Neutral", [add, add], [sub, sub]],
@@ -161,7 +186,10 @@ export const STRUCTURES_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Structure",
-    says: "each law of the table holds on its classical example and fails on a counterexample, over the Numbers mod 3",
-    holds: () => EXAMPLES.every(([law, [O, P], [Q, R]]) => LAWS[law](O, P) && !LAWS[law](Q, R)),
+    says: "each law of the table holds on its classical example and fails on a counterexample, over the Numbers mod 3; Jacobi holds on the cross product over Z₂³ and fails on the product by place",
+    holds: () =>
+      EXAMPLES.every(([law, [O, P], [Q, R]]) => LAWS[law](O, P) && !LAWS[law](Q, R)) &&
+      jacobi(cross) &&
+      !jacobi(byPlace),
   },
 ];
