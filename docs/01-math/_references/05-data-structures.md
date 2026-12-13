@@ -3,7 +3,7 @@ title: "Fundamental Data Structures"
 description: "The data structures of computing as Atons already available from Set, Graph, and Numerals, each narrowed by one constraint."
 keywords: [appendices, data-structures, array, tree, map]
 ---
-The concrete data structures used in computing — each an `Aton` already available from [Aton](../00-aton.md), [Sets](../01-sets.md), [Graphs](../04-graphs.md) and [Numerals](../03-numerals.md), narrowed by a constraint.
+The concrete data structures used in computing — each an `Aton` already available from [Aton](../00-aton.md), [Sets](../02-sets.md), [Graphs](../05-graphs.md) and [Numerals](../04-numerals.md), narrowed by a constraint.
 
 Five carriers are defined upstream and are *not* redefined here: `Set`, `Graph`, `Path`, `Cycle` and `Tree`.
 

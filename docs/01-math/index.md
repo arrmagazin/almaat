@@ -6,12 +6,13 @@ keywords: [math]
 The formal core: the structures built directly on the primitive `Aton`.
 
 - [Aton](00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Sets](01-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
-- [Composition](02-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application.
-- [Numerals](03-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
-- [Graph](04-graphs.md) — Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
-- [Spaces](05-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
-- [Structures](06-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
+- [Binary Predicates](01-predicates.md) — Indicator and Predicate, the Invertor, and the Logitron that builds the sixteen binary Predicates from a truth table.
+- [Sets](02-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
+- [Composition](03-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application.
+- [Numerals](04-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
+- [Graph](05-graphs.md) — Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
+- [Spaces](06-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
+- [Structures](07-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](08-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
 - [Probability](09-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
 - [Random Variables](10-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
