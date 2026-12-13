@@ -116,6 +116,19 @@ export const NUMERALS_CLAIMS: readonly Claim[] = [
     holds: () => small.every((x) => small.every((y) => W.lt(n(x), n(y)) === x < y)),
   },
   {
+    term: "less than",
+    says: "with `c` over every `Aton`, `Z` too, the image gains `a.Z`, which is no `Number`: `<` on `Numbers` is unchanged",
+    holds: () =>
+      small.every((x) =>
+        small.every((y) => {
+          /** `(Numerals ∖ @[U])[k]`: `k` for a `Number` other than `0`, else `Z`. */
+          const kept = (k: Aton) => (W.value(k) > 0 ? k : Z);
+          const image = [...W.nums(), Z, ...points].map((k) => dot(n(x), kept(k)));
+          return image.some((v) => W.same(v, n(y))) === x < y && W.value(dot(n(x), Z)) < 0;
+        })
+      ),
+  },
+  {
     term: "Total Order",
     says: "for any two `Numbers` exactly one of `a < b`, `a IS b`, `b < a` holds",
     holds: () =>
