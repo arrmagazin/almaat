@@ -102,6 +102,8 @@ Law *(Zakon)*
 
 > `:: <D, E> := E[D] == ⊤` — infix `D :: E`
 
+*NOTE*: parameters pass through: for a family `D <p>` or a law family `E <q>`, `D[p] :: E[q]` is `E[q][D[p]] == ⊤`, the same `Aton` applied member by member; so `N <p> :: law` asks it of each `N[p]`.
+
 ## Composition
 
 Composition *(Tvor)*
