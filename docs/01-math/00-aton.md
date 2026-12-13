@@ -53,7 +53,7 @@ Sameness
 
 ---
 
-Definition
+Definition *(Vyznaqenne\*)*
 : `Sameness` stated as given: from here on the name `N` denotes the `Aton` `e`.
 
 > `:= { N -> e -> N IS e }` — infix `N := e`
