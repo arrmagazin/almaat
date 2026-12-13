@@ -5,7 +5,7 @@ keywords: [mind]
 ---
 ## The Substrate
 
-In a `System`, a [`Source`](../01-math/01-sets.md#sets) is any `Aton` characterized primarily by the values it produces for other `Participant`s.
+In a `System`, a source is any `Aton` characterized primarily by the values it produces for other `Participant`s.
 
 ---
 
@@ -19,16 +19,16 @@ Mind *(Razvaga)*
 ---
 
 Sensor *(Datqyk)*
-: a `Source` that outputs a numerical Weight in response to external `Communication`.
+: a source that outputs a numerical Weight in response to external `Communication`.
 
 > `Sensor :: external-Communication ⇒ Weight ∈ Number`
 
-*NOTE*: within the `Mind`'s internal topology, `Sensor` is a `Source` (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
+*NOTE*: within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
 
 ---
 
 Neuron *(Nejron)*
-: a `Source` that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
+: a source that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
 > `Neuron(N) := ∑ wᵢ · Nᵢ` over Context
 
@@ -66,7 +66,7 @@ Codebook *(Kodavik\*)*
 ---
 
 Message *(Vestka)*
-: a `Signal` intended by a `Source` to be decoded by a receiver's `Codebook`.
+: a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
 
 > `Message := Signal under (sender intent, receiver Codebook)`
 

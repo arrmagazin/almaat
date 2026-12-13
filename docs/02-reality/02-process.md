@@ -6,7 +6,7 @@ keywords: [reality, process, time, flow, circuit, ergodic]
 ## Time and Flow
 
 Time *(Chasis\*)*
-: `Ray` whose `Numbers` order the [`Frames`](01-frame.md#definitions) of a `Flow`.
+: `Ray` whose (`Numbers` =: **`Steps`**) order the [`Frames`](01-frame.md#definitions) of a `Flow`.
 
 > `Time := Ray<0>, t ∈ Time`
 
