@@ -48,14 +48,26 @@ Composition *(Tvor)*
 
 ---
 
+L-Identity
+: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
+
+> `LId <A> :: LId.A == A`
+
+---
+
+R-Identity
+: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
+
+> `RId <A> :: A.RId == A`
+
+---
+
 Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
 > `Id <A> :: Id.A = A.Id = A`
 
 *NOTE*: `Proston` is the *universal* `Identity`.
-
-**DEF**: an `Aton` `F` with `F.A == A`, on the left alone, *called* a **`Left Identity`** of `A`.
 
 ---
 
@@ -76,7 +88,7 @@ Indicator
 ---
 
 Predicate
-: `Aton` that has `Indicator` as its `Left Identity`, so it responds only with `Proston` or `Puston`.
+: `Aton` that has `Indicator` as its `L-Identity`, so it responds only with `Proston` or `Puston`.
 
 > `Predicate :: #.Predicate == Predicate`
 
