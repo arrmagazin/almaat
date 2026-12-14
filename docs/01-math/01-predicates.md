@@ -62,10 +62,10 @@ Converse Nonimplication
 
 ---
 
-Left Negation
+NotFirst
 : `Logitron` that holds where `P` does not.
 
-> `LeftNegation <P, Q> := Logitron<{ Z | U -> ⊤ | Z }, P, Q>`
+> `NotFirst <P, Q> := Logitron<{ Z | U -> ⊤ | Z }, P, Q>`
 
 ---
 
@@ -76,10 +76,10 @@ Nonimplication
 
 ---
 
-Right Negation
+NotSecond
 : `Logitron` that holds where `Q` does not.
 
-> `RightNegation <P, Q> := Logitron<{ * -> ! }, P, Q>`
+> `NotSecond <P, Q> := Logitron<{ * -> ! }, P, Q>`
 
 ---
 
@@ -111,10 +111,10 @@ Biconditional
 
 ---
 
-Right Projection
+Second
 : `Logitron` that holds where `Q` holds.
 
-> `RightProjection <P, Q> := Logitron<{ * -> U }, P, Q>`
+> `Second <P, Q> := Logitron<{ * -> U }, P, Q>`
 
 ---
 
@@ -125,10 +125,10 @@ Implication
 
 ---
 
-Left Projection
+First
 : `Logitron` that holds where `P` holds.
 
-> `LeftProjection <P, Q> := Logitron<{ Z | U -> Z | ⊤ }, P, Q>`
+> `First <P, Q> := Logitron<{ Z | U -> Z | ⊤ }, P, Q>`
 
 ---
 
