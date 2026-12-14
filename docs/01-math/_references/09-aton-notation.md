@@ -45,6 +45,7 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 
 | Form | Defined as |
 | --- | --- |
+| `N <P,Q> := e` | `N { P -> Q -> e }`: `N[a][b]` is `e` with the parameters filled in; `e` is any formula, a literal included (`Fitted <A,B> := COD[B] == DOM[A]`); without `<…>`, `N` names `e` itself (`Tree := { G -> … }`) |
 | `(a, b)` | `{ 0 \| 1 \| * -> a \| b \| Z }` |
 | `(a,)` | `{ 0 \| * -> a \| Z }`: the one-element `Tuple` |
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
