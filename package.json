@@ -60,6 +60,8 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@tailwindcss/cli": "^4.3.5",
+    "@types/bun": "^1.4.5",
+    "@types/node": "^26.6.12",
     "arrmatura": "file://../../libs/arrmatura",
     "arrmatura-books": "file://../../libs/arrmatura-books",
     "arrmatura-markdown": "file://../../libs/arrmatura-markdown",

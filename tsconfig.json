@@ -4,7 +4,8 @@
     "noImplicitAny": false,
     "checkJs": true,
     "allowJs": true,
-    "jsx": "react-native"
+    "jsx": "react-native",
+    "types": ["node", "bun"]
   },
   "include": ["**/*.ts"],
   "exclude": ["dist", "node_modules"]
