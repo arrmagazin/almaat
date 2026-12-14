@@ -4,7 +4,7 @@ import { type Aton, DOM, dot, extEq, HASH, literal, NOT, PLUS, ton, truth, tuple
 export type Integer = readonly [Aton, Aton];
 
 /**
- * The Numbers of 04-numerals.md as Atons: `n` is `Plus` composed `n` times, `0` is `U`. Two
+ * The Numbers of 05-numerals.md as Atons: `n` is `Plus` composed `n` times, `0` is `U`. Two
  * Compositions of one length answer alike but are two Atons, so the world reads a numeral by its
  * value, as the page's notes give it: no two `Numerals` are the same, and `Plus^n IS n`.
  */

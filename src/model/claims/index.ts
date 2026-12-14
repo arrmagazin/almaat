@@ -1,5 +1,6 @@
 import { ARITHMETIC_CLAIMS } from "./arithmetic";
 import { ATON_CLAIMS } from "./aton";
+import { COLLECTIONS_CLAIMS } from "./collections";
 import { COMPOSITION_CLAIMS } from "./composition";
 import { GRAPHS_CLAIMS } from "./graphs";
 import { LANGUAGE_CLAIMS } from "./language";
@@ -24,6 +25,7 @@ export type Claim = {
 export const CLAIMS: readonly Claim[] = [
   ...ATON_CLAIMS,
   ...SETS_CLAIMS,
+  ...COLLECTIONS_CLAIMS,
   ...COMPOSITION_CLAIMS,
   ...NUMERALS_CLAIMS,
   ...SEQUENCES_CLAIMS,

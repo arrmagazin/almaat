@@ -26,7 +26,7 @@ Event *(Zjava)*
 
 > `Event :: Event ⊆ SampleSpace`
 
-*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Sets](03-sets.md#collections), with the `SampleSpace` as the enclosing `Set` of every `Complement`:
+*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Collections](04-collections.md), with the `SampleSpace` as the enclosing `Set` of every `Complement`:
 
 | Event | Set form | Formula |
 | --- | --- | --- |

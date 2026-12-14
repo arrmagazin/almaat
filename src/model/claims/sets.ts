@@ -1,44 +1,21 @@
-import {
-  DOM,
-  diff,
-  dot,
-  elementOf,
-  extEq,
-  HASH,
-  isSet,
-  notElementOf,
-  powerSet,
-  subsetOf,
-  TOP,
-  ton,
-  U,
-  Z,
-} from "../functions";
+import { DOM, diff, dot, elementOf, extEq, HASH, isSet, notElementOf, subsetOf, TOP, ton, U, Z } from "../functions";
 import {
   a,
   absence,
   appear,
-  cluster,
   codOf,
-  collections,
   domOf,
-  fibers,
   has,
   holds,
   mapPairs,
   maps,
-  membersOf,
-  nonIntersecting,
   pairs,
-  partition,
   points,
   sameMembers,
-  saturated,
   setPairs,
   sub,
   subsetList,
   subsets,
-  taxon,
   world,
 } from "./consts";
 import type { Claim } from "./index";
@@ -100,24 +77,6 @@ export const SETS_CLAIMS: readonly Claim[] = [
     term: "Codomain",
     says: "it needs `Puston` to be the only empty `Aton`: read without it, `COD` answers every `Arg`",
     holds: () => extEq((y) => HASH(DOM(dot(ton(y), world.set(a))))(y), U, points),
-  },
-  {
-    term: "Intersection",
-    says: "`∩` and `⋂` are the classical intersection",
-    holds: () =>
-      setPairs.every(([[A, am], [B, bm]]) =>
-        holds(
-          world.intersect(A, B),
-          am.filter((x) => has(bm, x))
-        )
-      ) && holds(world.meet(world.set(subsets[4][0], subsets[5][0], subsets[6][0])), []),
-  },
-  {
-    term: "Union",
-    says: "`∪` and `⋃` are the classical union",
-    holds: () =>
-      setPairs.every(([[A, am], [B, bm]]) => holds(world.union(A, B), [...am, ...bm])) &&
-      holds(world.join(world.set(subsets[4][0], subsets[5][0], subsets[6][0])), points),
   },
   {
     term: "Endogenous",
@@ -190,80 +149,5 @@ export const SETS_CLAIMS: readonly Claim[] = [
           points.filter((x) => !has(m, x))
         )
       ),
-  },
-  {
-    term: "Collection",
-    says: "a `Collection` literal is a `Set` holding exactly its `Sets`",
-    holds: () =>
-      collections.every((K) => {
-        const C = world.set(...K);
-        return (
-          isSet(C, [...world.universe]) &&
-          subsetList.filter((T) => T !== Z).every((T) => (C(T) === T) === K.includes(T))
-        );
-      }),
-  },
-  {
-    term: "non-intersecting",
-    says: "the law holds exactly for the `Collections` of pairwise disjoint `Sets`",
-    holds: () =>
-      collections.every(
-        (K) =>
-          nonIntersecting(K) ===
-          K.every((A, i) => K.every((B, j) => i === j || !membersOf(A).some((x) => has(membersOf(B), x))))
-      ),
-  },
-  {
-    term: "saturated to S",
-    says: "`⋃[K] == S` exactly when the `Sets` of `K` together hold the `Elements` of `S`",
-    holds: () =>
-      collections.every((K) =>
-        subsets.every(
-          ([T, m]) =>
-            saturated(K, T) ===
-            sameMembers(
-              K.flatMap((A) => membersOf(A)),
-              m
-            )
-        )
-      ),
-  },
-  {
-    term: "Set-Difference",
-    says: "`SetDiff[K][S]` holds the `Elements` of `⋃[K]` outside `S`",
-    holds: () =>
-      collections.every((K) =>
-        subsets.every(([T, m]) =>
-          holds(
-            diff(world.join(world.set(...K)), T),
-            K.flatMap((A) => membersOf(A)).filter((x) => !has(m, x))
-          )
-        )
-      ),
-  },
-  {
-    term: "Cluster",
-    says: "a `Cluster` is a partition; `{∁[P][S], S}` is one of `P` for every `S ⊆ P`",
-    holds: () =>
-      collections.every((K) => subsets.every(([T, m]) => cluster(K, T) === partition(K, m))) &&
-      setPairs.every(([[P, pm], [T, tm]]) => {
-        if (!sub(tm, pm)) return true;
-        const rest = world.set(...pm.filter((x) => !has(tm, x)));
-        return extEq(diff(P, T), rest, points) && cluster([rest, T], P);
-      }),
-  },
-  {
-    term: "Taxon",
-    says: "the `Fragments` of equal `Sponds` form a `Taxon` of every map; one `Fragment` does only for a constant map",
-    holds: () =>
-      maps.every(
-        ([A, g]) =>
-          taxon(fibers(g), A) && (g.length === 0 || taxon([world.set(...domOf(g))], A) === new Set(codOf(g)).size <= 1)
-      ),
-  },
-  {
-    term: "PowerSet",
-    says: "`2^S` holds exactly the `Subs` of `S`",
-    holds: () => setPairs.every(([[T, tm], [Q, qm]]) => powerSet(T, points)(Q) === (sub(qm, tm) ? Q : Z)),
   },
 ];

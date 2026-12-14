@@ -1,6 +1,6 @@
 ---
 title: "Sets"
-description: "Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster."
+description: "Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe."
 keywords: [math, sets]
 ---
 ## Sets
@@ -166,74 +166,3 @@ Absence *(Nigda)*
 > `Absence <P> { x -> (x ∉ P)[x] }`
 
 *NOTE*: `Complement` is complement *within* `P`; `Absence` is complement *of* `P` — the impossible relative to a given `Universe` of discourse.
-
-## Collections
-
-Collection *(Kupa)*
-: a `Set` of `Set`s.
-
-> `K = {S₁, S₂, …, Sₙ}`
-
----
-
-Intersection *(Vseqa)*
-: `Set` of `Elements` which belong to every `Set` of the `Collection`.
-
-> `⋂ <K> { x -> ![K ∖ ∋[x]][x] }`
-
----
-
-non-intersecting
-: a `Collection` no two of whose `Sets` share an `Element`.
-
-> `non-intersecting :: { (S₁, S₂, x) -> ({S₁, S₂} ⊆ non-intersecting ∧ x ∈ S₁ ∧ x ∈ S₂) ⟹ S₁ IS S₂ }`
-
-**DEF**: for two `Set`s, `∩ <A,B> := A.B` — short `A ∩ B`: `B` passes on its `Elements`, and `A` keeps those it holds too. Not `⋂[{A, B}]`: `Puston` is no `Element`, so `{Z, B}` is `{B}` and an empty `A` would drop out.
-
----
-
-Union *(Sojma)*
-: `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
-
-> `⋃ <K> { x -> #[K ∩ ∋[x]][x] }`
-
----
-
-saturated to S
-: a `Collection` whose `Union` *is* the reference `Set`.
-
-> `saturated <S> :: ⋃[saturated] == S`
-
-**DEF**: for two `Set`s, `∪ <A,B> := ⋃[{A, B}]` — short `A ∪ B`, the binary form
-
----
-
-Set-Difference *(Dapasok)*
-: `Set` of `Elements` in the `Union` of the `Collection` but NOT in the reference `Set`.
-
-> `SetDiff <K,S> := ⋃[K] ∖ S`
-
----
-
-PowerSet *(Gurba)*
-: the `Collection` of all `Sub` of the reference `Set`.
-
-> `2^ <S> { Q -> (Q ⊆ S)[Q] }`
-
----
-
-Cluster *(Kryga)*
-: a `Collection` of (`Sets` =: **`Fragment`**) that is `non-intersecting` AND saturated to a reference `Set`.
-
-> `Cluster <S> :: Cluster ∈ non-intersecting, Cluster ∈ saturated[S]`
-
-*NOTE*: a partition — mutually disjoint `Sets` whose `Union` covers the reference `Set`.
-
-*NOTE*: `{∁[P][S], S}` is a `Cluster` saturated to the `Universe` `P`: `{∁[P][S], S} ∈ Cluster[P]`.
-
----
-
-Taxon
-: a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
-
-> `Taxon <A> :: { (F, F₁, F₂, a, b) -> Taxon ∈ Cluster[DOM[A]], (F ∈ Taxon ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ Taxon ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂ }`

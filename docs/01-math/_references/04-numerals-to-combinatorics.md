@@ -5,7 +5,7 @@ keywords: [appendices, combinatorics, cardinality, permutation]
 ---
 Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of a `Tuple` `{i < k} ⇒ Interval[n]`.
 
-`Cardinality` `|S|` and `Tuple` are defined in [Sequences](../05-sequences.md#tuples): a `Tuple` over `Interval[n]` is an ordered selection of `n` `Elements`.
+`Cardinality` `|S|` and `Tuple` are defined in [Sequences](../06-sequences.md#tuples): a `Tuple` over `Interval[n]` is an ordered selection of `n` `Elements`.
 
 ---
 
@@ -47,7 +47,7 @@ Binomial Coefficient
 ---
 
 Power-Count
-: the `Cardinality` of the `PowerSet` of a finite `Set` (see [Sets](../03-sets.md)).
+: the `Cardinality` of the `PowerSet` of a finite `Set` (see [Collections](../04-collections.md)).
 
 > `{ S -> |2^S| = 2^|S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] } == ⊤`
 
@@ -67,7 +67,7 @@ Composition-of-Number
 
 > `[n₁, ..., nₖ] : ∑nᵢ = n, nᵢ > 0`
 
-*NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../07-graphs.md).
+*NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../08-graphs.md).
 
 ---
 
@@ -86,7 +86,7 @@ Partition-of-Number
   - is it *surjective*? (every target hit)
   - is the source *quotiented by permutation*? (order ignored)
   - is the target *quotiented by permutation*? (labels ignored)
-- **Pascal's identity** `C[n][k] = C[n − 1][k − 1] + C[n − 1][k]` corresponds to partitioning the `Sub` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Sets](../03-sets.md)) of the `PowerSet` indexed by membership.
+- **Pascal's identity** `C[n][k] = C[n − 1][k − 1] + C[n − 1][k]` corresponds to partitioning the `Sub` of size `k` by whether they contain a chosen `Element` — i.e., a `Cluster` (see [Collections](../04-collections.md)) of the `PowerSet` indexed by membership.
 - **Bijective proof.** Equalities between counts (`C[n][k] = C[n][n − k]`, the binomial theorem) are most naturally expressed as bijective `Tuple` between the two `Set` being counted — staying inside the framework rather than appealing to algebraic manipulation.
 
 *SEE ALSO*:

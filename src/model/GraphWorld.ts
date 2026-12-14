@@ -6,7 +6,7 @@ import { SetWorld } from "./SetWorld";
 export type Edge = { readonly from: Aton; readonly to: Aton; readonly arrow: Aton };
 
 /**
- * The Graphs of 07-graphs.md over a few points: the Arrows between every two of them, and every
+ * The Graphs of 08-graphs.md over a few points: the Arrows between every two of them, and every
  * Graph of at most `most` of those. Each formula runs as written, its Sets read through `SetWorld`
  * and its Tuples through `NumberWorld`.
  */
