@@ -22,7 +22,7 @@ import {
 } from "./consts";
 import type { Claim } from "./index";
 
-// The Integers and Rationals page: pairs of Numbers of `W`, the Integers `ints` of `R`, their Ratios multiplied
+// The Arithmetic page, Integers and Rationals: pairs of Numbers of `W`, the Integers `ints` of `R`, their Ratios multiplied
 // out in `R`, and Complexes over exact fractions.
 
 type Ratio = readonly [Integer, Integer];
@@ -98,7 +98,7 @@ const cOver = ([a, b]: Complex, [c, d]: Complex): Complex => {
 const parts = [fr(-1), ZERO, fr(1, 2), fr(2)];
 const complexes: Complex[] = parts.flatMap((a) => parts.map((b) => [a, b] as const));
 
-export const INTEGERS_CLAIMS: readonly Claim[] = [
+export const ARITHMETIC_CLAIMS: readonly Claim[] = [
   {
     term: "Integer",
     says: "`Integer[p][q]` holds `(r, s)` exactly when `r − s` is `p − q`; `n` is `Integer[n][0]`",

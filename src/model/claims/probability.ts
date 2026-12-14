@@ -28,7 +28,7 @@ import type { Claim } from "./index";
 
 // The Probability page on the three points as Outcomes: the SampleSpace `Ω = {a, b, c}`, its 8
 // Events (the world's subsets), and every Probability Measure that weighs the Outcomes by 0, 1 or 2.
-// A Probability is an Aton, one per reduced fraction: `ℚ`'s arithmetic is checked on 06-integers.
+// A Probability is an Aton, one per reduced fraction: `ℚ`'s arithmetic is checked on 06-arithmetic.
 
 // The SampleSpace, its Events and the Set algebra on them, every result read back as a world literal.
 const Ω = subsetList[subsetList.length - 1];

@@ -1,7 +1,7 @@
+import { ARITHMETIC_CLAIMS } from "./arithmetic";
 import { ATON_CLAIMS } from "./aton";
 import { COMPOSITION_CLAIMS } from "./composition";
 import { GRAPHS_CLAIMS } from "./graphs";
-import { INTEGERS_CLAIMS } from "./integers";
 import { LANGUAGE_CLAIMS } from "./language";
 import { NUMERALS_CLAIMS } from "./numerals";
 import { PROBABILITY_CLAIMS } from "./probability";
@@ -27,7 +27,7 @@ export const CLAIMS: readonly Claim[] = [
   ...COMPOSITION_CLAIMS,
   ...NUMERALS_CLAIMS,
   ...SEQUENCES_CLAIMS,
-  ...INTEGERS_CLAIMS,
+  ...ARITHMETIC_CLAIMS,
   ...GRAPHS_CLAIMS,
   ...SPACES_CLAIMS,
   ...STRUCTURES_CLAIMS,

@@ -220,7 +220,7 @@ export const measureOn =
       w.reduce((s, x) => s + x, 0)
     );
 
-// The Numerals, Sequences, Integers and Rational Numbers pages: Numbers up to 24 cover sums and products; `R`, up to 200,
+// The Numerals, Sequences and Arithmetic pages: Numbers up to 24 cover sums and products; `R`, up to 200,
 // the cross-products of Rational Arithmetic over Integers. A Number reads by its value in either world, so the
 // order `<`, whose formula tries every Number below the limit, runs in `W`. Loops of 9 and 4 keep the checks short.
 export const W = new NumberWorld(24);

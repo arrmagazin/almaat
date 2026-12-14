@@ -156,7 +156,7 @@
       },
       {
         "source": "/01-math/06-rationals.md",
-        "destination": "/01-math/06-integers.md",
+        "destination": "/01-math/06-arithmetic.md",
         "type": 301
       },
       {
@@ -191,7 +191,12 @@
       },
       {
         "source": "/01-math/07-rationals.md",
-        "destination": "/01-math/06-integers.md",
+        "destination": "/01-math/06-arithmetic.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/06-integers.md",
+        "destination": "/01-math/06-arithmetic.md",
         "type": 301
       }
     ],
