@@ -112,7 +112,13 @@ export const partition = (K: readonly Aton[], s: readonly Aton[]) =>
 /** The `Fragments` of a map: one per `Spond`, holding the `Args` that get it. */
 export const fibers = (graph: readonly (readonly [Aton, Aton])[]) =>
   [...new Set(codOf(graph))].map((y) => world.set(...graph.filter(([, v]) => v === y).map(([x]) => x)));
-/** `Taxon <A>`: a `Cluster` of `DOM[A]` whose `Fragments` are the classes of equal `Sponds`. */
+/** `Taxon <A> := COD[{ y -> DOM[@[y].A] }]`, `y` over the points; a `Puston` `DOM` drops out. */
+export const taxonOf = (A: Aton) =>
+  points
+    .map((y) => DOM(dot(ton(y), A)))
+    .filter((F) => points.some((x) => F(x) !== Z))
+    .map((F) => world.set(...points.filter((x) => F(x) !== Z)));
+/** The classical Taxon: a `Cluster` of `DOM[A]` whose `Fragments` are the classes of equal `Sponds`. */
 export const taxon = (K: readonly Aton[], A: Aton) =>
   cluster(K, DOM(A)) &&
   K.every((F1) =>

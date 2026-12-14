@@ -72,4 +72,6 @@ Cluster *(Kryga)*
 Taxon
 : a `Cluster` of the `Domain` of an `Aton`, one `Fragment` per `Spond`: two `Args` share a `Fragment` exactly when they get the same `Spond`.
 
-> `Taxon <A> :: { (F, F₁, F₂, a, b) -> Taxon ∈ Cluster[DOM[A]], (F ∈ Taxon ∧ {a, b} ⊆ F) ⟹ A[a] IS A[b], ({F₁, F₂} ⊆ Taxon ∧ a ∈ F₁ ∧ b ∈ F₂ ∧ A[a] IS A[b]) ⟹ F₁ IS F₂ }`
+> `Taxon <A> := COD[{ y -> DOM[@[y].A] }]`
+
+*NOTE*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `Taxon[A] ∈ Cluster[DOM[A]]`.

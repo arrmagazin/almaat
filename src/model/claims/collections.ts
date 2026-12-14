@@ -3,7 +3,6 @@ import {
   cluster,
   codOf,
   collections,
-  domOf,
   fibers,
   has,
   holds,
@@ -19,6 +18,7 @@ import {
   subsetList,
   subsets,
   taxon,
+  taxonOf,
   world,
 } from "./consts";
 import type { Claim } from "./index";
@@ -116,12 +116,16 @@ export const COLLECTIONS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Taxon",
-    says: "the `Fragments` of equal `Sponds` form a `Taxon` of every map; one `Fragment` does only for a constant map",
+    says: "`Taxon[A]` is the `Cluster` of `DOM[A]` by equal `Sponds` for every map; it has one `Fragment` only for a constant map",
     holds: () =>
-      maps.every(
-        ([A, g]) =>
-          taxon(fibers(g), A) && (g.length === 0 || taxon([world.set(...domOf(g))], A) === new Set(codOf(g)).size <= 1)
-      ),
+      maps.every(([A, g]) => {
+        const T = taxonOf(A);
+        return (
+          taxon(T, A) &&
+          sameMembers(T, fibers(g)) &&
+          (T.length === 1) === (g.length > 0 && new Set(codOf(g)).size === 1)
+        );
+      }),
   },
   {
     term: "PowerSet",
