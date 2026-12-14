@@ -37,6 +37,20 @@ const classicalTree = (g: readonly Edge[]) => {
 };
 const noFanOut = (g: readonly Edge[]) => verticesOf(g).every((v) => g.filter((e) => e.from === v).length <= 1);
 
+// The Vertex types: the counts `degrees` reads off the formulas, beside the edges' own, once per Graph.
+let degreeRows: (readonly [number, number, number, number])[] | undefined;
+const rows = () =>
+  (degreeRows ??= [three, four].flatMap((G) =>
+    G.graphs.flatMap((g) =>
+      G.degrees(g).map(([v, i, o]) => [i, o, inDegree(g, v), g.filter((e) => e.from === v).length] as const)
+    )
+  ));
+const vertexType = (term: string, says: string, test: (i: number, o: number) => boolean): Claim => ({
+  term,
+  says,
+  holds: () => rows().every(([i, o, ci, co]) => test(i, o) === test(ci, co)),
+});
+
 // Paths: every Tuple of up to three of the Arrows of the three points.
 const paths = [1, 2, 3].flatMap((len) => tuplesOf(edges, len));
 const chains = (p: readonly Edge[]) => p.every((e, i) => i === 0 || p[i - 1].to === e.from);
@@ -130,6 +144,21 @@ export const GRAPHS_CLAIMS: readonly Claim[] = [
         );
       }) && three.isCycle([ton(a)], setOf(ton(a))),
   },
+  {
+    term: "Ingoing",
+    says: "`Ingoing[G][v]` holds the `Arrows` that end at `v`: its size is the in-degree",
+    holds: () => rows().every(([i, , ci]) => i === ci),
+  },
+  {
+    term: "Outgoing",
+    says: "`Outgoing[G][v]` holds the `Arrows` that start at `v`: its size is the out-degree",
+    holds: () => rows().every(([, o, , co]) => o === co),
+  },
+  vertexType("Root", "a `Root` is a `Vertex` of in-degree 0", (i) => i === 0),
+  vertexType("Leaf", "a `Leaf` is a `Vertex` of out-degree 0", (_, o) => o === 0),
+  vertexType("Relay", "a `Relay` is a `Vertex` of in- and out-degree 1", (i, o) => i === 1 && o === 1),
+  vertexType("Fan-Out", "a `Fan-Out` is a `Vertex` of in-degree 1 and out-degree above 1", (i, o) => i === 1 && o > 1),
+  vertexType("Fan-In", "a `Fan-In` is a `Vertex` of in-degree above 1 and out-degree 1", (i, o) => i > 1 && o === 1),
   {
     term: "Tree",
     says: "a `Graph` is a `Tree` exactly when it has one `Root` and every other `Vertex` is reached from it by one `Arrow` in",

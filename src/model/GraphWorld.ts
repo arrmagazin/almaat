@@ -1,4 +1,18 @@
-import { type Aton, arr, composition, count, DOM, diff, dot, extEq, setOf, subsetOf, tuplesOf, Z } from "./functions";
+import {
+  type Aton,
+  arr,
+  composition,
+  count,
+  DOM,
+  diff,
+  dot,
+  elementOf,
+  extEq,
+  setOf,
+  subsetOf,
+  tuplesOf,
+  Z,
+} from "./functions";
 import { NumberWorld } from "./NumberWorld";
 import { SetWorld } from "./SetWorld";
 
@@ -112,6 +126,22 @@ export class GraphWorld {
   /** Functional: `({a, b} ⊆ Functional ∧ DOM[a] ⊆ DOM[b]) ⟹ a IS b`. */
   isFunctional(g: readonly Edge[]): boolean {
     return g.every(({ arrow: p }) => g.every(({ arrow: q }) => !subsetOf(DOM(p), DOM(q), [...this.points]) || p === q));
+  }
+
+  /**
+   * `[v, |Ingoing[G][v]|, |Outgoing[G][v]|]` for every `Vertex` `v`, from
+   * `Ingoing <G,v> := G ∩ { a -> (v ∈ COD[a])[a] }` and `Outgoing <G,v> := G ∩ { a -> (v ∈ DOM[a])[a] }`.
+   */
+  degrees(g: readonly Edge[]): (readonly [Aton, number, number])[] {
+    const arrows = g.map((e) => e.arrow);
+    const { within, w, vertex } = this.readMesh(arrows);
+    const G = setOf(...arrows);
+    const size = (end: (a: Aton) => Aton, v: Aton) =>
+      count(
+        dot(G, (a) => elementOf(end(a))(v)(a)),
+        within
+      );
+    return within.filter(vertex).map((v) => [v, size((a) => w.COD(a), v), size(DOM, v)] as const);
   }
 }
 

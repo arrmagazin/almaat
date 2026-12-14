@@ -26,15 +26,54 @@ Vertex *(Styk)*
 
 > `Vertex <G> := ⋃[COD[{ a -> DOM[a] ∪ COD[a] }.G]]`
 
-A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:out)`.
+A `Vertex` is classified by how many `Arrows` enter and leave it.
 
-| Term | Type | Description |
-| --- | --- | --- |
-| **Root** | `(0:n)` | no ingoing `Arrow` |
-| **Leaf** | `(n:0)` | no outgoing `Arrow` |
-| **Relay** | `(1:1)` | one in, one out |
-| **Fan-Out** | `(1:n)` | one in, many out |
-| **Fan-In** | `(n:1)` | many in, one out |
+Ingoing
+: the `Arrows` of a `Graph` whose `Object` is a given `Vertex`.
+
+> `Ingoing <G,v> := G ∩ { a -> (v ∈ COD[a])[a] }`
+
+---
+
+Outgoing
+: the `Arrows` of a `Graph` whose `Subject` is a given `Vertex`.
+
+> `Outgoing <G,v> := G ∩ { a -> (v ∈ DOM[a])[a] }`
+
+---
+
+Root
+: `Vertex` that no `Arrow` enters.
+
+> `Root <G> := { v -> (v ∈ Vertex[G] ∧ Ingoing[G][v] IS Z)[v] }`
+
+---
+
+Leaf
+: `Vertex` that no `Arrow` leaves.
+
+> `Leaf <G> := { v -> (v ∈ Vertex[G] ∧ Outgoing[G][v] IS Z)[v] }`
+
+---
+
+Relay
+: `Vertex` with one `Arrow` in and one out.
+
+> `Relay <G> := { v -> (v ∈ Vertex[G] ∧ |Ingoing[G][v]| IS 1 ∧ |Outgoing[G][v]| IS 1)[v] }`
+
+---
+
+Fan-Out
+: `Vertex` with one `Arrow` in and many out.
+
+> `Fan-Out <G> := { v -> (v ∈ Vertex[G] ∧ |Ingoing[G][v]| IS 1 ∧ |Outgoing[G][v]| > 1)[v] }`
+
+---
+
+Fan-In
+: `Vertex` with many `Arrows` in and one out.
+
+> `Fan-In <G> := { v -> (v ∈ Vertex[G] ∧ |Ingoing[G][v]| > 1 ∧ |Outgoing[G][v]| IS 1)[v] }`
 
 ---
 
