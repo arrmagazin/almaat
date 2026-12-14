@@ -49,7 +49,7 @@ Operation *(Aperacya)*
 
 A law on an `Operation` and its `Set` is a `Predicate` that holds when its formula holds for every choice of `Elements`. A law `L` is written `L[O][S]` for `L[(O, S)]`.
 
-*NOTE*: in the table `O` is the `Operation` (or relation) a law constrains and `P` a second one; `O[(a, b)]` is the response to the `Tuple` `(a, b)`, and a free `a`, `b` or `c` ranges over `S`. A row's name, as a family over its `Operations` and the `Set` `S` (`Associative[O][S]`, `Distributive[O][P][S]`), states its formula; a name of two words is written as one (`PartialOrder`, `AbelianGroup`).
+*NOTE*: in the table `O` is the `Operation` (or relation) a law constrains and `P` a second one; `O[(a, b)]` is the response to the `Tuple` `(a, b)`, and a free `a`, `b` or `c` ranges over `S`. `Jacobi` also reads the addition `+` and the zero `0` of `S` itself, a second `Operation` that `S` carries beside `O`. A row's name, as a family over its `Operations` and the `Set` `S` (`Associative[O][S]`, `Distributive[O][P][S]`), states its formula; a name of two words is written as one (`PartialOrder`, `AbelianGroup`).
 
 | Law | Formula | Notes |
 | --- | --- | --- |
