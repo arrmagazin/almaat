@@ -2,11 +2,11 @@ import { type Aton, arr, composition, count, DOM, diff, dot, extEq, setOf, subse
 import { NumberWorld } from "./NumberWorld";
 import { SetWorld } from "./SetWorld";
 
-/** A `Strelka` between two points, with the `Aton` its formula gives. */
+/** A `Arrow` between two points, with the `Aton` its formula gives. */
 export type Edge = { readonly from: Aton; readonly to: Aton; readonly arrow: Aton };
 
 /**
- * The Graphs of 05-graphs.md over a few points: the Strelkaw between every two of them, and every
+ * The Graphs of 05-graphs.md over a few points: the Arrows between every two of them, and every
  * Graph of at most `most` of those. Each formula runs as written, its Sets read through `SetWorld`
  * and its Tuples through `NumberWorld`.
  */
@@ -88,7 +88,7 @@ export class GraphWorld {
     const arrows = g.map((e) => e.arrow);
     const { within, w, vertex, objects } = this.readMesh(arrows);
     const roots = within.filter((x) => vertex(x) && !objects(x));
-    // `Cycle[Tree] IS Z`: a Tuple with a Strelka outside the Tree is no Path of it, and every Cycle
+    // `Cycle[Tree] IS Z`: a Tuple with a Arrow outside the Tree is no Path of it, and every Cycle
     // holds a Cycle that meets each point at most once.
     const tuples = Array.from({ length: this.points.length }, (_, k) => tuplesOf(arrows, k + 1)).flat();
     return (
@@ -98,7 +98,7 @@ export class GraphWorld {
     );
   }
 
-  /** Connected: every split `S` of the `Vertex` into two non-empty parts has a `Strelka` across. */
+  /** Connected: every split `S` of the `Vertex` into two non-empty parts has a `Arrow` across. */
   isConnected(g: readonly Edge[]): boolean {
     const { within, vertex, ends } = this.readMesh(g.map((e) => e.arrow));
     const V = setOf(...within.filter(vertex));

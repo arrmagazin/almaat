@@ -25,7 +25,7 @@ Linked List<X>
 
 > `LinkedList <X> :: { V -> LinkedList ∈ Paths[COD[LinkedList]], Vertex[COD[LinkedList]] ⊆ X, V ∈ Vertex[COD[LinkedList]] ⟹ |out[V]| ≤ 1 }`
 
-*NOTE*: the same order as an `Array`, reached differently — the `Domain` is not an `Interval`, so an `Element` is found by walking `Strelkaw`. Length is not fixed in advance, which is what makes it the carrier of `Stack` and `Fifo`.
+*NOTE*: the same order as an `Array`, reached differently — the `Domain` is not an `Interval`, so an `Element` is found by walking `Arrows`. Length is not fixed in advance, which is what makes it the carrier of `Stack` and `Fifo`.
 
 ---
 
@@ -77,7 +77,7 @@ Bloom Filter
 ## Tree-shaped
 
 Trie
-: `Tree` whose `Strelkaw` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
+: `Tree` whose `Arrows` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
 
 > `Trie <Alphabet> :: { P -> Trie ∈ Tree, label: Trie ⇒ Alphabet, P ∈ Path[Trie][{Root}][Vertex[Trie]] ⟹ label.P ∈ Word[Alphabet] }`
 
@@ -153,7 +153,7 @@ Fenwick Tree
 
 > `Fenwick <S> { i -> Σj ∈ Range[i − lowbit[i]][i]: S[j] }`
 
-*NOTE*: the `Tree` is implied by the binary digits of the index and stores no `Strelkaw` at all — descent is bit arithmetic on `i`. Half the space of a `Segment Tree`, at the cost of supporting only invertible `Operations`: prefix sums, running counts.
+*NOTE*: the `Tree` is implied by the binary digits of the index and stores no `Arrows` at all — descent is bit arithmetic on `i`. Half the space of a `Segment Tree`, at the cost of supporting only invertible `Operations`: prefix sums, running counts.
 
 ---
 

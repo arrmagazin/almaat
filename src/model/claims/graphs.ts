@@ -3,7 +3,7 @@ import { type Edge, GraphWorld } from "../GraphWorld";
 import { a, b, c, maps, points, subsets, world } from "./consts";
 import type { Claim } from "./index";
 
-// The Graph page on three points, every Graph of their 9 Strelkaw (2⁹ = 512), and on four points,
+// The Graph page on three points, every Graph of their 9 Arrows (2⁹ = 512), and on four points,
 // every Graph of at most 4 of their 16: enough for two apart 2-Cycles, or a Root edge beside a
 // 2-Cycle, which three points cannot hold. Each formula runs in GraphWorld; the classical notion
 // it names is computed beside it from the edges.
@@ -37,7 +37,7 @@ const classicalTree = (g: readonly Edge[]) => {
 };
 const noFanOut = (g: readonly Edge[]) => verticesOf(g).every((v) => g.filter((e) => e.from === v).length <= 1);
 
-// Paths: every Tuple of up to three of the Strelkaw of the three points.
+// Paths: every Tuple of up to three of the Arrows of the three points.
 const paths = [1, 2, 3].flatMap((len) => tuplesOf(edges, len));
 const chains = (p: readonly Edge[]) => p.every((e, i) => i === 0 || p[i - 1].to === e.from);
 const full = setOf(...edges.map((e) => e.arrow));
@@ -47,7 +47,7 @@ const bothWorlds = (check: (G: GraphWorld, g: readonly Edge[]) => boolean) =>
 
 export const GRAPHS_CLAIMS: readonly Claim[] = [
   {
-    term: "Strelka",
+    term: "Arrow",
     says: "`Arr[s][J]` answers its `Subject` `s` with `J[s]` and every other `Aton` with `Z`: at most one `valent` response",
     holds: () =>
       points.every((s) =>
@@ -59,7 +59,7 @@ export const GRAPHS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Mesh",
-    says: "a `Set` of `Strelkaw` passes the `Mesh` law; one holding a point or a map with two `Args` does not",
+    says: "a `Set` of `Arrows` passes the `Mesh` law; one holding a point or a map with two `Args` does not",
     holds: () => {
       const within = [...points, ...edges.map((e) => e.arrow)];
       const mesh = (members: readonly Aton[]) => members.every((g) => count(DOM(g), within) <= 1);
@@ -73,7 +73,7 @@ export const GRAPHS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Vertex",
-    says: "`Vertex[G]` holds exactly the `Subjects` and `Objects` of the `Strelkaw` of `G`",
+    says: "`Vertex[G]` holds exactly the `Subjects` and `Objects` of the `Arrows` of `G`",
     holds: () =>
       graphs.every((g) => {
         const { within, vertex } = three.readMesh(arrows(g));
@@ -83,7 +83,7 @@ export const GRAPHS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Graph",
-    says: "a `Mesh` over points is a `Graph`; one whose `Strelka` takes another of its `Strelkaw` as `Subject` is not",
+    says: "a `Mesh` over points is a `Graph`; one whose `Arrow` takes another of its `Arrows` as `Subject` is not",
     holds: () => {
       const graph = (members: readonly Aton[]) => {
         const { within, vertex } = three.readMesh(members);
@@ -95,7 +95,7 @@ export const GRAPHS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Path",
-    says: "a `Tuple` of `Strelkaw` is in `Paths[G]` exactly when they are in `G` and each starts where the one before ends; `Path[G][A][B]` starts in `A` and ends in `B`",
+    says: "a `Tuple` of `Arrows` is in `Paths[G]` exactly when they are in `G` and each starts where the one before ends; `Path[G][A][B]` starts in `A` and ends in `B`",
     holds: () => {
       const line = setOf(edges[1].arrow, edges[5].arrow);
       const inLine = (p: readonly Edge[]) => p.every((e) => e === edges[1] || e === edges[5]);
@@ -132,7 +132,7 @@ export const GRAPHS_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Tree",
-    says: "a `Graph` is a `Tree` exactly when it has one `Root` and every other `Vertex` is reached from it by one `Strelka` in",
+    says: "a `Graph` is a `Tree` exactly when it has one `Root` and every other `Vertex` is reached from it by one `Arrow` in",
     holds: () => bothWorlds((G, g) => G.isTree(g) === classicalTree(g)),
   },
   {

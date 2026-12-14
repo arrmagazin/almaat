@@ -45,7 +45,7 @@ Text<Dictionary> / Plan
 ## Rules and Grammar
 
 Rule *(Pravilo)*
-: `Strelka` between `Words` from same `Dictionary`.
+: `Arrow` between `Words` from same `Dictionary`.
 
 > `Rule <Dictionary> := { r -> (|DOM[r]| IS 1 ∧ DOM[r] ∪ COD[r] ⊆ Dictionary)[r] }`
 
@@ -59,7 +59,7 @@ Grammar *(Pravapis)*
 ---
 
 Rewriting *(Perapis\*)*
-: `Graph` of every `Strelka` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
+: `Graph` of every `Arrow` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
 
 > `Rewriting <G> := COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G × (W × W))], Wrap[u][v] { Z | x -> Z | u ⧺ x ⧺ v }`
 

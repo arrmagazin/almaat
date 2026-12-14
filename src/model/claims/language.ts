@@ -52,8 +52,8 @@ const reach = (G: Rules, s: string, k: number) => {
   return seen;
 };
 
-/** A `Strelka` from the Word `s` to the Word `o`: `Arr[s][{ * -> o }]`, since `Arr <s,J>` answers `J[s]`. */
-const strelka = (s: Aton, o: Aton) => arr(s, () => o);
+/** A `Arrow` from the Word `s` to the Word `o`: `Arr[s][{ * -> o }]`, since `Arr <s,J>` answers `J[s]`. */
+const arrow = (s: Aton, o: Aton) => arr(s, () => o);
 /** `Wrap[u][v] { Z | x -> Z | u ⧺ x ⧺ v }`, each Word read back as its Tuple, once per `(u, x, v)`. */
 const wrapped = new Map<string, Aton>();
 const wrap =
@@ -72,13 +72,13 @@ const unwrap =
   (u: Aton, v: Aton): Aton =>
   (x) =>
     words.find((m) => m !== Z && wrap(u, v)(m) === x) ?? Z;
-/** Rewriting: `COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G × (W × W))]`, as its Strelkaw's (Subject, Object). */
+/** Rewriting: `COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G × (W × W))]`, as its Arrows's (Subject, Object). */
 const rewritings = new Map<Rules, Set<string>>();
 const rewriting = (G: Rules) => rewritings.get(G) ?? rewritings.set(G, rewritingOf(G)).get(G) ?? new Set<string>();
 const rewritingOf = (G: Rules) => {
   const pairs = new Set<string>();
   for (const [a, b] of G) {
-    const r = strelka(wordOf(a), wordOf(b));
+    const r = arrow(wordOf(a), wordOf(b));
     for (const u of strings)
       for (const v of strings) {
         if (u.length + v.length + Math.max(a.length, b.length) > L) continue;
@@ -89,8 +89,7 @@ const rewritingOf = (G: Rules) => {
   }
   return pairs;
 };
-const strelkaw = (pairs: Set<string>) =>
-  [...pairs].map((p) => p.split(">")).map(([s, o]) => strelka(wordOf(s), wordOf(o)));
+const arrows = (pairs: Set<string>) => [...pairs].map((p) => p.split(">")).map(([s, o]) => arrow(wordOf(s), wordOf(o)));
 /** Conclusion: the Compositions of the Paths of the Rewriting, up to `k` steps, as (start, end). */
 const concluded = new Map<string, Set<string>>();
 const conclusions = (G: Rules, k: number) => {
@@ -102,7 +101,7 @@ const conclusions = (G: Rules, k: number) => {
   return ends;
 };
 const conclusionsOf = (G: Rules, k: number) => {
-  const all = strelkaw(rewriting(G));
+  const all = arrows(rewriting(G));
   const subject = (s: Aton) => words.find((x) => s(x) !== Z) ?? Z;
   const ends = new Set<string>();
   const walk = (path: Aton[]) => {
@@ -116,9 +115,9 @@ const conclusionsOf = (G: Rules, k: number) => {
   return ends;
 };
 /** Terminal: `{ r -> r ∈ Rewriting[Grammar] ⟹ Terminal ∉ DOM[r] }`. */
-const isTerminal = (rw: Set<string>, w: string) => strelkaw(rw).every((r) => DOM(r)(wordOf(w)) === Z);
+const isTerminal = (rw: Set<string>, w: string) => arrows(rw).every((r) => DOM(r)(wordOf(w)) === Z);
 /** Axiom: `{ r -> r ∈ Rewriting[Grammar] ⟹ Axiom ∉ COD[r] }`. */
-const isAxiom = (rw: Set<string>, w: string) => strelkaw(rw).every((r) => ww.COD(r)(wordOf(w)) === Z);
+const isAxiom = (rw: Set<string>, w: string) => arrows(rw).every((r) => ww.COD(r)(wordOf(w)) === Z);
 
 const GRAMMARS: Rules[] = [
   [["x", "xy"]],
@@ -152,7 +151,7 @@ const grammars: Rules[] = [
 ];
 /** `(r ∈ G ∧ T ∈ DOM[r]) ⟹ check`, over each Rule `r` of `G` and its Subject `T`. */
 const everyRule = (G: Rules, check: (T: Aton, O: Aton) => boolean) =>
-  G.every(([a, b]) => check(wordOf(a), strelka(wordOf(a), wordOf(b))(wordOf(a))));
+  G.every(([a, b]) => check(wordOf(a), arrow(wordOf(a), wordOf(b))(wordOf(a))));
 const contextSensitive = (G: Rules) => everyRule(G, (T, O) => W.length(T) <= W.length(O));
 const contextFree = (G: Rules) => everyRule(G, (T) => W.length(T) === 1);
 const regular = (G: Rules) => {
@@ -217,14 +216,14 @@ export const LANGUAGE_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Rule",
-    says: "`Rule[D]` holds a `Strelka` exactly when its `Subject` and `Object` are in `D`; a map with two `Args` is no `Rule`",
+    says: "`Rule[D]` holds a `Arrow` exactly when its `Subject` and `Object` are in `D`; a map with two `Args` is no `Rule`",
     holds: () => {
       const inD = words.filter((w) => w !== Z && (nameOf.get(w) ?? "").length <= 2);
       const D = setOf(...inD);
       const pool3 = words.filter((w) => w !== Z && (nameOf.get(w) ?? "").length <= 3);
       const wide = literal([wordOf("x"), () => wordOf("y")], [wordOf("y"), () => wordOf("y")]);
       return (
-        pool3.every((u) => pool3.every((v) => isRule(strelka(u, v), D) === (inD.includes(u) && inD.includes(v)))) &&
+        pool3.every((u) => pool3.every((v) => isRule(arrow(u, v), D) === (inD.includes(u) && inD.includes(v)))) &&
         !isRule(wide, D)
       );
     },
@@ -236,7 +235,7 @@ export const LANGUAGE_CLAIMS: readonly Claim[] = [
       const D = setOf(...words.filter((w) => w !== Z));
       const grammar = (members: readonly Aton[]) => members.every((r) => isRule(r, D));
       const wide = literal([wordOf("x"), () => wordOf("y")], [wordOf("y"), () => wordOf("y")]);
-      return GRAMMARS.every((G) => grammar(G.map(([a, b]) => strelka(wordOf(a), wordOf(b))))) && !grammar([wide]);
+      return GRAMMARS.every((G) => grammar(G.map(([a, b]) => arrow(wordOf(a), wordOf(b))))) && !grammar([wide]);
     },
   },
   {
@@ -259,7 +258,7 @@ export const LANGUAGE_CLAIMS: readonly Claim[] = [
       GRAMMARS.every((G) =>
         [...conclusions(G, 2)].every((p) => {
           const [s, t] = p.split(">");
-          const c = strelka(wordOf(s), wordOf(t));
+          const c = arrow(wordOf(s), wordOf(t));
           return strings.every((w) => c(wordOf(w)) === (w === s ? wordOf(t) : Z));
         })
       ),
@@ -315,7 +314,7 @@ export const LANGUAGE_CLAIMS: readonly Claim[] = [
     says: "every `Set` of `Rules` is `Unrestricted`",
     holds: () => {
       const D = setOf(...words.filter((w) => w !== Z));
-      return grammars.every((G) => G.every(([a, b]) => isRule(strelka(wordOf(a), wordOf(b)), D)));
+      return grammars.every((G) => G.every(([a, b]) => isRule(arrow(wordOf(a), wordOf(b)), D)));
     },
   },
   {
@@ -329,7 +328,7 @@ export const LANGUAGE_CLAIMS: readonly Claim[] = [
     holds: () =>
       grammars.every(
         (G) => contextFree(G) === G.every(([a]) => a.length === 1) && (!contextFree(G) || contextSensitive(G))
-      ) && !isRule(strelka(wordOf("x"), Z), setOf(...words.filter((w) => w !== Z))),
+      ) && !isRule(arrow(wordOf("x"), Z), setOf(...words.filter((w) => w !== Z))),
   },
   {
     term: "Regular Grammar",

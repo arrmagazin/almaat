@@ -1,37 +1,37 @@
 ---
 title: "Graph"
-description: "Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected."
+description: "Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected."
 keywords: [math, graphs]
 ---
 ## Definitions
 
-Strelka
+Arrow *(Strelka)*
 : an `Aton` that has at most one `valent` response.
 
 > `Arr <s,J> { s | * -> J[s] | Z }`
 
-**DEF**: the one `Arg` of a `Strelka` *called* **`Subject`**, and its `Spond` **`Object`**.
+**DEF**: the one `Arg` of a `Arrow` *called* **`Subject`**, and its `Spond` **`Object`**.
 
 ---
 
 Mesh *(Klubok)*
-: `Set` of `Strelkaw`.
+: `Set` of `Arrows`.
 
 > `Mesh :: { g -> g ∈ Mesh ⟹ |DOM[g]| ≤ 1 }`
 
 ---
 
 Vertex *(Styk)*
-: one of `Arg` or `Spond` of `Strelkaw` of `Mesh`.
+: one of `Arg` or `Spond` of `Arrows` of `Mesh`.
 
 > `Vertex <G> := ⋃[COD[{ a -> DOM[a] ∪ COD[a] }.G]]`
 
-A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in:out)`.
+A `Vertex` is classified by how many `Arrows` enter and leave it, written `(in:out)`.
 
 | Term | Type | Description |
 | --- | --- | --- |
-| **Root** | `(0:n)` | no ingoing `Strelka` |
-| **Leaf** | `(n:0)` | no outgoing `Strelka` |
+| **Root** | `(0:n)` | no ingoing `Arrow` |
+| **Leaf** | `(n:0)` | no outgoing `Arrow` |
 | **Relay** | `(1:1)` | one in, one out |
 | **Fan-Out** | `(1:n)` | one in, many out |
 | **Fan-In** | `(n:1)` | many in, one out |
@@ -39,14 +39,14 @@ A `Vertex` is classified by how many `Strelkaw` enter and leave it, written `(in
 ---
 
 Graph *(Tiaga)*
-: `Mesh` that holds none of its own `Vertex`: no `Strelka` of it is also its `Subject` or `Object`.
+: `Mesh` that holds none of its own `Vertex`: no `Arrow` of it is also its `Subject` or `Object`.
 
 > `Graph :: { v -> Graph ∈ Mesh, v ∈ Vertex[Graph] ⟹ v ∉ Graph }`
 
 ---
 
 Path *(Cug)*
-: `Tuple` of `Strelkaw` of a `Graph`, each starting where the one before ends.
+: `Tuple` of `Arrows` of a `Graph`, each starting where the one before ends.
 
 > `Paths <G> := { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`
 >
@@ -66,14 +66,14 @@ Cycle *(Kola)*
 ---
 
 Tree *(Dreva)*
-: `Graph` with exactly one `Root`, exactly one ingoing `Strelka` into every other `Vertex`, and no `Cycle`.
+: `Graph` with exactly one `Root`, exactly one ingoing `Arrow` into every other `Vertex`, and no `Cycle`.
 
 > `Tree :: { (a, b) -> |Vertex[Tree] ∖ ⋃[COD[{ a -> COD[a] }.Tree]]| IS 1, ({a, b} ⊆ Tree ∧ COD[a] ⊆ COD[b]) ⟹ a IS b, Cycle[Tree] IS Z }`
 
 ---
 
 Connected Graph
-: `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Strelka` joins the parts.
+: `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Arrow` joins the parts.
 
 > `Connected :: { S -> (S ⊆ Vertex[Connected] ∧ |S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ |Connected ∩ { a -> (|(DOM[a] ∪ COD[a]) ∩ S| > 0 ∧ ![DOM[a] ∪ COD[a] ⊆ S])[a] }| > 0 }`
 

@@ -110,7 +110,7 @@ export const curry =
   (x) =>
   (y) =>
     A(tuple(x, y));
-/** Strelka: `Arr <s,J> { s | * -> J[s] | Z }`. */
+/** Arrow: `Arr <s,J> { s | * -> J[s] | Z }`. */
 export const arr = (s: Aton, J: Aton): Aton => literal([s, () => J(s)], ["*", () => Z]);
 /** The Composition of a Tuple's entries, last first: `p[n − 1].….p[0]`. */
 export const composition = (p: readonly Aton[]) => p.reduce((acc, s) => dot(s, acc));
