@@ -2,7 +2,7 @@ import { type Aton, arr, composition, count, DOM, diff, dot, extEq, setOf, subse
 import { NumberWorld } from "./NumberWorld";
 import { SetWorld } from "./SetWorld";
 
-/** A `Arrow` between two points, with the `Aton` its formula gives. */
+/** An `Arrow` between two points, with the `Aton` its formula gives. */
 export type Edge = { readonly from: Aton; readonly to: Aton; readonly arrow: Aton };
 
 /**
@@ -88,7 +88,7 @@ export class GraphWorld {
     const arrows = g.map((e) => e.arrow);
     const { within, w, vertex, objects } = this.readMesh(arrows);
     const roots = within.filter((x) => vertex(x) && !objects(x));
-    // `Cycle[Tree] IS Z`: a Tuple with a Arrow outside the Tree is no Path of it, and every Cycle
+    // `Cycle[Tree] IS Z`: a Tuple with an Arrow outside the Tree is no Path of it, and every Cycle
     // holds a Cycle that meets each point at most once.
     const tuples = Array.from({ length: this.points.length }, (_, k) => tuplesOf(arrows, k + 1)).flat();
     return (
@@ -98,7 +98,7 @@ export class GraphWorld {
     );
   }
 
-  /** Connected: every split `S` of the `Vertex` into two non-empty parts has a `Arrow` across. */
+  /** Connected: every split `S` of the `Vertex` into two non-empty parts has an `Arrow` across. */
   isConnected(g: readonly Edge[]): boolean {
     const { within, vertex, ends } = this.readMesh(g.map((e) => e.arrow));
     const V = setOf(...within.filter(vertex));

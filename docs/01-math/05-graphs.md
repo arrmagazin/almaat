@@ -10,7 +10,7 @@ Arrow *(Strelka)*
 
 > `Arr <s,J> { s | * -> J[s] | Z }`
 
-**DEF**: the one `Arg` of a `Arrow` *called* **`Subject`**, and its `Spond` **`Object`**.
+**DEF**: the one `Arg` of an `Arrow` *called* **`Subject`**, and its `Spond` **`Object`**.
 
 ---
 

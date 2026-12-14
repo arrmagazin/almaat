@@ -52,7 +52,7 @@ const reach = (G: Rules, s: string, k: number) => {
   return seen;
 };
 
-/** A `Arrow` from the Word `s` to the Word `o`: `Arr[s][{ * -> o }]`, since `Arr <s,J>` answers `J[s]`. */
+/** An `Arrow` from the Word `s` to the Word `o`: `Arr[s][{ * -> o }]`, since `Arr <s,J>` answers `J[s]`. */
 const arrow = (s: Aton, o: Aton) => arr(s, () => o);
 /** `Wrap[u][v] { Z | x -> Z | u ⧺ x ⧺ v }`, each Word read back as its Tuple, once per `(u, x, v)`. */
 const wrapped = new Map<string, Aton>();
@@ -216,7 +216,7 @@ export const LANGUAGE_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Rule",
-    says: "`Rule[D]` holds a `Arrow` exactly when its `Subject` and `Object` are in `D`; a map with two `Args` is no `Rule`",
+    says: "`Rule[D]` holds an `Arrow` exactly when its `Subject` and `Object` are in `D`; a map with two `Args` is no `Rule`",
     holds: () => {
       const inD = words.filter((w) => w !== Z && (nameOf.get(w) ?? "").length <= 2);
       const D = setOf(...inD);
