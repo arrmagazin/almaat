@@ -6,7 +6,6 @@ import { LANGUAGE_CLAIMS } from "./language";
 import { NUMERALS_CLAIMS } from "./numerals";
 import { PROBABILITY_CLAIMS } from "./probability";
 import { RANDOMNESS_CLAIMS } from "./randomness";
-import { RATIONALS_CLAIMS } from "./rationals";
 import { SEQUENCES_CLAIMS } from "./sequences";
 import { SETS_CLAIMS } from "./sets";
 import { SPACES_CLAIMS } from "./spaces";
@@ -29,7 +28,6 @@ export const CLAIMS: readonly Claim[] = [
   ...NUMERALS_CLAIMS,
   ...SEQUENCES_CLAIMS,
   ...INTEGERS_CLAIMS,
-  ...RATIONALS_CLAIMS,
   ...GRAPHS_CLAIMS,
   ...SPACES_CLAIMS,
   ...STRUCTURES_CLAIMS,

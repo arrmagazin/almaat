@@ -17,14 +17,13 @@ The core: the structures built directly on the `Aton`.
 - [Sets](01-math/03-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
 - [Numerals](01-math/04-numerals.md) — Numbers built from Plus, their Power and order, and Add and Times.
 - [Sequences](01-math/05-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
-- [Integers](01-math/06-integers.md) — Integers as Tuples of Numbers, their Negation, and their arithmetic.
-- [Rational Numbers](01-math/07-rationals.md) — Ratios of Integers, their Proportion, the Rationals with their arithmetic, and the Complexes built on them.
-- [Graph](01-math/08-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
-- [Spaces](01-math/09-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
-- [Structures](01-math/10-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
-- [Formal Language](01-math/11-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
-- [Probability](01-math/12-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
-- [Random Variables](01-math/13-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
+- [Integers and Rationals](01-math/06-integers.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
+- [Graph](01-math/07-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
+- [Spaces](01-math/08-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
+- [Structures](01-math/09-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
+- [Formal Language](01-math/10-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
+- [Probability](01-math/11-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
+- [Random Variables](01-math/12-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
 
 ## 02 — Reality · Dynamics & Metaphysics
 

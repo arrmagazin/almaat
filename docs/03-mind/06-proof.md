@@ -8,7 +8,7 @@ Proof *(Dokaz)*
 
 > `Proof <a, Grammar> :: Proof ∈ Conclusion[Grammar], a ∈ Axiom[Grammar], Expression[a][Proof] ∈ Thesis`
 
-*NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../01-math/11-language.md#theories).
+*NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../01-math/10-language.md#theories).
 
 ---
 
