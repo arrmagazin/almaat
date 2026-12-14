@@ -159,12 +159,15 @@ export const SPACES_CLAIMS: readonly Claim[] = [
   },
   {
     term: "EndoVolume",
-    says: "`S×ⁿ` holds `|S|ⁿ` `Points`, each an `n`-entry `Tuple` over `S`",
+    says: "`S×ⁿ` is `{i < n} ⇒ S`: `|S|ⁿ` `Points`, each an `n`-entry `Tuple` with every entry in `S`",
     holds: () =>
       axes.every((A) =>
         [1, 2, 3].every((n) => {
           const vol = holdsOf(volume(W.entries(endoSpace(A, n))));
-          return vol.length === size(A) ** n && vol.every((p) => W.length(p) === n);
+          return (
+            vol.length === size(A) ** n &&
+            vol.every((p) => W.length(p) === n && indices(p).every((k) => elementOf(A)(p(k)) === U))
+          );
         })
       ),
   },

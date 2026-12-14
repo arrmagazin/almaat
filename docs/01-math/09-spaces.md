@@ -75,4 +75,6 @@ EndoSpace
 EndoVolume
 : `Volume` of an `EndoSpace`.
 
-> `S×ⁿ := Volume[EndoSpace[S][n]]`
+> `S×ⁿ := {i < n} ⇒ S`
+
+*NOTE*: the same `Set` as `Volume[EndoSpace[S][n]]`: a `Point` of `EndoSpace[S][n]` is a `Tuple` of length `n` with every entry in `S`.
