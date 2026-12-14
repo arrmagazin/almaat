@@ -1,6 +1,6 @@
 ---
 title: "Binary Predicates"
-description: "Indicator and Predicate, the Invertor, and the Logitron that builds the sixteen binary Predicates from a truth table."
+description: "Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional."
 keywords: [math, predicates]
 ---
 Indicator
@@ -35,25 +35,127 @@ Logitron
 
 *NOTE*: `TT` is the one from truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`.
 
-So there are sixteen, by the values of `#P[x]` and `#Q[x]` (🟩 `U`, 🔴 `Z`):
+*NOTE*: a `Logitron` is **`commutative`** where `TT[U][Z]` is `TT[Z][U]`: `Contradiction`, `Joint Denial`, `Exclusive Disjunction`, `Alternative Denial`, `Conjunction`, `Biconditional`, `Disjunction` and `Tautology`.
 
-| Predicate | `TT` | 🟩🟩 | 🟩🔴 | 🔴🟩 | 🔴🔴 |
-| --- | --- | --- | --- | --- | --- |
-| **Contradiction** | `{ * -> Z }` | 🔴 | 🔴 | 🔴 | 🔴 |
-| **Joint Denial** | `{ Z \| U -> ! \| Z }` | 🔴 | 🔴 | 🔴 | 🟩 |
-| **Converse Nonimplication** | `{ Z \| U -> U \| Z }` | 🔴 | 🔴 | 🟩 | 🔴 |
-| **Negation** of `P` | `{ Z \| U -> ⊤ \| Z }` | 🔴 | 🔴 | 🟩 | 🟩 |
-| **Nonimplication** | `{ Z \| U -> Z \| ! }` | 🔴 | 🟩 | 🔴 | 🔴 |
-| **Negation** of `Q` | `{ * -> ! }` | 🔴 | 🟩 | 🔴 | 🟩 |
-| **Exclusive Disjunction** | `{ Z \| U -> U \| ! }` | 🔴 | 🟩 | 🟩 | 🔴 |
-| **Alternative Denial** | `{ Z \| U -> ⊤ \| ! }` | 🔴 | 🟩 | 🟩 | 🟩 |
-| **Conjunction** `P ∧ Q` | `{ Z \| U -> Z \| U }` | 🟩 | 🔴 | 🔴 | 🔴 |
-| **Biconditional** | `{ Z \| U -> ! \| U }` | 🟩 | 🔴 | 🔴 | 🟩 |
-| **Projection** of `Q` | `{ * -> U }` | 🟩 | 🔴 | 🟩 | 🔴 |
-| **Implication** `P ⟹ Q` | `{ Z \| U -> ⊤ \| U }` | 🟩 | 🔴 | 🟩 | 🟩 |
-| **Projection** of `P` | `{ Z \| U -> Z \| ⊤ }` | 🟩 | 🟩 | 🔴 | 🔴 |
-| **Converse Implication** | `{ Z \| U -> ! \| ⊤ }` | 🟩 | 🟩 | 🔴 | 🟩 |
-| **Disjunction** `P ∨ Q` | `{ Z \| U -> U \| ⊤ }` | 🟩 | 🟩 | 🟩 | 🔴 |
-| **Tautology** | `{ * -> ⊤ }` | 🟩 | 🟩 | 🟩 | 🟩 |
+## Logical Connectives
 
-*NOTE*: a row is **`commutative`** where its 🟩🔴 and 🔴🟩 columns agree.
+There are sixteen `Logitrons`, one per `TT`. Below, an `Aton` *holds* at `x` where its `Indicator` responds `U` to `x`.
+
+Contradiction
+: `Logitron` that holds nowhere.
+
+> `Contradiction <P, Q> := Logitron<{ * -> Z }, P, Q>`
+
+---
+
+Joint Denial
+: `Logitron` that holds where neither `P` nor `Q` holds.
+
+> `JointDenial <P, Q> := Logitron<{ Z | U -> ! | Z }, P, Q>`
+
+---
+
+Converse Nonimplication
+: `Logitron` that holds where `Q` holds and `P` does not.
+
+> `ConverseNonimplication <P, Q> := Logitron<{ Z | U -> U | Z }, P, Q>`
+
+---
+
+Left Negation
+: `Logitron` that holds where `P` does not.
+
+> `LeftNegation <P, Q> := Logitron<{ Z | U -> ⊤ | Z }, P, Q>`
+
+---
+
+Nonimplication
+: `Logitron` that holds where `P` holds and `Q` does not.
+
+> `Nonimplication <P, Q> := Logitron<{ Z | U -> Z | ! }, P, Q>`
+
+---
+
+Right Negation
+: `Logitron` that holds where `Q` does not.
+
+> `RightNegation <P, Q> := Logitron<{ * -> ! }, P, Q>`
+
+---
+
+Exclusive Disjunction
+: `Logitron` that holds where exactly one of `P` and `Q` holds.
+
+> `ExclusiveDisjunction <P, Q> := Logitron<{ Z | U -> U | ! }, P, Q>`
+
+---
+
+Alternative Denial
+: `Logitron` that holds where `P` and `Q` do not both hold.
+
+> `AlternativeDenial <P, Q> := Logitron<{ Z | U -> ⊤ | ! }, P, Q>`
+
+---
+
+Conjunction
+: `Logitron` that holds where both `P` and `Q` hold.
+
+> `∧ <P, Q> := Logitron<{ Z | U -> Z | U }, P, Q>`
+
+---
+
+Biconditional
+: `Logitron` that holds where `P` and `Q` both hold or both do not.
+
+> `Biconditional <P, Q> := Logitron<{ Z | U -> ! | U }, P, Q>`
+
+---
+
+Right Projection
+: `Logitron` that holds where `Q` holds.
+
+> `RightProjection <P, Q> := Logitron<{ * -> U }, P, Q>`
+
+---
+
+Implication
+: `Logitron` that holds where `Q` holds or `P` does not.
+
+> `⟹ <P, Q> := Logitron<{ Z | U -> ⊤ | U }, P, Q>`
+
+---
+
+Left Projection
+: `Logitron` that holds where `P` holds.
+
+> `LeftProjection <P, Q> := Logitron<{ Z | U -> Z | ⊤ }, P, Q>`
+
+---
+
+Converse Implication
+: `Logitron` that holds where `P` holds or `Q` does not.
+
+> `ConverseImplication <P, Q> := Logitron<{ Z | U -> ! | ⊤ }, P, Q>`
+
+---
+
+Disjunction
+: `Logitron` that holds where `P` or `Q` holds.
+
+> `∨ <P, Q> := Logitron<{ Z | U -> U | ⊤ }, P, Q>`
+
+---
+
+Tautology
+: `Logitron` that holds everywhere.
+
+> `Tautology <P, Q> := Logitron<{ * -> ⊤ }, P, Q>`
+
+---
+
+Ternary Conditional
+: `Predicate` that holds where `C` and `A` hold, or where `C` does not and `B` holds.
+
+> `TernaryConditional <C, A, B> := (C ∧ A) ∨ (!C ∧ B)`
+
+*NOTE*: it reads *if `C` then `A` else `B`*.

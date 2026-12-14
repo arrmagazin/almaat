@@ -12,7 +12,7 @@ test("every claim names a term of 01-math", () => {
 });
 
 /** Terms with a formula that some claim checks: raise it as claims grow, never lower it. */
-const FLOOR = 153;
+const FLOOR = 170;
 
 test(`at least ${FLOOR} terms with a formula are checked`, () => {
   const named = new Set(CLAIMS.map((c) => c.term));

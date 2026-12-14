@@ -12,7 +12,7 @@ Its applied sections 04–08 — the human, the disciplines of mastery, the coll
 The core: the structures built directly on the `Aton`.
 
 - [Aton](01-math/00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Binary Predicates](01-math/01-predicates.md) — Indicator and Predicate, the Invertor, and the Logitron that builds the sixteen binary Predicates from a truth table.
+- [Binary Predicates](01-math/01-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 - [Sets](01-math/02-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
 - [Composition](01-math/03-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application.
 - [Numerals](01-math/04-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.

@@ -4,6 +4,7 @@ import {
   dot,
   elementOf,
   extEq,
+  HASH,
   IS,
   literal,
   NOT,
@@ -143,22 +144,34 @@ export const law = (D: Aton, E: Aton, universe: Aton[]) => extEq(E(D), TOP, univ
 export const setLaw: Aton = (D) => (x) => IS(D(x))(dot(ton(x), D)(x));
 export const isPredicate = (P: Aton) => S.every((x) => P(x) === U || P(x) === Z);
 
-// The Logitron table of 01-predicates.md, read from the page: each row's `TT` and its four cells.
-export const TRUTHS: Record<string, Aton> = { Z, U, "!": NOT, "⊤": TOP };
-export const ROW_RE = /`(\{.+?\})` \| (🟩|🔴) \| (🟩|🔴) \| (🟩|🔴) \| (🟩|🔴) \|$/u;
-export const ttOf = (code: string): Aton => {
-  const [, patterns, responses] = /^\{ (.+) -> (.+) \}$/.exec(code) ?? [];
-  const rs = responses.split(" \\| ");
-  return literal(...patterns.split(" \\| ").map((p, i) => [p === "*" ? "*" : TRUTHS[p], () => TRUTHS[rs[i]]] as const));
+// The Logitrons of 01-predicates.md, read from the page: `Name <P, Q> := Logitron<TT, P, Q>`.
+const TRUTHS: Record<string, Aton> = { Z, U, "!": NOT, "⊤": TOP };
+const LOGITRON_RE = /^\S+ <P, Q> := Logitron<\{ (.+) -> (.+) \}, P, Q>$/u;
+/** The page's own Logitron named `name`: `(P, Q) => { x -> TT[#P[x]][#Q[x]] }`. */
+export const logitronOf = (name: string): ((P: Aton, Q: Aton) => Aton) => {
+  const term = readPages()
+    .flatMap(([, page]) => page.terms)
+    .find((t) => t.name === name);
+  const [, patterns, responses] = LOGITRON_RE.exec(term?.formulas[0]?.code ?? "") ?? [];
+  if (!patterns) throw new Error(`no Logitron formula for ${name}`);
+  const rs = responses.split(" | ");
+  const TT = literal(
+    ...patterns.split(" | ").map((p, i) => [p === "*" ? "*" : TRUTHS[p], () => TRUTHS[rs[i]]] as const)
+  );
+  return (P, Q) => (x) => TT(HASH(P(x)))(HASH(Q(x)));
 };
-export const logitronRows = () =>
-  readPages()
-    .flatMap(([, page]) => page.terms.filter((term) => term.name === "Logitron"))
-    .flatMap((term) => term.parts.flatMap((part) => String(part).split("\n")))
-    .flatMap((line) => {
-      const row = ROW_RE.exec(line);
-      return row ? [row] : [];
-    });
+/** A binary Predicate's truth table at `a`, by `(P, Q)` = `(⊤, ⊤)`, `(⊤, Z)`, `(Z, ⊤)`, `(Z, Z)`: `1` where it holds. */
+export const tableOf = (L: (P: Aton, Q: Aton) => Aton) =>
+  (
+    [
+      [TOP, TOP],
+      [TOP, Z],
+      [Z, TOP],
+      [Z, Z],
+    ] as const
+  )
+    .map(([P, Q]) => (L(P, Q)(a) === U ? "1" : "0"))
+    .join("");
 
 // Probability: exact fractions, a Rational as one Aton per fraction, and measures by Outcome weights.
 /** An exact fraction `n / d`, `d > 0`. */

@@ -1,4 +1,5 @@
 import { type Aton, dot, eq, extEq, HASH, IS, intEq, isSet, literal, NOT, TOP, U, Z } from "../functions";
+import { readPages } from "../readPages";
 import {
   a,
   eqAton,
@@ -6,18 +7,38 @@ import {
   intEqAton,
   isPredicate,
   law,
-  logitronRows,
+  logitronOf,
   pairs,
   points,
   S,
   setLaw,
   setPairs,
   subsets,
+  tableOf,
   triples,
-  ttOf,
   world,
 } from "./consts";
 import type { Claim } from "./index";
+
+/** Each binary connective of 01-predicates.md and its classical truth table, as `tableOf` writes it. */
+const CONNECTIVES: Record<string, string> = {
+  Contradiction: "0000",
+  "Joint Denial": "0001",
+  "Converse Nonimplication": "0010",
+  "Left Negation": "0011",
+  Nonimplication: "0100",
+  "Right Negation": "0101",
+  "Exclusive Disjunction": "0110",
+  "Alternative Denial": "0111",
+  Conjunction: "1000",
+  Biconditional: "1001",
+  "Right Projection": "1010",
+  Implication: "1011",
+  "Left Projection": "1100",
+  "Converse Implication": "1101",
+  Disjunction: "1110",
+  Tautology: "1111",
+};
 
 export const ATON_CLAIMS: readonly Claim[] = [
   { term: "Puston", says: "`Z { * -> Z }`", holds: () => S.every((x) => Z(x) === Z) },
@@ -137,21 +158,34 @@ export const ATON_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Logitron",
-    says: "each of the sixteen `TT` rows gives its table cells: `TT[#P[x]][#Q[x]]`",
+    says: "the sixteen named `Logitrons` give sixteen truth tables, and the `commutative` ones are those its note lists",
     holds: () => {
-      const rows = logitronRows();
-      const cells = [
-        [TOP, TOP],
-        [TOP, Z],
-        [Z, TOP],
-        [Z, Z],
-      ] as const;
-      return (
-        rows.length === 16 &&
-        rows.every(([, code, ...marks]) =>
-          cells.every(([P, Q], i) => ttOf(code)(HASH(P(a)))(HASH(Q(a))) === (marks[i] === "🟩" ? U : Z))
-        )
-      );
+      const tables = Object.keys(CONNECTIVES).map((name) => tableOf(logitronOf(name)));
+      const note = readPages()
+        .flatMap(([, page]) => page.terms)
+        .find((t) => t.name === "Logitron")
+        ?.notes.find((n) => n.includes("**`commutative`**"));
+      const listed = [...(note?.split("`TT[Z][U]`: ")[1] ?? "").matchAll(/`([^`]+)`/g)].map((m) => m[1]);
+      const commutative = Object.keys(CONNECTIVES).filter((_, i) => tables[i][1] === tables[i][2]);
+      return new Set(tables).size === 16 && listed.join() === commutative.join();
+    },
+  },
+  ...Object.entries(CONNECTIVES).map(([term, table]) => ({
+    term,
+    says: `its \`TT\` gives the truth table ${table} at (⊤, ⊤), (⊤, Z), (Z, ⊤), (Z, Z)`,
+    holds: () => tableOf(logitronOf(term)) === table,
+  })),
+  {
+    term: "Ternary Conditional",
+    says: "`(C ∧ A) ∨ (!C ∧ B)` holds as `A` where `C` holds, else as `B`",
+    holds: () => {
+      const [and, or] = [logitronOf("Conjunction"), logitronOf("Disjunction")];
+      const cond = (C: Aton, A: Aton, B: Aton) =>
+        or(
+          and(C, A),
+          and((x) => NOT(C(x)), B)
+        );
+      return S.every((C) => S.every((A) => S.every((B) => cond(C, A, B)(a) === HASH((HASH(C(a)) === U ? A : B)(a)))));
     },
   },
 ];

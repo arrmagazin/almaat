@@ -6,7 +6,7 @@ keywords: [math]
 The formal core: the structures built directly on the primitive `Aton`.
 
 - [Aton](00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Binary Predicates](01-predicates.md) — Indicator and Predicate, the Invertor, and the Logitron that builds the sixteen binary Predicates from a truth table.
+- [Binary Predicates](01-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 - [Sets](02-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
 - [Composition](03-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application.
 - [Numerals](04-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
