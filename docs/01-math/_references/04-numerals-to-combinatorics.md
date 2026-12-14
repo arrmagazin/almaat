@@ -67,7 +67,7 @@ Composition-of-Number
 
 > `[n₁, ..., nₖ] : ∑nᵢ = n, nᵢ > 0`
 
-*NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../07-graphs.md).
+*NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../08-graphs.md).
 
 ---
 
