@@ -32,9 +32,9 @@ Currying
 
 ---
 
-Partial Application
-: the `Aton` that fixes the first `Arg` `x` of an `Aton` over `Tuples` `(x, y)` and awaits the second.
+Partial Application *(Fixator)*
+: the `Aton` that fixes the first parameter of a family `A<x,y>` to `C` and awaits the second.
 
-> `PartialApp <A,x> { y -> A[(x, y)] }`
+> `Fixator <A<x,y>, C> { y -> A[C][y] }`
 
-*NOTE*: `Currying` gives every `Partial Application` at once: `PartialApp[A][x] == curry[A][x]`.
+*NOTE*: a family is curried already, so `Fixator[A][C] == A[C]`; an `Aton` over `Tuples` takes `curry[A]` first.

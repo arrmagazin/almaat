@@ -37,12 +37,13 @@ export const COMPOSITION_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Partial Application",
-    says: "`PartialApp <A,x> { y -> A[(x, y)] }` equals `curry[A][x]`: for a map's graph it is `IS[f[x]]`",
+    says: "`Fixator <A<x,y>, C> { y -> A[C][y] }` equals `A[C]`: for a map's curried graph it is `IS[f[x]]`",
     holds: () =>
       maps.every(([f]) =>
         points.every((x) => {
-          const partial = (y: Aton) => graphOf(f)(tuple(x, y));
-          return extEq(partial, IS(f(x)), points) && extEq(partial, curry(graphOf(f))(x), points);
+          const A = curry(graphOf(f));
+          const fixator = (y: Aton) => A(x)(y);
+          return extEq(fixator, A(x), points) && extEq(fixator, IS(f(x)), points);
         })
       ),
   },
