@@ -46,12 +46,12 @@
       },
       {
         "source": "/01-math/01-sets.md",
-        "destination": "/01-math/02-sets.md",
+        "destination": "/01-math/03-sets.md",
         "type": 301
       },
       {
         "source": "/01-math/02-composition.md",
-        "destination": "/01-math/03-composition.md",
+        "destination": "/01-math/01-composition.md",
         "type": 301
       },
       {
@@ -76,7 +76,22 @@
       },
       {
         "source": "/01-math/_references/01-set-to-predicates.md",
-        "destination": "/01-math/01-predicates.md",
+        "destination": "/01-math/02-predicates.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/01-predicates.md",
+        "destination": "/01-math/02-predicates.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/02-sets.md",
+        "destination": "/01-math/03-sets.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/03-composition.md",
+        "destination": "/01-math/01-composition.md",
         "type": 301
       }
     ],

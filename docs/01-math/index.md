@@ -6,9 +6,9 @@ keywords: [math]
 The formal core: the structures built directly on the primitive `Aton`.
 
 - [Aton](00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Binary Predicates](01-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
-- [Sets](02-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
-- [Composition](03-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and the Fixator.
+- [Composition](01-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and the Fixator.
+- [Binary Predicates](02-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
+- [Sets](03-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
 - [Numerals](04-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic, ranges, sequences, slices, and matrices.
 - [Graph](05-graphs.md) — Mesh as a Set of Strelkaw and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Spaces](06-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.

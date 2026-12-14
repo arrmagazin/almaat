@@ -19,7 +19,7 @@ import {
 } from "./consts";
 import type { Claim } from "./index";
 
-/** Each binary connective of 01-predicates.md and its classical truth table, as `tableOf` writes it. */
+/** Each binary connective of 02-predicates.md and its classical truth table, as `tableOf` writes it. */
 const CONNECTIVES: Record<string, string> = {
   Contradiction: "0000",
   "Joint Denial": "0001",

@@ -34,7 +34,7 @@ export function universeOf(names: Aton[]): Aton[] {
   return [...base, ...base.flatMap((A) => base.map((B) => dot(A, B)))];
 }
 
-// Predicates and Sets (01-predicates.md, 02-sets.md). A truth is `U` or `Z`.
+// Predicates and Sets (02-predicates.md, 03-sets.md). A truth is `U` or `Z`.
 
 /** Indicator: `# { Z | * -> Z | U }`. */
 export const HASH: Aton = (x) => (x === Z ? Z : U);
@@ -81,7 +81,7 @@ export const powerSet =
   (Q) =>
     truth(subsetOf(Q, S, universe))(Q);
 
-// Literals, Tuples and Currying (00-aton.md, 03-composition.md, 04-numerals.md).
+// Literals, Tuples and Currying (00-aton.md, 01-composition.md, 04-numerals.md).
 
 /** A pattern: an Aton matches itself alone, `*` matches every Aton, `-` none. */
 export type Pattern = Aton | "*" | "-";

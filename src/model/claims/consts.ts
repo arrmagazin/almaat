@@ -144,7 +144,7 @@ export const law = (D: Aton, E: Aton, universe: Aton[]) => extEq(E(D), TOP, univ
 export const setLaw: Aton = (D) => (x) => IS(D(x))(dot(ton(x), D)(x));
 export const isPredicate = (P: Aton) => S.every((x) => P(x) === U || P(x) === Z);
 
-// The Logitrons of 01-predicates.md, read from the page: `Name <P, Q> := Logitron<TT, P, Q>`.
+// The Logitrons of 02-predicates.md, read from the page: `Name <P, Q> := Logitron<TT, P, Q>`.
 const TRUTHS: Record<string, Aton> = { Z, U, "!": NOT, "⊤": TOP };
 const LOGITRON_RE = /^\S+ <P, Q> := Logitron<\{ (.+) -> (.+) \}, P, Q>$/u;
 /** The page's own Logitron named `name`: `(P, Q) => { x -> TT[#P[x]][#Q[x]] }`. */
