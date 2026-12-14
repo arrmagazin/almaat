@@ -36,7 +36,7 @@ Key *(Kluq)*
 Operation *(Aperacya)*
 : `Dependency` *from* `S×ⁿ` *into* `S`.
 
-> `Operation <S, n> :: Operation: ((i < n) ⇒ S) ⇒ S`
+> `Operation <S, n> :: Operation: ({i < n} ⇒ S) ⇒ S`
 
 | Term | Arity | Signature | Examples |
 | --- | --- | --- | --- |

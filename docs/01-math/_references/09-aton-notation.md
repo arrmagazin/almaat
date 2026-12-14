@@ -50,7 +50,7 @@ Examples: `{ Z | * -> Z | U }` gives `Puston` to `Puston` and `Proston` to any o
 | `{ x -> (p)[x] }` | the `Set` where the predicate `p` holds: it passes `x` on or absorbs it, as the classical `{x : p}` |
 | `A × B` | the `Set` of `Tuples` `(a, b)` with `a ∈ A`, `b ∈ B` |
 | `A ⇒ B` | the `Set` of `Atons` `F` with `DOM[F] == A` and `COD[F] ⊆ B`; `F: A ⇒ B` says `F` is one |
-| `(i < n) ⇒ S` | a condition on a fresh name in place of `A` stands for the `Set` it holds, and binds the name: here `Interval[n]`, so the `Tuples` of length `n` over `S` |
+| `{i < n} ⇒ S` | a condition in braces in place of `A` is the `Set` where it holds, `{ i -> (i < n)[i] }`, and binds its name: here `Interval[n]`, so the `Tuples` of length `n` over `S` |
 
 An infix operator is a reserved name, defined on its own page as a family: `∧[P][Q]`, `∈[S]`.
 

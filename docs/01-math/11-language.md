@@ -8,7 +8,7 @@ keywords: [math, language]
 Letter *(Bukva)*
 : finite `Tuple` of `0` and `1`.
 
-> `Letter <N> := (i < N) ⇒ {0, 1}`
+> `Letter <N> := {i < N} ⇒ {0, 1}`
 
 ---
 

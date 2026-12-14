@@ -31,7 +31,7 @@ Tuple *(Radok)*
 
 > `Tuple <N> :: DOM[Tuple] == Interval[N]`
 
-*NOTE*: `(i < n) ⇒ S` is the `Set` of `Tuples` of length `n` over `S`: `{ T -> (T ∈ Tuple[n] ∧ COD[T] ⊆ S)[T] }`. The condition `(i < n)` stands for the `Set` it holds, `Interval[n]`.
+*NOTE*: `{i < n} ⇒ S` is the `Set` of `Tuples` of length `n` over `S`: `{ T -> (T ∈ Tuple[n] ∧ COD[T] ⊆ S)[T] }`. The condition `{i < n}` is the `Set` where it holds, `Interval[n]`.
 
 ---
 
@@ -70,14 +70,14 @@ Scoring *(Padlik\*)*
 Vector *(Vektar\*)*
 : `Scoring` `Tuple`.
 
-> `Vector <N> := (i < N) ⇒ Numerals`
+> `Vector <N> := {i < N} ⇒ Numerals`
 
 ## Slice
 
 Mask *(Maska)*
 : `Injective` `Tuple` of length `n` into an `Interval` of length `m ≥ n`.
 
-> `Mask <n, m> :: Mask: (i < n) ⇒ Interval[m], Mask ∈ Injective, m ≥ n`
+> `Mask <n, m> :: Mask: {i < n} ⇒ Interval[m], Mask ∈ Injective, m ≥ n`
 
 ---
 

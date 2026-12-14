@@ -19,7 +19,7 @@ Permutation
 Factorial
 : the count of `Permutation` of `Interval[n]`.
 
-> `n! := |((i < n) ⇒ Interval[n]) ∩ Injective|`
+> `n! := |({i < n} ⇒ Interval[n]) ∩ Injective|`
 
 *NOTE*: Recurrence: `0! := 1`, `succ[n]! := succ[n] · n!`.
 

@@ -9,7 +9,7 @@
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`;
 // - the pattern of an enclosing literal (`{ (x, y) -> … }`);
 // - an index (`Σk ∈ K: …`, `∃c: …`), to the end of its group;
-// - the first name of a condition that stands for a domain (`i` in `(i < n) ⇒ S`), inside it;
+// - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
 // - a single-letter head of another formula on the same page (`P: 2^SampleSpace ⇒ Probability`);
 // - a single-letter term of either book (`Point Mass / δ`); `--also <dir>` reads a dir's pages for these.
 
@@ -50,9 +50,9 @@ function closeOf(text: string, start: number): number {
   return -1;
 }
 
-/** The name a condition binds when it stands for the domain of `⇒`: `i` in `(i < n) ⇒ S`. */
+/** The name a condition binds when it stands for the domain of `⇒`: `i` in `{i < n} ⇒ S`. */
 function domainName(text: string, start: number): string[] {
-  const close = text[start] === "(" ? closeOf(text, start) : -1;
+  const close = text[start] === "{" ? closeOf(text, start) : -1;
   if (
     close < 0 ||
     !text
