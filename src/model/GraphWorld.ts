@@ -71,9 +71,7 @@ export class GraphWorld {
     const ends = lit("ends", (s) => (x) => (DOM(s)(x) !== Z ? x : w.COD(s)(x)));
     /** `Vertex <G> := ⋃[COD[{ a -> DOM[a] ∪ COD[a] }.G]]`. */
     const vertex = image(ends);
-    /** `⋃[COD[{ a -> COD[a] }.G]]`: the `Objects`. */
-    const objects = image(lit("objects", (s) => w.COD(s)));
-    return { within, w, ends, vertex, objects };
+    return { within, w, ends, vertex };
   }
 
   /** `Paths <G> := { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`. */
@@ -97,17 +95,16 @@ export class GraphWorld {
     return this.world.COD(A);
   }
 
-  /** Tree: `|Vertex[Tree] ∖ ⋃[COD[{ a -> COD[a] }.Tree]]| IS 1, ({a, b} ⊆ Tree ∧ COD[a] ⊆ COD[b]) ⟹ a IS b, Cycle[Tree] IS Z`. */
+  /** Tree: `Tree :: { v -> |Root[Tree]| IS 1, |Ingoing[Tree][v]| ≤ 1, Cycle[Tree] IS Z }`. */
   isTree(g: readonly Edge[]): boolean {
     const arrows = g.map((e) => e.arrow);
-    const { within, w, vertex, objects } = this.readMesh(arrows);
-    const roots = within.filter((x) => vertex(x) && !objects(x));
+    const ins = this.degrees(g).map(([, i]) => i);
     // `Cycle[Tree] IS Z`: a Tuple with an Arrow outside the Tree is no Path of it, and every Cycle
     // holds a Cycle that meets each point at most once.
     const tuples = Array.from({ length: this.points.length }, (_, k) => tuplesOf(arrows, k + 1)).flat();
     return (
-      roots.length === 1 &&
-      g.every(({ arrow: p }) => g.every(({ arrow: q }) => !subsetOf(w.COD(p), w.COD(q), within) || p === q)) &&
+      ins.filter((i) => i === 0).length === 1 &&
+      ins.every((i) => i <= 1) &&
       tuples.every((p) => !this.isCycle(p, setOf(...arrows)))
     );
   }
