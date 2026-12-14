@@ -176,6 +176,14 @@ export const ATON_CLAIMS: readonly Claim[] = [
     holds: () => tableOf(logitronOf(term)) === table,
   })),
   {
+    term: "Tautology",
+    says: "`Tautology <P, Q> == ⊤` for any `P` and `Q`",
+    holds: () => {
+      const tautology = logitronOf("Tautology");
+      return pairs.every(([P, Q]) => S.every((x) => tautology(P, Q)(x) === TOP(x)));
+    },
+  },
+  {
     term: "Ternary Conditional",
     says: "`(C ∧ A) ∨ (!C ∧ B)` holds as `A` where `C` holds, else as `B`",
     holds: () => {

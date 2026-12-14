@@ -151,6 +151,8 @@ Tautology
 
 > `Tautology <P, Q> := Logitron<{ * -> ⊤ }, P, Q>`
 
+*NOTE*: it responds as `Verum`: `Tautology <P, Q> == ⊤` for any `P` and `Q`.
+
 ---
 
 Ternary Conditional
