@@ -156,8 +156,10 @@ Tautology
 ---
 
 Ternary Conditional
-: `Predicate` that holds where `C` and `A` hold, or where `C` does not and `B` holds.
+: `Aton` that responds as `A` where `C` holds, and as `B` elsewhere.
 
-> `TernaryConditional <C, A, B> := (C ∧ A) ∨ (!C ∧ B)`
+> `TernaryConditional <C, A, B> { x -> { Z | U -> B | A }[#C[x]][x] }`
 
 *NOTE*: it reads *if `C` then `A` else `B`*.
+
+*NOTE*: for two `Predicates` `A` and `B`, it is `(C ∧ A) ∨ (!C ∧ B)`.

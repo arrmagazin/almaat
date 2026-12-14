@@ -1,7 +1,6 @@
 import { type Aton, dot, eq, extEq, HASH, IS, intEq, isSet, literal, NOT, TOP, U, Z } from "../functions";
 import { readPages } from "../readPages";
 import {
-  a,
   eqAton,
   extEqAton,
   intEqAton,
@@ -185,15 +184,31 @@ export const ATON_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Ternary Conditional",
-    says: "`(C ∧ A) ∨ (!C ∧ B)` holds as `A` where `C` holds, else as `B`",
+    says: "`{ x -> { Z | U -> B | A }[#C[x]][x] }` responds as `A` where `C` holds, else as `B`",
+    holds: () =>
+      triples.every(([C, A, B]) =>
+        S.every((x) => literal([Z, () => B], [U, () => A])(HASH(C(x)))(x) === (HASH(C(x)) === U ? A : B)(x))
+      ),
+  },
+  {
+    term: "Ternary Conditional",
+    says: "for `Predicates` `A` and `B`, it is `(C ∧ A) ∨ (!C ∧ B)`",
     holds: () => {
       const [and, or] = [logitronOf("Conjunction"), logitronOf("Disjunction")];
-      const cond = (C: Aton, A: Aton, B: Aton) =>
-        or(
-          and(C, A),
-          and((x) => NOT(C(x)), B)
-        );
-      return S.every((C) => S.every((A) => S.every((B) => cond(C, A, B)(a) === HASH((HASH(C(a)) === U ? A : B)(a)))));
+      const predicates = S.filter(isPredicate);
+      return S.every((C) =>
+        predicates.every((A) =>
+          predicates.every((B) =>
+            S.every(
+              (x) =>
+                or(
+                  and(C, A),
+                  and((y) => NOT(C(y)), B)
+                )(x) === (HASH(C(x)) === U ? A : B)(x)
+            )
+          )
+        )
+      );
     },
   },
 ];
