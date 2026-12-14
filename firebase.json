@@ -6,7 +6,7 @@
     "redirects": [
       {
         "source": "/01-math/03-graphs.md",
-        "destination": "/01-math/06-graphs.md",
+        "destination": "/01-math/07-graphs.md",
         "type": 301
       },
       {
@@ -36,7 +36,7 @@
       },
       {
         "source": "/01-math/10-random-variables.md",
-        "destination": "/01-math/11-randomness.md",
+        "destination": "/01-math/12-randomness.md",
         "type": 301
       },
       {
@@ -61,17 +61,17 @@
       },
       {
         "source": "/01-math/04-graphs.md",
-        "destination": "/01-math/06-graphs.md",
+        "destination": "/01-math/07-graphs.md",
         "type": 301
       },
       {
         "source": "/01-math/05-spaces.md",
-        "destination": "/01-math/07-spaces.md",
+        "destination": "/01-math/08-spaces.md",
         "type": 301
       },
       {
         "source": "/01-math/06-structures.md",
-        "destination": "/01-math/08-structures.md",
+        "destination": "/01-math/09-structures.md",
         "type": 301
       },
       {
@@ -96,32 +96,62 @@
       },
       {
         "source": "/01-math/05-graphs.md",
-        "destination": "/01-math/06-graphs.md",
+        "destination": "/01-math/07-graphs.md",
         "type": 301
       },
       {
         "source": "/01-math/06-spaces.md",
-        "destination": "/01-math/07-spaces.md",
+        "destination": "/01-math/08-spaces.md",
         "type": 301
       },
       {
         "source": "/01-math/07-structures.md",
-        "destination": "/01-math/08-structures.md",
+        "destination": "/01-math/09-structures.md",
         "type": 301
       },
       {
         "source": "/01-math/08-language.md",
-        "destination": "/01-math/09-language.md",
+        "destination": "/01-math/10-language.md",
         "type": 301
       },
       {
         "source": "/01-math/09-probability.md",
-        "destination": "/01-math/10-probability.md",
+        "destination": "/01-math/11-probability.md",
         "type": 301
       },
       {
         "source": "/01-math/10-randomness.md",
-        "destination": "/01-math/11-randomness.md",
+        "destination": "/01-math/12-randomness.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/06-graphs.md",
+        "destination": "/01-math/07-graphs.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/07-spaces.md",
+        "destination": "/01-math/08-spaces.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/08-structures.md",
+        "destination": "/01-math/09-structures.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/09-language.md",
+        "destination": "/01-math/10-language.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/10-probability.md",
+        "destination": "/01-math/11-probability.md",
+        "type": 301
+      },
+      {
+        "source": "/01-math/11-randomness.md",
+        "destination": "/01-math/12-randomness.md",
         "type": 301
       }
     ],

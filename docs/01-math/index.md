@@ -9,14 +9,15 @@ The formal core: the structures built directly on the primitive `Aton`.
 - [Composition](01-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and the Fixator.
 - [Binary Predicates](02-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 - [Sets](03-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, the Universe, and the Collections of Sets with their Union, Intersection and Cluster.
-- [Numerals](04-numerals.md) — Numbers and their order, Naturals, Integers, Rationals and their arithmetic.
+- [Numerals](04-numerals.md) — Numbers and their order, Naturals and Integers, and their arithmetic.
 - [Sequences](05-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
-- [Graph](06-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
-- [Spaces](07-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
-- [Structures](08-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
-- [Formal Language](09-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
-- [Probability](10-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
-- [Random Variables](11-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
+- [Rational Numbers](06-rationals.md) — Ratios of Integers, their Proportion, and the Rationals with their arithmetic.
+- [Graph](07-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
+- [Spaces](08-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
+- [Structures](09-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
+- [Formal Language](10-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
+- [Probability](11-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
+- [Random Variables](12-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
 
 ## Correspondences to others
 

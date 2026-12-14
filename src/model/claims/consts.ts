@@ -17,7 +17,7 @@ import {
   universeOf,
   Z,
 } from "../functions";
-import { NumberWorld } from "../NumberWorld";
+import { type Integer, NumberWorld } from "../NumberWorld";
 import { readPages } from "../readPages";
 import { SetWorld } from "../SetWorld";
 
@@ -220,9 +220,16 @@ export const measureOn =
       w.reduce((s, x) => s + x, 0)
     );
 
-// The Numerals and Sequences pages: Numbers up to 24, and loops of 9 and 4 to keep the checks short.
+// The Numerals, Sequences and Rational Numbers pages: Numbers up to 24 cover sums and products; `R`, up to 200,
+// the cross-products of Rational Arithmetic over Integers. A Number reads by its value in either world, so the
+// order `<`, whose formula tries every Number below the limit, runs in `W`. Loops of 9 and 4 keep the checks short.
 export const W = new NumberWorld(24);
 export const n = (k: number) => W.num(k);
 export const range = (k: number) => Array.from({ length: k }, (_, i) => i);
 export const small = range(9);
 export const tiny = range(4);
+export const R = new NumberWorld(200);
+/** Integers `Integer[p][q]` for `p`, `q` up to 2, so the values −2 to 2, most by several pairs. */
+export const ints: Integer[] = range(3).flatMap((p) => range(3).map((q) => [R.num(p), R.num(q)] as const));
+export const INTEGER_ZERO: Integer = [U, U];
+export const signed = ([p, q]: Integer) => R.value(p) - R.value(q);
