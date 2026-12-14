@@ -1,5 +1,5 @@
-import { type Aton, dot, extEq, tuplesOf, Z } from "../functions";
-import { a, b, c, n, points, range, small, subsets, tiny, W } from "./consts";
+import { type Aton, extEq, HASH, setOf, tuplesOf, U, Z } from "../functions";
+import { a, b, c, maskOf, n, points, range, rankOf, sliceOf, small, subsets, tiny, W } from "./consts";
 import type { Claim } from "./index";
 
 // The Sequences page, on the Numbers of `W`.
@@ -97,26 +97,53 @@ export const SEQUENCES_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Mask",
-    says: "an `Injective` `Tuple[n]` into `Interval[m]` exists exactly when `m ≥ n`",
+    says: "a `Mask` over `{i < N}` is a `Predicate` with its `Domain` in `Interval[N]`, one per `Sub` of it; one that picks `N` is none",
     holds: () =>
-      tiny.every((len) => tiny.every((m) => tuplesOf(W.nums(m), len).some((t) => injective(t)) === m >= len)),
+      tiny.every((N) => {
+        const isMask = (M: Aton) =>
+          [...W.nums(), ...points, Z].every((x) => HASH(M(x)) === M(x)) &&
+          W.nums().every((x) => M(x) === Z || W.interval(n(N))(x) !== Z);
+        const all = range(2 ** N).map((k) =>
+          maskOf(
+            W,
+            range(N).filter((i) => (k >> i) & 1)
+          )
+        );
+        const picks = new Set(
+          all.map((M) =>
+            W.nums()
+              .map((x) => (M(x) === U ? 1 : 0))
+              .join("")
+          )
+        );
+        return all.every(isMask) && picks.size === 2 ** N && !isMask(maskOf(W, [N]));
+      }),
+  },
+  {
+    term: "Rank",
+    says: "`Rank[D]` lists `D` in ascending order: a `Tuple` of `|D|` places, onto `D`",
+    holds: () =>
+      range(2 ** 5).every((k) => {
+        const D = range(5).filter((i) => (k >> i) & 1);
+        const R = rankOf(W, setOf(...D.map(n)));
+        return W.length(R) === D.length && range(D.length).every((i) => W.value(R(n(i))) === D[i]);
+      }),
   },
   {
     term: "Slice",
-    says: "`T.M` reads `T` at the places `M` picks, and is a `Tuple` as long as `M`",
+    says: "`Slice[M][T]` reads `T` at the places `M` picks, in order, and is a `Tuple` of as many places",
     holds: () => {
       const T = W.seq(a, b, c);
-      return tuplesOf(W.nums(3), 2)
-        .filter(injective)
-        .every((m) => {
-          const slice = dot(T, W.seq(...m));
-          return (
-            reads(
-              slice,
-              m.map((i) => T(i))
-            ) && W.length(slice) === 2
-          );
-        });
+      return range(8).every((k) => {
+        const picked = range(3).filter((i) => (k >> i) & 1);
+        const slice = sliceOf(W, maskOf(W, picked), T);
+        return (
+          reads(
+            slice,
+            picked.map((i) => T(n(i)))
+          ) && W.length(slice) === picked.length
+        );
+      });
     },
   },
   {

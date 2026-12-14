@@ -9,7 +9,7 @@ Dependency *(Zavisimost)*
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
 
-> `Dependency <Origin, SourceMask, TargetMask> :: { p -> p ∈ Origin ⟹ Dependency[p.SourceMask] IS p.TargetMask }`
+> `Dependency <Origin, SourceMask, TargetMask> :: { p -> p ∈ Origin ⟹ Dependency[Slice[SourceMask][p]] IS Slice[TargetMask][p] }`
 
 *NOTE*: the `Origin` (see [Spaces](09-spaces.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
@@ -18,16 +18,16 @@ Dependency *(Zavisimost)*
 KeyMask *(Zrez Kliuchow\*)*
 : `Mask` whose `Slice` responds *back* with its own `Point`, for *every* `Point` of the `Origin`.
 
-> `KeyMask <Origin> :: |{ D -> (|Origin ∖ { p -> (D[p.KeyMask] IS p)[p] }| < 1)[D] }| > 0`
+> `KeyMask <Origin> :: |{ D -> (|Origin ∖ { p -> (D[Slice[KeyMask][p]] IS p)[p] }| < 1)[D] }| > 0`
 
-*NOTE*: equivalently, `D ∈ Dependency[Origin][M][Id]` holds for some `D` — the `Slice` determines the whole `Point`. Hence the `Mask` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
+*NOTE*: the `Slice` determines the whole `Point`, so `{ p -> Slice[KeyMask][p] }` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
 
 ---
 
 Key *(Kluq)*
 : `Slice` of a `Point` under a `KeyMask`.
 
-> `Key <M,Origin,p> := p.M, M ∈ KeyMask[Origin], p ∈ Origin`
+> `Key <M,Origin,p> := Slice[M][p], M ∈ KeyMask[Origin], p ∈ Origin`
 
 *NOTE*: a `Key` identifies its `Point` — no two `Points` of the `Origin` carry the same `Key`, and the `View` under a `KeyMask` is the `Set` of all `Keys` of the `Origin`.
 

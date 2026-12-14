@@ -1,7 +1,7 @@
 import { type Aton, DOM, dot, elementOf, extEq, setOf, subsetOf, truth, tuplesOf, U, Z } from "../functions";
 import { NumberWorld } from "../NumberWorld";
 import { SetWorld } from "../SetWorld";
-import { cluster, collections, has, membersOf, points, subsetList, subsets } from "./consts";
+import { cluster, collections, has, masksOver, membersOf, points, sliceOf, subsetList, subsets } from "./consts";
 import type { Claim } from "./index";
 
 // The Spaces page over the three points: Axes are the non-empty subsets, Spaces and Points the
@@ -34,13 +34,10 @@ const holdsOf = (P: Aton) => pointTuples.filter((p) => P(p) !== Z);
 /** View: `View <Origin,M> := COD[{ p -> p.M }.Origin]`, each Slice read back as its Tuple. */
 const view = (origin: readonly Aton[], M: Aton) => {
   const tw = new SetWorld(pointTuples);
-  return tw.COD(dot((p) => W.entries(dot(p, M)), tw.set(...origin)));
+  return tw.COD(dot((p) => W.entries(sliceOf(W, M, p)), tw.set(...origin)));
 };
-/** The injective Masks of `len` places into `Interval[n]`. */
-const masks = (n: number) =>
-  upTo(W.nums(n), n)
-    .filter((m) => new Set(m).size === m.length)
-    .map((m) => W.seq(...m));
+/** The Masks over `{i < n}` that pick a place. */
+const masks = (n: number) => masksOver(W, n);
 /** Zone: `Zone <S> :: { i -> DOM[Zone] == DOM[S], i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i] }`. */
 const isZone = (Zt: Aton, S: Aton) =>
   extEq(DOM(Zt), DOM(S), W.nums()) && indices(S).every((i) => subsetOf(Zt(i), S(i), points));
@@ -97,7 +94,7 @@ export const SPACES_CLAIMS: readonly Claim[] = [
   },
   {
     term: "View",
-    says: "`View[Origin][M]` holds exactly the `Slices` `p.M` of the `Points` of `Origin`; of a `Volume` it is the `Volume` of `S.M`",
+    says: "`View[Origin][M]` holds exactly the `Slices` `Slice[M][p]` of the `Points` of `Origin`; of a `Volume` it is the `Volume` of `Slice[M][S]`",
     holds: () =>
       spaces
         .filter(([, xs]) => xs.length <= 2 && product(xs) <= 4)
@@ -107,22 +104,22 @@ export const SPACES_CLAIMS: readonly Claim[] = [
           return masks(W.length(S)).every(
             (M) =>
               origins.every((origin) => {
-                const slices = origin.map((p) => W.entries(dot(p, M)));
+                const slices = origin.map((p) => W.entries(sliceOf(W, M, p)));
                 const V = view(origin, M);
                 return pointTuples.every((q) => (V(q) !== Z) === slices.includes(q));
-              }) && extEq(view(vol, M), volume(dot(S, M)), pointTuples)
+              }) && extEq(view(vol, M), volume(sliceOf(W, M, S)), pointTuples)
           );
         }),
   },
   {
     term: "Subspace",
-    says: "a `Slice` `S.M` of a `Space` of `K` under an injective `Mask` is a `Space` of `K`",
+    says: "a `Slice` `Slice[M][S]` of a `Space` of `K` under a `Mask` is a `Space` of `K`",
     holds: () =>
       clusters.every((K) => {
         const KS = setOf(...K);
         return spaces
           .filter(([S]) => inSpace(S, KS))
-          .every(([S]) => masks(W.length(S)).every((M) => inSpace(W.entries(dot(S, M)), KS)));
+          .every(([S]) => masks(W.length(S)).every((M) => inSpace(W.entries(sliceOf(W, M, S)), KS)));
       }),
   },
   {

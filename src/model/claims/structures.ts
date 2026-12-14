@@ -1,6 +1,6 @@
-import { type Aton, dot, literal, truth, tuplesOf, Z } from "../functions";
+import { type Aton, literal, truth, tuplesOf, Z } from "../functions";
 import { NumberWorld } from "../NumberWorld";
-import { points } from "./consts";
+import { maskOf, points, sliceOf } from "./consts";
 import type { Claim } from "./index";
 
 // The Structures page. Dependencies and Keys run over every Origin of the 9 Points of the Space
@@ -11,10 +11,10 @@ const W = new NumberWorld(8);
 const n = (k: number) => W.num(k);
 const pair = (x: Aton, y: Aton) => W.seq(x, y);
 const at = (t: Aton, i: number) => t(n(i));
-const slice = (p: Aton, M: Aton) => W.entries(dot(p, M));
+const slice = (p: Aton, M: Aton) => W.entries(sliceOf(W, M, p));
 const volume = points.flatMap((x) => points.map((y) => pair(x, y)));
 const origins = Array.from({ length: 2 ** volume.length }, (_, k) => volume.filter((_, i) => (k >> i) & 1));
-const masks = [[0], [1], [0, 1], [1, 0]].map((m) => W.seq(...m.map(n)));
+const masks = [[0], [1], [0, 1]].map((m) => maskOf(W, m));
 const ID = masks[2];
 
 /** The `D` an Origin gives: each Slice under `SM` to the Slice under `TM` of the first Point read with it. */
@@ -23,10 +23,10 @@ const readOff = (origin: readonly Aton[], SM: Aton, TM: Aton): Aton => {
   for (const p of origin) if (!map.has(slice(p, SM))) map.set(slice(p, SM), slice(p, TM));
   return (x) => map.get(x) ?? Z;
 };
-/** Dependency: `{ p -> p ∈ Origin ⟹ Dependency[p.SourceMask] IS p.TargetMask }`. */
+/** Dependency: `{ p -> p ∈ Origin ⟹ Dependency[Slice[SourceMask][p]] IS Slice[TargetMask][p] }`. */
 const isDependency = (D: Aton, origin: readonly Aton[], SM: Aton, TM: Aton) =>
   origin.every((p) => D(slice(p, SM)) === slice(p, TM));
-/** KeyMask: `|{ D -> (|Origin ∖ { p -> (D[p.KeyMask] IS p)[p] }| < 1)[D] }| > 0`, tried on the `D` read off. */
+/** KeyMask: `|{ D -> (|Origin ∖ { p -> (D[Slice[KeyMask][p]] IS p)[p] }| < 1)[D] }| > 0`, tried on the `D` read off. */
 const isKeyMask = (M: Aton, origin: readonly Aton[]) => {
   const D = readOff(origin, M, ID);
   return origin.filter((p) => D(slice(p, M)) !== p).length < 1;

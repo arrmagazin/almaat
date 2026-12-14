@@ -75,16 +75,25 @@ Vector *(Vektar\*)*
 ## Slice
 
 Mask *(Maska)*
-: `Injective` `Tuple` of length `n` into an `Interval` of length `m ≥ n`.
+: `Predicate` over `{i < N}`: `Proston` at the places it picks, `Puston` at the rest.
 
-> `Mask <n, m> :: Mask: {i < n} ⇒ Interval[m], Mask ∈ Injective, m ≥ n`
+> `Mask <N> :: Mask ∈ Predicate, DOM[Mask] ⊆ Interval[N]`
+
+---
+
+Rank
+: `Tuple` that lists a `Set` of `Numbers` in ascending order.
+
+> `Rank <D> :: Rank: {i < |D|} ⇒ D, Rank ∈ Injective, { (i, j) -> i < j ⟹ Rank[i] < Rank[j] } == ⊤`
 
 ---
 
 Slice *(Zrez)*
-: `Composition` of a `Mask` with a `Tuple`.
+: `Tuple` of the entries of a `Tuple` at the places a `Mask` picks, in order.
 
-> `Slice <M,T> := T.M`
+> `Slice <M,T> := T.Rank[DOM[M]]`
+
+*NOTE*: the `Slice` closes the gaps: its places run from `0` up to the count of picked places, so it is a `Tuple` again.
 
 ## Matrices
 

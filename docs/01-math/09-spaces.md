@@ -40,14 +40,14 @@ Volume (Cartesian product) *(Obshar)*
 View *(Vid)*
 : `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
 
-> `View <Origin,M> := COD[{ p -> p.M }.Origin]`
+> `View <Origin,M> := COD[{ p -> Slice[M][p] }.Origin]`
 
 ---
 
 Subspace *(Padshyr)*
 : `Slice` of a `Space`.
 
-> `Subspace <S,M> := S.M`
+> `Subspace <S,M> := Slice[M][S]`
 
 ---
 

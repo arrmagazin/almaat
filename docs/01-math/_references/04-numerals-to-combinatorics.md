@@ -3,7 +3,7 @@ title: "Correspondence to Combinatorics"
 description: "Counting over finite Sets and Tuples: every classical count reduced to the Cardinality of a constructed Set."
 keywords: [appendices, combinatorics, cardinality, permutation]
 ---
-Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of `Mask`.
+Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every classical count reduces to a `Cardinality` of a constructed `Set` of `Tuple` or `Mask`. No new primitive is introduced — all variations (ordered/unordered, with/without repetition) are expressed by adjusting injectivity, surjectivity, and quotient-by-permutation of a `Tuple` `{i < k} ⇒ Interval[n]`.
 
 `Cardinality` `|S|` and `Tuple` are defined in [Sequences](../05-sequences.md#tuples): a `Tuple` over `Interval[n]` is an ordered selection of `n` `Elements`.
 
@@ -26,14 +26,14 @@ Factorial
 ---
 
 Arrangement
-: a `Mask` of length `k` into `Interval[n]` (order matters).
+: an `Injective` `Tuple` `{i < k} ⇒ Interval[n]` (order matters).
 
 > `A <n, k> := n! / (n − k)!`
 
 ---
 
 Combination
-: a `Mask` of length `k` into `Interval[n]` taken modulo permutation of the source.
+: a `Mask` over `Interval[n]` that picks `k` places: an `Arrangement` with its order dropped.
 
 > `C <n, k> := A[n][k] / k! = n! / (k! · (n − k)!)`
 
@@ -81,8 +81,8 @@ Partition-of-Number
 **Properties:**
 
 - **Every combinatorial count is an arithmetic `Cardinality`** — so combinatorics is layered *on top of* the arithmetic correspondence above, not parallel to it.
-- **`Mask` is the central primitive.** The twelvefold way of classical combinatorics corresponds exactly to four binary toggles on `Mask`:
-  - is the mask *injective*? (no repetition)
+- **The `Tuple` `{i < k} ⇒ Interval[n]` is the central primitive.** The twelvefold way of classical combinatorics corresponds exactly to four binary toggles on it:
+  - is it *injective*? (no repetition)
   - is it *surjective*? (every target hit)
   - is the source *quotiented by permutation*? (order ignored)
   - is the target *quotiented by permutation*? (labels ignored)

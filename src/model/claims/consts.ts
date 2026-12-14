@@ -233,3 +233,24 @@ export const R = new NumberWorld(200);
 export const ints: Integer[] = range(3).flatMap((p) => range(3).map((q) => [R.num(p), R.num(q)] as const));
 export const INTEGER_ZERO: Integer = [U, U];
 export const signed = ([p, q]: Integer) => R.value(p) - R.value(q);
+
+// Masks as Predicates over the places of a Number world, and the Slice that reads a Tuple through one.
+/** The Mask that picks `places`: `U` there, `Z` elsewhere. */
+export const maskOf =
+  (w: NumberWorld, places: readonly number[]): Aton =>
+  (x) =>
+    places.some((k) => w.num(k) === x) ? U : Z;
+/** Rank: the places where `A` answers, ascending, as a Tuple; for a Set its Elements, for a Mask what it picks. */
+export const rankOf = (w: NumberWorld, A: Aton): Aton => w.seq(...w.nums().filter((i) => A(i) !== Z));
+/** Slice: `T.Rank[DOM[M]]`. */
+export const sliceOf = (w: NumberWorld, M: Aton, T: Aton): Aton => dot(T, rankOf(w, M));
+/** Every Mask over `{i < n}` that picks at least one place. */
+export const masksOver = (w: NumberWorld, n: number): Aton[] =>
+  range(2 ** n)
+    .slice(1)
+    .map((k) =>
+      maskOf(
+        w,
+        range(n).filter((i) => (k >> i) & 1)
+      )
+    );
