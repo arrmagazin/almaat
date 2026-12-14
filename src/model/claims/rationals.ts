@@ -1,6 +1,21 @@
 import { PLUS, tuple, U } from "../functions";
 import type { Integer } from "../NumberWorld";
-import { INTEGER_ZERO, ints, R, signed, W } from "./consts";
+import {
+  cmp,
+  eq,
+  type Fraction,
+  fr,
+  INTEGER_ZERO,
+  ints,
+  over,
+  plus,
+  points,
+  R,
+  signed,
+  times,
+  W,
+  ZERO,
+} from "./consts";
 import type { Claim } from "./index";
 
 // The Rational Numbers page: Ratios of the Integers `ints`, multiplied out in `R`.
@@ -58,6 +73,25 @@ const respects = (
           ratios.every((x2) => !equivalent(x, x2) || equivalent(op(x, y), op(x2, y)))
       )
   );
+
+/** A Complex `(a, b)` over exact fractions, and Complex Arithmetic part by part. */
+type Complex = readonly [Fraction, Fraction];
+const neg = ([n, d]: Fraction) => fr(-n, d);
+const real = (r: Fraction): Complex => [r, ZERO];
+const I: Complex = [ZERO, fr(1)];
+const cEq = (x: Complex, y: Complex) => eq(x[0], y[0]) && eq(x[1], y[1]);
+const cAdd = ([a, b]: Complex, [c, d]: Complex): Complex => [plus(a, c), plus(b, d)];
+const cTimes = ([a, b]: Complex, [c, d]: Complex): Complex => [
+  plus(times(a, c), neg(times(b, d))),
+  plus(times(a, d), times(b, c)),
+];
+const conjugate = ([a, b]: Complex): Complex => [a, neg(b)];
+const cOver = ([a, b]: Complex, [c, d]: Complex): Complex => {
+  const m = plus(times(c, c), times(d, d));
+  return [over(plus(times(a, c), times(b, d)), m), over(plus(times(b, c), neg(times(a, d))), m)];
+};
+const parts = [fr(-1), ZERO, fr(1, 2), fr(2)];
+const complexes: Complex[] = parts.flatMap((a) => parts.map((b) => [a, b] as const));
 
 export const RATIONALS_CLAIMS: readonly Claim[] = [
   {
@@ -120,6 +154,52 @@ export const RATIONALS_CLAIMS: readonly Claim[] = [
         overRatio,
         (a, b, c, d) => [a * d, b * c],
         ([r]) => !R.integerSame(r, INTEGER_ZERO)
+      ),
+  },
+  {
+    term: "Complex",
+    says: "`(a, b)` answers its `Re` `a` at `0` and its `Im` `b` at `1`",
+    holds: () => points.every((x) => points.every((y) => tuple(x, y)(U) === x && tuple(x, y)(PLUS) === y)),
+  },
+  {
+    term: "Imaginary Unit",
+    says: "`i · i IS (−1, 0)`, and no `Rational` squares to a negative",
+    holds: () => cEq(cTimes(I, I), real(fr(-1))) && parts.every((r) => cmp(times(r, r), ZERO) >= 0),
+  },
+  {
+    term: "Conjugate",
+    says: "`z · z*` is a `Rational` not below `0`, and `0` only for `(0, 0)`",
+    holds: () =>
+      complexes.every((z) => {
+        const [m, im] = cTimes(z, conjugate(z));
+        return eq(im, ZERO) && cmp(m, ZERO) >= 0 && eq(m, ZERO) === cEq(z, real(ZERO));
+      }),
+  },
+  {
+    term: "Complex Arithmetic",
+    says: "on `(r, 0)` it is `Rational Arithmetic`; `+` and `·` are associative and commutative, `·` distributes over `+`, and `(z / w) · w IS z`",
+    holds: () =>
+      parts.every((r) =>
+        parts.every(
+          (s) =>
+            cEq(cAdd(real(r), real(s)), real(plus(r, s))) &&
+            cEq(cTimes(real(r), real(s)), real(times(r, s))) &&
+            (eq(s, ZERO) || cEq(cOver(real(r), real(s)), real(over(r, s))))
+        )
+      ) &&
+      complexes.every((x) =>
+        complexes.every(
+          (y) =>
+            cEq(cAdd(x, y), cAdd(y, x)) &&
+            cEq(cTimes(x, y), cTimes(y, x)) &&
+            (cEq(y, real(ZERO)) || cEq(cTimes(cOver(x, y), y), x)) &&
+            complexes.every(
+              (z) =>
+                cEq(cAdd(cAdd(x, y), z), cAdd(x, cAdd(y, z))) &&
+                cEq(cTimes(cTimes(x, y), z), cTimes(x, cTimes(y, z))) &&
+                cEq(cTimes(x, cAdd(y, z)), cAdd(cTimes(x, y), cTimes(x, z)))
+            )
+        )
       ),
   },
 ];

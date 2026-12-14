@@ -1,7 +1,7 @@
 ---
 title: "Rational Numbers"
-description: "Ratios of Integers, their Proportion, and the Rationals with their arithmetic."
-keywords: [math, rationals]
+description: "Ratios of Integers, their Proportion, the Rationals with their arithmetic, and the Complexes built on them."
+keywords: [math, rationals, complex]
 ---
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.
@@ -38,3 +38,47 @@ Rational Arithmetic
 > `(p / q) / (r / s) := (p · s) / (q · r), ![r IS 0]`
 
 *NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.
+
+## Re-Im
+
+Complex
+: `Tuple` of two `Rationals`: a real part and an imaginary part.
+
+> `Complex <a,b> := (a, b)` — short `a + b · i`
+
+**DEF**: the first `Element` `z[0]` of a `Complex` *called* **`Re`**, and its second `z[1]` **`Im`**.
+
+**DEF**: the `Set` of all `Complexes` *called* **`ℚ(i)`**.
+
+*NOTE*: every `Rational` `r` is the `Complex` `(r, 0)`. Over `ℚ` these are the *Gaussian rationals*; the classical `ℂ` takes the same formulas over the real numbers, which this book does not build.
+
+---
+
+Imaginary Unit
+: the `Complex` whose square is `−1`.
+
+> `i := (0, 1)`
+
+*NOTE*: `i · i IS (−1, 0)`, by `Complex Arithmetic` below. No `Rational` squares to a negative, so `i` lies outside `ℚ`.
+
+---
+
+Conjugate
+: `Complex` with its `Im` negated.
+
+> `(a, b)* := (a, −b)`
+
+*NOTE*: `(a, b) · (a, b)* IS (a · a + b · b, 0)`: a `Rational` not below `0`, and `0` only for `(0, 0)`.
+
+---
+
+Complex Arithmetic
+: `Rational Arithmetic` carried to `Complexes` part by part, with `i · i` read as `−1`.
+
+> `(a, b) + (c, d) := (a + c, b + d)`
+>
+> `(a, b) · (c, d) := (a · c − b · d, a · d + b · c)`
+>
+> `(a, b) / (c, d) := ((a · c + b · d) / (c · c + d · d), (b · c − a · d) / (c · c + d · d)), ![c · c + d · d IS 0]`
+
+*NOTE*: `/` multiplies by the `Conjugate` of the divisor, then divides both parts by the `Rational` `(c, d) · (c, d)*`. On `Complexes` `(r, 0)` all three agree with `Rational Arithmetic`, and `+` and `·` keep their laws: both associative and commutative, `·` distributing over `+`.
