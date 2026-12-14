@@ -7,7 +7,6 @@ import {
   diff,
   dot,
   elementOf,
-  extEq,
   setOf,
   subsetOf,
   tuplesOf,
@@ -85,9 +84,9 @@ export class GraphWorld {
     );
   }
 
-  /** `Cycle <G> :: Cycle ∈ Paths[G], COD[Cycle[|DOM[Cycle]| − 1]] == DOM[Cycle[0]]`. */
+  /** `Cycle <G> := { p -> (p ∈ Path[G][DOM[p[0]]][DOM[p[0]]])[p] }`; its start `DOM[p[0]] ⊆ DOM[p[0]]` always holds. */
   isCycle(p: readonly Aton[], G: Aton): boolean {
-    return this.inPaths(p, G) && extEq(this.COD(p[p.length - 1]), DOM(p[0]), [...this.points]);
+    return this.inPaths(p, G) && subsetOf(this.COD(p[p.length - 1]), DOM(p[0]), [...this.points]);
   }
 
   /** `COD` over the points. */
@@ -95,7 +94,7 @@ export class GraphWorld {
     return this.world.COD(A);
   }
 
-  /** Tree: `Tree :: { v -> |Root[Tree]| IS 1, |Ingoing[Tree][v]| ≤ 1, Cycle[Tree] IS Z }`. */
+  /** `Tree := { G -> (|Root[G]| IS 1 ∧ |G| IS |Vertex[G]| − 1 ∧ Cycle[G] IS Z)[G] }`. */
   isTree(g: readonly Edge[]): boolean {
     const arrows = g.map((e) => e.arrow);
     const ins = this.degrees(g).map(([, i]) => i);
@@ -104,12 +103,12 @@ export class GraphWorld {
     const tuples = Array.from({ length: this.points.length }, (_, k) => tuplesOf(arrows, k + 1)).flat();
     return (
       ins.filter((i) => i === 0).length === 1 &&
-      ins.every((i) => i <= 1) &&
+      count(setOf(...arrows), arrows) === ins.length - 1 &&
       tuples.every((p) => !this.isCycle(p, setOf(...arrows)))
     );
   }
 
-  /** Connected: every split `S` of the `Vertex` into two non-empty parts has an `Arrow` across. */
+  /** `Connected := { G -> ({ S -> … ⟹ |G ∩ { a -> … }| > 0 } == ⊤)[G] }`: every split `S` of the `Vertex` into two non-empty parts has an `Arrow` across. */
   isConnected(g: readonly Edge[]): boolean {
     const { within, vertex, ends } = this.readMesh(g.map((e) => e.arrow));
     const V = setOf(...within.filter(vertex));
@@ -120,9 +119,9 @@ export class GraphWorld {
     );
   }
 
-  /** Functional: `({a, b} ⊆ Functional ∧ DOM[a] ⊆ DOM[b]) ⟹ a IS b`. */
+  /** `Functional := { G -> ({ v -> |Outgoing[G][v]| ≤ 1 } == ⊤)[G] }`. */
   isFunctional(g: readonly Edge[]): boolean {
-    return g.every(({ arrow: p }) => g.every(({ arrow: q }) => !subsetOf(DOM(p), DOM(q), [...this.points]) || p === q));
+    return this.degrees(g).every(([, , o]) => o <= 1);
   }
 
   /**

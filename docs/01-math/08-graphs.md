@@ -98,7 +98,7 @@ Path *(Cug)*
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `Cycle <G> :: Cycle ∈ Paths[G], COD[Cycle[|DOM[Cycle]| − 1]] == DOM[Cycle[0]]`
+> `Cycle <G> := { p -> (p ∈ Path[G][DOM[p[0]]][DOM[p[0]]])[p] }`
 
 *NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@[a],)` is the minimal `Cycle`.
 
@@ -107,18 +107,20 @@ Cycle *(Kola)*
 Tree *(Dreva)*
 : `Graph` with exactly one `Root`, exactly one ingoing `Arrow` into every other `Vertex`, and no `Cycle`.
 
-> `Tree :: { v -> |Root[Tree]| IS 1, |Ingoing[Tree][v]| ≤ 1, Cycle[Tree] IS Z }`
+> `Tree := { G -> (|Root[G]| IS 1 ∧ |G| IS |Vertex[G]| − 1 ∧ Cycle[G] IS Z)[G] }`
+
+*NOTE*: each `Arrow` enters one `Vertex`, and each `Vertex` but the `Root` takes at least one; so `|Vertex[G]| − 1` `Arrows` leave exactly one for each.
 
 ---
 
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Arrow` joins the parts.
 
-> `Connected :: { S -> (S ⊆ Vertex[Connected] ∧ |S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ |Connected ∩ { a -> (|(DOM[a] ∪ COD[a]) ∩ S| > 0 ∧ ![DOM[a] ∪ COD[a] ⊆ S])[a] }| > 0 }`
+> `Connected := { G -> ({ S -> (S ⊆ Vertex[G] ∧ |S| > 0 ∧ |Vertex[G] ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM[a] ∪ COD[a]) ∩ S| > 0 ∧ ![DOM[a] ∪ COD[a] ⊆ S])[a] }| > 0 } == ⊤)[G] }`
 
 ---
 
 Functional Graph (Mapping)
-: `Graph` without `Fan-Outs`; it *is* the `Aton` responding to each `x` with single `y`.
+: `Graph` with at most one outgoing `Arrow` per `Vertex`; it *is* the `Aton` responding to each `x` with single `y`.
 
-> `Functional :: { (a, b) -> ({a, b} ⊆ Functional ∧ DOM[a] ⊆ DOM[b]) ⟹ a IS b }`
+> `Functional := { G -> ({ v -> |Outgoing[G][v]| ≤ 1 } == ⊤)[G] }`
