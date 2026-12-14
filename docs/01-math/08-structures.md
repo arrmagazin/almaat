@@ -11,7 +11,7 @@ Dependency *(Zavisimost)*
 
 > `Dependency <Origin, SourceMask, TargetMask> :: { p -> p ∈ Origin ⟹ Dependency[p.SourceMask] IS p.TargetMask }`
 
-*NOTE*: the `Origin` (see [Spaces](06-spaces.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
+*NOTE*: the `Origin` (see [Spaces](07-spaces.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
 ---
 

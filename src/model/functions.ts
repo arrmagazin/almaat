@@ -81,7 +81,7 @@ export const powerSet =
   (Q) =>
     truth(subsetOf(Q, S, universe))(Q);
 
-// Literals, Tuples and Currying (00-aton.md, 01-composition.md, 04-numerals.md).
+// Literals, Tuples and Currying (00-aton.md, 01-composition.md, 05-sequences.md).
 
 /** A pattern: an Aton matches itself alone, `*` matches every Aton, `-` none. */
 export type Pattern = Aton | "*" | "-";

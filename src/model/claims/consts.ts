@@ -17,6 +17,7 @@ import {
   universeOf,
   Z,
 } from "../functions";
+import { NumberWorld } from "../NumberWorld";
 import { readPages } from "../readPages";
 import { SetWorld } from "../SetWorld";
 
@@ -218,3 +219,10 @@ export const measureOn =
       outcomes.reduce((s, x, i) => s + (elementOf(A)(x) === U ? w[i] : 0), 0),
       w.reduce((s, x) => s + x, 0)
     );
+
+// The Numerals and Sequences pages: Numbers up to 24, and loops of 9 and 4 to keep the checks short.
+export const W = new NumberWorld(24);
+export const n = (k: number) => W.num(k);
+export const range = (k: number) => Array.from({ length: k }, (_, i) => i);
+export const small = range(9);
+export const tiny = range(4);
