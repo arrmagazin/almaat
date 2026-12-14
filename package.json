@@ -48,8 +48,8 @@
     "check:index": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-index.ts",
     "check:terms": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-terms.ts --also ../gumanitarium/docs",
     "check:laws": "git ls-files 'docs/*.md' | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",
-    "check:model": "bun test src/model",
-    "model:report": "bun scripts/model-report.ts",
+    "check:model": "cabal test -v0 --test-show-details=direct",
+    "model:report": "cabal run -v0 model-report",
     "check:diagrams": "git ls-files -z 'docs/*.md' | xargs -0 bun ../../libs/arrmatura-markdown/scripts/check-diagrams.ts"
   },
   "esbuild": {
