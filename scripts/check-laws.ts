@@ -9,6 +9,7 @@
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`;
 // - the pattern of an enclosing literal (`{ (x, y) -> … }`);
 // - an index (`Σk ∈ K: …`, `∃c: …`), to the end of its group;
+// - the first name of a condition that stands for a domain (`i` in `(i < n) ⇒ S`), inside it;
 // - a single-letter head of another formula on the same page (`P: 2^SampleSpace ⇒ Probability`);
 // - a single-letter term of either book (`Point Mass / δ`); `--also <dir>` reads a dir's pages for these.
 
@@ -39,6 +40,31 @@ function arrowOf(text: string, start: number): number {
   return -1;
 }
 
+/** The index of the bracket that closes the group opening at `start`, or -1. */
+function closeOf(text: string, start: number): number {
+  let depth = 0;
+  for (let i = start; i < text.length; i++) {
+    if (OPEN.includes(text[i])) depth++;
+    else if (CLOSE.includes(text[i]) && --depth === 0) return i;
+  }
+  return -1;
+}
+
+/** The name a condition binds when it stands for the domain of `⇒`: `i` in `(i < n) ⇒ S`. */
+function domainName(text: string, start: number): string[] {
+  const close = text[start] === "(" ? closeOf(text, start) : -1;
+  if (
+    close < 0 ||
+    !text
+      .slice(close + 1)
+      .trimStart()
+      .startsWith("⇒")
+  )
+    return [];
+  const first = namesIn(text.slice(start + 1, close))[0];
+  return first && VARIABLE_RE.test(first) ? [first] : [];
+}
+
 /** The variables `law` names outside every binder in scope at their place. */
 function freeIn(law: string, bound: Set<string>): string[] {
   const free = new Set<string>();
@@ -48,7 +74,7 @@ function freeIn(law: string, bound: Set<string>): string[] {
     const ch = law[i];
     if (OPEN.includes(ch)) {
       const arrow = ch === "{" ? arrowOf(law, i) : -1;
-      scopes.push(new Set(arrow < 0 ? [] : namesIn(law.slice(i + 1, arrow))));
+      scopes.push(new Set(arrow < 0 ? domainName(law, i) : namesIn(law.slice(i + 1, arrow))));
       i = arrow < 0 ? i + 1 : arrow + 2;
       continue;
     }

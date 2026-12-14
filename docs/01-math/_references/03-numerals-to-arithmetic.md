@@ -61,7 +61,7 @@ Multiplication
 Exponentiation
 : the count of `Tuples` of length `a` over `Interval[b]` — i.e., functions `Interval[a] → Interval[b]`.
 
-> `b^a := |{ f -> (f ∈ Tuple[a] ∧ COD[f] ⊆ Interval[b])[f] }|`
+> `b^a := |(i < a) ⇒ Interval[b]|`
 
 *NOTE*: not the `Power` of a `Number`: `(Plus^b)^a` is `b · a`.
 

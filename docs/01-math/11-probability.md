@@ -132,7 +132,7 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 Stochastic Vector *(Staxastyqny Vektar\*)*
 : `Tuple` of `Probabilities` whose entries sum to 1.
 
-> `StochasticVector <n> :: StochasticVector ∈ Tuple[n], COD[StochasticVector] ⊆ Probability, (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
+> `StochasticVector <n> :: StochasticVector: (i < n) ⇒ Probability, (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
 
 *NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Aton` in `Tuple` form.
 
