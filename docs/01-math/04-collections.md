@@ -13,7 +13,9 @@ Collection *(Kupa)*
 Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Set` of the `Collection`.
 
-> `⋂ <K> { x -> ![K ∖ ∋[x]][x] }`
+> `⋂ <K> := S₁.S₂.….Sₙ, K = {S₁, S₂, …, Sₙ}`
+
+*NOTE*: `Sets` commute under `Composition` and `S.S == S`, so neither the order of the `Sets` nor a repeat matters. With no `Sets` it is `Proston`, as `A^0` is.
 
 ---
 

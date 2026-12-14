@@ -1,4 +1,4 @@
-import { diff, extEq, isSet, powerSet, Z } from "../functions";
+import { diff, extEq, isSet, powerSet, U, Z } from "../functions";
 import {
   cluster,
   codOf,
@@ -28,14 +28,23 @@ import type { Claim } from "./index";
 export const COLLECTIONS_CLAIMS: readonly Claim[] = [
   {
     term: "Intersection",
-    says: "`∩` and `⋂` are the classical intersection",
+    says: "`∩` and `⋂`, the Composition of every `Set`, are the classical intersection; `⋂[{}]` is `Proston`",
     holds: () =>
       setPairs.every(([[A, am], [B, bm]]) =>
         holds(
           world.intersect(A, B),
           am.filter((x) => has(bm, x))
         )
-      ) && holds(world.meet(world.set(subsets[4][0], subsets[5][0], subsets[6][0])), []),
+      ) &&
+      collections
+        .filter((K) => !K.includes(Z))
+        .every((K) =>
+          holds(
+            world.meet(world.set(...K)),
+            points.filter((x) => K.every((S) => has(membersOf(S), x)))
+          )
+        ) &&
+      world.meet(Z) === U,
   },
   {
     term: "Union",

@@ -1,8 +1,8 @@
-import { type Aton, containing, DOM, diff, dot, HASH, NOT, setOf, ton, Z } from "./functions";
+import { type Aton, containing, DOM, dot, HASH, setOf, ton, U, Z } from "./functions";
 
 /**
  * A finite world of Atons where an Aton that answers `Z` to every Aton of the world *is* `Z`
- * (empty is Puston). `COD`, `⋂` and `⋃` test a Set for emptiness by applying `#` or `!` to the
+ * (empty is Puston). `COD` and `⋃` test a Set for emptiness by applying `#` or `!` to the
  * Set itself, so they hold only under this assumption, the note on `Puston` in 00-aton.md.
  * The world builds each Set literal and each `∋[x]` once, so a literal's Sameness is its members'.
  */
@@ -63,9 +63,11 @@ export class SetWorld {
     return (y) => HASH(this.normal(DOM(dot(ton(y), A))))(y);
   }
 
-  /** Intersection: `⋂ <K> { x -> ![K ∖ ∋[x]][x] }`. */
+  /** Intersection: `⋂ <K> := S₁.S₂.….Sₙ`, the Composition of the Sets of a listed `K`; `⋂[{}]` is `U`. */
   meet(K: Aton): Aton {
-    return (x) => NOT(this.normal(diff(K, this.holding(x)), this.within(K)))(x);
+    const sets = K === Z ? [] : this.members.get(K);
+    if (!sets) throw new Error("⋂ composes the Sets of a Collection the world listed");
+    return sets.reduce((acc, S) => dot(acc, S), U);
   }
 
   /** Union: `⋃ <K> { x -> #[K ∩ ∋[x]][x] }`. */
