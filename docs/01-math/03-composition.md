@@ -33,8 +33,8 @@ Currying
 ---
 
 Partial Application
-: the `Aton` obtained by supplying some, but not all, of the `Args` a curried `Aton` expects.
+: the `Aton` that fixes the first `Arg` `x` of an `Aton` over `Tuples` `(x, y)` and awaits the second.
 
-> `PartialApp <A,x> := curry[A][x]`
+> `PartialApp <A,x> { y -> A[(x, y)] }`
 
-*NOTE*: the result is an `Aton` of reduced arity, still awaiting the remaining `Args`.
+*NOTE*: `Currying` gives every `Partial Application` at once: `PartialApp[A][x] == curry[A][x]`.

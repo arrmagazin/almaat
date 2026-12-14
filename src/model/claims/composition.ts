@@ -1,4 +1,4 @@
-import { curry, DOM, dot, extEq, IS, PLUS, tuple, U, Z } from "../functions";
+import { type Aton, curry, DOM, dot, extEq, IS, PLUS, tuple, U, Z } from "../functions";
 import { fitted, graphOf, hasInverse, mapPairs, maps, points, world } from "./consts";
 import type { Claim } from "./index";
 
@@ -37,7 +37,13 @@ export const COMPOSITION_CLAIMS: readonly Claim[] = [
   },
   {
     term: "Partial Application",
-    says: "`PartialApp <A,x> := curry[A][x]` awaits `y`: for a map's graph it is `IS[f[x]]`",
-    holds: () => maps.every(([f]) => points.every((x) => extEq(curry(graphOf(f))(x), IS(f(x)), points))),
+    says: "`PartialApp <A,x> { y -> A[(x, y)] }` equals `curry[A][x]`: for a map's graph it is `IS[f[x]]`",
+    holds: () =>
+      maps.every(([f]) =>
+        points.every((x) => {
+          const partial = (y: Aton) => graphOf(f)(tuple(x, y));
+          return extEq(partial, IS(f(x)), points) && extEq(partial, curry(graphOf(f))(x), points);
+        })
+      ),
   },
 ];
