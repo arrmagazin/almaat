@@ -36,7 +36,7 @@ export const COMPOSITION_CLAIMS: readonly Claim[] = [
       ),
   },
   {
-    term: "Partial Application",
+    term: "Fixator",
     says: "`Fixator <A<x,y>, C> { y -> A[C][y] }` equals `A[C]`: for a map's curried graph it is `IS[f[x]]`",
     holds: () =>
       maps.every(([f]) =>

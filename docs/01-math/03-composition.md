@@ -1,6 +1,6 @@
 ---
 title: "Composition"
-description: "The properties of Composition: Fitted and Bijective Atons, Currying and Partial Application."
+description: "The properties of Composition: Fitted and Bijective Atons, Currying and the Fixator."
 keywords: [math, composition]
 ---
 ## Properties
@@ -32,8 +32,8 @@ Currying
 
 ---
 
-Partial Application *(Fixator)*
-: the `Aton` that fixes the first parameter of a family `A<x,y>` to `C` and awaits the second.
+Fixator
+: the partial application of a family `A<x,y>`: the `Aton` that fixes its first parameter to `C` and awaits the second.
 
 > `Fixator <A<x,y>, C> { y -> A[C][y] }`
 
