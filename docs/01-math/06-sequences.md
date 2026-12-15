@@ -6,11 +6,11 @@ keywords: [math, sequences]
 ## Ranges
 
 Interval *(Dlina)*
-: `Set` of all `Numbers` less than ()`N` =: `Cardinality`).
+: `Set` of all `Numbers` less than (`N` =: **`Cardinality`**).
 
 > `"Interval" := <N> { i -> (i < N)[i] }` - short `{i < N}`
 
-*DEF*: `Interval[2]` *called* `Pair`.
+*DEF*: `Interval[2]` *called* **`Pair`**.
 
 ---
 

@@ -95,7 +95,7 @@ Imaginary Unit
 ---
 
 Conjugate
-: `Complex` with its `Im` negated.
+: `Complex` with its `Image` negated.
 
 > `(a, b)* := (a, −b)`
 

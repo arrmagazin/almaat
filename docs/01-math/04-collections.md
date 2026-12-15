@@ -4,7 +4,7 @@ description: "Collections of Sets: their Intersection and Union, Set-Difference 
 keywords: [math, collections]
 ---
 Collection *(Kupa)*
-: a `Set` of (`Sets` =: `Parts`).
+: a `Set` of (`Sets` =: **`Parts`**).
 
 > `"K" := {S₁, …}`
 
@@ -29,7 +29,7 @@ Union *(Sojma)*
 ---
 
 Cluster *(Kryga)*
-: a `Collection` no two of whose (`Part` =: `Partition`) share an `Element`.
+: a `Collection` no two of whose (`Parts` =: **`Fragments`**) share an `Element`.
 
 > `"&" := <K> !⋂[K]`
 
