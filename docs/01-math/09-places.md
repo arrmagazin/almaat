@@ -17,7 +17,7 @@ Signature *(Signatura)*
 Point *(Kropka)*
 : `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
 
-> `"Point" :: <S> { i -> Point ∈ Tuple[|DOM[S]|], i ∈ DOM[S] ⟹ Point[i] ∈ S[i] }`
+> `"Point" :: <S> { i -> DOM[Point] == DOM[S], i ∈ DOM[S] ⟹ Point[i] ∈ S[i] }`
 
 ---
 
