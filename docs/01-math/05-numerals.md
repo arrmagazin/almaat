@@ -81,7 +81,3 @@ LessThan
 *NOTE*: `a > b` is `b < a`; `a ≤ b` is `a < b ∨ a IS b`; `a ≥ b` is `b ≤ a`.
 
 *DEF*: property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds, *called* **`Total Order`** *(Powny Lad)*.
-
-## Sources
-
-- [Dedekind-infinite set (Wikipedia)](https://en.wikipedia.org/wiki/Dedekind-infinite_set) — the property that defines `Plus`.

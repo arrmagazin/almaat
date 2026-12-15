@@ -92,9 +92,5 @@ Lev Vygotsky's account of where the *content* of `Thought` comes from — above 
 
 *Implication.* If a `Mind` is assembled from outside through word and sign by describable laws, the same account describes how to influence one: whoever controls the signs a mind learns to think with shapes not just its opinions but the *structure* of its thought. The social origin of mind is therefore also a security concern (see Security) — the human parallel to alignment in artificial minds.
 
-## Sources
-
-- Lev Vygotsky, "Thinking and Speech" — cultural-historical psychology and the social origin of mind, with A. Luria and A. Leontiev.
-
 [^1]: Shepard and Metzler — [Mental rotation of three-dimensional objects](https://doi.org/10.1126/science.171.3972.701) (1971); Stanford Encyclopedia of Philosophy — [Mental imagery: mental rotation](https://plato.stanford.edu/archives/Spr2016/entries/mental-imagery/mental-rotation.html) (2016); Sachs — [Recognition memory for syntactic and semantic aspects of connected discourse](https://link.springer.com/article/10.3758/BF03208784) (1967) · from [Steven Pinker: Linguistics as a Window to Understanding the Brain | Big Think 08:17](https://www.youtube.com/watch?v=Q-B_ONJIEcE&t=497s)
 [^2]: John H. Byrne, UTHealth — [Neuroscience Online, chapter 1: resting potentials and action potentials](https://nba.uth.tmc.edu/neuroscience/s1/chapter01.html) (accessed 2026); Newcastle University — [Properties of action potentials](https://teaching.ncl.ac.uk/bms/wiki/index.php/Properties_of_Action_Potentials) (accessed 2026) · from [Intro to Neuroscience 15:28](https://www.youtube.com/watch?v=nlSL7Qg7-Po&t=928s)

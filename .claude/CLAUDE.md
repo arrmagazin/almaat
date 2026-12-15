@@ -17,7 +17,7 @@ Sections 04–08 continue in `../gumanitarium`. Its pages use the terms defined 
 | Formula | Most definitions carry one: a `> formula` line in the Aton notation of [00-aton.md](../docs/01-math/00-aton.md#aton). |
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | `_references` | A folder the book leaves out. The index inside it and the index of its section list its pages; the root index does not. |
-| Sources | A formal page states no statistics, so most pages have no `Sources` section. |
+| Sources | A page has no `Sources` section: its sources go under its title in [_references/sources.md](../docs/01-math/_references/sources.md). A `[^n]` footnote stays on its page. |
 | Model | `src/aton/` parses the formula lines and converts them (α, β, η, `IS`); `check:model` runs its tests: cases from `00`–`03`, and every parsed formula of both books printed and parsed back. A line with no head is a statement (`P: 2^S ⇒ Probability`, `L := R`). |
 
 ## Gotchas

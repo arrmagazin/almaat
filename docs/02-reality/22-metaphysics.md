@@ -75,11 +75,3 @@ An infant is shown the world; only later does the `Mind` name it "universe" and 
 The far cosmos and deep past are optional constructions that do not touch how you live. The governing question is therefore not *what exists* or *what is fundamental* but **what matters** — what you are, and why life is given.
 
 Improving the outer world never improves the state of the "I"; changing the "I" reorders every value.
-
-## Sources
-
-- Augustine, "Confessions" — the three times exist only in the soul: memory, attention, expectation. (c. 400)
-- George Berkeley, "A Treatise Concerning the Principles of Human Knowledge" — *esse est percipi*: to be is to be perceived. (1710)
-- David Hume, "A Treatise of Human Nature" — causal connection is supplied by the mind, not found in the phenomena. (1739)
-- Arthur Schopenhauer, "The World as Will and Representation" — only the present is actually existent. (1818)
-- Edmund Husserl, "Ideas I" — *epoché*, the deliberate suspension of inherited cosmology and "common sense" so the given can be seen plainly. (1913)

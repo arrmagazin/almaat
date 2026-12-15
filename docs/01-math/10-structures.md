@@ -207,7 +207,3 @@ Structure *(Stroj)*
 : `Set` of `Dependencies` under a law `L`.
 
 > `"Structure" :: <L> L[Structure] IS U`
-
-## SEE ALSO
-
-- [Common Structures](_references/06-common-structures.md) — the standard algebras built on Structure: setoids, magmas, ringoids, and lattices.
