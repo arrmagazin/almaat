@@ -21,6 +21,19 @@ export function print(t: Term, names: Names = [], outer = -1): string {
     case "set":
       return `{${t.items.map(go).join(", ")}}`;
     case "app": {
+      if (t.fn.t === "ref" && t.fn.name === "Cardinality") return `|${go(t.arg)}|`;
+      const [binder, over] = t.fn.t === "ref" ? [t.fn, undefined] : t.fn.t === "app" ? [t.fn.fn, t.fn.arg] : [];
+      const lit = t.arg;
+      if (binder?.t === "ref" && Parser.BINDERS.has(binder.name) && lit.t === "lit" && lit.clauses.length === 1) {
+        const [only] = lit.clauses;
+        if (only.pat.p === "any") {
+          const name = letterAt(names.length);
+          const head = /^\p{L}{2}/u.test(binder.name) ? `${binder.name} ${name}` : `${binder.name}${name}`;
+          const range = over ? ` ∈ ${go(over)}` : "";
+          const text = `${head}${range}: ${print(only.body, [...names, { whole: name, part: name }])}`;
+          return outer === -1 ? text : `(${text})`;
+        }
+      }
       if (t.fn.t === "app" && t.fn.fn.t === "ref" && Parser.INFIX.has(t.fn.fn.name)) {
         const op = t.fn.fn.name;
         const level = Parser.levelOf(op);
@@ -32,9 +45,7 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       return `${print(t.fn, names, Number.POSITIVE_INFINITY)}[${go(t.arg)}]`;
     }
     case "lit": {
-      const depth = names.length;
-      const letter =
-        LETTERS[depth % LETTERS.length] + (depth >= LETTERS.length ? Math.floor(depth / LETTERS.length) : "");
+      const letter = letterAt(names.length);
       const pats: string[] = [];
       const bodies: string[] = [];
       for (const c of t.clauses) {
@@ -73,3 +84,7 @@ function usedInside(t: Term, level = 0, inside = false): boolean {
 }
 
 /** Readable text in the book's notation; it parses back to the same `key`. */
+
+function letterAt(depth: number): string {
+  return LETTERS[depth % LETTERS.length] + (depth >= LETTERS.length ? Math.floor(depth / LETTERS.length) : "");
+}

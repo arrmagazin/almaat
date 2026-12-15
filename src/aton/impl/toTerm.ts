@@ -2,7 +2,7 @@ import { Parser } from "../Parser";
 import type { Expr, Frame, Pat, Pattern, Term } from "../types";
 import { app } from "./app";
 
-/** Resolves the names of an expression: bound ones become `var`, the rest `ref`. */
+/** Resolves the names of an expression: bound ones become `var`, the rest `ref`. `{i < N}` becomes `{ i -> (i < N)[i] }`. */
 export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term {
   const go = (x: Expr) => toTerm(x, globals, scope);
   switch (e.kind) {
@@ -17,8 +17,24 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
       return app(go(e.fn), go(e.arg));
     case "tuple":
       return { t: "tuple", items: e.items.map(go) };
-    case "set":
+    case "set": {
+      const [cond] = e.items;
+      const name =
+        cond?.kind === "infix" && Parser.RELATIONS.has(cond.op) && cond.left.kind === "name" && cond.left.name;
+      if (e.items.length === 1 && name && !lookup(scope, name) && !globals.has(name)) {
+        const pick: Expr = { kind: "apply", fn: cond, arg: { kind: "name", name } };
+        return go({ kind: "match", match: { patterns: [{ kind: "name", name }], responses: [pick] } });
+      }
       return { t: "set", items: e.items.map(go) };
+    }
+    case "size":
+      return app({ t: "ref", name: "Cardinality" }, go(e.of));
+    case "bind": {
+      const body = toTerm(e.body, globals, [...scope, new Map([[e.name, undefined]])]);
+      const lit: Term = { t: "lit", clauses: [{ pat: { p: "any" }, body }] };
+      const op: Term = { t: "ref", name: e.op };
+      return e.over ? app(op, go(e.over), lit) : app(op, lit);
+    }
     case "infix":
       return Parser.ARG_LEFT.has(e.op)
         ? app({ t: "ref", name: e.op }, go(e.right), go(e.left))

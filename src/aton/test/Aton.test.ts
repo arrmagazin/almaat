@@ -1,4 +1,5 @@
 import { describe, expect, test } from "bun:test";
+import { readdirSync } from "node:fs";
 import { Book } from "../Book";
 import { defTerm } from "../impl/defTerm";
 import { key } from "../impl/key";
@@ -8,6 +9,9 @@ import { Parser } from "../Parser";
 
 const DOCS = `${import.meta.dir}/../../../docs/01-math/`;
 const CORE = ["00-aton", "01-composition", "02-predicates", "03-sets"].map((p) => `${DOCS}${p}.md`);
+const ALL = [DOCS.replace("/01-math/", ""), `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
+  readdirSync(d, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${d}/${f}`] : []))
+);
 const book = Book.fromPages(CORE);
 const nf = (src: string) => String(book.aton(src).normal());
 const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
@@ -26,6 +30,29 @@ describe("parser", () => {
     expect(k("Id.A == A.Id == A")).toBe(k("(Id.A == A.Id) ; (A.Id == A)"));
     expect(k("x ∈ S ⟹ T ⊆ S")).toBe(k("⟹[∈[S][x]][⊆[S][T]]"));
     expect(k("S ∋ x")).toBe(k("∋[x][S]"));
+  });
+
+  test("`|S|` is `Cardinality[S]`, `Σi ∈ S: e` is `Σ[S][{ i -> e }]`, `{i < N}` is `{ i -> (i < N)[i] }`", () => {
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    expect(k("|S ∩ T| > 0")).toBe(k(">[Cardinality[∩[S][T]]][0]"));
+    expect(k("Σi ∈ S: f[i] × g[i]")).toBe(k("Σ[S][{ i -> f[i] × g[i] }]"));
+    expect(k("max j: e[j]")).toBe(k("max[{ j -> e[j] }]"));
+    expect(k("{i < N} ⇒ K")).toBe(k("⇒[{ i -> (i < N)[i] }][K]"));
+    expect(k("{a, b}")).toBe("{a, b}");
+    expect(print(toTerm(Parser.expr("(Σi ∈ S: |f[i]|) > max j: g[j]"), new Set()))).toBe(
+      "(Σx ∈ S: |f[x]|) > (max x: g[x])"
+    );
+    expect(k("{ U | Z -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ U | Z -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
+  });
+
+  test("the definitions of both books print and parse back to the same term", () => {
+    const all = Book.fromPages(ALL);
+    const globals = new Set(all.defs.keys());
+    expect(all.defs.size).toBeGreaterThan(190);
+    for (const [name, term] of all.defs) {
+      const again = toTerm(Parser.expr(print(term)), globals);
+      expect([name, key(again)]).toEqual([name, key(term)]);
+    }
   });
 
   test("a match pairs patterns and responses by position", () => {

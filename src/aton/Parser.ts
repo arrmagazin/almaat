@@ -8,25 +8,27 @@ const NAME = /^(?:[@⊤]|[\p{L}\p{N}][\p{L}\p{N}'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*
 const MULTI = ["===", "==", ":=", "::", "->"];
 const PUNCT = "()[]{}<>|,*";
 
-/** Infix levels, loosest first. `⟹` groups to the right; a chain of relations reads as `;`. */
+/** Infix levels, loosest first. `⟹` and `⇒` group to the right; a chain of relations reads as `;`. */
 const LEVELS: string[][] = [
   [";"],
-  ["⟹"],
+  ["⟹", "⇒"],
   ["∨"],
   ["∧"],
-  ["IS", "==", "===", "=", "∈", "∉", "∋", "⊆"],
-  ["∪", "∖", "+"],
-  ["∩", "×"],
+  ["IS", "==", "===", "=", "∈", "∉", "∋", "⊆", "⊄", "<", "≤", ">", "≥"],
+  ["∪", "∖", "+", "−"],
+  ["∩", "×", "⨉", "/"],
   ["."],
   ["^"],
 ];
 const RELATIONS = new Set(LEVELS[4]);
-const RIGHT = new Set(["⟹"]);
+const RIGHT = new Set(["⟹", "⇒"]);
 const INFIX = new Set(LEVELS.flat());
 /** How tightly an infix operator binds: 0 is the loosest. */
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
 /** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (03-sets.md, OneOf). */
-const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆"]);
+const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆", "⊄"]);
+/** Index binders: `Σi ∈ S: body`, `max j: body`; the body runs to the end of its group. */
+const BINDERS = new Set(["Σ", "Π", "max", "min", "argmax", "argmin", "∃", "∀"]);
 /** One-character punctuation that composes with what follows: `#P` is `#.P`. */
 const PREFIX = new Set(["#", "!"]);
 
@@ -39,6 +41,9 @@ export class Parser {
   static readonly levelOf = levelOf;
   /** `L op R` is `op[R][L]` for these, `op[L][R]` for the rest. */
   static readonly ARG_LEFT: ReadonlySet<string> = ARG_LEFT;
+  /** The relations: a chain of them reads as `;`, and `{i < N}` is the Set of the `i` they hold for. */
+  static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
+  static readonly BINDERS: ReadonlySet<string> = BINDERS;
 
   /** A formula line: `"Name" := Formula` or `"Name" :: <arg, …> Expr`. */
   static def(src: string): Def {
@@ -155,7 +160,27 @@ export class Parser {
     }
     if (t.text === "{")
       return this.hasArrow() ? { kind: "match", match: this.match() } : { kind: "set", items: this.list("}") };
-    if (t.kind === "name" || (t.kind === "op" && t.text !== ":=" && t.text !== "->"))
+    if (t.text === "|") {
+      const of = this.expr();
+      this.expect("|");
+      return { kind: "size", of };
+    }
+    if (BINDERS.has(t.text) && this.peek()?.kind === "name" && (this.is("∈", 1) || this.is(":", 1))) {
+      const name = this.next().text;
+      let over: Expr | undefined;
+      if (this.is("∈")) {
+        this.next();
+        over = this.expr();
+      }
+      this.expect(":");
+      return { kind: "bind", op: t.text, name, over, body: this.expr() };
+    }
+    if (
+      t.kind === "name" ||
+      t.text === "<" ||
+      t.text === ">" ||
+      (t.kind === "op" && t.text !== ":=" && t.text !== "->")
+    )
       return { kind: "name", name: t.text };
     throw new ParseError(`unexpected '${t.text}' at ${t.at}`);
   }
@@ -231,7 +256,7 @@ function tokenize(src: string): Token[] {
       continue;
     }
     if (multi) token = { kind: "op", text: multi, at: i };
-    else if (name) token = { kind: "name", text: name[0], at: i };
+    else if (name) token = { kind: "name", text: /^[ΣΠ]./u.test(name[0]) ? name[0][0] : name[0], at: i };
     else token = { kind: PUNCT.includes(src[i]) ? "punct" : "op", text: [...rest][0], at: i };
     tokens.push(token);
     i += token.text.length;
