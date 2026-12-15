@@ -86,3 +86,9 @@ Divisibility
 - **Commutativity of `×`** holds because `(Plus^a)^b` and `(Plus^b)^a` read one grid of `Plus`, by rows and by columns.
 - **Distributivity** `a × (b + c) = a × b + a × c` holds because a `Power` by a sum splits into a `Composition`: `A^(b + c) = A^b.A^c`, with `A` as `Plus^a`.
 - **Order** is not an extra relation: `a < b` is stated by `Composition` alone, and it is total because no two `Powers` of `Plus` are the same.
+
+## Sources
+
+- [Peano axioms (Wikipedia)](https://en.wikipedia.org/wiki/Peano_axioms) — recursive definition of `Number` via `Successor`.
+- [Set-theoretic definition of natural numbers (Wikipedia)](https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers) — two classical models of `Successor`: Zermelo's `n ↦ {n}` and Von Neumann's `n ↦ n ∪ {n}`.
+- [Natural-number arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Natural_number#Algebraic_properties_satisfied_by_the_natural_numbers) — the algebraic laws recovered above.

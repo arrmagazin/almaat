@@ -178,3 +178,8 @@ Absence *(Nigda)*
 > `"Absence" := <P> { x -> (x ∉ P)[x] }`
 
 *NOTE*: `Complement` is complement *within* `P`; `Absence` is complement *of* `P` — the impossible relative to a given `Universe` of discourse.
+
+## Sources
+
+- [Russell's paradox (Wikipedia)](https://en.wikipedia.org/wiki/Russell%27s_paradox) — `R = {x | x ∉ x} ⟹ (R ∈ R ⟺ R ∉ R)`; the contradiction from unrestricted self-membership, which a `Set` escapes by responding `constructively`: `R[R]` never halts.
+- [Algebra of sets (Wikipedia)](https://en.wikipedia.org/wiki/Algebra_of_sets) — operations mirrored above.
