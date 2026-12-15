@@ -1,35 +1,35 @@
 ---
-title: "Spaces"
-description: "The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions."
-keywords: [math, spaces]
+title: "Signatures"
+description: "The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions."
+keywords: [math, signatures]
 ---
-## Space, Point, Place, Volume
+## Signature, Point, Place, Volume
 
-Space *(Prastora)*
+Signature *(Signatura)*
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
-> `"Space" := <K> { S -> (S ∈ Tuple[|DOM[S]|] ∧ COD[S] ⊆ K)[S] }`
+> `"Signature" := <K> { S -> (S ∈ Tuple[|DOM[S]|] ∧ COD[S] ⊆ K)[S] }`
 
-*NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSpace` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
+*NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSignature` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
 
 ---
 
 Point *(Kropka)*
-: `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Space`.
+: `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
 
 > `"Point" :: <S> { i -> Point ∈ Tuple[|DOM[S]|], i ∈ DOM[S] ⟹ Point[i] ∈ S[i] }`
 
 ---
 
 Place *(Mesto)*
-: `Set` of `Points` of one `Space`.
+: `Set` of `Points` of one `Signature`.
 
 > `"Place" :: <S> { q -> q ∈ Place ⟹ q ∈ Point[S] }`
 
 ---
 
 Volume (Cartesian product) *(Obshar)*
-: `Place` of *all* `Points` of the `Space`.
+: `Place` of *all* `Points` of the `Signature`.
 
 > `"Volume" := <S> { p -> (p ∈ Point[S])[p] }`
 
@@ -44,40 +44,40 @@ View *(Vid)*
 
 ---
 
-Subspace *(Padshyr)*
-: `Slice` of a `Space`.
+Subsignature *(Padshyr)*
+: `Slice` of a `Signature`.
 
-> `"Subspace" := <S,M> Slice[M][S]`
+> `"Subsignature" := <S,M> Slice[M][S]`
 
 ---
 
 Zone
-: `Space` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Space`.
+: `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
 
 > `"Zone" :: <S> { i -> DOM[Zone] == DOM[S], i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i] }`
 
 ---
 
 Region *(Ramka)*
-: `Volume` of a `Zone` of a `Space`.
+: `Volume` of a `Zone` of a `Signature`.
 
 > `"Region" := <Z,S> Volume[Z], Z ∈ Zone[S]`
 
 ---
 
-EndoSpace
-: `Space` whose `Axes` are all one `Set`.
+EndoSignature
+: `Signature` whose `Axes` are all one `Set`.
 
-> `"EndoSpace" := <A,n> { i -> (i < n)[A] }`
+> `"EndoSignature" := <A,n> { i -> (i < n)[A] }`
 
 ---
 
 EndoVolume
-: `Volume` of an `EndoSpace`.
+: `Volume` of an `EndoSignature`.
 
 > `"S×ⁿ" := {i < n} ⇒ S`
 
-*NOTE*: the same `Set` as `Volume[EndoSpace[S][n]]`: a `Point` of `EndoSpace[S][n]` is a `Tuple` of length `n` with every entry in `S`.
+*NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 
 ---
 

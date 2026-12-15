@@ -22,7 +22,7 @@ Frame *(Kadr)*
 ---
 
 Field
-: `Volume` of the `Space` whose `Axes` are the `Codomains` of the `Attributes` of the `Frame`.
+: `Volume` of the `Signature` whose `Axes` are the `Codomains` of the `Attributes` of the `Frame`.
 
 > `"Field" := <M> Volume[{ i -> COD[M[i]] }]`
 

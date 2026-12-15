@@ -1,6 +1,6 @@
 ---
 title: "Math"
-description: "The formal core: the structures built directly on the primitive Aton — Set, Composition, Numerals, Graph, Spaces, Structures, formal Language, and Probability."
+description: "The formal core: the structures built directly on the primitive Aton — Set, Composition, Numerals, Graph, Signatures, Structures, formal Language, and Probability."
 keywords: [math]
 ---
 The formal core: the structures built directly on the primitive `Aton`.
@@ -14,7 +14,7 @@ The formal core: the structures built directly on the primitive `Aton`.
 - [Sequences](06-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
 - [Integers and Rationals](07-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
 - [Graph](08-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
-- [Spaces](09-spaces.md) — The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions.
+- [Signatures](09-spaces.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
 - [Structures](10-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](11-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
 - [Probability](12-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.

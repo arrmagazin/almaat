@@ -22,9 +22,9 @@ Alphabet *(Bukvar)*
 Word *(Slogva)*
 : `Tuple` of `Letters` of given `Alphabet`.
 
-> `"Word" := <Alphabet> Space[Alphabet]`
+> `"Word" := <Alphabet> Signature[Alphabet]`
 
-*NOTE*: the formula of a `Space`, with `Letters` in place of `Axes`.
+*NOTE*: the formula of a `Signature`, with `Letters` in place of `Axes`.
 
 ---
 

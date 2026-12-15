@@ -157,12 +157,12 @@ Fenwick Tree
 
 ---
 
-K-Tree<Space>
-: `Tree` over a `Space` in which each level splits its `Points` on one `Axis`, cycling through the `Axes`.
+K-Tree<Signature>
+: `Tree` over a `Signature` in which each level splits its `Points` on one `Axis`, cycling through the `Axes`.
 
-> `"KTree" :: <Space> { d -> KTree ∈ Tree, d ∈ DOM[Space] ⟹ split[level[d]] IS Axis[d], d ∈ Numerals ⟹ split[level[d + |DOM[Space]|]] IS split[level[d]] }`
+> `"KTree" :: <Signature> { d -> KTree ∈ Tree, d ∈ DOM[Signature] ⟹ split[level[d]] IS Axis[d], d ∈ Numerals ⟹ split[level[d + |DOM[Signature]|]] IS split[level[d]] }`
 
-*NOTE*: each `Vertex` owns a region of the `Space`, so a search prunes whole subtrees whose region lies farther than the best candidate found. Nearest-neighbor and range search in image processing and computer graphics.
+*NOTE*: each `Vertex` owns a region of the `Signature`, so a search prunes whole subtrees whose region lies farther than the best candidate found. Nearest-neighbor and range search in image processing and computer graphics.
 
 ## Shared
 
