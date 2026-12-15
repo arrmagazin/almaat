@@ -24,14 +24,14 @@ Point *(Kropka)*
 Place *(Mesto)*
 : `Set` of `Points` of one `Signature`.
 
-> `"Place" :: <S> { q -> q ∈ Place ⟹ q ∈ Point[S] }`
+> `"Place" :: <S> Place ⊆ Point[S]`
 
 ---
 
 Volume (Cartesian product) *(Obshar)*
 : `Place` of *all* `Points` of the `Signature`.
 
-> `"Volume" := <S> { p -> (p ∈ Point[S])[p] }`
+> `"Volume" := <S> Point[S]`
 
 *NOTE*: the classical product `S[0] × S[1] × … × S[n − 1]`.
 

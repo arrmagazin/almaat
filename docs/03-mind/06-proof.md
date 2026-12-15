@@ -15,7 +15,7 @@ Proof *(Dokaz)*
 Formalism *(Farmalizm\*)*
 : a defined way to construct some theory — a formal or axiomatic system.
 
-> `"Formalism" := <Axioms, Grammar> a ∈ Axioms ⟹ a ∈ Axiom[Grammar]`
+> `"Formalism" := <Axioms, Grammar> Axioms ⊆ Axiom[Grammar]`
 
 ## Interpretation
 

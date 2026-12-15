@@ -105,7 +105,7 @@ Terminal *(Nazva)*
 Language *(Mova)*
 : `Dictionary` of all `Terminals` expressed from given `Axioms` within given `Grammar`.
 
-> `"Language" := <Axioms, Grammar> { t -> (t ∈ Terminal[Grammar])[t] } ∩ ⋃[COD[{ a -> Theory[a][Grammar] }.Axioms]]`
+> `"Language" := <Axioms, Grammar> Terminal[Grammar] ∩ ⋃[COD[{ a -> Theory[a][Grammar] }.Axioms]]`
 
 ## Classification of Grammars
 
