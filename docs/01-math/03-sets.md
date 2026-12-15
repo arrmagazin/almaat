@@ -34,7 +34,7 @@ OneOf ("belongs to")
 NotOneOf ("not belongs to")
 : the negation of `belongs to`.
 
-> `"∉" := <S> !∈ <S>`
+> `"∉" := <S> !.∈[S]`
 
 ---
 
