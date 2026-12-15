@@ -133,7 +133,7 @@ Equality *(Pownaja Rownost)*
 
 > `"=" := <A,B> { * -> (A === B)[*] ; (A == B)[*] }`
 
-*HINT*: `(A === B)[x]` is `U` or `Z`, so applied to `(A == B)[x]` it passes it on or absorbs it: both must give `U`.
+*HINT*: `Also` gives `(A == B)[x]` only where `(A === B)[x]` is `U`, and `Z` elsewhere: both must give `U`.
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
 
