@@ -1,4 +1,4 @@
-// The named Atons of a book's formula lines.
+// The named Atons and the statements of a book's formula lines.
 
 import { readFileSync } from "node:fs";
 import { Aton } from "./Aton";
@@ -7,13 +7,14 @@ import { defTerm } from "./impl/defTerm";
 import { key } from "./impl/key";
 import { toTerm } from "./impl/toTerm";
 import { Parser } from "./Parser";
-import type { Def, Term } from "./types";
+import type { Def, NamedDef, Term } from "./types";
 
 const FORMULA = /^> `([^`]+)`/;
 
-/** The named Atons of a set of formula lines, and the lines that did not parse. */
+/** The named Atons of a set of formula lines, its statements (lines with no head), and the lines that did not parse. */
 export class Book {
   readonly defs = new Map<string, Term>();
+  readonly statements: { line: string; term: Term }[] = [];
   readonly failed: { line: string; error: string }[] = [];
   private readonly globals = new Set<string>();
   private readonly atons = new Map<string, Aton>();
@@ -28,7 +29,7 @@ export class Book {
         this.failed.push({ line, error: (e as Error).message });
       }
     }
-    for (const [, def] of parsed) this.globals.add(def.name);
+    for (const [, def] of parsed) if (def.kind !== "statement") this.globals.add(def.name);
     for (const [line, def] of parsed) this.add(line, def);
   }
 
@@ -48,14 +49,14 @@ export class Book {
   /** Adds one formula line: `"W" := { * -> W[*] }`. */
   define(line: string): void {
     const def = Parser.def(line);
-    this.globals.add(def.name);
+    if (def.kind !== "statement") this.globals.add(def.name);
     this.add(line, def);
   }
 
   private add(line: string, def: Def): void {
-    if (this.defs.has(def.name)) return;
     try {
-      this.defs.set(def.name, defTerm(def, this.globals));
+      if (def.kind === "statement") this.statements.push({ line, term: toTerm(def.expr, this.globals) });
+      else if (!this.defs.has(def.name)) this.defs.set(def.name, defTerm(def as NamedDef, this.globals));
     } catch (e) {
       this.failed.push({ line, error: (e as Error).message });
     }

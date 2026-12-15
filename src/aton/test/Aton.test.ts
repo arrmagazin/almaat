@@ -6,6 +6,7 @@ import { key } from "../impl/key";
 import { print } from "../impl/print";
 import { toTerm } from "../impl/toTerm";
 import { Parser } from "../Parser";
+import type { NamedDef } from "../types";
 
 const DOCS = `${import.meta.dir}/../../../docs/01-math/`;
 const CORE = ["00-aton", "01-composition", "02-predicates", "03-sets"].map((p) => `${DOCS}${p}.md`);
@@ -45,14 +46,42 @@ describe("parser", () => {
     expect(k("{ U | Z -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ U | Z -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
   });
 
-  test("the definitions of both books print and parse back to the same term", () => {
+  test("the definitions and statements of both books print and parse back to the same term", () => {
     const all = Book.fromPages(ALL);
     const globals = new Set(all.defs.keys());
-    expect(all.defs.size).toBeGreaterThan(190);
-    for (const [name, term] of all.defs) {
+    expect(all.defs.size).toBeGreaterThan(200);
+    expect(all.statements.length).toBeGreaterThan(25);
+    const terms = [...all.defs, ...all.statements.map((s) => [s.line, s.term] as const)];
+    for (const [name, term] of terms) {
       const again = toTerm(Parser.expr(print(term)), globals);
       expect([name, key(again)]).toEqual([name, key(term)]);
     }
+  });
+
+  test("a line with no head is a statement: a signature `X: T`, an equation `L := R`, or any expression", () => {
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    const statement = (line: string) => {
+      const def = Parser.def(line);
+      return def.kind === "statement" ? key(toTerm(def.expr, new Set())) : def.kind;
+    };
+    expect(statement("P: 2^SampleSpace ⇒ Probability")).toBe(k(":[P][⇒[^[2][SampleSpace]][Probability]]"));
+    expect(statement("(a, b) + (c, d) := (a + c, b + d)")).toBe(k(":=[+[(a, b)][(c, d)]][(+[a][c], +[b][d])]"));
+    expect(statement("Pc[B][A] = Pc[A][B] × P[A] / P[B]")).toBe(k("=[Pc[B][A]][/[×[Pc[A][B]][P[A]]][P[B]]]"));
+    expect(Parser.def('"Unary" :: <S> Unary: S ⇒ S').kind).toBe("law");
+    expect(Parser.def("E { X -> X }")).toMatchObject({ kind: "define", name: "E" });
+  });
+
+  test("top-level commas join as `;`; `−b`, `√x`, `x²` and `x⁻¹`", () => {
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    const body = (line: string) => {
+      const def = Parser.def(line);
+      return def.kind === "define" ? key(toTerm(def.formula.body, new Set(), [new Map(), new Map()])) : def.kind;
+    };
+    expect(body('"Eq" := <O, S> R[O][S], T[O][S]')).toBe(body('"Eq" := <O, S> R[O][S] ; T[O][S]'));
+    expect(k("(a, −b)")).toBe(k("(a, 0 − b)"));
+    expect(k("√n × (x − m)²")).toBe(k("×[√[n]][^[−[x][m]][2]]"));
+    expect(k("W[u]⁻¹")).toBe(k("⁻¹[W[u]]"));
+    expect(k("Aₙ₋₁")).toBe("Aₙ₋₁");
   });
 
   test("a match pairs patterns and responses by position", () => {
@@ -68,7 +97,7 @@ describe("parser", () => {
   });
 
   test("a law is `:=` of `::` over a literal that binds its name", () => {
-    const law = defTerm(Parser.def('"LeftId" :: <A> LeftId.A == A'), new Set(["LeftId"]));
+    const law = defTerm(Parser.def('"LeftId" :: <A> LeftId.A == A') as NamedDef, new Set(["LeftId"]));
     expect(print(law)).toBe("{ x -> ::[{ * -> *.x == x }] }");
   });
 });

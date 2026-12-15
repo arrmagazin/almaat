@@ -1,27 +1,31 @@
-// Parser for the Aton notation: a formula line (`"Name" := …`, `"Name" :: …`) or a bare expression.
+// Parser for the Aton notation: a formula line (`"Name" := …`, `"Name" :: …`, a statement with no head) or a bare
+// expression.
 
 import type { Def, Expr, Match, Pattern } from "./types";
 
 type Token = { kind: "name" | "op" | "punct" | "string"; text: string; at: number };
 
-const NAME = /^(?:[@⊤]|[\p{L}\p{N}][\p{L}\p{N}'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*)*)/u;
-const MULTI = ["===", "==", ":=", "::", "->"];
+const NAME = /^(?:[@⊤⊥]|[\p{L}\p{N}][\p{L}\p{N}\p{M}'⁻¹₋₊]*(?:-[\p{L}][\p{L}\p{N}]*)*)/u;
+const MULTI = ["===", "==", ":=", "::", "->", "⁻¹"];
 const PUNCT = "()[]{}<>|,*";
 
-/** Infix levels, loosest first. `⟹` and `⇒` group to the right; a chain of relations reads as `;`. */
+/** Infix levels, loosest first: `L := R` in a statement, `;`, the signature `X: T`, then the rest. `⟹`, `⇒` and `⟺`
+ * group to the right; a chain of relations reads as `;`. */
+const RELATIONS = new Set(["IS", "==", "===", "=", "∈", "∉", "∋", "⊆", "⊄", "<", "≤", ">", "≥", "→", "∣"]);
 const LEVELS: string[][] = [
+  [":="],
   [";"],
-  ["⟹", "⇒"],
+  [":"],
+  ["⟹", "⇒", "⟺"],
   ["∨"],
   ["∧"],
-  ["IS", "==", "===", "=", "∈", "∉", "∋", "⊆", "⊄", "<", "≤", ">", "≥"],
-  ["∪", "∖", "+", "−"],
+  [...RELATIONS],
+  ["∪", "∖", "+", "−", "⧺"],
   ["∩", "×", "⨉", "/"],
   ["."],
   ["^"],
 ];
-const RELATIONS = new Set(LEVELS[4]);
-const RIGHT = new Set(["⟹", "⇒"]);
+const RIGHT = new Set(["⟹", "⇒", "⟺"]);
 const INFIX = new Set(LEVELS.flat());
 /** How tightly an infix operator binds: 0 is the loosest. */
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
@@ -45,7 +49,7 @@ export class Parser {
   static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
   static readonly BINDERS: ReadonlySet<string> = BINDERS;
 
-  /** A formula line: `"Name" := Formula` or `"Name" :: <arg, …> Expr`. */
+  /** A formula line: `"Name" := Formula`, `"Name" :: <arg, …> Expr`, `Name { Match }`, or a statement. */
   static def(src: string): Def {
     const p = new Parser(tokenize(src));
     const def = p.def();
@@ -85,15 +89,30 @@ export class Parser {
   }
 
   private def(): Def {
-    const head = this.next();
-    if (head.kind !== "string") throw new ParseError(`expected a "Name" head at ${head.at}`);
+    const head = this.peek();
+    if (head?.kind === "name" && this.is("{", 1) && this.hasArrow(2)) {
+      this.next();
+      return { kind: "define", name: head.text, formula: { args: [], body: this.body() } };
+    }
+    if (head?.kind !== "string") return { kind: "statement", expr: this.body() };
+    this.next();
     const sign = this.next().text;
     if (sign !== ":=" && sign !== "::") throw new ParseError(`expected ':=' or '::' after "${head.text}"`);
     const args = this.args();
-    const body = this.expr();
+    const body = this.body();
     return sign === ":="
       ? { kind: "define", name: head.text, formula: { args, body } }
       : { kind: "law", name: head.text, args, law: body };
+  }
+
+  /** A formula body: top-level commas join their parts as `;` does (`Reflexive[O][S], Symmetric[O][S]`). */
+  private body(): Expr {
+    let e = this.expr();
+    while (this.is(",")) {
+      this.next();
+      e = { kind: "infix", op: ";", left: e, right: this.expr() };
+    }
+    return e;
   }
 
   private args(): string[] {
@@ -126,17 +145,32 @@ export class Parser {
 
   private postfix(): Expr {
     let e = this.prefix();
-    while (this.is("[")) {
-      this.next();
-      const arg = this.expr();
-      this.expect("]");
-      e = { kind: "apply", fn: e, arg };
+    for (;;) {
+      if (this.is("[")) {
+        this.next();
+        const arg = this.expr();
+        this.expect("]");
+        e = { kind: "apply", fn: e, arg };
+      } else if (this.is("²")) {
+        this.next();
+        e = { kind: "infix", op: "^", left: e, right: { kind: "name", name: "2" } };
+      } else if (this.is("⁻¹")) {
+        this.next();
+        e = { kind: "apply", fn: { kind: "name", name: "⁻¹" }, arg: e };
+      } else return e;
     }
-    return e;
   }
 
   private prefix(): Expr {
     const t = this.peek();
+    if (t?.text === "√" && this.startsOperand(1)) {
+      this.next();
+      return { kind: "apply", fn: { kind: "name", name: "√" }, arg: this.postfix() };
+    }
+    if (t?.text === "−" && this.startsOperand(1)) {
+      this.next();
+      return { kind: "infix", op: "−", left: { kind: "name", name: "0" }, right: this.prefix() };
+    }
     if (t && PREFIX.has(t.text) && this.startsOperand(1)) {
       this.next();
       return { kind: "prefix", op: t.text, operand: this.prefix() };
@@ -148,7 +182,8 @@ export class Parser {
     const t = this.peek(ahead);
     if (!t) return false;
     if (t.kind === "name") return !INFIX.has(t.text);
-    return t.text === "(" || t.text === "{" || PREFIX.has(t.text);
+    if (t.kind === "op") return !INFIX.has(t.text) && !MULTI.includes(t.text);
+    return t.text === "(" || t.text === "{";
   }
 
   private primary(): Expr {
@@ -170,17 +205,12 @@ export class Parser {
       let over: Expr | undefined;
       if (this.is("∈")) {
         this.next();
-        over = this.expr();
+        over = this.expr(levelOf(":") + 1);
       }
       this.expect(":");
       return { kind: "bind", op: t.text, name, over, body: this.expr() };
     }
-    if (
-      t.kind === "name" ||
-      t.text === "<" ||
-      t.text === ">" ||
-      (t.kind === "op" && t.text !== ":=" && t.text !== "->")
-    )
+    if (t.kind === "name" || t.text === "<" || t.text === ">" || (t.kind === "op" && t.text !== "->"))
       return { kind: "name", name: t.text };
     throw new ParseError(`unexpected '${t.text}' at ${t.at}`);
   }
@@ -195,10 +225,10 @@ export class Parser {
     return items;
   }
 
-  /** Whether the group just opened holds a `->` at its own depth. */
-  private hasArrow(): boolean {
+  /** Whether the group opened just before `from` holds a `->` at its own depth. */
+  private hasArrow(from = 0): boolean {
     let depth = 0;
-    for (let k = this.i; k < this.tokens.length; k++) {
+    for (let k = this.i + from; k < this.tokens.length; k++) {
       const text = this.tokens[k].text;
       if ("([{".includes(text)) depth++;
       else if (")]}".includes(text) && depth-- === 0) return false;
