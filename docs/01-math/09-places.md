@@ -33,7 +33,7 @@ Volume (Cartesian product) *(Obshar)*
 
 > `"Volume" := <S> Point[S]`
 
-*NOTE*: the classical product `S[0] × S[1] × … × S[n − 1]`.
+*NOTE*: the classical product `S[0] ⨉ S[1] ⨉ … ⨉ S[n − 1]`.
 
 ## Partials
 
@@ -75,7 +75,7 @@ EndoSignature
 EndoVolume
 : `Volume` of an `EndoSignature`.
 
-> `"S×ⁿ" := {i < n} ⇒ S`
+> `"S⨉ⁿ" := {i < n} ⇒ S`
 
 *NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 

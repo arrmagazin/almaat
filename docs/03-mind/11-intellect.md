@@ -38,7 +38,7 @@ Experience *(Dosved)*
 Cognition *(Paznanne)*
 : the process of creating new or accessing existing `Knowledge`.
 
-> `"Cognition" :: Cognition: Signal × Knowledge ⇒ Knowledge`
+> `"Cognition" :: Cognition: Signal ⨉ Knowledge ⇒ Knowledge`
 
 *NOTE*: Being is vastly more complex than our capacity for `Cognition`; no `Knowledge` can be simultaneously universal, final, complete, and non-contradictory. `Cognition` is open-ended — it requires constant verification and refinement.
 
@@ -56,7 +56,7 @@ Validation *(Dostip)*
 Learning *(Vuqba\*)*
 : the update of `Memory` — and thereby of `Knowledge` and `Skill` — driven by `Validation` against `Experience`.
 
-> `"Learning" :: Learning: Knowledge × Experience ⇒ Knowledge` — the new `Knowledge` better predicts further `Experience`
+> `"Learning" :: Learning: Knowledge ⨉ Experience ⇒ Knowledge` — the new `Knowledge` better predicts further `Experience`
 
 *NOTE*: the dynamic that makes `Evolution` possible at the cognitive level; complements `Validation`. Applied side: Learning.
 
@@ -72,7 +72,7 @@ Prediction *(Vesqun\*)*
 Skill *(Navyk)*
 : `Knowledge` operationalized through `Experience` into reliable `Behavior` under varying `Circumstances`.
 
-> `"Skill" :: Skill: Knowledge × Experience ⇒ Behavior`
+> `"Skill" :: Skill: Knowledge ⨉ Experience ⇒ Behavior`
 
 *NOTE*: `Skill` lives in the *structure* of the `Mind` — modified `Neuron` weights, i.e., `Memory` shaped by `Learning`. Verified by execution under novel conditions, not by description. `Skill` is at the `Behavior` scope; **`Mastery`** (in Mastery) is the corresponding `Paradigm`-scope concept.
 
@@ -106,7 +106,7 @@ Paradigm *(Vega)*
 Strategy *(Strategia)*
 : a method of making `Solution` within `Communication` considering external `Circumstances`.
 
-> `"Strategy" :: Strategy: Communication × Circumstances ⇒ Solution`
+> `"Strategy" :: Strategy: Communication ⨉ Circumstances ⇒ Solution`
 
 *NOTE*: a set of abstract approaches to interacting within a `System` with respect to the broader Context. `Strategy` operates one level above tactical `Solution` — it shapes *which* problems get solved, not only *how*.
 
@@ -115,7 +115,7 @@ Strategy *(Strategia)*
 Wisdom *(Mudra\*)*
 : the integration of `Knowledge`, `Experience`, and `Rationale` into reliable `Solution` across diverse `Circumstances`.
 
-> `"Wisdom" :: Wisdom: Knowledge × Experience × Rationale ⇒ Solution`
+> `"Wisdom" :: Wisdom: Knowledge ⨉ Experience ⨉ Rationale ⇒ Solution`
 
 *NOTE*: the capacity to apply the right principle — one's own `Truth` — in the right situation. Bound to the `Agent`'s lived path, not transferable as `Information`. Verified by performance across unfamiliar Contexts, not within familiar ones
 ---
@@ -123,6 +123,6 @@ Wisdom *(Mudra\*)*
 Predictive-Perception *(Napieradnae Uspryjmanne\*)*
 : Perception as a running `Prediction` built from past `Experience` and corrected by sensory data, rather than assembled from sensory data alone.
 
-> `"Predictive-Perception" :: Predictive-Perception: Experience × Signal ⇒ Thought`
+> `"Predictive-Perception" :: Predictive-Perception: Experience ⨉ Signal ⇒ Thought`
 
 *NOTE*: what reaches awareness is the model, not the `Signal`. The `Signal`'s role is to correct the model, so much of what is experienced as given is supplied by the `Mind` — the mechanism behind `Bias` and the reason `Memory` is [reconstruction rather than retrieval](12-mind.md#the-substrate).

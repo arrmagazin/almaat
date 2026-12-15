@@ -29,7 +29,7 @@ Will *(Volia)*
 Core-Value *(Skarb)*
 : a criterion for ranking `Future` such that, if a `Future` violates it, continued participation in the `System` is rated worse than ceasing.
 
-> `"Core-Value" :: Core-Value: Future × Future ⇒ {U, Z}`
+> `"Core-Value" :: Core-Value: Future ⨉ Future ⇒ {U, Z}`
 
 *NOTE*: the non-negotiable ranker over `Future` — not a `Future` state itself, but the rule by which `Futures` are compared. Identity is constituted by `Core-Value`: what an `Agent` ranks above survival defines who that `Agent` is.
 
@@ -77,7 +77,7 @@ Purpose *(Pryznaqenne)*
 Quality-Attribute *(Jakost)*
 : an evaluation of an Entity's suitability for a given `Purpose`.
 
-> `"Quality-Attribute" :: Quality-Attribute: Entity × Purpose ⇒ Number`
+> `"Quality-Attribute" :: Quality-Attribute: Entity ⨉ Purpose ⇒ Number`
 
 *NOTE*: always relative to a `Purpose` — there is no "quality" in the abstract, only fit-for-use.
 

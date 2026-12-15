@@ -70,7 +70,7 @@ New types are built from simpler ones:
 | Type | Notation | A value is |
 | --- | --- | --- |
 | **Function** | `A ⇒ B` | a rule that turns any `A` into a `B` |
-| **Product** | `A × B` | a pair: an `A` and a `B` |
+| **Product** | `A ⨉ B` | a pair: an `A` and a `B` |
 | **Sum** | `A + B` | either an `A` or a `B`, tagged with which |
 | **Dependent** | `Vec(n)` | a type that depends on a value — here, a list of exactly `n` items (Martin-Löf, 1970s) |
 
@@ -91,7 +91,7 @@ The *Curry–Howard correspondence*: a proposition is a type, and a proof of it 
 | proposition `A` | type `A` |
 | proof of `A` | term `t : A` |
 | `A` implies `B` | function `A ⇒ B`: turns any proof of `A` into a proof of `B` |
-| `A` and `B` | product `A × B`: a pair of the two proofs |
+| `A` and `B` | product `A ⨉ B`: a pair of the two proofs |
 | `A` or `B` | sum `A + B`: a proof of one side, tagged with which |
 
 In practice the type plays the role of a `Specification`, and type-checking proves `Correctness` before the program runs. With dependent types the checker can prove exact properties — a list's length, an index in range — and so rule out whole classes of bugs. Proof assistants such as Lean, Agda and Coq check every step of a proof this way.
