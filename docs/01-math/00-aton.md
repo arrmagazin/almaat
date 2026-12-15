@@ -131,7 +131,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `"=" := <A,B> { * -> (A === B)[*][(A == B)[*]] }`
+> `"=" := <A,B> { * -> (A === B)[*] ; (A == B)[*] }`
 
 *HINT*: `(A === B)[x]` is `U` or `Z`, so applied to `(A == B)[x]` it passes it on or absorbs it: both must give `U`.
 
