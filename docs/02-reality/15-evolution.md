@@ -54,7 +54,7 @@ Excellence *(Daskanalost)*
 
 > `Excellence <P,C> := max p ∈ Plans[P]: PotencyIn[p][P][C]`
 
-**DEF**: the `Plan`s a `Paradigm` generates, for any `System`: `Plans <P> := ⋃[COD[P]]`.
+*DEF*: the `Plan`s a `Paradigm` generates, for any `System`: `Plans <P> := ⋃[COD[P]]`.
 
 *NOTE*: a *relative* ceiling, not absolute: a new `Paradigm` can extend it, after which the prior `Excellence` becomes a plateau.
 

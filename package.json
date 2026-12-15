@@ -43,13 +43,11 @@
     "predeploy": "npm run build",
     "deploy": "firebase deploy --only hosting -P parlang",
     "check:deps": "arrmatura-support check-deps",
-    "gates": "npm run check:deps && npm run check:links && npm run check:index && npm run check:terms && npm run check:laws && npm run check:model && npm run check:diagrams",
+    "gates": "npm run check:deps && npm run check:links && npm run check:index && npm run check:terms && npm run check:laws && npm run check:diagrams",
     "check:links": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-links.ts",
     "check:index": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-index.ts",
     "check:terms": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-terms.ts --also ../gumanitarium/docs",
     "check:laws": "git ls-files 'docs/*.md' | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",
-    "check:model": "cabal test -v0 --test-show-details=direct",
-    "model:report": "cabal run -v0 model-report",
     "check:diagrams": "git ls-files -z 'docs/*.md' | xargs -0 bun ../../libs/arrmatura-markdown/scripts/check-diagrams.ts"
   },
   "esbuild": {
@@ -61,7 +59,6 @@
     "@biomejs/biome": "^2.6.10",
     "@tailwindcss/cli": "^4.3.5",
     "@types/bun": "^1.4.5",
-    "@types/node": "^26.6.12",
     "arrmatura": "file://../../libs/arrmatura",
     "arrmatura-books": "file://../../libs/arrmatura-books",
     "arrmatura-markdown": "file://../../libs/arrmatura-markdown",

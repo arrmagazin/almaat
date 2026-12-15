@@ -22,7 +22,7 @@ The formal core: the structures built directly on the primitive `Aton`.
 
 ## Correspondences to others
 
-Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), and the notation of the Aton formulas and its sources (`09`–`10`).
+Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), the notation of the Aton formulas and its sources (`09`–`10`), and its correspondence to the λ-calculus (`11`).
 
 - [Correspondence from Graphs to Category Theory](_references/02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition.
 - [Correspondence to Arithmetic](_references/03-numerals-to-arithmetic.md) — Arithmetic recovered from Plus, Power, and Composition rather than introduced as a new primitive.
@@ -31,5 +31,5 @@ Correspondences from the formal core to the classical disciplines it recovers (`
 - [Common Structures](_references/06-common-structures.md) — The standard algebras built on Structure — setoids, magmas, ringoids, and lattices.
 - [Correspondence to Data Normalization](_references/07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference.
 - [Branches of Intellectual Work](_references/08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
-- [Aton Notation](_references/09-aton-notation.md) — The grammar of the Aton formulas: a core of literal, name and application, the forms defined in that core, binders, every and some, laws, reserved names, and the layout of a definition.
 - [Aton Sources](_references/10-aton-sources.md) — Outside sources behind the Aton: its notation and the equalities between Atons.
+- [Correspondence to Lambda Calculus](_references/11-aton-to-lambda.md) — The untyped lambda calculus inside the Aton core: the mapping of forms and equalities, what pattern matching adds, and the cost of IsSame.

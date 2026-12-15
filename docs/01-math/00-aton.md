@@ -1,154 +1,98 @@
 ---
 title: "Aton"
-description: "Aton is the sole primitive of the entire framework."
+description: "Aton is the sole primitive of the entire framework. Also Puston and Proston, Sameness, Equality"
 keywords: [math, aton]
 ---
+
+## Aton
+
 Aton
-: dependencies between `Atons` defined by setting pattern-matching formula.
+: *transition* between `Atons` settled by a pattern-matching formula.
 
-> `F <x,N,A,B> { - | x | * -> N | A[x] | B[*] }` — a sample formula
+> `"Name" := <N,A,B> { - | :type | * -> N | A | B[*] }` // a sample formula
 
-*NOTE*: the patterns stand left of `->` and the responses right of it, paired by position and tried left to right. `-` matches nothing, so `N` is never given. `x` matches the parameter `x` alone, which gets `A[x]`. `*` matches any other `Aton` and gets `B` applied to it. The full grammar is in [Aton Notation](_references/09-aton-notation.md).
+*HINT*: `"Name" := e` gives the formula `e` the name in quotes.
 
-*NOTE*: a parameter is syntactic sugar: `A <x> { … }` is `A { x -> { … } }`, and `A <x, y> { … }` is `A { x -> y -> { … } }`.
+*HINT*: patterns stand left of `->`, responses right of it, paired by position. Tried left to right, the first matching pattern gives its response.
 
-**DEF**: any `Aton` in query part *called* **`Arg`**, and its corresponding one - **`Spond`**.
+*HINT*: `-` matches no `Arg`, so its response `N` is never given.
 
-**DEF**: a `Spond` reached in finitely many steps *called* **`constructive`**, *otherwise* **`divergent`**.
+*HINT*: `:type` matches an `Arg` `x` when `type` responds to `x` with `x`. Such an `Arg` gets `A`.
+
+*HINT*: `*` matches any `Arg` the patterns before it missed. As a response, `*` is that `Arg`, so `B[*]` applies `B` to it.
+
+*NOTE*: parameters are curried: `<x, y> {…}` is `{ x -> y -> {…} }`.
+
+*DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
+
+*DEF*: a `Spond` reached in finitely many steps, taken in some order, *called* **`constructive`**, *otherwise* **`divergent`**.
 
 ## Puston and Proston
 
-Puston (short `Z`)
-: `Aton` that *always* responds with itself.
-
-> `Z { * -> Z }`
-
-**DEF**: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
-
----
-
-Proston (short `U`)
+Proston
 : `Aton` that *always* responds with `Arg`.
 
-> `U { * -> * }`
+> `"U" := { * -> * }`
 
-**DEF**: response with the `Arg` itself *called* **`fixed`**, *otherwise* **`flexed`**.
-
-## Sameness and Equality
-
-Sameness
-: two names denote one `Aton`: the match every pattern makes, taken as given.
-
-> `IS <a> { a | * -> U | Z }` — infix `b IS a`
-
-*NOTE*: `Sameness` is built from nothing else, so the `Equalities` below can be built from it.
-
-*NOTE*: `Puston` is the only `Aton` whose every response is `empty`: an `Aton` that responds `empty` to every `Arg` *is* `Puston`.
-
-*NOTE*: `Proston` is the only `Aton` whose every response is `fixed`: an `Aton` that responds `fixed` to every `Arg` *is* `Proston`.
+*DEF*: response with the `Arg` itself *called* **`straight`**.
 
 ---
 
-Definition *(Vyznaqenne)*
-: `Sameness` stated as given: from here on the name `N` denotes the `Aton` `e`.
+Puston
+: `Aton` that *always* responds with itself.
 
-> `:= { N -> e -> N IS e }` — infix `N := e`
+> `"Z" := { * -> Z }`
 
-*NOTE*: with parameters, `N <p> := e` is `N { p -> e }`, so `N[p]` is `e` with `p` filled in.
+*DEF*: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
----
+## Sameness
+
+IsSame
+: `Aton` that responds with `U` on *textually identical* params, *otherwise* `Z`.
+
+> `"IS" := <A, B> { 'A is textually identical to B' | * -> U | Z }` // infix: `A IS B`
+
+*DEF*: `Atons` are *textually identical* when one's formula "is or can became equal as text" to other's by either of following conversions:
+
+- α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`,
+- β-application: `(a -> {a})[s]` <=> `{s}`
+- η-conversion: `x -> f[x]` <=> `f` .
+
+*NOTE*: whether two `Atons` can become the same text is undecidable in general (Church, 1936). So `IS` responds `U` once its `Args` become the same text, and `Z` only once both are reached in finitely many steps and still differ; otherwise its `Spond` is `divergent`. The SF-calculus likewise decides equality on normal forms only (Jay & Given-Wilson, 2011).
+
+## Equality
 
 Intensional Equality *(Sutnaja Rownost)*
 : every `Aton`-probe responds to `A` and `B` with coinciding responses.
 
-> `=== <A,B> { x -> x[A] IS x[B] }`
+> `"===" := <A,B> { * -> *[A] IS *[B] }`
 
 *NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Aton` probes, not over a separate universe of predicates.
 
 *NOTE*: its negation, *intensional distinguishability*, holds when some probe tells `A` from `B`.
+
+*NOTE*: `A === B` holds exactly when `A IS B` does: the probe `U` gives `U[A] IS U[B]`, that is `A IS B`, and *textually identical* `Atons` give *textually identical* responses to every probe.
 
 ---
 
 Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
-> `== <A,B> { x -> A[x] IS B[x] }`
+> `"=="  := <A,B> { * -> A[*] IS B[*] }`
 
 *NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
 
 *NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
 
-*NOTE*: For a `Set` the two coincide, since membership *is* the response: `z ∈ S ⟺ S[z] IS z`.
+*NOTE*: for a `Set` the two coincide, since membership *is* the response: `z ∈ S ⟺ S[z] IS z`.
 
 ---
 
 Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `= <A,B> { x -> (A === B)[x][(A == B)[x]] }`
+> `"=" := <A,B> { * -> (A === B)[*][(A == B)[*]] }`
 
-*NOTE*: `(A === B)[x]` is `U` or `Z`, so applied to `(A == B)[x]` it passes it on or absorbs it: both must give `U`.
+*HINT*: `(A === B)[x]` is `U` or `Z`, so applied to `(A == B)[x]` it passes it on or absorbs it: both must give `U`.
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
-
-## Law
-
-Verum (Tautology, short `T`)
-: `Aton` that *always* responds with `Proston`.
-
-> `⊤ { * -> U }`
-
----
-
-Law *(Zakon)*
-: `Aton` that checks whether a given `Aton` always satisfies a rule: applying the rule to that input always equals `Verum`.
-
-> `:: <D> { E<D> -> E[D] == ⊤ }` — infix `D :: E<D>`
-> `:: <D<p>> { E<D<p>> -> E[D[p]] == ⊤ }` — infix `D<p> :: E<D<p>>`
-
-## Composition
-
-Composition *(Tvor)*
-: the `Aton` that feeds the `Sponds` of one `Aton` to another as its `Args`.
-
-> `. { A -> B -> x -> A[B[x]] }` — infix `A.B`
-
-*NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C == A.(B.C)`.
-
-*NOTE*: the `.` may be dropped after a one-character punctuation symbol (`#`, and `!` below): `#P` is `#.P`.
-
----
-
-L-Identity
-: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
-
-> `LId <A> :: LId.A == A`
-
----
-
-R-Identity
-: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
-
-> `RId <A> :: A.RId == A`
-
----
-
-Identity
-: `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
-
-> `Id <A> :: Id.A == A.Id == A`
-
-*NOTE*: `Proston` is the *universal* `Identity`.
-
----
-
-Nil
-: `Aton` that `Composition` with any `Aton` turns into itself, on either side.
-
-> `Nil :: { A -> Nil.A == A.Nil == Nil }`
-
-*NOTE*: `Puston` is the *universal* left `Nil`: `Z.A == Z`. It is no right `Nil`: `(⊤.Z)[x]` is `⊤[Z]`, that is `U`.
-
-## SEE ALSO
-
-- [Aton Sources](_references/10-aton-sources.md) — Outside sources behind the Aton: its notation and the equalities between Atons.

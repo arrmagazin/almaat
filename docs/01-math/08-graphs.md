@@ -10,7 +10,7 @@ Arrow *(Strelka)*
 
 > `Arr <s,J> { s | * -> J[s] | Z }`
 
-**DEF**: the one `Arg` of an `Arrow` *called* **`Subject`**, and its `Spond` **`Object`**.
+*DEF*: the one `Arg` of an `Arrow` *called* **`Subject`**, and its `Spond` **`Object`**.
 
 ---
 
@@ -21,8 +21,15 @@ Mesh *(Klubok)*
 
 ---
 
+Graph *(Tiaga)*
+: `Mesh` that holds none of its own `Vertex`: no `Arrow` of it is also its `Subject` or `Object`.
+
+> `Graph := OneOf(Graph, Mesh) Vertex[Graph]  Graph`
+
+---
+
 Vertex *(Styk)*
-: one of `Arg` or `Spond` of `Arrows` of `Mesh`.
+: one of `Arg` or `Spond` of `Arrows` of `Graph`.
 
 > `Vertex <G> := ⋃[COD[{ a -> DOM[a] ∪ COD[a] }.G]]`
 
@@ -74,13 +81,6 @@ Fan-In
 : `Vertex` with many `Arrows` in and one out.
 
 > `Fan-In <G> := { v -> (v ∈ Vertex[G] ∧ |Ingoing[G][v]| > 1 ∧ |Outgoing[G][v]| IS 1)[v] }`
-
----
-
-Graph *(Tiaga)*
-: `Mesh` that holds none of its own `Vertex`: no `Arrow` of it is also its `Subject` or `Object`.
-
-> `Graph :: { v -> Graph ∈ Mesh, v ∈ Vertex[Graph] ⟹ v ∉ Graph }`
 
 ---
 

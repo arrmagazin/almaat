@@ -8,18 +8,18 @@ keywords: [math, sets]
 ---
 
 Ton
-: the `Aton` that responds `fixed` to `param`, otherwise `empty`.
+: the `Aton` that responds `straight` to `param`, otherwise `empty`.
 
 > `@ <p> { p | * -> p | Z }`
 
 Set *(Sito)*
-: `Aton` whose `Sponds` are `constructive` and pass unchanged through the `Ton` of their `Arg`.
+: `Aton` whose `Sponds` are `constructive` and pass unchanged through `Composition` with the `Ton` of all their `Args`.
 
-> `Set :: { x -> (@[x].Set)[x] IS Set[x] }`
+> `Set :: { x -> (@[x].Set)[x] IS Set[x] }` - short `{S₁, …}`
 
 *NOTE*: so Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
-*NOTE*: `@[x]` passes only `x` and `Z`, so every `Spond` is `fixed` or `empty`.
+*NOTE*: `@[x]` passes only `x` and `Z`, so every `Spond` is `straight` or `empty`.
 
 *NOTE*: Tons can join as AlternativesSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
 
@@ -30,7 +30,7 @@ Element *(Druska)*
 
 ---
 
-belongs to
+OneOf (belongs to)
 : an `Element` is *inside* a `Set`, not *outside*.
 
 > `∈ <S> { x -> #[S[x]] }`
@@ -51,7 +51,7 @@ contains
 
 > `∋ <x> { S -> (x ∈ S)[S] }`
 
-*NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `fixed` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
+*NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `straight` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
 
 *NOTE*: `Proston` is a `Set` containing all `Atons` except `Puston`: `![x IS Z] ⟹ x ∈ U`.
 
@@ -93,7 +93,7 @@ Codomain *(Vydaqa)*
 
 > `COD <A> { y -> #[DOM[@[y].A]][y] }`
 
-*NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
+*NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`
 
 ---
 
@@ -128,6 +128,24 @@ Surjective *(Nakryvalnae\*)*
 > `Surjective <S> :: COD[Surjective] == S`
 
 *NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Aton` is `Surjective` onto its own `Codomain`.
+
+---
+
+Fitted *(Shtyvnost)*
+: a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
+
+> `Fitted <A,B> := COD[B] == DOM[A]`
+
+*NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ B ∈ Surjective[DOM[A]]`.
+
+---
+
+Bijective
+: `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
+
+> `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
+
+*NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 
 ## Presence and Absence
 

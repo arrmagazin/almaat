@@ -1,40 +1,55 @@
 ---
 title: "Composition"
-description: "The properties of Composition: Fitted and Bijective Atons, Currying and the Fixator."
+description: "Composition"
 keywords: [math, composition]
 ---
-## Properties
 
-Fitted *(Shtyvnost)*
-: a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
+## Composition
 
-> `Fitted <A,B> := COD[B] == DOM[A]`
+Composition *(Tvor)*
+: the `Aton` that feeds the `Sponds` of one `Aton` to another as its `Args`.
 
-*NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ B ∈ Surjective[DOM[A]]`.
+> `"." := <A, B> { * -> A[B[*]] }` // infix `A.B`
+
+*NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C == A.(B.C)`.
+
+*NOTE*: the `.` may be dropped in infix form after a one-character punctuation symbol (`#`, and `!` below): `#P` is `#.P`.
 
 ---
 
-Bijective
-: `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
+LeftIdentity
+: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
 
-> `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
+> `"LeftId" :: <A> LeftId.A == A }`
 
-*NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
+---
 
-## Currying
+RightIdentity
+: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
 
-Currying
-: `Aton` that turns an `Aton` over `Tuples` `(x, y)` into one that responds to `x` with another `Aton` awaiting `y`.
+> `"RightId" := <A> :: A.RightId == A`
 
-> `curry <A<(x,y)>> { x -> y -> A[(x, y)] }`
+---
 
-*NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
+Identity
+: `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
+
+> `"Id" := <A> :: Id.A == A.Id == A`
+
+*NOTE*: `Proston` is the *universal* `Identity`.
+
+---
+
+Nil
+: `Aton` that `Composition` with any `Aton` turns into itself, on either side.
+
+> `"Nil" := <A> :: Nil.A == A.Nil == Nil`
+
+*NOTE*: `Puston` is the *universal* left(not right) `Nil`: `Z.A == Z`.
 
 ---
 
 Fixator
-: the partial application of a family `A<x,y>`: the `Aton` that fixes its first parameter to `C` and awaits the second.
+: the partial application of a family `A<C>`: the `Aton` that fixes its first parameter to `C` and awaits the second.
 
-> `Fixator <A<x,y>, C> { y -> A[C][y] }`
-
-*NOTE*: a family is curried already, so `Fixator[A][C] == A[C]`; an `Aton` over `Tuples` takes `curry[A]` first.
+> `"Fixator" := <A<C>, C> { * -> A[C][*] }`

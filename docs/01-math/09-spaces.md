@@ -3,7 +3,7 @@ title: "Spaces"
 description: "The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subspaces, Zones and Regions."
 keywords: [math, spaces]
 ---
-## Space, Point, Volume
+## Space, Point, Place, Volume
 
 Space *(Prastora)*
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
@@ -78,3 +78,10 @@ EndoVolume
 > `S×ⁿ := {i < n} ⇒ S`
 
 *NOTE*: the same `Set` as `Volume[EndoSpace[S][n]]`: a `Point` of `EndoSpace[S][n]` is a `Tuple` of length `n` with every entry in `S`.
+
+---
+
+Vector
+: `Scoring` `Tuple`.
+
+> `Vector <N> := {i < N} ⇒ Numerals`

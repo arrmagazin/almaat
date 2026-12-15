@@ -6,75 +6,43 @@ keywords: [math, sequences]
 ## Ranges
 
 Interval *(Dlina)*
-: `Set` of all `Numbers` less than `N`.
+: `Set` of all `Numbers` less than ()`N` =: `Cardinality`).
 
-> `Interval <N> { n -> (n < N)[n] }`
+> `Interval <N> { i -> (i < N)[i] }` - short `{i < N}`
+
+*DEF*: `Interval[2]` *called* `Pair`.
 
 ---
 
 Ray *(Promenj)*
 : `Set` of all `Numbers` not less than `N`.
 
-> `Ray <N> { n -> (n ≥ N)[n] }`
+> `Ray <N> { i -> (i ≥ N)[i] }` - short `{i ≥ N}`
 
 ---
 
 Range *(Adrezok)*
 : `Set` of all `Numbers` strictly greater than `N` and at most `M`, with `N < M`.
 
-> `Range <N, M> { n -> (N < n ≤ M)[n] }`
+> `Range <N, M> { i -> (N < i ≤ M)[i] }` - short `{N < i ≤ M}`
 
-## Tuples
+## Tuple and Queue
 
 Tuple *(Radok)*
 : `Aton` over `Interval`.
 
-> `Tuple <N> :: DOM[Tuple] == Interval[N]`
-
-*NOTE*: `{i < n} ⇒ S` is the `Set` of `Tuples` of length `n` over `S`: `{ T -> (T ∈ Tuple[n] ∧ COD[T] ⊆ S)[T] }`. The condition `{i < n}` is the `Set` where it holds, `Interval[n]`.
-
----
-
-Cardinality *(Mahutnasc\*)*
-: the length `n` of an `Injective` `Tuple` whose `Codomain` is the `Set`.
-
-> `|S| := n :: S ∈ COD[{ T -> COD[T] }.(Tuple[n] ∩ Injective)]`
-
-*NOTE*: every `Injective` `Tuple` onto one `Set` has the same length, so `n` is unique. A `Set` that is the `Codomain` of none is infinite and has no `Cardinality` here.
-
----
-
-Concatenation *(Zluqenne\*)*
-: `Tuple` that runs through one `Tuple`, then through another.
-
-> `⧺ <a,b> { i -> { U | Z -> a[i] | b[i − |DOM[a]|] }[i < |DOM[a]|] }` — short `a ⧺ b`
-
-*NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
+> `Tuple <N, S> :: (DOM[Tuple] == Interval[N]) ∧ (COD[Tuple] ⊆ S)` - short  `{i < N} ⇒ S`
 
 ---
 
 Queue *(Qerga)*
 : `Aton` over `Ray`.
 
-> `Queue <N> :: DOM[Queue] == Ray[N]`
-
----
-
-Scoring *(Padlik\*)*
-: `Aton` into `Numerals`.
-
-> `Scoring :: COD[Scoring] ⊆ Numerals`
-
----
-
-Vector *(Vektar\*)*
-: `Scoring` `Tuple`.
-
-> `Vector <N> := {i < N} ⇒ Numerals`
+> `Queue <N, S> :: (DOM[Queue] == Ray[N]) ∧ (COD[Tuple] ⊆ S)` - short  `{i ≥ N} ⇒ S`
 
 ## Slice
 
-Mask *(Maska)*
+Mask
 : `Predicate` over `{i < N}`: `Proston` at the places it picks, `Puston` at the rest.
 
 > `Mask <N> :: Mask ∈ Predicate, DOM[Mask] ⊆ Interval[N]`
@@ -95,6 +63,15 @@ Slice *(Zrez)*
 
 *NOTE*: the `Slice` closes the gaps: its places run from `0` up to the count of picked places, so it is a `Tuple` again.
 
+---
+
+Concatenation *(Zluqenne)*
+: `Tuple` that runs through one `Tuple`, then through another.
+
+> `⧺ <a,b> { i -> { U | Z -> a[i] | b[i − |DOM[a]|] }[i < |DOM[a]|] }` — short `a ⧺ b`
+
+*NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
+
 ## Matrices
 
 Matrix (2D-array) *(Mantra)*
@@ -108,3 +85,14 @@ Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
 > `⊕ <M> := M[0] ⧺ M[1] ⧺ … ⧺ M[n − 1], M ∈ Matrix[n]`
+
+## Currying
+
+Currying
+: `Aton` that turns an `Aton` over `Pair` into one that responds to `x` with another `Aton` awaiting `y`.
+
+> `curry <A<(x,y)>> { x -> y -> A[(x, y)] }`
+
+*NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
+
+*NOTE*: a family is curried already, so `Fixator[A][C] == A[C]`; an `Aton` over `Tuples` takes `curry[A]` first.

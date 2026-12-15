@@ -39,7 +39,7 @@ Number *(Lik)*
 
 > `Number :: Number ∈ Numerals`
 
----
+## Numeric arithmetic
 
 Power
 : `Composition` of an `Aton` with itself as many times as a `Number` counts.
@@ -47,6 +47,20 @@ Power
 > `A^U = U, A^(Plus.n) = A.A^n`
 
 *NOTE*: so `Plus^n IS n`: the `Number` `n` is `Plus` composed `n` times, `0` is `U` and `1` is `Plus`.
+
+---
+
+Add (+)
+: `Composition` of two `Numbers`, as `Powers` of `Plus`.
+
+> `n + m := Plus^n.Plus^m`
+
+---
+
+Times (·)
+: `Power` of a `Number` by another.
+
+> `n · m := (Plus^n)^m`
 
 ---
 
@@ -63,17 +77,3 @@ Total Order *(Powny Lad)*
 : property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds.
 
 > `{ (a, b) -> {a, b} ⊆ Numerals ⟹ (a < b ∨ a IS b ∨ b < a) } == ⊤`
-
----
-
-Add (+)
-: `Composition` of two `Numbers`, as `Powers` of `Plus`.
-
-> `n + m := Plus^n.Plus^m`
-
----
-
-Times (·)
-: `Power` of a `Number` by another.
-
-> `n · m := (Plus^n)^m`

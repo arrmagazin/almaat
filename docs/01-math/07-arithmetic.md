@@ -53,7 +53,7 @@ Rational
 
 > `Rational <p,q> { (r, s) -> (p · s IS r · q)[(r, s)] }`
 
-**DEF**: the `Set` of all `Rationals` *called* **`ℚ`**.
+*DEF*: the `Set` of all `Rationals` *called* **`ℚ`**.
 
 *NOTE*: every `Integer` `n` is the `Rational` `Rational[n][1]`. `Total Order` extends to `Rationals` by `p / q < r / s ⟺ p · s < r · q`, for `q` and `s` above `0`: a `Ratio` with a negative second is first read as `(−p) / (−q)`.
 
@@ -70,16 +70,16 @@ Rational Arithmetic
 
 *NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.
 
-## Re-Im
+## Complex numbers
 
 Complex
 : `Tuple` of two `Rationals`: a real part and an imaginary part.
 
 > `Complex <a,b> := (a, b)` — short `a + b · i`
 
-**DEF**: the first `Element` `z[0]` of a `Complex` *called* **`Re`**, and its second `z[1]` **`Im`**.
+*DEF*: the first `Element` `z[0]` of a `Complex` *called* **`Real`**, and its second `z[1]` **`Image`**.
 
-**DEF**: the `Set` of all `Complexes` *called* **`ℚ(i)`**.
+*DEF*: the `Set` of all `Complexes` *called* **`ℚ(i)`**.
 
 *NOTE*: every `Rational` `r` is the `Complex` `(r, 0)`. Over `ℚ` these are the *Gaussian rationals*; the classical `ℂ` takes the same formulas over the real numbers, which this book does not build.
 
