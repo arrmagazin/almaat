@@ -124,7 +124,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 
 *NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
 
-*NOTE*: for a `Set` the two coincide, since membership *is* the response: `z ∈ S ⟺ S[z] IS z`.
+*NOTE*: the two coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
 
 ---
 
