@@ -6,7 +6,8 @@
 // A law is a `> \`HEAD :: law\`` formula line whose head has no `:=`. A variable is a name of one
 // letter, with optional subscripts or primes (`x`, `S₁`, `P'`); longer names are named Atons.
 // A variable is bound when the law names it:
-// - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`;
+// - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`,
+//   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`);
 // - the pattern of an enclosing literal (`{ (x, y) -> … }`);
 // - an index (`Σk ∈ K: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
@@ -17,6 +18,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LAW_RE = /^> `([^`]+? :: [^`]+)`/;
+const AFTER_RE = /^<((?:[^<>]|<[^<>]*>)*)>\s*/;
 const HEAD_RE = /^> `([\p{L}][₀-₉']*)\s*(?:[:<{]|:=)/u;
 const TOKEN_RE = /[\p{L}][\p{L}\p{N}₀-₉ₙₖᵢ'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*)*/gu;
 const VARIABLE_RE = /^[\p{Lu}\p{Ll}][₀-₉ₙₖᵢ']*$/u;
@@ -137,10 +139,12 @@ for (const file of files) {
     const [head, ...rest] = span.split(" :: ");
     if (head.includes(":=")) return;
     laws++;
-    const params = head.match(/<(.*)>/)?.[1] ?? "";
+    const body = rest.join(" :: ");
+    const after = AFTER_RE.exec(body);
+    const params = `${head.match(/<(.*)>/)?.[1] ?? ""}, ${after?.[1] ?? ""}`;
     const heads = namesIn(head.replace(/<.*>/, "").replace(/⁻¹/g, " "));
     const bound = new Set([...terms, ...pageNames, ...heads, ...namesIn(params)]);
-    const free = freeIn(rest.join(" :: "), bound);
+    const free = freeIn(body.slice(after?.[0].length ?? 0), bound);
     if (free.length) errors.push(`${file}:${n + 1}: free ${free.join(", ")} in \`${span}\``);
   });
 }
