@@ -1,6 +1,6 @@
 ---
 title: "Composition"
-description: "Composition of Atons, the Identities and the Nil it leaves unchanged, and the Fixator that partially applies a family."
+description: "Composition of Atons, the Identities and the Nil it leaves unchanged."
 keywords: [math, composition]
 ---
 ## Composition
@@ -14,7 +14,7 @@ Composition *(Tvor)*
 
 *NOTE*: the `.` may be dropped in infix form after a one-character punctuation symbol (`#`, and `!` below): `#P` is `#.P`.
 
----
+## Identities and Nil
 
 LeftIdentity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
@@ -45,10 +45,3 @@ Nil
 > `"Nil" :: <A> Nil.A == A.Nil == Nil`
 
 *NOTE*: `Puston` is the *universal* left (not right) `Nil`: `Z.A == Z`.
-
----
-
-Fixator
-: the partial application of a family `A<C>`: the `Aton` that fixes its first parameter to `C` and awaits the second.
-
-> `"Fixator" := <A<C>, C> { * -> A[C][*] }`
