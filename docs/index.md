@@ -9,7 +9,7 @@ The book builds one ontology from a single primitive (the `Aton`) up through the
 
 The core: the structures built directly on the `Aton`.
 
-- [Aton](01-math/00-aton.md) — Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Atons of a law.
+- [Aton](01-math/00-aton.md) — Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Class of a law.
 - [Composition](01-math/01-composition.md) — Composition of Atons, the Identities and the Nil it leaves unchanged.
 - [Binary Predicates](01-math/02-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 - [Sets](01-math/03-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe.

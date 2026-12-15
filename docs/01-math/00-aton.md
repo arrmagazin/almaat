@@ -1,6 +1,6 @@
 ---
 title: "Aton"
-description: "Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Atons of a law."
+description: "Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Class of a law."
 keywords: [math, aton]
 ---
 ## Aton
@@ -11,7 +11,7 @@ Aton
 ```sh
 Aton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
-Aton ::= `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Lawful below
+Aton ::= `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Class below
 
 Formula ::= `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
 Formula ::= `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
@@ -152,10 +152,12 @@ Equality *(Pownaja Rownost)*
 
 ## Law
 
-Lawful
+Class
 : `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
 
 > `"::" := <L> { X -> { U | ⊤ | * -> X | X | Z }[L[X]] }`
+
+*NOTE*: set theory's class `{ x | φ(x) }`, with the law as `φ`.
 
 *NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
 
