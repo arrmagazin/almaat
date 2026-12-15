@@ -6,7 +6,7 @@ keywords: [math, collections]
 Collection *(Kupa)*
 : a `Set` of (`Sets` =: **`Parts`**).
 
-> `"K" := {S₁, …}`
+> `"K" := {S₁, …}, Sᵢ ∈ Set`
 
 ---
 
