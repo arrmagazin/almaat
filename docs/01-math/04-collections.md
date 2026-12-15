@@ -28,6 +28,13 @@ Union *(Sojma)*
 
 ---
 
+PowerSet *(Gurba)*
+: the `Collection` of all `Sub` of the reference `Set`.
+
+> `"2^" := <S> { Q -> (Q ⊆ S)[Q] }`
+
+---
+
 Cluster *(Kryga)*
 : a `Collection` no two of whose (`Parts` =: **`Fragments`**) share an `Element`.
 
@@ -38,13 +45,6 @@ Cluster *(Kryga)*
 Taxon
 : a `Cluster` that splits `Domain` of an `Aton` by same `Sponds`.
 
-> `"Taxon" := <A> COD[{ y -> DOM[@[y].A] }]`
+> `"%" := <A> COD[{ y -> DOM[@[y].A] }]`
 
-*NOTE*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `Taxon[A] ∈ Cluster[DOM[A]]`.
-
----
-
-PowerSet *(Gurba)*
-: the `Collection` of all `Sub` of the reference `Set`.
-
-> `"2^" := <S> { Q -> (Q ⊆ S)[Q] }`
+*HINT*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `%[A] ∈ Cluster[DOM[A]]`.
