@@ -8,7 +8,7 @@ keywords: [math, signatures]
 Signature *(Signatura)*
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
-> `"Signature" := <K> { S -> (S ∈ Tuple[|DOM[S]|][K])[S] }`
+> `"Signature" := <K, N> {i < N} ⇒ K`
 
 *NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSignature` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
 
