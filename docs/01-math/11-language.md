@@ -22,9 +22,9 @@ Alphabet *(Bukvar)*
 Word *(Slogva)*
 : `Tuple` of `Letters` of given `Alphabet`.
 
-> `"Word" := <Alphabet> Signature[Alphabet]`
+> `"Word" := <Alphabet> ⋃[COD[Signature[Alphabet]]]`
 
-*NOTE*: the formula of a `Signature`, with `Letters` in place of `Axes`.
+*NOTE*: the `Union` of the `Signatures` of every length, with `Letters` in place of `Axes`.
 
 ---
 
