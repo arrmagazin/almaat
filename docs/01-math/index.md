@@ -3,6 +3,22 @@ title: "Math"
 description: "The formal core: the structures built directly on the primitive Aton — Set, Composition, Numerals, Graph, Signatures, Structures, formal Language, and Probability."
 keywords: [math]
 ---
+## Core idea
+
+All of mathematics here grows from one primitive, the `Aton`: a transition that takes an `Arg` and gives a `Spond`, by a pattern-matching formula. Nothing else is assumed: each structure below is an `Aton` made of `Atons`.
+
+Two `Atons` come first. The `Proston` `U` gives back its `Arg`, and the `Puston` `Z` gives back itself. So `U` lets an `Arg` pass and `Z` blocks it: any condition that gives `U` or `Z` works as a filter.
+
+Each page then builds one step on the ones before:
+
+- A `Predicate` responds with `U` or `Z`, and a `Set` passes each `Arg` unchanged or blocks it.
+- `Composition` chains `Atons`, and the `Numbers` are the chains of `Plus`: `U`, `Plus`, `Plus.Plus`, and so on.
+- A `Graph` is a `Set` of `Arrows`, a `Structure` is a `Set` of `Dependencies` under a law, and a `Language` grows from binary `Letters`.
+
+Equality follows the same rule: an `Aton` is known only by how it responds. `Intensional Equality` asks whether every probe answers alike to `A` and `B`, `Extensional Equality` whether `A` and `B` answer alike to every `Arg`, and `Equality` asks for both.
+
+## Content
+
 The formal core: the structures built directly on the primitive `Aton`.
 
 - [Aton](00-aton.md) — Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Atons of a law.

@@ -5,8 +5,6 @@ keywords: [almaat]
 ---
 The book builds one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and mind. The appendices recover the classical disciplines from that formal core.
 
-Its applied sections 04–08 — the human, the disciplines of mastery, the collective, the defense of the self, and the body — continue in [GUMANITARIUM](https://gumanitarium.web.app).
-
 ## 01 — Math · Foundations
 
 The core: the structures built directly on the `Aton`.
