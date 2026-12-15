@@ -87,7 +87,11 @@ Codomain *(Vydaqa)*
 
 *NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`
 
----
+*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
+
+*NOTE*: with a bound name on the left, the `Codomain` may depend on it, position by position: `A: (x ∈ X) ⇒ Y[x]` says `DOM[A] == X` and `A[x] ∈ Y[x]` for each `x ∈ X`.
+
+## Properties by Domain and Codomain
 
 Endogenous
 : an `Aton` whose `Domain` and `Codomain` coincide.
@@ -102,10 +106,6 @@ Endemic
 : `Atons` sharing both `Domain` and `Codomain`.
 
 > `"Endemic" := <A₁,A₂> ((DOM[A₁] == DOM[A₂]) ∧ (COD[A₁] == COD[A₂])) IS ⊤`
-
-*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
-
-*NOTE*: with a bound name on the left, the `Codomain` may depend on it, position by position: `A: (x ∈ X) ⇒ Y[x]` says `DOM[A] == X` and `A[x] ∈ Y[x]` for each `x ∈ X`.
 
 ---
 
