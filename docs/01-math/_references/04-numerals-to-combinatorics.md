@@ -42,14 +42,14 @@ Combination
 Binomial Coefficient
 : the count of `Sub` of size `k` of `Interval[n]`.
 
-> `{ (n, k) -> C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }| } == ⊤`
+> `{ (n, k) -> C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }| }`
 
 ---
 
 Power-Count
 : the `Cardinality` of the `PowerSet` of a finite `Set` (see [Collections](../04-collections.md)).
 
-> `{ S -> |2^S| = 2^|S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] } == ⊤`
+> `{ S -> |2^S| = 2^|S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }`
 
 ---
 

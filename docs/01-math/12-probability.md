@@ -114,7 +114,7 @@ Probability Space *(Shyr Veragodnasci\*)*
 Normalization *(Narmavanne\*)*
 : the `Probability` values over a `Cluster` of the `SampleSpace` sum to 1.
 
-> `{ K -> K ∈ Cluster[SampleSpace] ⟹ (ΣA ∈ K: P[A]) = 1 } == ⊤`
+> `{ K -> K ∈ Cluster[SampleSpace] ⟹ (ΣA ∈ K: P[A]) = 1 }`
 
 *NOTE*: Additivity applied to the certain event. Holds for every `CompleteGroup`. Not the `Law of Total Probability`, which is a statement about conditioning.
 
@@ -184,7 +184,7 @@ Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 : the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over the `Events` of a `Cluster` with non-zero `Probability`, each weighted by the `Probability` of the condition.
 
-> `{ (K, A) -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ Support[P][K]: Pc[B][A] × P[B] } == ⊤`
+> `{ (K, A) -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ Support[P][K]: Pc[B][A] × P[B] }`
 
 *NOTE*: the `Cluster` splits A into `non-intersecting` pieces `A ∩ B`; Additivity sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 

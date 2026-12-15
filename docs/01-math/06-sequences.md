@@ -52,7 +52,7 @@ Mask
 Rank
 : `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
-> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; Rank ∈ Injective ; { (i, j) -> i < j ⟹ Rank[i] < Rank[j] } == ⊤`
+> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; Rank ∈ Injective ; { (i, j) -> i < j ⟹ Rank[i] < Rank[j] }`
 
 ---
 

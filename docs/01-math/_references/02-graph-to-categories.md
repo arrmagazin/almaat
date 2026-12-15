@@ -20,7 +20,7 @@ Object *(Pradmet\*)*
 Morphism
 : an `Aton` `A ∈ C`, viewed as going from `DOM[A]` into `COD[A]`.
 
-> `{ A -> A: DOM[A] ⇒ COD[A] } == ⊤`
+> `{ A -> A: DOM[A] ⇒ COD[A] }`
 
 *NOTE*: no extra structure — an `Aton` *is* a `Morphism`.
 
