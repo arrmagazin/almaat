@@ -1,3 +1,4 @@
+import { Parser } from "../Parser";
 import type { Expr, Frame, Pat, Pattern, Term } from "../types";
 import { app } from "./app";
 
@@ -19,7 +20,9 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
     case "set":
       return { t: "set", items: e.items.map(go) };
     case "infix":
-      return app({ t: "ref", name: e.op }, go(e.left), go(e.right));
+      return Parser.ARG_LEFT.has(e.op)
+        ? app({ t: "ref", name: e.op }, go(e.right), go(e.left))
+        : app({ t: "ref", name: e.op }, go(e.left), go(e.right));
     case "prefix":
       return app({ t: "ref", name: "." }, { t: "ref", name: e.op }, go(e.operand));
     case "match":

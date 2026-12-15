@@ -18,13 +18,14 @@ describe("parser", () => {
     expect(book.defs.size).toBe(53);
   });
 
-  test("infix is `op[L][R]`, prefix `#P` is `#.P`, a chain of relations reads as `;`", () => {
+  test("infix is `op[L][R]`, but `∈`, `∉`, `∋`, `⊆` put the Arg on the left; prefix `#P` is `#.P`; a chain reads as `;`", () => {
     const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
     expect(k("P ∧ Q")).toBe(k("∧[P][Q]"));
     expect(k("#A[x][x]")).toBe(k(".[#][A][x][x]"));
     expect(k("#[S[x]]")).toBe(k("#[S[x]]"));
     expect(k("Id.A == A.Id == A")).toBe(k("(Id.A == A.Id) ; (A.Id == A)"));
-    expect(k("x ∈ S ⟹ T ⊆ S")).toBe(k("⟹[∈[x][S]][⊆[T][S]]"));
+    expect(k("x ∈ S ⟹ T ⊆ S")).toBe(k("⟹[∈[S][x]][⊆[S][T]]"));
+    expect(k("S ∋ x")).toBe(k("∋[x][S]"));
   });
 
   test("a match pairs patterns and responses by position", () => {
@@ -81,6 +82,11 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("(⊤ ∧ !)[U]")).toBe("Z");
     expect(nf("(! ∨ ⊤)[U]")).toBe("U");
     expect(nf("(⊤ ⟹ !)[U]")).toBe("Z");
+  });
+  test("`x ∈ S` is `∈[S][x]`: `U` is in `@[U]`, `⊤` is not", () => {
+    expect(nf("U ∈ @[U]")).toBe("U");
+    expect(nf("⊤ ∈ @[U]")).toBe("Z");
+    expect(is("@[U] ∋ U", "@[U]")).toBe(true);
   });
   test("Composition is associative: `(A.B).C == A.(B.C)`", () => {
     expect(nf("(A.B).C")).toBe("{ * -> A[B[C[*]]] }");

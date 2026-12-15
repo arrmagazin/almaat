@@ -25,6 +25,8 @@ const RIGHT = new Set(["⟹"]);
 const INFIX = new Set(LEVELS.flat());
 /** How tightly an infix operator binds: 0 is the loosest. */
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
+/** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (03-sets.md, OneOf). */
+const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆"]);
 /** One-character punctuation that composes with what follows: `#P` is `#.P`. */
 const PREFIX = new Set(["#", "!"]);
 
@@ -35,6 +37,8 @@ export class Parser {
   static readonly INFIX: ReadonlySet<string> = INFIX;
   /** How tightly an infix operator binds: 0 is the loosest. */
   static readonly levelOf = levelOf;
+  /** `L op R` is `op[R][L]` for these, `op[L][R]` for the rest. */
+  static readonly ARG_LEFT: ReadonlySet<string> = ARG_LEFT;
 
   /** A formula line: `"Name" := Formula` or `"Name" :: <arg, …> Expr`. */
   static def(src: string): Def {

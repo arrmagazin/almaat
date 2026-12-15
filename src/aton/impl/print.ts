@@ -24,7 +24,8 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       if (t.fn.t === "app" && t.fn.fn.t === "ref" && Parser.INFIX.has(t.fn.fn.name)) {
         const op = t.fn.fn.name;
         const level = Parser.levelOf(op);
-        const [l, r] = [print(t.fn.arg, names, level), print(t.arg, names, level)];
+        const operands = [print(t.fn.arg, names, level), print(t.arg, names, level)];
+        const [l, r] = Parser.ARG_LEFT.has(op) ? operands.reverse() : operands;
         const text = op === "." ? `${l}.${r}` : `${l} ${op} ${r}`;
         return level > outer ? text : `(${text})`;
       }
