@@ -20,7 +20,7 @@ The core: the structures built directly on the `Aton`.
 - [Sequences](01-math/06-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
 - [Integers and Rationals](01-math/07-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
 - [Graph](01-math/08-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
-- [Signatures](01-math/09-spaces.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
+- [Signatures](01-math/09-places.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
 - [Structures](01-math/10-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](01-math/11-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
 - [Probability](01-math/12-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
