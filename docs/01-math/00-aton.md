@@ -157,4 +157,4 @@ Lawful
 
 *NOTE*: a comparison such as `x ∈ S` gives `U`. A law over every probe, such as `X.A == A`, gives `⊤`: it responds `U` to each probe, so `law == ⊤` would only give the law back.
 
-*NOTE*: inside a law, a literal `{ (x, y) -> e }` is `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law. `Also` joins clauses that must all hold: `L ; M`.
+*NOTE*: inside a law, a literal `{ (x, y) -> e }` is `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
