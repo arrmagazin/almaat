@@ -20,7 +20,6 @@ Match ::= `Pattern | … | * -> Expr | … | Expr<*>` # patterns stand left of `
 
 # *NOTE*: Tried left to right, the first matching pattern gives its response.
 
-Pattern ::= `-` # never matches, so its response is never given.
 Pattern ::= `name` # a name not bound yet matches any `Arg` and names it in the response: `{ x -> … }`.
 Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': `Z` in `#`, `A` in `@`.
 Pattern ::= `(name, …)` # matches a `Tuple` and names its parts.
