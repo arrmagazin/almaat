@@ -45,14 +45,14 @@ Queue *(Qerga)*
 Mask
 : `Predicate` over `{i < N}`: `Proston` at the places it picks, `Puston` at the rest.
 
-> `"Mask" :: <N> Mask ∈ Predicate, DOM[Mask] ⊆ Interval[N]`
+> `"Mask" :: <N> Mask ∈ Predicate ; DOM[Mask] ⊆ Interval[N]`
 
 ---
 
 Rank
 : `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
-> `"Rank" :: <D> Rank: {i < |D|} ⇒ D, Rank ∈ Injective, { (i, j) -> i < j ⟹ Rank[i] < Rank[j] } == ⊤`
+> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; Rank ∈ Injective ; { (i, j) -> i < j ⟹ Rank[i] < Rank[j] } == ⊤`
 
 ---
 
@@ -77,7 +77,7 @@ Concatenation *(Zluqenne)*
 Matrix (2D-array) *(Mantra)*
 : a `Tuple` of `Tuples`.
 
-> `"Matrix" :: <n> { i -> Matrix ∈ Tuple[n], i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|] }`
+> `"Matrix" :: <n> { i -> Matrix ∈ Tuple[n] ; i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|] }`
 
 ---
 

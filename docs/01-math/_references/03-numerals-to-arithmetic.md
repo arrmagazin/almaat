@@ -31,7 +31,7 @@ Successor
 Predecessor
 : the `Inverse` of `Successor` on a non-zero `Number`.
 
-> `"pred" := <n> m :: succ[m] = n, pred[0] = 0`
+> `"pred" := <n> m :: succ[m] = n ; pred[0] = 0`
 
 ---
 

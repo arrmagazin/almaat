@@ -15,7 +15,7 @@ Time *(Chasis\*)*
 Flow *(Rux)*
 : the `Queue` of `Frames` over `Time`, all with the same `Basis` and `Palette`.
 
-> `"Flow" :: <n, Basis, Palette> { t -> DOM[Flow] == Time, t ∈ Time ⟹ Flow[t] ∈ Frame[n][Basis][Palette] }`
+> `"Flow" :: <n, Basis, Palette> { t -> DOM[Flow] == Time ; t ∈ Time ⟹ Flow[t] ∈ Frame[n][Basis][Palette] }`
 
 ---
 
@@ -36,7 +36,7 @@ static
 Process *(Praces\*)*
 : `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
-> `"Process" :: <G, n> { i -> DOM[Process] == Time, i ∈ Time ⟹ Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }] }`
+> `"Process" :: <G, n> { i -> DOM[Process] == Time ; i ∈ Time ⟹ Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }] }`
 
 ---
 
@@ -62,7 +62,7 @@ Generator
 Circuit *(Dvigun)*
 : `Set` of `CompleteGroup` with same-sized `Contexts` under `Normalization`.
 
-> `"Circuit" :: CompleteGroup[Circuit], Normalization[Circuit]`
+> `"Circuit" :: CompleteGroup[Circuit] ; Normalization[Circuit]`
 
 *NOTE*: a `Conditional Distribution` whose conditions are the `Contexts` of one length `n` — the `Circuit` responds to the last `n` `Words` with a `PD` over the next. The `Chain Rule` turns it into a `Probability Measure` over whole `Flows`.
 
@@ -85,7 +85,7 @@ context-free
 TransitionMatrix *(Mantra Perexodaw\*)*
 : a `Stochastic Matrix` of transition probabilities between `State`s.
 
-> `"TransitionMatrix" :: { (i, j) -> TransitionMatrix[i][j] = Pc[i][j], i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 }`
+> `"TransitionMatrix" :: { (i, j) -> TransitionMatrix[i][j] = Pc[i][j] ; i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 }`
 
 *NOTE*: a Markov kernel — the transition rule of a `memoryless` `Flow`. Where the `Circuit` is `memoryless`, the `Flow` is a Markov chain: the `Circuit` is the kernel, the `Flow` is the process it unrolls. Multi-`State` evolution is matrix power — the `k`-step distribution is `T^k`.
 
@@ -131,7 +131,7 @@ Future<State> *(Majbutnee)*
 Halt / Absorbing State *(Krant)*
 : a `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
 
-> `"Halt" :: Circuit[Halt] = δ[Halt], Pc[Halt][Halt] = 1, TransitionMatrix[Halt][Halt] = 1`
+> `"Halt" :: Circuit[Halt] = δ[Halt] ; Pc[Halt][Halt] = 1 ; TransitionMatrix[Halt][Halt] = 1`
 
 *NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.
 
@@ -167,7 +167,7 @@ Transient *(Perexodny\*)*
 Stationary Distribution *(Stalae Razmerkavanne\*)*
 : a `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
 
-> `"Stationary" :: <T> { j -> j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] · T[i][j]) IS Stationary[j], Σi ∈ DOM[Stationary]: Stationary[i] = 1 }`
+> `"Stationary" :: <T> { j -> j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] · T[i][j]) IS Stationary[j] ; Σi ∈ DOM[Stationary]: Stationary[i] = 1 }`
 
 *NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
 

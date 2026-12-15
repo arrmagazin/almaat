@@ -148,4 +148,13 @@ Lawful
 
 *NOTE*: a comparison such as `x ∈ S` gives `U`. A law over every probe, such as `X.A == A`, gives `⊤`: it responds `U` to each probe, so `law == ⊤` would only give the law back.
 
-*NOTE*: inside a law, a literal `{ (x, y) -> e }` is `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law. Commas join laws that must all hold.
+*NOTE*: inside a law, a literal `{ (x, y) -> e }` is `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
+
+---
+
+Also
+: `Aton` that joins two laws: it gives the second where the first holds, and `Z` elsewhere.
+
+> `";" := <L, M> { U | ⊤ | * -> M | M | Z }[L]`
+
+*NOTE*: written infix, `L ; M` holds where both laws hold, and `L ; M ; N` where all three do. A comma inside a law stays for a `Tuple`, a `Set` or a pattern.

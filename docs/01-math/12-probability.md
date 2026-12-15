@@ -123,7 +123,7 @@ Normalization *(Narmavanne\*)*
 Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 : `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
-> `"PD" :: <K> PD: K ⇒ Probability, K ∈ Cluster[SampleSpace], (ΣA ∈ K: PD[A]) = 1`
+> `"PD" :: <K> PD: K ⇒ Probability ; K ∈ Cluster[SampleSpace] ; (ΣA ∈ K: PD[A]) = 1`
 
 *NOTE*: the restriction of `P` to one `Cluster` — a *probability mass function*. Over a `CompleteGroup` it is a conditional one (see `Conditional Distribution`). Conversely, a `PD` over the finest `Cluster` (`Tons` of `Outcomes`) determines `P` by summation.
 
@@ -132,7 +132,7 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 Stochastic Vector *(Staxastyqny Vektar\*)*
 : `Tuple` of `Probabilities` whose entries sum to 1.
 
-> `"StochasticVector" :: <n> StochasticVector: {i < n} ⇒ Probability, (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
+> `"StochasticVector" :: <n> StochasticVector: {i < n} ⇒ Probability ; (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
 
 *NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Aton` in `Tuple` form.
 
@@ -141,7 +141,7 @@ Stochastic Vector *(Staxastyqny Vektar\*)*
 Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 : `Matrix` whose every row is a `Stochastic Vector`.
 
-> `"StochasticMatrix" :: <n> { i -> StochasticMatrix ∈ Matrix[n], i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
+> `"StochasticMatrix" :: <n> { i -> StochasticMatrix ∈ Matrix[n] ; i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
 
 *NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] · M[i][j] }`.
 

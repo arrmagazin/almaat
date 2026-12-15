@@ -8,14 +8,14 @@ keywords: [reality, frame, attribute, schema]
 Attribute *(Ulastivost)*
 : `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
-> `"Attribute" :: <Basis, Palette> DOM[Attribute] == Basis, COD[Attribute] ∈ Palette`
+> `"Attribute" :: <Basis, Palette> DOM[Attribute] == Basis ; COD[Attribute] ∈ Palette`
 
 ---
 
 Frame *(Kadr)*
 : `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-> `"Frame" :: <n, Basis, Palette> { i -> DOM[Frame] == Interval[n], i ∈ Interval[n] ⟹ Frame[i] ∈ Attribute[Basis][Palette] }`
+> `"Frame" :: <n, Basis, Palette> { i -> DOM[Frame] == Interval[n] ; i ∈ Interval[n] ⟹ Frame[i] ∈ Attribute[Basis][Palette] }`
 
 *NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a `Flow` of `Frames`.
 
@@ -61,7 +61,7 @@ Content *(Zmest)*
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 : `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
 
-> `"KeyAttribute" :: <Basis, Palette> { (a, b) -> KeyAttribute ∈ Attribute[Basis][Palette], ({a, b} ⊆ Basis ∧ KeyAttribute[a] IS KeyAttribute[b]) ⟹ a IS b }`
+> `"KeyAttribute" :: <Basis, Palette> { (a, b) -> KeyAttribute ∈ Attribute[Basis][Palette] ; ({a, b} ⊆ Basis ∧ KeyAttribute[a] IS KeyAttribute[b]) ⟹ a IS b }`
 
 ---
 

@@ -6,7 +6,7 @@ keywords: [appendices, categories, morphism, functor]
 Category
 : a `Set` of `Atons` closed under `Composition`, holding an `Identity` for each `Domain` and `Codomain` of its members.
 
-> `"Category" :: { (A, B, X) -> ({A, B} ⊆ Category ∧ COD[B] ⊆ DOM[A]) ⟹ A.B ∈ Category, X ∈ Obj[Category] ⟹ X ∈ Category }`
+> `"Category" :: { (A, B, X) -> ({A, B} ⊆ Category ∧ COD[B] ⊆ DOM[A]) ⟹ A.B ∈ Category ; X ∈ Obj[Category] ⟹ X ∈ Category }`
 
 ---
 
@@ -38,7 +38,7 @@ Identity Morphism
 Isomorphism
 : a `Bijective` `Aton` (see [Composition](../01-composition.md)).
 
-> `"Isomorphism" :: Isomorphism.Isomorphism⁻¹ == COD[Isomorphism], Isomorphism⁻¹.Isomorphism == DOM[Isomorphism]`
+> `"Isomorphism" :: Isomorphism.Isomorphism⁻¹ == COD[Isomorphism] ; Isomorphism⁻¹.Isomorphism == DOM[Isomorphism]`
 
 ---
 
@@ -54,7 +54,7 @@ One-Object Category
 Functor
 : an `Aton` that maps one `Category` into another, preserving `Composition` and `Identities`.
 
-> `"F" :: { (A, B, X) -> F[A.B] = F[A].F[B], F[1_X] = 1_{F[X]} }`
+> `"F" :: { (A, B, X) -> F[A.B] = F[A].F[B] ; F[1_X] = 1_{F[X]} }`
 
 ---
 

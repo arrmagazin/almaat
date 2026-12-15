@@ -8,7 +8,7 @@ keywords: [math, numerals]
 Plus
 : an `Injective` `Aton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
 
-> `"Plus" :: Plus ∈ Injective, COD[Plus] ⊆ DOM[Plus], ![DOM[Plus] ⊆ COD[Plus]]`
+> `"Plus" :: Plus ∈ Injective ; COD[Plus] ⊆ DOM[Plus] ; ![DOM[Plus] ⊆ COD[Plus]]`
 
 *NOTE*: `{ S -> @[S] }` is one such `Aton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
 
@@ -19,7 +19,7 @@ Plus
 Induction
 : the least `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
 
-> `"Induction" :: <A> { x -> U ∈ Induction[A], x ∈ Induction[A] ⟹ A.x ∈ Induction[A] }`
+> `"Induction" :: <A> { x -> U ∈ Induction[A] ; x ∈ Induction[A] ⟹ A.x ∈ Induction[A] }`
 
 *NOTE*: *least*: a `Sub` of every `Set` with both properties. Its `Elements` are `U`, `A`, `A.A`, `A.A.A`, and so on.
 

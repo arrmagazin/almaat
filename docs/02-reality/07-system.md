@@ -15,7 +15,7 @@ Transition<Thing> *(Perexod)*
 Trajectory<Thing> *(Trajektoria)*
 : the track of a `Thing`'s `States` across its `Step`s.
 
-> `"Trajectory" :: <X> { i -> DOM[Trajectory] == DOM[X], i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i] }`
+> `"Trajectory" :: <X> { i -> DOM[Trajectory] == DOM[X] ; i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i] }`
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
@@ -31,7 +31,7 @@ System *(Svarga)*
 Participant *(Udelnik)*
 : a `Thing` that produces `Communication` toward another `Thing`.
 
-> `"Participant" :: |{ (F, E) -> (Participant IS Thing[F][E])[*] }| > 0, |{ Q -> (![Q IS Participant] ∧ ![Communication[Participant][Q] IS Z])[Q] }| > 0`
+> `"Participant" :: |{ (F, E) -> (Participant IS Thing[F][E])[*] }| > 0 ; |{ Q -> (![Q IS Participant] ∧ ![Communication[Participant][Q] IS Z])[Q] }| > 0`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
 

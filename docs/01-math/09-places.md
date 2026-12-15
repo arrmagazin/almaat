@@ -54,7 +54,7 @@ Subsignature *(Padshyr)*
 Zone
 : `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
 
-> `"Zone" :: <S> { i -> DOM[Zone] == DOM[S], i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i] }`
+> `"Zone" :: <S> { i -> DOM[Zone] == DOM[S] ; i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i] }`
 
 ---
 
