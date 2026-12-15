@@ -10,9 +10,9 @@ Set *(Sito)*
 
 > `"Set" :: { x -> @[x][Set[x]] } == Set`
 
-*NOTE*: Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
+*HINT*: `@[x]` passes only `x` and `Z`, so `@[x][Set[x]]` is `Set[x]` exactly when `Set[x]` is `x` or `Z`. The law asks this at every `x`: a `Set` answers each `Arg` with itself or with `Z`.
 
-*NOTE*: `@[x]` passes only `x` and `Z`.
+*NOTE*: Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
 *NOTE*: a `Lawful` `Aton` is a `Set`: it answers each `Arg` with itself or with `Z`.
 
