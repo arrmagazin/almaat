@@ -166,7 +166,7 @@ Point Mass / δ *(Kropkavaja Masa\*)*
 Conditional Probability *(Umownaja Veragodnasc\*)*
 : the `Probability` of an `Event` A given that an `Event` B of non-zero `Probability` occurred.
 
-> `"Pc" := <B> { A -> P[A ∩ B] / P[B] }, P[B] > 0` — classically `P(A | B)`
+> `"Pc" := <B> (P[B] > 0)[{ A -> P[A ∩ B] / P[B] }]` — classically `P(A | B)`
 
 *NOTE*: `Pc[B]` is itself a `Probability Measure`, with B as the new certain event. A `Conditional Event` `(c, A)` carries `Pc[c][A]`.
 

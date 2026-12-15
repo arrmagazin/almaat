@@ -61,9 +61,9 @@ Grammar *(Pravapis)*
 Rewriting *(Perapis\*)*
 : `Graph` of every `Arrow` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
 
-> `"Rewriting" := <G> COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G ⨉ (W ⨉ W))], Wrap[u][v] { Z | x -> Z | u ⧺ x ⧺ v }`
+> `"Rewriting" := <G> COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G ⨉ (W ⨉ W))]`
 
-*NOTE*: `W` is `Word[Alphabet]` of the `Grammar`'s `Dictionary`, and `⧺` is `Concatenation`. `Wrap[u][v]⁻¹` strips `u` and `v`, the `Rule` rewrites what is left, and `Wrap[u][v]` puts them back; `Wrap[u][v]` keeps `Z` as `Z`, so a `Word` the `Rule` does not take gets no response. With `u` and `v` empty, the `Rule` applies to the whole `Word`.
+*NOTE*: `W` is `Word[Alphabet]` of the `Grammar`'s `Dictionary`, `Wrap[u][v]` is `{ Z | x -> Z | u ⧺ x ⧺ v }`, and `⧺` is `Concatenation`. `Wrap[u][v]⁻¹` strips `u` and `v`, the `Rule` rewrites what is left, and `Wrap[u][v]` puts them back; `Wrap[u][v]` keeps `Z` as `Z`, so a `Word` the `Rule` does not take gets no response. With `u` and `v` empty, the `Rule` applies to the whole `Word`.
 
 ---
 

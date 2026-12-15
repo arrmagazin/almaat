@@ -37,7 +37,7 @@ Integer Arithmetic
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.
 
-> `"Ratio" := <p,q> (p, q), ![q IS 0]` — short `p / q`
+> `"Ratio" := <p,q> (![q IS 0])[(p, q)]` — short `p / q`
 
 ---
 
@@ -66,7 +66,7 @@ Rational Arithmetic
 >
 > `(p / q) × (r / s) := (p × r) / (q × s)`
 >
-> `(p / q) / (r / s) := (p × s) / (q × r), ![r IS 0]`
+> `(p / q) / (r / s) := (![r IS 0])[(p × s) / (q × r)]`
 
 *NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.
 
@@ -110,6 +110,6 @@ Complex Arithmetic
 >
 > `(a, b) × (c, d) := (a × c − b × d, a × d + b × c)`
 >
-> `(a, b) / (c, d) := ((a × c + b × d) / (c × c + d × d), (b × c − a × d) / (c × c + d × d)), ![c × c + d × d IS 0]`
+> `(a, b) / (c, d) := (![c × c + d × d IS 0])[((a × c + b × d) / (c × c + d × d), (b × c − a × d) / (c × c + d × d))]`
 
 *NOTE*: `/` multiplies by the `Conjugate` of the divisor, then divides both parts by the `Rational` `(c, d) × (c, d)*`. On `Complexes` `(r, 0)` all three agree with `Rational Arithmetic`, and `+` and `×` keep their laws: both associative and commutative, `×` distributing over `+`.

@@ -8,7 +8,11 @@ keywords: [appendices, structures, algebra]
 Pointed Unary System
 : `Structure` with constants and one unary `Operation`.
 
-> `"zero" := { * -> 0 }, unit := { * -> 1 }, inv := { 1 | * -> 0 | 1 }`
+> `"zero" := { * -> 0 }`
+
+> `"unit" := { * -> 1 }`
+
+> `"inv" := { 1 | * -> 0 | 1 }`
 
 ---
 
