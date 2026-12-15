@@ -9,24 +9,25 @@ Aton
 : *transition* between `Atons` settled by a pattern-matching formula:
 
 ```sh
-Aton :: `"Name" := Formula` # gives the 'Name' to the 'Formula'
+Aton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
-Aton :: `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Lawful below
+Aton ::= `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Lawful below
 
-Formula :: `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
-Formula :: `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
+Formula ::= `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
+Formula ::= `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
-Match :: `Pattern | … | * -> Expr | … | Expr<*>` # patterns stand left of `->`, responses right of it, paired by position.
+Match ::= `Pattern | … | * -> Expr | … | Expr<*>` # patterns stand left of `->`, responses right of it, paired by position; `Expr<*>` is a response that uses `*`, the `Arg` itself.
 
 # *NOTE*: Tried left to right, the first matching pattern gives its response.
 
-Pattern :: `-` # never matches, so its response is never given.
-Pattern :: `name` # a name not bound yet matches any `Arg` and names it in the response: `{ x -> … }`.
-Pattern :: `Expr` # matches the `Arg` identical to the 'Expr': `Z` in `#`, `A` in `@`.
-Pattern :: `(name, …)` # matches a `Tuple` and names its parts.
-Pattern :: `*` # matches any `Arg` the patterns before it missed; in a response, `*` is that `Arg`.
+Pattern ::= `-` # never matches, so its response is never given.
+Pattern ::= `name` # a name not bound yet matches any `Arg` and names it in the response: `{ x -> … }`.
+Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': `Z` in `#`, `A` in `@`.
+Pattern ::= `(name, …)` # matches a `Tuple` and names its parts.
+Pattern ::= `*` # matches any `Arg` the patterns before it missed; in a response, `*` is that `Arg`.
 
-Expr :: `...` # the args and the names defined before, applied to each other into an `Aton`.
+Expr ::= `...` # the args and the names defined before, applied to each other into an `Aton`.
+Expr ::= `A[x]` # applies 'A' to one `Arg`; several args go one at a time: `F[a][b]`.
 ```
 
 *DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
@@ -53,12 +54,16 @@ Puston
 
 *DEF*: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
+*HINT*: `U[x]` is `x` and `Z[x]` is `Z`. So a condition that gives `U` or `Z` works as a guard: `(cond)[x]` passes `x` where the condition holds, and gives `Z` elsewhere.
+
 ## Indicator, Invertor, Veron, Also
 
 Indicator
 : `Aton` responding `empty` only to `Puston`, otherwise `upper`.
 
 > `"#" := { Z | * -> Z | U }`
+
+*HINT*: `#[Z]`: the `Arg` `Z` matches the first pattern `Z`, so the response is `Z`. `#[x]` for any other `x`: `Z` misses, `*` matches, so the response is `U`.
 
 ---
 
@@ -155,6 +160,6 @@ Lawful
 
 *NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
 
-*NOTE*: a comparison such as `x ∈ S` gives `U`. A law over every probe, such as `X.A == A`, gives `⊤`: it responds `U` to each probe, so `law == ⊤` would only give the law back.
+*NOTE*: a comparison such as `x ∈ S` gives `U`. A law over every probe, such as `X.A == A`, gives `⊤`: it responds `U` to each probe. Writing `law == ⊤` adds nothing, since it holds exactly where the law does.
 
 *NOTE*: inside a law, a literal `{ (x, y) -> e }` is `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
