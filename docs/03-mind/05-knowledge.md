@@ -18,7 +18,7 @@ Doubt *(Sumlev\*)*
 Thesis *(Domysl)*
 : a `Set` of `Opinion` in Logic.
 
-> `Thesis :: Thesis ⊆ Opinion`
+> `"Thesis" :: Thesis ⊆ Opinion`
 
 *NOTE*: `Knowledge` derived from pure reason alone — a heuristic conjecture awaiting `Validation`.
 
@@ -31,7 +31,7 @@ Thesis *(Domysl)*
 Name *(Jmia)*
 : an `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
 
-> `Name :: Name: Expression ⇒ View`
+> `"Name" :: Name: Expression ⇒ View`
 
 *NOTE*: picks out particular instances. Complement: `Concept`.
 
@@ -40,7 +40,7 @@ Name *(Jmia)*
 Concept *(Paniatte)*
 : an `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
 
-> `Concept :: Concept: Expression ⇒ Place`
+> `"Concept" :: Concept: Expression ⇒ Place`
 
 *NOTE*: denotes categories rather than instances.
 

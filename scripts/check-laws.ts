@@ -19,7 +19,7 @@ import { join } from "node:path";
 
 const LAW_RE = /^> `([^`]+? :: [^`]+)`/;
 const AFTER_RE = /^<((?:[^<>]|<[^<>]*>)*)>\s*/;
-const HEAD_RE = /^> `([\p{L}][₀-₉']*)\s*(?:[:<{]|:=)/u;
+const HEAD_RE = /^> `"?([\p{L}][₀-₉']*)"?\s*(?:[:<{]|:=)/u;
 const TOKEN_RE = /[\p{L}][\p{L}\p{N}₀-₉ₙₖᵢ'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*)*/gu;
 const VARIABLE_RE = /^[\p{Lu}\p{Ll}][₀-₉ₙₖᵢ']*$/u;
 const INDEX_RE = /(?:[ΣΠ∃]|\b(?:max|min|argmax|argmin) )\s*([\p{L}][₀-₉']*(?:,\s*[\p{L}][₀-₉']*)*)/gu;

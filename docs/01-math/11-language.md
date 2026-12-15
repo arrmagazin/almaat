@@ -8,21 +8,21 @@ keywords: [math, language]
 Letter *(Bukva)*
 : finite `Tuple` of `0` and `1`.
 
-> `Letter <N> := {i < N} ⇒ {0, 1}`
+> `"Letter" := <N> {i < N} ⇒ {0, 1}`
 
 ---
 
 Alphabet *(Bukvar)*
 : finite `Set` of all `Letters` of same length.
 
-> `Alphabet <N> := Set[Letter[N]]`
+> `"Alphabet" := <N> Set[Letter[N]]`
 
 ---
 
 Word *(Slogva)*
 : `Tuple` of `Letters` of given `Alphabet`.
 
-> `Word <Alphabet> := Space[Alphabet]`
+> `"Word" := <Alphabet> Space[Alphabet]`
 
 *NOTE*: the formula of a `Space`, with `Letters` in place of `Axes`.
 
@@ -38,7 +38,7 @@ Dictionary *(Slogvar)*
 Text<Dictionary> / Plan
 : `Tuple` of `Words` from the same `Dictionary`.
 
-> `Text <Dictionary> := Word[Dictionary]`
+> `"Text" := <Dictionary> Word[Dictionary]`
 
 *NOTE*: read as `Plan` where the `Text` is intended rather than observed.
 
@@ -47,7 +47,7 @@ Text<Dictionary> / Plan
 Rule *(Pravilo)*
 : `Arrow` between `Words` from same `Dictionary`.
 
-> `Rule <Dictionary> := { r -> (|DOM[r]| IS 1 ∧ DOM[r] ∪ COD[r] ⊆ Dictionary)[r] }`
+> `"Rule" := <Dictionary> { r -> (|DOM[r]| IS 1 ∧ DOM[r] ∪ COD[r] ⊆ Dictionary)[r] }`
 
 ---
 
@@ -61,7 +61,7 @@ Grammar *(Pravapis)*
 Rewriting *(Perapis\*)*
 : `Graph` of every `Arrow` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
 
-> `Rewriting <G> := COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G × (W × W))], Wrap[u][v] { Z | x -> Z | u ⧺ x ⧺ v }`
+> `"Rewriting" := <G> COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G × (W × W))], Wrap[u][v] { Z | x -> Z | u ⧺ x ⧺ v }`
 
 *NOTE*: `W` is `Word[Alphabet]` of the `Grammar`'s `Dictionary`, and `⧺` is `Concatenation`. `Wrap[u][v]⁻¹` strips `u` and `v`, the `Rule` rewrites what is left, and `Wrap[u][v]` puts them back; `Wrap[u][v]` keeps `Z` as `Z`, so a `Word` the `Rule` does not take gets no response. With `u` and `v` empty, the `Rule` applies to the whole `Word`.
 
@@ -70,63 +70,63 @@ Rewriting *(Perapis\*)*
 Conclusion *(Vyvod)*
 : `Composition` of some `Path` in the `Rewriting` of a given `Grammar`.
 
-> `Conclusion <Grammar> := COD[{ p -> p[|DOM[p]| − 1].….p[0] }.Paths[Rewriting[Grammar]]]`
+> `"Conclusion" := <Grammar> COD[{ p -> p[|DOM[p]| − 1].….p[0] }.Paths[Rewriting[Grammar]]]`
 
 ## Theories
 
 Expression *(Vyraz)*
 : `Word` produced by a `Conclusion` from a given input `Word`.
 
-> `Expression <Word, Conclusion> := Conclusion[Word]`
+> `"Expression" := <Word, Conclusion> Conclusion[Word]`
 
 ---
 
 Theory *(Vyznanne)*
 : `Dictionary` of all `Expressions` derived from the `Word` within the `Grammar`.
 
-> `Theory <Word, Grammar> := COD[{ c -> Expression[Word][c] }.Conclusion[Grammar]]`
+> `"Theory" := <Word, Grammar> COD[{ c -> Expression[Word][c] }.Conclusion[Grammar]]`
 
 ---
 
 Axiom *(Padvalina\*)*
 : `Word` that no `Rewriting` of the given `Grammar` yields.
 
-> `Axiom <Grammar> :: { r -> r ∈ Rewriting[Grammar] ⟹ Axiom ∉ COD[r] }`
+> `"Axiom" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ Axiom ∉ COD[r] }`
 
 ---
 
 Terminal *(Nazva)*
 : `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-> `Terminal <Grammar> :: { r -> r ∈ Rewriting[Grammar] ⟹ Terminal ∉ DOM[r] }`
+> `"Terminal" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ Terminal ∉ DOM[r] }`
 
 ---
 
 Language *(Mova)*
 : `Dictionary` of all `Terminals` expressed from given `Axioms` within given `Grammar`.
 
-> `Language <Axioms, Grammar> := { t -> (t ∈ Terminal[Grammar])[t] } ∩ ⋃[COD[{ a -> Theory[a][Grammar] }.Axioms]]`
+> `"Language" := <Axioms, Grammar> { t -> (t ∈ Terminal[Grammar])[t] } ∩ ⋃[COD[{ a -> Theory[a][Grammar] }.Axioms]]`
 
 ## Classification of Grammars
 
 Unrestricted Grammar *(Volny Pravapis)*
 : `Grammar` that constrains its `Rules` in no way.
 
-> `Unrestricted <D> :: Unrestricted ⊆ Rule[D]`
+> `"Unrestricted" :: <D> Unrestricted ⊆ Rule[D]`
 
 ---
 
 Context-sensitive Grammar *(Kantekstny Pravapis)*
 : `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
-> `Context-sensitive <D> :: { (r, T) -> Context-sensitive ∈ Unrestricted[D], (r ∈ Context-sensitive ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]| }`
+> `"Context-sensitive" :: <D> { (r, T) -> Context-sensitive ∈ Unrestricted[D], (r ∈ Context-sensitive ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]| }`
 
 ---
 
 Context-free Grammar *(Bezkantekstny Pravapis)*
 : `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
 
-> `Context-free <D> :: { (r, T) -> Context-free ∈ Unrestricted[D], (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1 }`
+> `"Context-free" :: <D> { (r, T) -> Context-free ∈ Unrestricted[D], (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1 }`
 
 *NOTE*: a `Subject` is never a `Terminal`, since a `Rule` takes it.
 
@@ -135,7 +135,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 Regular Grammar *(Regularny Pravapis\*)*
 : `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
 
-> `Regular <D> :: { (r, T) -> Regular ∈ Context-free[D], (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]]))) }`
+> `"Regular" :: <D> { (r, T) -> Regular ∈ Context-free[D], (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]]))) }`
 
 *NOTE*: mirroring every `Object` to `(N, t)` gives the left-linear form and the same `Language`.
 

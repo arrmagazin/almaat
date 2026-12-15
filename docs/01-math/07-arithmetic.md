@@ -8,7 +8,7 @@ keywords: [math, integers, rationals, complex]
 Integer *(Cely Lik)*
 : `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
 
-> `Integer <p,q> { (r, s) -> (p + s IS r + q)[(r, s)] }`
+> `"Integer" := <p,q> { (r, s) -> (p + s IS r + q)[(r, s)] }`
 
 *NOTE*: every `Number` `n` is the `Integer` `Integer[n][0]`. `Total Order` extends to `Integers` by `Integer[p][q] < Integer[r][s] ⟺ p + s < r + q`.
 
@@ -17,7 +17,7 @@ Integer *(Cely Lik)*
 Negation (−)
 : the `Integer` that swaps the two sides of another.
 
-> `−Integer <p,q> := Integer[q][p]`
+> `"−Integer" := <p,q> Integer[q][p]`
 
 *NOTE*: `Subtraction` is `Add` of a `Negation`: `a − b := a + (−b)`, defined for any two `Integers`.
 
@@ -37,21 +37,21 @@ Integer Arithmetic
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.
 
-> `Ratio <p,q> := (p, q), ![q IS 0]` — short `p / q`
+> `"Ratio" := <p,q> (p, q), ![q IS 0]` — short `p / q`
 
 ---
 
 Proportion
 : `Equivalence` of `Ratios` by cross-multiplication.
 
-> `≃ <r,s> { (p, q) | * -> p · s IS r · q | Z }` — short `(p, q) ≃ (r, s)`
+> `"≃" := <r,s> { (p, q) | * -> p · s IS r · q | Z }` — short `(p, q) ≃ (r, s)`
 
 ---
 
 Rational
 : `Set` of all `Proportion`-equivalent `Ratios`.
 
-> `Rational <p,q> { (r, s) -> (p · s IS r · q)[(r, s)] }`
+> `"Rational" := <p,q> { (r, s) -> (p · s IS r · q)[(r, s)] }`
 
 *DEF*: the `Set` of all `Rationals` *called* **`ℚ`**.
 
@@ -75,7 +75,7 @@ Rational Arithmetic
 Complex
 : `Tuple` of two `Rationals`: a real part and an imaginary part.
 
-> `Complex <a,b> := (a, b)` — short `a + b · i`
+> `"Complex" := <a,b> (a, b)` — short `a + b · i`
 
 *DEF*: the first `Element` `z[0]` of a `Complex` *called* **`Real`**, and its second `z[1]` **`Image`**.
 
@@ -88,7 +88,7 @@ Complex
 Imaginary Unit
 : the `Complex` whose square is `−1`.
 
-> `i := (0, 1)`
+> `"i" := (0, 1)`
 
 *NOTE*: `i · i IS (−1, 0)`, by `Complex Arithmetic` below. No `Rational` squares to a negative, so `i` lies outside `ℚ`.
 

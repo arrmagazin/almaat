@@ -6,7 +6,7 @@ keywords: [mind, proof, logic, types]
 Proof *(Dokaz)*
 : a `Conclusion` that yields `Thesis` under a given `Theory`.
 
-> `Proof <a, Grammar> :: Proof ∈ Conclusion[Grammar], a ∈ Axiom[Grammar], Expression[a][Proof] ∈ Thesis`
+> `"Proof" :: <a, Grammar> Proof ∈ Conclusion[Grammar], a ∈ Axiom[Grammar], Expression[a][Proof] ∈ Thesis`
 
 *NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../01-math/11-language.md#theories).
 
@@ -15,14 +15,14 @@ Proof *(Dokaz)*
 Formalism *(Farmalizm\*)*
 : a defined way to construct some theory — a formal or axiomatic system.
 
-> `Formalism <Axioms, Grammar> := a ∈ Axioms ⟹ a ∈ Axiom[Grammar]`
+> `"Formalism" := <Axioms, Grammar> a ∈ Axioms ⟹ a ∈ Axiom[Grammar]`
 
 ## Interpretation
 
 Interpretation *(Vytlumaqenne\*)*
 : a predefined mapping from each formula of a given theory into an external structure.
 
-> `Interpretation <Theory> :: { f -> f ∈ Theory ⟹ (Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate) }`
+> `"Interpretation" :: <Theory> { f -> f ∈ Theory ⟹ (Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate) }`
 
 A formula maps either to one corresponding entity — *denotation*: extension, referent, example — or to a set of predicates over such entities — *logic*: intension, meaning, sense.
 

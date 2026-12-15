@@ -8,7 +8,7 @@ keywords: [math, probability, bayes, random variable]
 SampleSpace *(Prastor Vynikaw\*)*
 : `Dictionary` whose `Words` are the mutually exclusive outcomes of one trial.
 
-> `SampleSpace := Dictionary[Alphabet]`
+> `"SampleSpace" := Dictionary[Alphabet]`
 
 *NOTE*: the classical Ω. Discrete here, since a `Dictionary` is a `Set` of `Words`; the continuous case sits outside `01-math`.
 
@@ -17,14 +17,14 @@ SampleSpace *(Prastor Vynikaw\*)*
 Outcome *(Vynik\*)*
 : a `Word` of the `SampleSpace` — what one trial yields.
 
-> `Outcome :: Outcome ∈ SampleSpace`
+> `"Outcome" :: Outcome ∈ SampleSpace`
 
 ---
 
 Event *(Zjava)*
 : a `Sub` of a `SampleSpace`.
 
-> `Event :: Event ⊆ SampleSpace`
+> `"Event" :: Event ⊆ SampleSpace`
 
 *NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Collections](04-collections.md), with the `SampleSpace` as the enclosing `Set` of every `Complement`:
 
@@ -46,14 +46,14 @@ Event *(Zjava)*
 Context *(Ataqenne\*)*
 : the `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
 
-> `Context :: Context ∈ Text[SampleSpace] ∨ Context IS Z`
+> `"Context" :: Context ∈ Text[SampleSpace] ∨ Context IS Z`
 
 ---
 
 Conditional Event *(Umownaja Zjava\*)*
 : pair of `Context`, `Event`.
 
-> `ConditionalEvent <c,A> := (c, A), c ∈ Context, A ∈ Event`
+> `"ConditionalEvent" := <c,A> (c, A), c ∈ Context, A ∈ Event`
 
 *NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
 
@@ -62,7 +62,7 @@ Conditional Event *(Umownaja Zjava\*)*
 CompleteGroup *(Pownaja Grupa Zjaw\*)*
 : `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
 
-> `CompleteGroup <c,K> := COD[{ A -> (c, A) }.K], K ∈ Cluster[SampleSpace]`
+> `"CompleteGroup" := <c,K> COD[{ A -> (c, A) }.K], K ∈ Cluster[SampleSpace]`
 
 *NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.
 
@@ -105,7 +105,7 @@ Probability Measure / P *(Mera Veragodnasci\*)*
 Probability Space *(Shyr Veragodnasci\*)*
 : pair of a `SampleSpace` and a `Probability Measure` on it.
 
-> `ProbabilitySpace := (SampleSpace, P)`
+> `"ProbabilitySpace" := (SampleSpace, P)`
 
 *NOTE*: the classical `(Ω, F, P)` with `F = 2^Ω`.
 
@@ -123,7 +123,7 @@ Normalization *(Narmavanne\*)*
 Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 : `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
-> `PD <K> :: PD: K ⇒ Probability, K ∈ Cluster[SampleSpace], (ΣA ∈ K: PD[A]) = 1`
+> `"PD" :: <K> PD: K ⇒ Probability, K ∈ Cluster[SampleSpace], (ΣA ∈ K: PD[A]) = 1`
 
 *NOTE*: the restriction of `P` to one `Cluster` — a *probability mass function*. Over a `CompleteGroup` it is a conditional one (see `Conditional Distribution`). Conversely, a `PD` over the finest `Cluster` (`Tons` of `Outcomes`) determines `P` by summation.
 
@@ -132,7 +132,7 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 Stochastic Vector *(Staxastyqny Vektar\*)*
 : `Tuple` of `Probabilities` whose entries sum to 1.
 
-> `StochasticVector <n> :: StochasticVector: {i < n} ⇒ Probability, (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
+> `"StochasticVector" :: <n> StochasticVector: {i < n} ⇒ Probability, (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
 
 *NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Aton` in `Tuple` form.
 
@@ -141,7 +141,7 @@ Stochastic Vector *(Staxastyqny Vektar\*)*
 Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 : `Matrix` whose every row is a `Stochastic Vector`.
 
-> `StochasticMatrix <n> :: { i -> StochasticMatrix ∈ Matrix[n], i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
+> `"StochasticMatrix" :: <n> { i -> StochasticMatrix ∈ Matrix[n], i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
 
 *NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] · M[i][j] }`.
 
@@ -150,14 +150,14 @@ Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 Support *(Nosbit\*)*
 : `Set` of `Events` of a `Cluster` with non-zero `Probability`.
 
-> `Support <D,K> { A -> (A ∈ K ∧ D[A] > 0)[A] }`
+> `"Support" := <D,K> { A -> (A ∈ K ∧ D[A] > 0)[A] }`
 
 ---
 
 Point Mass / δ *(Kropkavaja Masa\*)*
 : `PD` whose `Support` is a `Ton`.
 
-> `δ <a> { A -> (A ⊆ SampleSpace)[{ U | Z -> 1 | 0 }[a ∈ A]] }`
+> `"δ" := <a> { A -> (A ⊆ SampleSpace)[{ U | Z -> 1 | 0 }[a ∈ A]] }`
 
 *NOTE*: the *degenerate* distribution — certainty about one `Outcome` `a`. Every `Random Variable` under it has `Expected Value` `X[a]` and `Variance` 0.
 
@@ -166,7 +166,7 @@ Point Mass / δ *(Kropkavaja Masa\*)*
 Conditional Probability *(Umownaja Veragodnasc\*)*
 : the `Probability` of an `Event` A given that an `Event` B of non-zero `Probability` occurred.
 
-> `Pc <B> { A -> P[A ∩ B] / P[B] }, P[B] > 0` — classically `P(A | B)`
+> `"Pc" := <B> { A -> P[A ∩ B] / P[B] }, P[B] > 0` — classically `P(A | B)`
 
 *NOTE*: `Pc[B]` is itself a `Probability Measure`, with B as the new certain event. A `Conditional Event` `(c, A)` carries `Pc[c][A]`.
 
@@ -202,7 +202,7 @@ Bayes' Theorem *(Tearema Bajesa\*)*
 Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 : `Events` whose joint `Probability` is the product of their `Probabilities`.
 
-> `Independent <A,B> := P[A ∩ B] = P[A] · P[B]` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
+> `"Independent" := <A,B> P[A ∩ B] = P[A] · P[B]` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
 
 *NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] · P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
 
@@ -211,6 +211,6 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
 : `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
 
-> `Kernel <C, K> :: { (c, A) -> c ∈ C ⟹ (Kernel[c] ∈ PD[K] ∧ Kernel[c][A] = Pc[c][A]) }`
+> `"Kernel" :: <C, K> { (c, A) -> c ∈ C ⟹ (Kernel[c] ∈ PD[K] ∧ Kernel[c][A] = Pc[c][A]) }`
 
 *NOTE*: the *transition kernel*. Where `C` is a `Set` of `Contexts`, it assigns each `CompleteGroup` its `PD`; where `C` and the `Cluster` are indexed by the same `Interval`, it is a `Stochastic Matrix`. The `Chain Rule` unrolls a `Kernel` into a `Probability Measure` over `Texts`.

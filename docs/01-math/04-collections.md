@@ -6,14 +6,14 @@ keywords: [math, collections]
 Collection *(Kupa)*
 : a `Set` of (`Sets` =: `Parts`).
 
-> `K := {S₁, …}`
+> `"K" := {S₁, …}`
 
 ---
 
 Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Part` of the `Collection`.
 
-> `⋂ <{S₁, … ,Sₙ}> := S₁. … .Sₙ`
+> `"⋂" := <{S₁, … ,Sₙ}> S₁. … .Sₙ`
 
 *NOTE*: `Sets` commute under `Composition` and `S.S == S`, so neither the order of the `Part` nor a repeat matters.
 
@@ -24,21 +24,21 @@ Intersection *(Vseqa)*
 Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
-> `⋃ <K> { x -> #[K ∩ ∋[x]][x] }`
+> `"⋃" := <K> { x -> #[K ∩ ∋[x]][x] }`
 
 ---
 
 Cluster *(Kryga)*
 : a `Collection` no two of whose (`Part` =: `Partition`) share an `Element`.
 
-> `& <K> := !⋂[K]`
+> `"&" := <K> !⋂[K]`
 
 ---
 
 Taxon
 : a `Cluster` that splits `Domain` of an `Aton` by same `Sponds`.
 
-> `Taxon <A> := COD[{ y -> DOM[@[y].A] }]`
+> `"Taxon" := <A> COD[{ y -> DOM[@[y].A] }]`
 
 *NOTE*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `Taxon[A] ∈ Cluster[DOM[A]]`.
 
@@ -47,4 +47,4 @@ Taxon
 PowerSet *(Gurba)*
 : the `Collection` of all `Sub` of the reference `Set`.
 
-> `2^ <S> { Q -> (Q ⊆ S)[Q] }`
+> `"2^" := <S> { Q -> (Q ⊆ S)[Q] }`
