@@ -63,7 +63,7 @@ Excellence *(Daskanalost)*
 Improvement *(Dhivna)*
 : intention toward `Excellence` *within* the bounds of the current `Paradigm` `P`: from a `Plan` `p` to a better `Plan` `q` of the same `Paradigm`, under `Circumstances` `C`.
 
-> `Improvement <P,p,q,C> :: {p, q} ⊆ Plans[P], PotencyIn[p][P][C] < PotencyIn[q][P][C] ≤ Excellence[P][C]`
+> `Improvement <P,p,q,C> := ({p, q} ⊆ Plans[P]) ∧ (PotencyIn[p][P][C] < PotencyIn[q][P][C] ≤ Excellence[P][C])`
 
 *NOTE*: incremental refinement: it produces depth, not novelty.
 

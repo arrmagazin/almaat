@@ -31,7 +31,7 @@ Union *(Sojma)*
 Cluster *(Kryga)*
 : a `Collection` no two of whose (`Part` =: `Partition`) share an `Element`.
 
-> `& <K> :: !⋂[K]`
+> `& <K> := !⋂[K]`
 
 ---
 
