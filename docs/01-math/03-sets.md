@@ -14,7 +14,7 @@ Set *(Sito)*
 
 *NOTE*: Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
-*NOTE*: a `Lawful` `Aton` is a `Set`: it answers each `Arg` with itself or with `Z`.
+*NOTE*: a `Lawful` `Aton` is a `Set`.
 
 *NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
 
