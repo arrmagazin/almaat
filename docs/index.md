@@ -11,12 +11,12 @@ Its applied sections 04–08 — the human, the disciplines of mastery, the coll
 
 The core: the structures built directly on the `Aton`.
 
-- [Aton](01-math/00-aton.md) — Aton is the sole primitive of the entire framework.
-- [Composition](01-math/01-composition.md) — The properties of Composition: Fitted and Bijective Atons, Currying and the Fixator.
+- [Aton](01-math/00-aton.md) — Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Set of a law.
+- [Composition](01-math/01-composition.md) — Composition of Atons, the Identities and the Nil it leaves unchanged, and the Fixator that partially applies a family.
 - [Binary Predicates](01-math/02-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 - [Sets](01-math/03-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe.
 - [Collections](01-math/04-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set.
-- [Numerals](01-math/05-numerals.md) — Numbers built from Plus, their Power and order, and Add and Times.
+- [Numerals](01-math/05-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add and Times.
 - [Sequences](01-math/06-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
 - [Integers and Rationals](01-math/07-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
 - [Graph](01-math/08-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.

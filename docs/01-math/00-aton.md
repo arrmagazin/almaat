@@ -1,27 +1,33 @@
 ---
 title: "Aton"
-description: "Aton is the sole primitive of the entire framework. Also Puston and Proston, Sameness, Equality"
+description: "Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Set of a law."
 keywords: [math, aton]
 ---
-
 ## Aton
 
 Aton
-: *transition* between `Atons` settled by a pattern-matching formula.
+: *transition* between `Atons` settled by a pattern-matching formula:
 
-> `"Name" := <N,A,B> { - | :type | * -> N | A | B[*] }` // a sample formula
+```sh
+Aton :: `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
-*HINT*: `"Name" := e` gives the formula `e` the name in quotes.
+Aton :: `"Name" :: <arg, …> Expr` # names the Set of Atons that make the 'Expr' hold in place of 'Name': see Lawful below
 
-*HINT*: patterns stand left of `->`, responses right of it, paired by position. Tried left to right, the first matching pattern gives its response.
+Formula :: `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
+Formula :: `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
-*HINT*: `-` matches no `Arg`, so its response `N` is never given.
+Match :: `Pattern | … | * -> Expr | … | Expr<*>` # patterns stand left of `->`, responses right of it, paired by position.
 
-*HINT*: `:type` matches an `Arg` `x` when `type` responds to `x` with `x`. Such an `Arg` gets `A`.
+# *NOTE*: Tried left to right, the first matching pattern gives its response.
 
-*HINT*: `*` matches any `Arg` the patterns before it missed. As a response, `*` is that `Arg`, so `B[*]` applies `B` to it.
+Pattern :: `-` # never matches, so its response is never given.
+Pattern :: `name` # a name not bound yet matches any `Arg` and names it in the response: `{ x -> … }`.
+Pattern :: `Expr` # matches the `Arg` identical to the 'Expr': `Z` in `#`, `A` in `@`.
+Pattern :: `(name, …)` # matches a `Tuple` and names its parts.
+Pattern :: `*` # matches any `Arg` the patterns before it missed; in a response, `*` is that `Arg`.
 
-*NOTE*: parameters are curried: `<x, y> {…}` is `{ x -> y -> {…} }`.
+Expr :: `...` # the args and the names defined before, applied to each other into an `Aton`.
+```
 
 *DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
 
@@ -30,35 +36,69 @@ Aton
 ## Puston and Proston
 
 Proston
-: `Aton` that *always* responds with `Arg`.
+: `Aton` responding *always* with `Arg`.
 
 > `"U" := { * -> * }`
 
 *DEF*: response with the `Arg` itself *called* **`straight`**.
 
+*DEF*: response with the `Proston` itself *called* **`upper`**.
+
 ---
 
 Puston
-: `Aton` that *always* responds with itself.
+: `Aton` responding *always* with itself.
 
 > `"Z" := { * -> Z }`
 
 *DEF*: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
+## Indicator, Invertor, Veron
+
+Indicator
+: `Aton` responding `empty` only to `Puston`, otherwise `upper`.
+
+> `"#" := { Z | * -> Z | U }`
+
+---
+
+Invertor
+: `Aton` responding `upper` only to `Puston`, otherwise `empty`.
+
+> `"!" := { Z | * -> U | Z }`
+
+---
+
+Veron (`⊤`)
+: `Aton` responding *always* `upper`.
+
+> `"⊤" := { * -> U }`
+
 ## Sameness
 
-IsSame
-: `Aton` that responds with `U` on *textually identical* params, *otherwise* `Z`.
+*DEF*: `Atons` are `identical` when one's formula text is or can become equal to the other's.
 
-> `"IS" := <A, B> { 'A is textually identical to B' | * -> U | Z }` // infix: `A IS B`
+It can be inferred by sequence of following *conversions*:
 
-*DEF*: `Atons` are *textually identical* when one's formula "is or can became equal as text" to other's by either of following conversions:
-
-- α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`,
+- α-renaming a name of a bound parameter, `*` included: `{ a -> a }` <=> `{ b -> b }` <=> `{ * -> * }`,
 - β-application: `(a -> {a})[s]` <=> `{s}`
 - η-conversion: `x -> f[x]` <=> `f` .
 
 *NOTE*: whether two `Atons` can become the same text is undecidable in general (Church, 1936). So `IS` responds `U` once its `Args` become the same text, and `Z` only once both are reached in finitely many steps and still differ; otherwise its `Spond` is `divergent`. The SF-calculus likewise decides equality on normal forms only (Jay & Given-Wilson, 2011).
+
+---
+
+Ton
+: `Aton` responding `straight` on `identical` `Args`, otherwise `empty`.
+
+> `"@" := <A> { A | * -> A | Z }`
+
+---
+
+IsSame
+: `Aton` responding `upper` on `identical` `Args`, otherwise `empty`.
+
+> `"IS" := <A> { A | * -> U | Z }` # infix: `A IS B`
 
 ## Equality
 
@@ -78,7 +118,7 @@ Intensional Equality *(Sutnaja Rownost)*
 Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
-> `"=="  := <A,B> { * -> A[*] IS B[*] }`
+> `"==" := <A,B> { * -> A[*] IS B[*] }`
 
 *NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
 
@@ -96,3 +136,16 @@ Equality *(Pownaja Rownost)*
 *HINT*: `(A === B)[x]` is `U` or `Z`, so applied to `(A == B)[x]` it passes it on or absorbs it: both must give `U`.
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
+
+## Law
+
+Lawful
+: `Set` of the `Atons` that make a law hold when put in place of its bound name: the law gives `U`, or `⊤`.
+
+> `"::" := <L> { X -> { U | ⊤ | * -> X | X | Z }[L[X]] }`
+
+*NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
+
+*NOTE*: a comparison such as `x ∈ S` gives `U`. A law over every probe, such as `X.A == A`, gives `⊤`: it responds `U` to each probe, so `law == ⊤` would only give the law back.
+
+*NOTE*: inside a law, a literal `{ (x, y) -> e }` is `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law. Commas join laws that must all hold.

@@ -5,51 +5,41 @@ keywords: [math, sets]
 ---
 ## Sets
 
----
-
-Ton
-: the `Aton` that responds `straight` to `param`, otherwise `empty`.
-
-> `@ <p> { p | * -> p | Z }`
-
 Set *(Sito)*
-: `Aton` whose `Sponds` are `constructive` and pass unchanged through `Composition` with the `Ton` of all their `Args`.
+: `Aton` whose `Sponds` are `straight` or `empty`: each passes unchanged through the `Ton` of its `Arg`.
 
-> `Set :: { x -> (@[x].Set)[x] IS Set[x] }` - short `{S₁, …}`
+> `"Set" :: { x -> @[x][Set[x]] } == Set`
 
-*NOTE*: so Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
+*NOTE*: Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
-*NOTE*: `@[x]` passes only `x` and `Z`, so every `Spond` is `straight` or `empty`.
+*NOTE*: `@[x]` passes only `x` and `Z`.
 
-*NOTE*: Tons can join as AlternativesSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
+*NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
 
----
-
-Element *(Druska)*
-: a `valent` `Spond` of a `Set`.
+*DEF*: a `valent` `Spond` of a `Set` *called* **`Element`** *(Druska)*.
 
 ---
 
-OneOf (belongs to)
+OneOf ("belongs to")
 : an `Element` is *inside* a `Set`, not *outside*.
 
-> `∈ <S> { x -> #[S[x]] }`
+> `"∈" := <S> { x -> #[S[x]] }`
 
 *NOTE*: for a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈[S][x]`.
 
 ---
 
-not belongs to
+NotOneOf ("not belongs to")
 : the negation of `belongs to`.
 
-> `∉ <S> := !S`
+> `"∉" := <S> !∈ <S>`
 
 ---
 
-contains
+Contains
 : the converse, said of the `Set` toward the `Element`.
 
-> `∋ <x> { S -> (x ∈ S)[S] }`
+> `"∋" := <x> { S -> (x ∈ S)[S] }`
 
 *NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `straight` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
 
@@ -62,9 +52,9 @@ contains
 ## Subset and Difference
 
 Sub *(Qastka)*
-: a `Set` that has the reference `Set` as its `L-Identity`.
+: a `Set` that has the reference `Set` as its `LeftIdentity`.
 
-> `⊆ <Hover> { Sub -> Hover.Sub == Sub }`
+> `"⊆" := <Hover, Sub> (Hover.Sub == Sub) IS ⊤`
 
 *NOTE*: passing through `Hover` changes nothing `Sub` lets out. The same is `Sub ∖ Hover IS Z`: nothing of `Sub` is left outside `Hover`.
 
@@ -75,14 +65,14 @@ Sub *(Qastka)*
 Diff
 : `Sub` of all `Elements` from `A` that are not in `B`.
 
-> `∖ <A,B> := DOM[!B].A`
+> `"∖" := <A,B> DOM[!B].A`
 
 ## Domain and Codomain
 
 Domain *(Pryjom)*
 : `Set` of the `Args` that get a `valent` `Spond` from an `Aton`.
 
-> `DOM <A> { x -> #A[x][x] }`
+> `"DOM" := <A> { x -> #A[x][x] }`
 
 *NOTE*: `#A` is `A`'s own test: `Proston` where `A` gives a `valent` `Spond`, `Puston` elsewhere. Applied to the `Arg` once more, it passes the `Arg` on or absorbs it.
 
@@ -91,7 +81,7 @@ Domain *(Pryjom)*
 Codomain *(Vydaqa)*
 : `Set` of the `valent` `Sponds` of an `Aton`.
 
-> `COD <A> { y -> #[DOM[@[y].A]][y] }`
+> `"COD" := <A> { y -> #[DOM[@[y].A]][y] }`
 
 *NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`
 
@@ -100,7 +90,7 @@ Codomain *(Vydaqa)*
 Endogenous
 : an `Aton` whose `Domain` and `Codomain` coincide.
 
-> `Endogenous :: DOM[Endogenous] == COD[Endogenous]`
+> `"Endogenous" :: DOM[Endogenous] == COD[Endogenous]`
 
 *NOTE*: any `Set` is `Endogenous`.
 
@@ -109,32 +99,32 @@ Endogenous
 Endemic
 : `Atons` sharing both `Domain` and `Codomain`.
 
-> `Endemic <A₁,A₂> := DOM[A₁] == DOM[A₂], COD[A₁] == COD[A₂]`
+> `"Endemic" := <A₁,A₂> ((DOM[A₁] == DOM[A₂]) ∧ (COD[A₁] == COD[A₂])) IS ⊤`
 
 *NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
 
 ---
 
-Injective *(Adnaznaqnae\*)*
+Injective
 : `Aton` whose distinct `Args` never get the same `Spond`.
 
-> `Injective :: { (x, y) -> ({x, y} ⊆ DOM[Injective] ∧ Injective[x] IS Injective[y]) ⟹ x IS y }`
+> `"Injective" :: { (x, y) -> ({x, y} ⊆ DOM[Injective] ∧ (Injective[x] IS Injective[y])) ⟹ x IS y }`
 
 ---
 
-Surjective *(Nakryvalnae\*)*
+Surjective
 : `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
 
-> `Surjective <S> :: COD[Surjective] == S`
+> `"Surjective" :: <S> COD[Surjective] == S`
 
 *NOTE*: the `Set` must be given — `Codomain` *is* the image, so every `Aton` is `Surjective` onto its own `Codomain`.
 
 ---
 
-Fitted *(Shtyvnost)*
+Fitted
 : a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
-> `Fitted <A,B> := COD[B] == DOM[A]`
+> `"Fitted" := <A,B> (COD[B] == DOM[A]) IS ⊤`
 
 *NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ B ∈ Surjective[DOM[A]]`.
 
@@ -143,7 +133,7 @@ Fitted *(Shtyvnost)*
 Bijective
 : `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
 
-> `A⁻¹ :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
+> `"A⁻¹" :: A⁻¹.A == DOM[A], A.A⁻¹ == COD[A]`
 
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 
@@ -152,7 +142,7 @@ Bijective
 Presence
 : `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.
 
-> `APPEAR <a> { X -> (a ∈ DOM[X] ∨ a ∈ COD[X])[X] }`
+> `"APPEAR" := <a> { * -> (a ∈ DOM[*] ∨ a ∈ COD[*]) }`
 
 *NOTE*: the existential scope of an entity — every context in which it participates.
 
@@ -161,7 +151,7 @@ Presence
 Universe
 : `Set` closed under `Presence`.
 
-> `Universe :: { k -> k ∈ Universe ⟹ APPEAR[k] ⊆ Universe }`
+> `"Universe" :: { k -> k ∈ Universe ⟹ APPEAR[k] ⊆ Universe }`
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
@@ -172,7 +162,7 @@ Universe
 Complement *(Reshta)*
 : `Set` of all `Elements` of an enclosing `Set` that do NOT belong to the reference `Set`.
 
-> `∁ <P,S> := P ∖ S`
+> `"∁" := <P, S> P ∖ S`
 
 *NOTE*: always relative to the enclosing `Set` `P`: a `Universe`, or a narrower `Set` such as a `SampleSpace`.
 
@@ -181,6 +171,6 @@ Complement *(Reshta)*
 Absence *(Nigda)*
 : `Set` of all `Atons` that do NOT belong to the `Universe`.
 
-> `Absence <P> { x -> (x ∉ P)[x] }`
+> `"Absence" := <P> { x -> (x ∉ P)[x] }`
 
 *NOTE*: `Complement` is complement *within* `P`; `Absence` is complement *of* `P` — the impossible relative to a given `Universe` of discourse.

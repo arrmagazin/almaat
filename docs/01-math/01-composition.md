@@ -1,9 +1,8 @@
 ---
 title: "Composition"
-description: "Composition"
+description: "Composition of Atons, the Identities and the Nil it leaves unchanged, and the Fixator that partially applies a family."
 keywords: [math, composition]
 ---
-
 ## Composition
 
 Composition *(Tvor)*
@@ -20,21 +19,21 @@ Composition *(Tvor)*
 LeftIdentity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
 
-> `"LeftId" :: <A> LeftId.A == A }`
+> `"LeftId" :: <A> LeftId.A == A`
 
 ---
 
 RightIdentity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
 
-> `"RightId" := <A> :: A.RightId == A`
+> `"RightId" :: <A> A.RightId == A`
 
 ---
 
 Identity
 : `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
-> `"Id" := <A> :: Id.A == A.Id == A`
+> `"Id" :: <A> Id.A == A.Id == A`
 
 *NOTE*: `Proston` is the *universal* `Identity`.
 
@@ -43,9 +42,9 @@ Identity
 Nil
 : `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
-> `"Nil" := <A> :: Nil.A == A.Nil == Nil`
+> `"Nil" :: <A> Nil.A == A.Nil == Nil`
 
-*NOTE*: `Puston` is the *universal* left(not right) `Nil`: `Z.A == Z`.
+*NOTE*: `Puston` is the *universal* left (not right) `Nil`: `Z.A == Z`.
 
 ---
 
