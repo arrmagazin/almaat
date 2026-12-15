@@ -1,0 +1,236 @@
+// Parser for the Aton notation: a formula line (`"Name" := …`, `"Name" :: …`) or a bare expression.
+
+import type { Def, Expr, Match, Pattern } from "./types";
+
+type Token = { kind: "name" | "op" | "punct" | "string"; text: string; at: number };
+
+const NAME = /^(?:[@⊤]|[\p{L}\p{N}][\p{L}\p{N}'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*)*)/u;
+const MULTI = ["===", "==", ":=", "::", "->"];
+const PUNCT = "()[]{}<>|,*";
+
+/** Infix levels, loosest first. `⟹` groups to the right; a chain of relations reads as `;`. */
+const LEVELS: string[][] = [
+  [";"],
+  ["⟹"],
+  ["∨"],
+  ["∧"],
+  ["IS", "==", "===", "=", "∈", "∉", "∋", "⊆"],
+  ["∪", "∖", "+"],
+  ["∩", "×"],
+  ["."],
+  ["^"],
+];
+const RELATIONS = new Set(LEVELS[4]);
+const RIGHT = new Set(["⟹"]);
+const INFIX = new Set(LEVELS.flat());
+/** How tightly an infix operator binds: 0 is the loosest. */
+const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
+/** One-character punctuation that composes with what follows: `#P` is `#.P`. */
+const PREFIX = new Set(["#", "!"]);
+
+class ParseError extends Error {}
+
+export class Parser {
+  /** The infix operators. */
+  static readonly INFIX: ReadonlySet<string> = INFIX;
+  /** How tightly an infix operator binds: 0 is the loosest. */
+  static readonly levelOf = levelOf;
+
+  /** A formula line: `"Name" := Formula` or `"Name" :: <arg, …> Expr`. */
+  static def(src: string): Def {
+    const p = new Parser(tokenize(src));
+    const def = p.def();
+    p.end();
+    return def;
+  }
+
+  /** A bare expression: `U[x]`, `{ a -> a }`, `A IS B`. */
+  static expr(src: string): Expr {
+    const p = new Parser(tokenize(src));
+    const e = p.expr();
+    p.end();
+    return e;
+  }
+
+  private i = 0;
+  private constructor(private readonly tokens: Token[]) {}
+
+  private peek(ahead = 0): Token | undefined {
+    return this.tokens[this.i + ahead];
+  }
+  private is(text: string, ahead = 0): boolean {
+    return this.peek(ahead)?.text === text;
+  }
+  private next(): Token {
+    const t = this.tokens[this.i++];
+    if (!t) throw new ParseError("unexpected end");
+    return t;
+  }
+  private expect(text: string): void {
+    const t = this.next();
+    if (t.text !== text) throw new ParseError(`expected '${text}' at ${t.at}, got '${t.text}'`);
+  }
+  private end(): void {
+    const t = this.peek();
+    if (t) throw new ParseError(`unexpected '${t.text}' at ${t.at}`);
+  }
+
+  private def(): Def {
+    const head = this.next();
+    if (head.kind !== "string") throw new ParseError(`expected a "Name" head at ${head.at}`);
+    const sign = this.next().text;
+    if (sign !== ":=" && sign !== "::") throw new ParseError(`expected ':=' or '::' after "${head.text}"`);
+    const args = this.args();
+    const body = this.expr();
+    return sign === ":="
+      ? { kind: "define", name: head.text, formula: { args, body } }
+      : { kind: "law", name: head.text, args, law: body };
+  }
+
+  private args(): string[] {
+    if (!this.is("<")) return [];
+    this.next();
+    const names: string[] = [];
+    while (!this.is(">")) {
+      const t = this.next();
+      if (t.kind !== "name") throw new ParseError(`expected an arg name at ${t.at}`);
+      names.push(t.text);
+      if (!this.is(">")) this.expect(",");
+    }
+    this.next();
+    return names;
+  }
+
+  private expr(level = 0): Expr {
+    if (level === LEVELS.length) return this.postfix();
+    let left = this.expr(level + 1);
+    let lastRight: Expr | undefined;
+    while (LEVELS[level].includes(this.peek()?.text ?? "")) {
+      const op = this.next().text;
+      const right = this.expr(RIGHT.has(op) ? level : level + 1);
+      const step: Expr = { kind: "infix", op, left: lastRight ?? left, right };
+      left = lastRight && RELATIONS.has(op) ? { kind: "infix", op: ";", left, right: step } : step;
+      lastRight = RELATIONS.has(op) ? right : undefined;
+    }
+    return left;
+  }
+
+  private postfix(): Expr {
+    let e = this.prefix();
+    while (this.is("[")) {
+      this.next();
+      const arg = this.expr();
+      this.expect("]");
+      e = { kind: "apply", fn: e, arg };
+    }
+    return e;
+  }
+
+  private prefix(): Expr {
+    const t = this.peek();
+    if (t && PREFIX.has(t.text) && this.startsOperand(1)) {
+      this.next();
+      return { kind: "prefix", op: t.text, operand: this.prefix() };
+    }
+    return this.primary();
+  }
+
+  private startsOperand(ahead: number): boolean {
+    const t = this.peek(ahead);
+    if (!t) return false;
+    if (t.kind === "name") return !INFIX.has(t.text);
+    return t.text === "(" || t.text === "{" || PREFIX.has(t.text);
+  }
+
+  private primary(): Expr {
+    const t = this.next();
+    if (t.text === "*") return { kind: "star" };
+    if (t.text === "(") {
+      const items = this.list(")");
+      return items.length === 1 ? items[0] : { kind: "tuple", items };
+    }
+    if (t.text === "{")
+      return this.hasArrow() ? { kind: "match", match: this.match() } : { kind: "set", items: this.list("}") };
+    if (t.kind === "name" || (t.kind === "op" && t.text !== ":=" && t.text !== "->"))
+      return { kind: "name", name: t.text };
+    throw new ParseError(`unexpected '${t.text}' at ${t.at}`);
+  }
+
+  private list(close: string): Expr[] {
+    const items: Expr[] = [];
+    while (!this.is(close)) {
+      items.push(this.expr());
+      if (!this.is(close)) this.expect(",");
+    }
+    this.next();
+    return items;
+  }
+
+  /** Whether the group just opened holds a `->` at its own depth. */
+  private hasArrow(): boolean {
+    let depth = 0;
+    for (let k = this.i; k < this.tokens.length; k++) {
+      const text = this.tokens[k].text;
+      if ("([{".includes(text)) depth++;
+      else if (")]}".includes(text) && depth-- === 0) return false;
+      else if (depth === 0 && text === "->") return true;
+    }
+    return false;
+  }
+
+  private match(): Match {
+    const patterns: Pattern[] = [this.pattern()];
+    while (this.is("|")) {
+      this.next();
+      patterns.push(this.pattern());
+    }
+    this.expect("->");
+    const responses: Expr[] = [this.expr()];
+    while (this.is("|")) {
+      this.next();
+      responses.push(this.expr());
+    }
+    this.expect("}");
+    if (patterns.length !== responses.length)
+      throw new ParseError(`${patterns.length} patterns, ${responses.length} responses`);
+    return { patterns, responses };
+  }
+
+  private pattern(): Pattern {
+    const e = this.expr();
+    if (e.kind === "star") return { kind: "star" };
+    if (e.kind === "name") return { kind: "name", name: e.name };
+    if (e.kind === "tuple" && e.items.every((x) => x.kind === "name"))
+      return { kind: "tuple", names: e.items.map((x) => (x as { name: string }).name) };
+    return { kind: "expr", expr: e };
+  }
+}
+
+function tokenize(src: string): Token[] {
+  const tokens: Token[] = [];
+  let i = 0;
+  while (i < src.length) {
+    if (/\s/.test(src[i])) {
+      i++;
+      continue;
+    }
+    const rest = src.slice(i);
+    const name = NAME.exec(rest);
+    const multi = MULTI.find((m) => rest.startsWith(m));
+    let token: Token;
+    if (src[i] === '"') {
+      const end = src.indexOf('"', i + 1);
+      if (end < 0) throw new ParseError(`unclosed string at ${i}`);
+      token = { kind: "string", text: src.slice(i + 1, end), at: i };
+      i = end + 1;
+      tokens.push(token);
+      continue;
+    }
+    if (multi) token = { kind: "op", text: multi, at: i };
+    else if (name) token = { kind: "name", text: name[0], at: i };
+    else token = { kind: PUNCT.includes(src[i]) ? "punct" : "op", text: [...rest][0], at: i };
+    tokens.push(token);
+    i += token.text.length;
+  }
+  return tokens;
+}

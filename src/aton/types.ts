@@ -1,0 +1,50 @@
+// The types of the Aton model: the grammar of `docs/01-math/00-aton.md`, one type per rule, and the core term.
+
+/** `Aton ::= "Name" := Formula` | `"Name" :: <arg, …> Expr`. */
+export type Def =
+  | { kind: "define"; name: string; formula: Formula }
+  | { kind: "law"; name: string; args: string[]; law: Expr };
+
+/** `Formula ::= <arg, …> Expr`: `<…>` is omitted when there are no args; `{ Match }` is one form of `Expr`. */
+export type Formula = { args: string[]; body: Expr };
+
+/** `Match ::= Pattern | … -> Expr | …`: paired by position, tried left to right. */
+export type Match = { patterns: Pattern[]; responses: Expr[] };
+
+export type Pattern =
+  | { kind: "name"; name: string } // not bound yet: matches any Arg and names it; bound: matches the identical Arg
+  | { kind: "expr"; expr: Expr } // matches the Arg identical to the Expr
+  | { kind: "tuple"; names: string[] } // matches a Tuple and names its parts
+  | { kind: "star" }; // matches any Arg the patterns before it missed
+
+export type Expr =
+  | { kind: "name"; name: string } // an arg, a bound name or a named Aton (operators too: `!`, `⊤`)
+  | { kind: "star" } // in a response, the Arg itself
+  | { kind: "apply"; fn: Expr; arg: Expr } // `A[x]`
+  | { kind: "match"; match: Match } // `{ Match }`
+  | { kind: "tuple"; items: Expr[] } // `(a, b)`
+  | { kind: "set"; items: Expr[] } // `{a, b}`
+  | { kind: "infix"; op: string; left: Expr; right: Expr } // `L op R` is `op[L][R]` (02-predicates.md)
+  | { kind: "prefix"; op: string; operand: Expr }; // `#P` is `#.P` (01-composition.md)
+
+// The core term: the grammar with names resolved. A bound name is a `var` that counts the literals
+// out to its binder (`up`), so α-equivalent Atons share one `key`.
+
+export type Term =
+  | { t: "ref"; name: string } // a named Aton, or a free name
+  | { t: "var"; up: number; part?: number } // the Arg of the literal `up` levels out, or one of its parts
+  | { t: "app"; fn: Term; arg: Term }
+  | { t: "lit"; clauses: Clause[] }
+  | { t: "tuple"; items: Term[] }
+  | { t: "set"; items: Term[] };
+
+export type Pat = { p: "any" } | { p: "is"; term: Term } | { p: "parts"; n: number };
+export type Clause = { pat: Pat; body: Term };
+
+/** One literal's names: `*` and a bound name are the whole Arg; a tuple name is a part. */
+export type Frame = Map<string, number | undefined>;
+
+export type Defs = ReadonlyMap<string, Term>;
+
+/** `IS`: `true` (`U`), `false` (`Z`) or `undefined` (not decided). */
+export type Same = boolean | undefined;

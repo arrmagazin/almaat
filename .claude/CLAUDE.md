@@ -18,6 +18,7 @@ Sections 04–08 continue in `../gumanitarium`. Its pages use the terms defined 
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | `_references` | A folder the book leaves out. The index inside it and the index of its section list its pages; the root index does not. |
 | Sources | A formal page states no statistics, so most pages have no `Sources` section. |
+| Model | `src/aton/` parses the formulas of `00`–`03` and converts them (α, β, η, `IS`); `check:model` runs its tests, which take their cases from those pages. |
 
 ## Gotchas
 
