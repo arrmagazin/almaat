@@ -79,7 +79,7 @@ Monoid
 Group
 : `Monoid` with an `inverse` (LR-inverse).
 
-> `"Group" :: <O> Group ∈ Monoid[O] ; Inverse[O][Group]`
+> `"Group" :: <O> Group ∈ Monoid[O] ; Invertible[O][Group]`
 
 ---
 
