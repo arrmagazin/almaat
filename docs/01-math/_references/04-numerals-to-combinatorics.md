@@ -21,7 +21,7 @@ Factorial
 
 > `"n!" := |({i < n} ⇒ Interval[n]) ∩ Injective|`
 
-*NOTE*: Recurrence: `0! := 1`, `succ[n]! := succ[n] · n!`.
+*NOTE*: Recurrence: `0! := 1`, `succ[n]! := succ[n] × n!`.
 
 ---
 
@@ -35,7 +35,7 @@ Arrangement
 Combination
 : a `Mask` over `Interval[n]` that picks `k` places: an `Arrangement` with its order dropped.
 
-> `"C" := <n, k> A[n][k] / k! = n! / (k! · (n − k)!)`
+> `"C" := <n, k> A[n][k] / k! = n! / (k! × (n − k)!)`
 
 ---
 
@@ -74,7 +74,7 @@ Composition-of-Number
 Partition-of-Number
 : a `Multiset` of positive `Number` summing to `n`.
 
-> `"Partition" :: <n> { j -> Partition ∈ M[Numerals] ; (Σk ∈ DOM[Partition]: k · Partition[k]) = n ; j ∈ DOM[Partition] ⟹ j > 0 }`
+> `"Partition" :: <n> { j -> Partition ∈ M[Numerals] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n ; j ∈ DOM[Partition] ⟹ j > 0 }`
 
 *NOTE*: an unordered partition of `n`.
 

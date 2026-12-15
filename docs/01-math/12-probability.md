@@ -143,7 +143,7 @@ Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 
 > `"StochasticMatrix" :: <n> { i -> StochasticMatrix ∈ Matrix[n] ; i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
 
-*NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] · M[i][j] }`.
+*NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] × M[i][j] }`.
 
 ---
 
@@ -175,7 +175,7 @@ Conditional Probability *(Umownaja Veragodnasc\*)*
 Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 : the `Probability` of an `Intersection` is the product of successive `Conditional Probabilities`.
 
-> `P[A₁ ∩ A₂ ∩ … ∩ Aₙ] = P[A₁] · Pc[A₁][A₂] · … · Pc[A₁ ∩ … ∩ Aₙ₋₁][Aₙ]`
+> `P[A₁ ∩ A₂ ∩ … ∩ Aₙ] = P[A₁] × Pc[A₁][A₂] × … × Pc[A₁ ∩ … ∩ Aₙ₋₁][Aₙ]`
 
 *NOTE*: the `Probability` of a `Text` is the product of the `Probabilities` of its `Words`, each given its `Context`. This is how a `Conditional Distribution` over single `Outcomes` assigns `Probability` to whole `Texts`.
 
@@ -184,7 +184,7 @@ Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 : the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over the `Events` of a `Cluster` with non-zero `Probability`, each weighted by the `Probability` of the condition.
 
-> `{ (K, A) -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ Support[P][K]: Pc[B][A] · P[B] } == ⊤`
+> `{ (K, A) -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ Support[P][K]: Pc[B][A] × P[B] } == ⊤`
 
 *NOTE*: the `Cluster` splits A into `non-intersecting` pieces `A ∩ B`; Additivity sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 
@@ -193,7 +193,7 @@ Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 Bayes' Theorem *(Tearema Bajesa\*)*
 : reverses a `Conditional Probability`: the `Probability` of a hypothesis A given evidence B, from the `Probability` of B given A.
 
-> `Pc[B][A] = Pc[A][B] · P[A] / P[B]`, with `P[B] = ΣH ∈ Support[P][K]: Pc[H][B] · P[H]` over a `Cluster` `K` of hypotheses
+> `Pc[B][A] = Pc[A][B] × P[A] / P[B]`, with `P[B] = ΣH ∈ Support[P][K]: Pc[H][B] × P[H]` over a `Cluster` `K` of hypotheses
 
 *NOTE*: the roles — `P[A]` the *prior*, `Pc[A][B]` the *likelihood*, `P[B]` the *evidence* (by the `Law of Total Probability`), `Pc[B][A]` the *posterior*. Applied step after step, the posterior of one observation is the prior of the next: this is how a `Probability Distribution` is updated by a `Text` of evidence.
 
@@ -202,9 +202,9 @@ Bayes' Theorem *(Tearema Bajesa\*)*
 Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 : `Events` whose joint `Probability` is the product of their `Probabilities`.
 
-> `"Independent" := <A,B> P[A ∩ B] = P[A] · P[B]` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
+> `"Independent" := <A,B> P[A ∩ B] = P[A] × P[B]` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
 
-*NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] · P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
+*NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] × P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
 
 ---
 

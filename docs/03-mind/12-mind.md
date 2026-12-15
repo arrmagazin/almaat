@@ -30,7 +30,7 @@ Sensor *(Datqyk)*
 Neuron *(Nejron)*
 : a source that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
-> `"Neuron" := <w, C> Σi ∈ DOM[C]: w[i] · C[i]` — `C` is the Context, `w` its weights
+> `"Neuron" := <w, C> Σi ∈ DOM[C]: w[i] × C[i]` — `C` is the Context, `w` its weights
 
 *NOTE*: each `Neuron` is a tiny weighted `Composition` over its Context.
 

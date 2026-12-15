@@ -69,7 +69,7 @@ Add
 Times
 : `Power` of a `Number` by another.
 
-> `"·" := <n,m> (Plus^n)^m` // infix `n · m`
+> `"×" := <n,m> (Plus^n)^m` // infix `n × m`
 
 ---
 

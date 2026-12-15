@@ -167,7 +167,7 @@ Transient *(Perexodny\*)*
 Stationary Distribution *(Stalae Razmerkavanne\*)*
 : a `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
 
-> `"Stationary" :: <T> { j -> j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] · T[i][j]) IS Stationary[j] ; Σi ∈ DOM[Stationary]: Stationary[i] = 1 }`
+> `"Stationary" :: <T> { j -> j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] × T[i][j]) IS Stationary[j] ; Σi ∈ DOM[Stationary]: Stationary[i] = 1 }`
 
 *NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
 

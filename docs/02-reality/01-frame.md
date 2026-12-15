@@ -87,6 +87,6 @@ Quality<Frame>
 Sigma<n> *(Jadro<n>\*)*
 : smallest `Form` containing an `(n − 1) / n` proportion of the `Basis`.
 
-> `"Sigma" := <n, M, Basis> argmin F ∈ { Q -> (|Content[M][Q]| ≥ ((n − 1) / n) · |Basis|)[Q] }: |F|`
+> `"Sigma" := <n, M, Basis> argmin F ∈ { Q -> (|Content[M][Q]| ≥ ((n − 1) / n) × |Basis|)[Q] }: |F|`
 
 *NOTE*: `|X|` is the count of `Elements` in `X`; `argmin F ∈ S: e` selects the `Element` of `S` that minimizes `e`.

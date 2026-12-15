@@ -130,7 +130,7 @@ Equilibrium *(Roynja\*)*
 Entropy
 : a measure of the uncertainty in the `State` of a `System` `S` at `Step` `i` — the count of micro-configurations of `Participant`s consistent with one observed macro-`State`.
 
-> `"Entropy" := <S,i> Σx ∈ State[S][i]: P[x] · log[1 / P[x]]`
+> `"Entropy" := <S,i> Σx ∈ State[S][i]: P[x] × log[1 / P[x]]`
 
 *NOTE*: high `Entropy` means many indistinguishable `State`s, so the macro-`State` carries little information about the micro-`State`. The Boltzmann (counting) and Shannon (information) forms coincide when every micro-`State` is equally likely. Maximal at `Equilibrium`.
 

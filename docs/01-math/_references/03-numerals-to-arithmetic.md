@@ -54,7 +54,7 @@ Subtraction
 Multiplication
 : `Power` of a `Number` by another.
 
-> `a · b := (Plus^a)^b`
+> `a × b := (Plus^a)^b`
 
 ---
 
@@ -63,7 +63,7 @@ Exponentiation
 
 > `"b^a" := |{i < a} ⇒ Interval[b]|`
 
-*NOTE*: not the `Power` of a `Number`: `(Plus^b)^a` is `b · a`.
+*NOTE*: not the `Power` of a `Number`: `(Plus^b)^a` is `b × a`.
 
 ---
 
@@ -75,14 +75,14 @@ Less-than
 ---
 
 Divisibility
-: `a` divides `b` iff some `c` makes `b = a · c`.
+: `a` divides `b` iff some `c` makes `b = a × c`.
 
-> `a ∣ b ⟺ ∃c: b = a · c`
+> `a ∣ b ⟺ ∃c: b = a × c`
 
 **Properties:**
 
-- **Associativity of `+` and `·`** is inherited from `Composition`: `(a.b).c = a.(b.c)`, and a `Power` of a `Power` is one `Power`.
+- **Associativity of `+` and `×`** is inherited from `Composition`: `(a.b).c = a.(b.c)`, and a `Power` of a `Power` is one `Power`.
 - **Commutativity of `+`** holds because `Powers` of one `Aton` commute: `Plus^a.Plus^b` and `Plus^b.Plus^a` are the same chain of `Plus`.
-- **Commutativity of `·`** holds because `(Plus^a)^b` and `(Plus^b)^a` read one grid of `Plus`, by rows and by columns.
-- **Distributivity** `a · (b + c) = a · b + a · c` holds because a `Power` by a sum splits into a `Composition`: `A^(b + c) = A^b.A^c`, with `A` as `Plus^a`.
+- **Commutativity of `×`** holds because `(Plus^a)^b` and `(Plus^b)^a` read one grid of `Plus`, by rows and by columns.
+- **Distributivity** `a × (b + c) = a × b + a × c` holds because a `Power` by a sum splits into a `Composition`: `A^(b + c) = A^b.A^c`, with `A` as `Plus^a`.
 - **Order** is not an extra relation: `a < b` is stated by `Composition` alone, and it is total because no two `Powers` of `Plus` are the same.
