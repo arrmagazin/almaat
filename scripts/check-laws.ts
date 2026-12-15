@@ -11,6 +11,7 @@
 // - the pattern of an enclosing literal (`{ (x, y) -> … }`);
 // - an index (`Σk ∈ K: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
+// - the name of a dependent domain (`x` in `A: (x ∈ X) ⇒ Y[x]`), to the end of its group;
 // - a single-letter head of another formula on the same page (`P: 2^SampleSpace ⇒ Probability`);
 // - a single-letter term of either book (`Point Mass / δ`); `--also <dir>` reads a dir's pages for these.
 
@@ -67,6 +68,21 @@ function domainName(text: string, start: number): string[] {
   return first && VARIABLE_RE.test(first) ? [first] : [];
 }
 
+/** The name a dependent domain binds past its `⇒`: `x` in `(x ∈ X) ⇒ Y[x]`. */
+function dependentName(text: string, start: number): string[] {
+  const close = text[start] === "(" ? closeOf(text, start) : -1;
+  if (
+    close < 0 ||
+    !text
+      .slice(close + 1)
+      .trimStart()
+      .startsWith("⇒")
+  )
+    return [];
+  const match = /^\s*([\p{L}][₀-₉']*)\s*∈/u.exec(text.slice(start + 1, close));
+  return match && VARIABLE_RE.test(match[1]) ? [match[1]] : [];
+}
+
 /** The variables `law` names outside every binder in scope at their place. */
 function freeIn(law: string, bound: Set<string>): string[] {
   const free = new Set<string>();
@@ -76,6 +92,7 @@ function freeIn(law: string, bound: Set<string>): string[] {
     const ch = law[i];
     if (OPEN.includes(ch)) {
       const arrow = ch === "{" ? arrowOf(law, i) : -1;
+      for (const name of dependentName(law, i)) scopes[scopes.length - 1].add(name);
       scopes.push(new Set(arrow < 0 ? domainName(law, i) : namesIn(law.slice(i + 1, arrow))));
       i = arrow < 0 ? i + 1 : arrow + 2;
       continue;
