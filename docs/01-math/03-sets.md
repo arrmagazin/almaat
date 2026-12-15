@@ -14,6 +14,8 @@ Set *(Sito)*
 
 *NOTE*: `@[x]` passes only `x` and `Z`.
 
+*NOTE*: a `Lawful` `Aton` is a `Set`: it answers each `Arg` with itself or with `Z`.
+
 *NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
 
 *DEF*: a `valent` `Spond` of a `Set` *called* **`Element`** *(Druska)*.

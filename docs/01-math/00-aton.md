@@ -1,6 +1,6 @@
 ---
 title: "Aton"
-description: "Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Set of a law."
+description: "Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Atons of a law."
 keywords: [math, aton]
 ---
 ## Aton
@@ -11,7 +11,7 @@ Aton
 ```sh
 Aton :: `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
-Aton :: `"Name" :: <arg, …> Expr` # names the Set of Atons that make the 'Expr' hold in place of 'Name': see Lawful below
+Aton :: `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Lawful below
 
 Formula :: `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
 Formula :: `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
@@ -140,7 +140,7 @@ Equality *(Pownaja Rownost)*
 ## Law
 
 Lawful
-: `Set` of the `Atons` that make a law hold when put in place of its bound name: the law gives `U`, or `⊤`.
+: `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
 
 > `"::" := <L> { X -> { U | ⊤ | * -> X | X | Z }[L[X]] }`
 

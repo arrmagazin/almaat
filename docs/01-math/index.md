@@ -5,7 +5,7 @@ keywords: [math]
 ---
 The formal core: the structures built directly on the primitive `Aton`.
 
-- [Aton](00-aton.md) — Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Set of a law.
+- [Aton](00-aton.md) — Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Lawful Atons of a law.
 - [Composition](01-composition.md) — Composition of Atons, the Identities and the Nil it leaves unchanged, and the Fixator that partially applies a family.
 - [Binary Predicates](02-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 - [Sets](03-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe.
