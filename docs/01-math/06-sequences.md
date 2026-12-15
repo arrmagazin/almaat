@@ -84,7 +84,7 @@ Matrix (2D-array) *(Mantra)*
 Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
-> `"⊕" := <M> M[0] ⧺ M[1] ⧺ … ⧺ M[n − 1], M ∈ Matrix[n]`
+> `"⊕" := <M> (M ∈ Matrix[|DOM[M]|])[M[0] ⧺ M[1] ⧺ … ⧺ M[|DOM[M]| − 1]]`
 
 ## Currying
 

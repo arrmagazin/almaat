@@ -8,7 +8,7 @@ keywords: [reality, process, time, flow, circuit, ergodic]
 Time *(Chasis\*)*
 : `Ray` whose (`Numbers` =: **`Steps`**) order the `Frames` of a `Flow`.
 
-> `"Time" := Ray[0], t ∈ Time`
+> `"Time" := Ray[0]`
 
 ---
 

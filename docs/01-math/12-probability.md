@@ -53,7 +53,7 @@ Context *(Ataqenne\*)*
 Conditional Event *(Umownaja Zjava\*)*
 : pair of `Context`, `Event`.
 
-> `"ConditionalEvent" := <c,A> (c, A), c ∈ Context, A ∈ Event`
+> `"ConditionalEvent" := <c,A> (c ∈ Context ∧ A ∈ Event)[(c, A)]`
 
 *NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
 
@@ -62,7 +62,7 @@ Conditional Event *(Umownaja Zjava\*)*
 CompleteGroup *(Pownaja Grupa Zjaw\*)*
 : `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
 
-> `"CompleteGroup" := <c,K> COD[{ A -> (c, A) }.K], K ∈ Cluster[SampleSpace]`
+> `"CompleteGroup" := <c,K> (K ∈ Cluster[SampleSpace])[COD[{ A -> (c, A) }.K]]`
 
 *NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.
 

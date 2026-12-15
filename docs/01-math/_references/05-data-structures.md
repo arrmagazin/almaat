@@ -59,7 +59,7 @@ Map<K,V>
 Hash Table
 : `Map` reached by `Composition` with a `Scoring` `Aton` sending every `Key` into an `Interval`.
 
-> `"HashTable" := <A, hash> A.hash, A ∈ Array[COD[A]], COD[hash] ⊆ DOM[A]`
+> `"HashTable" := <A, hash> (A ∈ Array[COD[A]] ∧ COD[hash] ⊆ DOM[A])[A.hash]`
 
 *NOTE*: for `|DOM[hash]| > |DOM[A]|` the hash cannot be `Injective`, so distinct `Keys` land in one cell; the cell holds a `Linked List` of them. Cost stays near-constant while occupancy stays below `|DOM[A]|` — the carrier of database indexes, caches and dictionaries.
 

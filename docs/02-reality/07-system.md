@@ -8,7 +8,7 @@ keywords: [reality, system, participant, communication]
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
-> `"Transition" := <X, i, a, b> a ∈ State[X][i], b ∈ State[X][i + 1]`
+> `"Transition" := <X, i, a, b> (a ∈ State[X][i] ∧ b ∈ State[X][i + 1])[(i, a, b)]`
 
 ---
 
