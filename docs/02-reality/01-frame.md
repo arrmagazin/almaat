@@ -82,6 +82,8 @@ Schema *(Skema)*
 Quality<Frame>
 : `Aton` *from* `Field` of `Frame`.
 
+> `"Quality" :: <M> DOM[Quality] == Field[M]`
+
 ---
 
 Sigma<n> *(Jadro<n>\*)*
