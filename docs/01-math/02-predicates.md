@@ -23,7 +23,7 @@ Logitron
 
 *NOTE*: a `Logitron` is **`commutative`** where `TT[U][Z] IS TT[Z][U]`.
 
-*NOTE*: a named `Logitron` can be written infix, between its two `Predicates`: `∧<P, Q>` is `P ∧ Q`.
+*NOTE*: a named `Logitron` can be written infix, between its two `Predicates`: `∧[P][Q]` is `P ∧ Q`.
 
 ## Logical Connectives
 
@@ -32,112 +32,112 @@ There are sixteen fixations of `Logitrons`, one per `TT`.
 Contradiction
 : `Logitron` that `holds` nowhere.
 
-> `"Contradiction" := <P, Q> Logitron<{ * -> Z }, P, Q>`
+> `"Contradiction" := Logitron[{ * -> Z }]`
 
 ---
 
 Joint Denial
 : `Logitron` that `holds` where neither `P` nor `Q` `holds`.
 
-> `"JointDenial" := <P, Q> Logitron<{ Z | U -> ! | Z }, P, Q>`
+> `"JointDenial" := Logitron[{ Z | U -> ! | Z }]`
 
 ---
 
 Converse Nonimplication
 : `Logitron` that `holds` where `Q` `holds` and `P` does not.
 
-> `"ConverseNonimplication" := <P, Q> Logitron<{ Z | U -> U | Z }, P, Q>`
+> `"ConverseNonimplication" := Logitron[{ Z | U -> U | Z }]`
 
 ---
 
 NotFirst
 : `Logitron` that `holds` where `P` does not.
 
-> `"NotFirst" := <P, Q> Logitron<{ Z | U -> ⊤ | Z }, P, Q>`
+> `"NotFirst" := Logitron[{ Z | U -> ⊤ | Z }]`
 
 ---
 
 Nonimplication
 : `Logitron` that `holds` where `P` `holds` and `Q` does not.
 
-> `"Nonimplication" := <P, Q> Logitron<{ Z | * -> Z | ! }, P, Q>`
+> `"Nonimplication" := Logitron[{ Z | * -> Z | ! }]`
 
 ---
 
 NotSecond
 : `Logitron` that `holds` where `Q` does not.
 
-> `"NotSecond" := <P, Q> Logitron<{ * -> ! }, P, Q>`
+> `"NotSecond" := Logitron[{ * -> ! }]`
 
 ---
 
 Exclusive Disjunction
 : `Logitron` that `holds` where exactly one of `P` and `Q` `holds`.
 
-> `"ExclusiveDisjunction" := <P, Q> Logitron<{ Z | U -> U | ! }, P, Q>`
+> `"ExclusiveDisjunction" := Logitron[{ Z | U -> U | ! }]`
 
 ---
 
 Alternative Denial
 : `Logitron` that `holds` where `P` and `Q` do not both `hold`.
 
-> `"AlternativeDenial" := <P, Q> Logitron<{ Z | U -> ⊤ | ! }, P, Q>`
+> `"AlternativeDenial" := Logitron[{ Z | U -> ⊤ | ! }]`
 
 ---
 
 Conjunction
 : `Logitron` that `holds` where both `P` and `Q` `hold`.
 
-> `"∧" := <P, Q> Logitron<{ Z | U -> Z | U }, P, Q>`
+> `"∧" := Logitron[{ Z | U -> Z | U }]`
 
 ---
 
 Biconditional
 : `Logitron` that `holds` where `P` and `Q` both `hold` or both do not.
 
-> `"Biconditional" := <P, Q> Logitron<{ Z | * -> ! | U }, P, Q>`
+> `"Biconditional" := Logitron[{ Z | * -> ! | U }]`
 
 ---
 
 SecondOnly
 : `Logitron` that `holds` where `Q` `holds`.
 
-> `"SecondOnly" := <P, Q> Logitron<{ * -> U }, P, Q>`
+> `"SecondOnly" := Logitron[{ * -> U }]`
 
 ---
 
 Implication
 : `Logitron` that `holds` where `Q` `holds` or `P` does not.
 
-> `"⟹" := <P, Q> Logitron<{ Z | U -> ⊤ | U }, P, Q>`
+> `"⟹" := Logitron[{ Z | U -> ⊤ | U }]`
 
 ---
 
 FirstOnly
 : `Logitron` that `holds` where `P` `holds`.
 
-> `"FirstOnly" := <P, Q> Logitron<{ Z | U -> Z | ⊤ }, P, Q>`
+> `"FirstOnly" := Logitron[{ Z | U -> Z | ⊤ }]`
 
 ---
 
 Converse Implication
 : `Logitron` that `holds` where `P` `holds` or `Q` does not.
 
-> `"ConverseImplication" := <P, Q> Logitron<{ Z | U -> ! | ⊤ }, P, Q>`
+> `"ConverseImplication" := Logitron[{ Z | U -> ! | ⊤ }]`
 
 ---
 
 Disjunction
 : `Logitron` that `holds` where `P` or `Q` `holds`.
 
-> `"∨" := <P, Q> Logitron<{ Z | U -> U | ⊤ }, P, Q>`
+> `"∨" := Logitron[{ Z | U -> U | ⊤ }]`
 
 ---
 
 Tautology
 : `Logitron` that `holds` everywhere.
 
-> `"Tautology" := <P, Q> Logitron<{ * -> ⊤ }, P, Q>`
+> `"Tautology" := Logitron[{ * -> ⊤ }]`
 
 ## Ternaries
 

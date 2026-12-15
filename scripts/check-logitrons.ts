@@ -4,7 +4,7 @@
 //
 //   bun scripts/check-logitrons.ts docs/01-math/02-predicates.md
 //
-// A connective is a `> \`"Name" := <P, Q> Logitron<{ patterns -> responses }, P, Q>\`` line. Its
+// A connective is a `> \`"Name" := Logitron[{ patterns -> responses }]\`` line: `Logitron` with its `TT` fixed. Its
 // table is `TT[#P][#Q]` for the four pairs of `Z` and `U`, written as `P Q` = `00 01 10 11`:
 // a pattern `Z` or `U` matches that value, `*` any; a response `Z`, `U`, `!` or `⊤` is applied to `#Q`.
 
@@ -28,7 +28,7 @@ const EXPECTED: Record<string, string> = {
   "∨": "0111",
   Tautology: "1111",
 };
-const LINE_RE = /^> `"([^"]+)" := <P, Q> Logitron<\{ (.+?) -> (.+?) \}, P, Q>`/;
+const LINE_RE = /^> `"([^"]+)" := Logitron\[\{ (.+?) -> (.+?) \}\]`/;
 const RESPONSE: Record<string, (q: number) => number> = { Z: () => 0, U: (q) => q, "!": (q) => 1 - q, "⊤": () => 1 };
 
 const split = (text: string) => text.split("|").map((part) => part.trim());
