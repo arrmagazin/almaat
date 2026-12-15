@@ -5,7 +5,7 @@ keywords: [math, signatures]
 ---
 ## Signature, Point, Place, Volume
 
-Signature *(Signatura)*
+Signature
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
 > `"Signature" := <K, N> {i < N} ⇒ K`
