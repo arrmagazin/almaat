@@ -68,11 +68,11 @@ Binary
 ---
 
 n-ary
-: any `n-ary` `Operation`: it takes a `Tuple` of `n` operands.
+: any `Operation`, of any arity `n`: it takes a `Tuple` of `n` operands.
 
-> `"n-ary" :: <S, n> n-ary ∈ Operation[S][n]`
+> `"n-ary" := Operation`
 
-*NOTE*: `combine` is one.
+*NOTE*: `Constant`, `Unary` and `Binary` are its cases `0`, `1` and `2`. The sum `{ t -> Σi ∈ DOM[t]: t[i] }` on `Numerals` is one for every `n`.
 
 ---
 

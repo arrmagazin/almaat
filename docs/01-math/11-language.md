@@ -22,9 +22,9 @@ Alphabet *(Bukvar)*
 Word *(Slogva)*
 : `Tuple` of `Letters` of given `Alphabet`.
 
-> `"Word" := <Alphabet> ⋃[COD[Signature[Alphabet]]]`
+> `"Word" := <A> List[A]`
 
-*NOTE*: the `Union` of the `Signatures` of every length, with `Letters` in place of `Axes`.
+*NOTE*: a `List` over the `Alphabet`: the `Union` of its `Signatures` of every length, with `Letters` in place of `Axes`.
 
 ---
 
@@ -59,11 +59,11 @@ Grammar *(Pravapis)*
 ---
 
 Rewriting *(Perapis\*)*
-: `Graph` of every `Pair` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
+: `Graph` of every `Pair` that applies a `Rule` of the `Grammar` inside a `Word`, keeping the `Letters` before and after it.
 
-> `"Rewriting" := <G> COD[{ (r, (u, v)) | * -> (u ⧺ r[0] ⧺ v, u ⧺ r[1] ⧺ v) | Z }.(G ⨉ (W ⨉ W))]`
+> `"Rewriting" := <G> COD[{ (r, w, i) | * -> (r[0] == { k -> w[i + k] }.Interval[|DOM[r[0]]|])[(w, w.Interval[i] ⧺ r[1] ⧺ { k -> w[i + |DOM[r[0]]| + k] })] | Z }.Volume[(G, List[U], Numerals)]]`
 
-*NOTE*: `W` is `Word[Alphabet]` of the `Grammar`'s `Dictionary`, and `⧺` is `Concatenation`. Each `Pair` puts both sides of the `Rule` between the same `u` and `v`; with `u` and `v` empty, the `Rule` applies to the whole `Word`.
+*NOTE*: where `w` holds `r[0]` from place `i` on, the `Pair` keeps the `Letters` of `w` before `i` (`w.Interval[i]`) and after `r[0]`, and puts `r[1]` between them with `⧺`, `Concatenation`. A side with no `Letters` is `Puston`, the empty `Tuple`, which `⧺` drops: it is computed, never listed, since no `Set` holds `Puston`.
 
 ---
 

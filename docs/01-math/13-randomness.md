@@ -104,7 +104,7 @@ Bernoulli Distribution
 Binomial Distribution
 : `Distribution` of the count of successes in a `Sample` of `n` Bernoulli trials.
 
-> `"Binomial" := <n, p> { k -> (k ∈ Interval[n + 1])[C[n][k] × p ↑ k × (1 − p) ↑ (n − k)] }`
+> `"Binomial" := <n, p> { k -> (k ∈ Interval[n + 1])[(Πi ∈ Interval[k]: (n − i) / (i + 1)) × p ↑ k × (1 − p) ↑ (n − k)] }`
 
 - **Expected Value** — `n × p`.
 - **Variance** — `n × p × (1−p)`.
@@ -150,9 +150,9 @@ Normal Distribution
 Sample *(Vybarka\*)*
 : any `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `"Sample" :: <n, X> { i -> Sample ∈ Tuple[n][RandomVariable] ; i ∈ Interval[n] ⟹ Dist[Sample[i]] == Dist[X] }`
+> `"Sample" :: <n, X> Sample ∈ Tuple[n][RandomVariable] ; { i -> i < n ⟹ Dist[Sample[i]] == Dist[X] } ; { (J, x) | * -> (J ⊆ Interval[n] ; |J| > 0) ⟹ P[⋂[COD[{ i -> DOM[@[x[i]].Sample[i]] }.J]]] == (Πi ∈ J: Dist[Sample[i]][x[i]]) | U }`
 
-*NOTE*: *independent and identically distributed* (i.i.d.); the independence is mutual, as for `Independent Events` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
+*NOTE*: *independent and identically distributed* (i.i.d.). The last law is the mutual independence of `Independent Events`: for every non-empty `Sub` `J` of the places and any values `x`, the joint `Probability` is the product of the `Distributions` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 
 ---
 

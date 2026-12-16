@@ -218,7 +218,9 @@ Outcome Sum Rule
 Laplace Rule
 : where every `Outcome` is equally likely, the `Probability` of an `Event` is its share of the `SampleSpace`.
 
-> `{ A -> P[A] == |A| / |SampleSpace| }`
+> `{ A -> (|COD[{ ω -> P[{ω}] }.SampleSpace]| == 1 ; A ⊆ SampleSpace) ⟹ P[A] == |A| / |SampleSpace| }`
+
+*NOTE*: the condition reads *every `Elementary Event` has the same `Probability`*: one value over all `Outcomes`.
 
 ### Probability Space and Distributions
 
