@@ -170,9 +170,9 @@ Additivity Axiom
 ---
 
 Countable Additivity Axiom
-: the same sum over any countable `Set` of `Events` no two of which share an `Outcome`.
+: the same sum over any countable `Cluster` of `Events`.
 
-> `{ K -> K ∈ non-intersecting ⟹ P[⋃[K]] = ΣA ∈ K: P[A] }`
+> `{ K -> K ∈ Cluster ⟹ P[⋃[K]] = ΣA ∈ K: P[A] }`
 
 *NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Random Variables](13-randomness.md#named-distributions) need it.
 
@@ -306,7 +306,7 @@ Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 
 > `{ (K, A) | * -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ Support[P][K]: Pc[B][A] × P[B] | U }`
 
-*NOTE*: the `Cluster` splits A into `non-intersecting` pieces `A ∩ B`; the `Additivity Axiom` sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
+*NOTE*: the `Cluster` splits A into `Mutually Exclusive` pieces `A ∩ B`; the `Additivity Axiom` sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 
 ---
 
@@ -324,7 +324,7 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 
 > `"Independent" := <A,B> P[A ∩ B] = P[A] × P[B]` — equivalently `Pc[B][A] = P[A]` when `P[B] > 0`
 
-*NOTE*: conditioning on B leaves A unchanged. Not the same as mutually exclusive: `non-intersecting` `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] × P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
+*NOTE*: conditioning on B leaves A unchanged. Not the same as `Mutually Exclusive`: such `Events` of non-zero `Probability` are never `Independent`, since `P[A ∩ B]` is `0` while `P[A] × P[B]` is not. A `Set` of `Events` is *mutually* independent when the product rule holds for every `Sub` of it; pairwise independence does not suffice.
 
 ---
 
