@@ -9,21 +9,23 @@ Aton
 : *transition* between `Atons` settled by a pattern-matching formula:
 
 ```sh
+# *NOTE*: `X…` is a row of `X`, any length, joined by the mark around it: `|` in a Match, `,` in `<…>` and `(…)`.
+
 Aton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
-Aton ::= `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Class below
+Aton ::= `"Name" :: <arg…> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Class below
 
-Formula ::= `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
-Formula ::= `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
+Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
+Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
 Match ::= `x -> Expr` # one pattern, a name: the 'Expr' calls the `Arg` 'x': `"U" := { x -> x }`.
-Match ::= `Pattern | … | * -> Expr | … | Expr` # patterns stand left of `->`, responses right of it, paired by position; `…` stands for more `Patterns` and their responses; the last pattern is `*`, so every `Arg` gets a response.
+Match ::= `Pattern… | * -> Expr… | Expr` # patterns stand left of `->`, responses right of it, paired by position; the last pattern is `*`, so every `Arg` gets a response.
 
 # *NOTE*: Tried left to right, the first matching pattern gives its response.
 
 Pattern ::= `name` # a name that is not an arg matches any `Arg` and names it in the response, even a name defined before: `{ i -> … }`.
 Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': an arg, `A` in `@`, or a defined name in quotes, `"Z"` in `#`.
-Pattern ::= `(name, …)` # matches a `Tuple` and names its parts.
+Pattern ::= `(name…)` # matches a `Tuple` and names its parts.
 Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names none: a response that uses the `Arg` takes a `name` pattern instead.
 
 Expr ::= `name` # an arg, a name a Pattern bound, or a name defined before.

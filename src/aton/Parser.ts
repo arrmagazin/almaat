@@ -49,7 +49,7 @@ export class Parser {
   static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
   static readonly BINDERS: ReadonlySet<string> = BINDERS;
 
-  /** A formula line: `"Name" := Formula`, `"Name" :: <arg, …> Expr`, `Name { Match }`, or a statement. */
+  /** A formula line: `"Name" := Formula`, `"Name" :: <arg…> Expr`, `Name { Match }`, or a statement. */
   static def(src: string): Def {
     const p = new Parser(tokenize(src));
     const def = p.def();

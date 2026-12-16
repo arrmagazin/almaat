@@ -1,6 +1,6 @@
 // The types of the Aton model: the grammar of `docs/01-math/00-aton.md`, one type per rule, and the core term.
 
-/** `Aton ::= "Name" := Formula` | `"Name" :: <arg, …> Expr`; a line with no head is a statement (`P: 2^S ⇒ Probability`). */
+/** `Aton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is a statement (`P: 2^S ⇒ Probability`). */
 export type Def =
   | { kind: "define"; name: string; formula: Formula }
   | { kind: "law"; name: string; args: string[]; law: Expr }
@@ -9,10 +9,10 @@ export type Def =
 /** A `Def` that names an Aton. */
 export type NamedDef = Exclude<Def, { kind: "statement" }>;
 
-/** `Formula ::= <arg, …> Expr`: `<…>` is omitted when there are no args; `{ Match }` is one form of `Expr`. */
+/** `Formula ::= <arg…> Expr`: `<…>` is omitted when there are no args; `{ Match }` is one form of `Expr`. */
 export type Formula = { args: string[]; body: Expr };
 
-/** `Match ::= Pattern | … -> Expr | …`: paired by position, tried left to right. */
+/** `Match ::= Pattern… | * -> Expr… | Expr`: paired by position, tried left to right. */
 export type Match = { patterns: Pattern[]; responses: Expr[] };
 
 export type Pattern =
