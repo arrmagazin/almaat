@@ -3,7 +3,6 @@ title: "Rational Numbers"
 description: "Ratios of Integers, their Proportion, the Rationals, and Rational Arithmetic."
 keywords: [numbers, rationals]
 ---
-## Rational Numbers
 
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.

@@ -3,7 +3,6 @@ title: "Presence and Absence"
 description: "Presence of an Aton, the Universe closed under it, and the Complement and Absence of a Set."
 keywords: [sets, universe]
 ---
-## Presence and Absence
 
 Presence
 : `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.

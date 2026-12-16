@@ -3,7 +3,6 @@ title: "Complex Numbers"
 description: "Complexes as Tuples of two Rationals, the Imaginary Unit, the Conjugate, and Complex Arithmetic."
 keywords: [numbers, complex]
 ---
-## Complex Numbers
 
 Complex
 : `Tuple` of two `Rationals`: a real part and an imaginary part.

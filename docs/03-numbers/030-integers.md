@@ -3,7 +3,6 @@ title: "Integers"
 description: "Integers as Tuples of Numbers, their Negation, and Integer Arithmetic."
 keywords: [numbers, integers]
 ---
-## Integers
 
 Integer *(Cely Lik)*
 : `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
