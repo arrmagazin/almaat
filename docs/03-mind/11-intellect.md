@@ -8,6 +8,8 @@ keywords: [mind, intellect]
 Intellect *(Rozum)*
 : the capacity of a `Mind` to form, validate, and apply its own `Reality`.
 
+> `"Intellect" := (Cognition, Validation, Learning, Skill, Rationale)`
+
 *NOTE*: the sections below name its parts — `Cognition` forms, `Validation` corrects, `Learning` retains, `Skill` applies, and `Rationale` carries it under insufficient `Knowledge`.
 
 ## Reality and Experience
@@ -20,6 +22,8 @@ Intellect *(Rozum)*
 
 Experience *(Dosved)*
 : `Knowledge` obtained through observation — whether everyday lived experience or deliberate experimentation.
+
+> `"Experience" :: Experience ∈ Knowledge`
 
 *NOTE*: the empirical counterweight to `Thesis`: `Experience` grounds `Knowledge` in actually-traversed `Trajectory`.
 
@@ -65,6 +69,8 @@ Learning *(Vuqba\*)*
 Prediction *(Vesqun\*)*
 : a `Thought` projected forward in `Step` according to current `Knowledge`.
 
+> `"Prediction" :: Prediction: Knowledge ⨉ Thought ⇒ Thought`
+
 *NOTE*: `Prediction` quality is what `Validation` measures and what `Learning` improves.
 
 ---
@@ -81,6 +87,8 @@ Skill *(Navyk)*
 Bias *(Naxil)*
 : a systematic distortion in a `Mind`'s `Codebook` that produces consistent mis-mapping of `Signal` to `Thought`.
 
+> `"Bias" :: Bias: Codebook ⇒ Codebook`
+
 *NOTE*: the shadow of `Memory` — biases are stabilized weight patterns that no longer match the current `Environment`. **Invisible from within** the affected `Mind` — but detectable via `Validation` across diverse `Circumstances`, or via cross-`Mind` `Communication` where alternative `Codebooks` make the discrepancy visible. `Bias` at the `Codebook` level corresponds to **`Stagnation`** at the `Paradigm` level (in [Evolution](../02-reality/15-evolution.md)).
 
 ---
@@ -91,6 +99,8 @@ A `Mind` realizes its `Paradigm` as a method of using `Knowledge`: the apparatus
 
 Rationale *(Racyja)*
 : a set of universal principles for making `Solution` under conditions of insufficient `Knowledge`.
+
+> `"Rationale" :: Rationale: Doubt ⇒ Solution`
 
 *NOTE*: the default heuristics applied when `Validation` cannot be completed in time. Pragmatic shortcuts grounded in accumulated `Experience` — the "good enough" function when full `Cognition` is too costly.
 

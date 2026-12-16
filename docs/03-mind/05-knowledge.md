@@ -8,10 +8,14 @@ keywords: [mind, knowledge]
 Opinion *(Merkovanne)*
 : an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
 
+> `"Opinion" :: Opinion: Expression ⇒ View ⨉ Place ⇒ {U, Z}`
+
 ---
 
 Doubt *(Sumlev\*)*
 : a suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
+
+> `"Doubt" :: Doubt ∈ Opinion ; Doubt[View][Place] IS Z`
 
 ---
 
@@ -48,6 +52,8 @@ Concept *(Paniatte)*
 
 Knowledge *(Veda)*
 : a `Set` of `Opinions` that a `Mind` uses to predict and act upon `Reality`.
+
+> `"Knowledge" :: Knowledge ⊆ Opinion`
 
 *NOTE*: `Knowledge` is not Being itself — only its representation. Well-formed `Knowledge` has four properties:
 

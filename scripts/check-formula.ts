@@ -2,7 +2,7 @@
 // Fails on a definition with no formula, and on a formula the model cannot read. Run in this repo, as its
 // `npm run check:formula`:
 //
-//   bun scripts/check-formula.ts docs/01-math docs/02-reality
+//   bun scripts/check-formula.ts docs/01-math docs/02-reality docs/03-mind
 //
 // It reads the pages right inside each given folder. A definition is a term line followed by a `: ` line; its
 // formula is a `> \`…\`` line before the next `---`, heading or definition. A formula is valid when `Book`

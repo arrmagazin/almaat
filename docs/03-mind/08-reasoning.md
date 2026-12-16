@@ -6,10 +6,14 @@ keywords: [mind, reasoning]
 Reasoning *(Razvazhanne\*)*
 : the process of generating new *a priori* `Knowledge` (conclusions) from existing `Knowledge` (premises).
 
+> `"Reasoning" :: Reasoning: Knowledge ⇒ Knowledge`
+
 ---
 
 Inference *(Vysnova\*)*
 : a path of `Reasoning` that either validates a given `Opinion` or constructs a new valid `Opinion`.
+
+> `"Inference" :: Inference: Knowledge ⇒ Opinion`
 
 *NOTE*: the mechanism by which `Proof` is assembled.
 
@@ -18,10 +22,14 @@ Inference *(Vysnova\*)*
 Logic *(Logika\*)*
 : a constructive way of inferencing based on an *a priori* foundation.
 
+> `"Logic" :: Logic: Thesis ⇒ Opinion`
+
 ---
 
 Intuition *(Intuicyja\*)*
 : a non-constructive, direct way of reasoning without need of external foundations or proof.
+
+> `"Intuition" :: Intuition: Thought ⇒ Opinion`
 
 ## Types of Reasoning
 

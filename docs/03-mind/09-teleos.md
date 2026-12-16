@@ -8,6 +8,8 @@ keywords: [mind, teleos]
 Agent *(Dzejaq)*
 : a `Participant` able to commit to a projected `Goal`, to select a `Solution` reaching it, and to sustain that commitment via `Will`.
 
+> `"Agent" :: Agent ∈ Participant ; Agent: Goal ⇒ Solution`
+
 *NOTE*: extends `Participant` with **telos**: the `Behavior` of an `Agent` is not solely a function of present `Communication` but is shaped by an internal model of an intended Future.
 
 ---
@@ -15,12 +17,16 @@ Agent *(Dzejaq)*
 Self-Efficacy *(Ragna)*
 : `Opinion` about the possibility of an `Agent`'s personal influence on the Future.
 
+> `"Self-Efficacy" :: Self-Efficacy: Agent ⨉ Future ⇒ Opinion`
+
 *NOTE*: the `Agent`'s belief about its own causal capacity. Distinct from `Potency`: `Self-Efficacy` is opinion about *self* as cause; `Potency` is opinion about *`Plan`* (or `Paradigm`, `Goal`) feasibility. `Self-Efficacy` is itself causal — believed efficacy shapes actual efficacy through `Will`.
 
 ---
 
 Will *(Volia)*
 : the sustained commitment of an `Agent` to a `Goal` across shifting `Circumstances`.
+
+> `"Will" :: Will: Agent ⨉ Goal ⇒ Circumstances ⇒ Solution`
 
 *NOTE*: the `Agent`'s resistance to `Communication` from the `Environment` that would re-evaluate `Drive` toward competing `Core-Need`.
 
@@ -38,12 +44,16 @@ Core-Value *(Skarb)*
 Core-Need *(Patreba)*
 : what is deemed necessary for satisfying `Core-Value`.
 
+> `"Core-Need" :: Core-Need: Core-Value ⇒ {State}`
+
 *NOTE*: the derived non-negotiables — concrete conditions that make a `Core-Value`-aligned `Future` attainable.
 
 ---
 
 Drive *(Prugna)*
 : a tension between evaluations of Being (actual) and Needed (required).
+
+> `"Drive" :: Drive: State ⨉ Core-Need ⇒ Number`
 
 *NOTE*: the gap between current `State` and required `State` — the fundamental deficit that drives action.
 
@@ -60,6 +70,8 @@ Decision-Context *(Ataqenne Rashennia\*)*
 
 Goal *(Ajmeta)*
 : an image of a `Future` selected for achievement, given `Drive` and `Potency` across alternative `Plan`.
+
+> `"Goal" :: Goal: Drive ⨉ Potency ⇒ Future`
 
 *NOTE*: a top-level declaration of conditions to satisfy in a given Context.
 
@@ -86,12 +98,16 @@ Quality-Attribute *(Jakost)*
 Resources *(Majno)*
 : a series of Entities available for use according to their `Purpose`.
 
+> `"Resources" :: Resources: Time ⇒ {Entity}`
+
 *NOTE*: Matter of any sort in possession, *consumed* along a `Plan`. `Resources` are a flow concept (drained across `Step`), not a static possession.
 
 ## Commitment and Outcome
 
 Solution *(Rashenne)*
 : a commitment to a specific `Plan`, chosen by trading expected `Core-Value`-satisfaction across `Potency`-weighted `Futures` against anticipated `Resources` `Cost` and accepted risk under `Circumstances`.
+
+> `"Solution" :: Solution: Decision-Context ⨉ Circumstances ⇒ Plan`
 
 *NOTE*: the concrete commitment — `Solution` converts `Potency` (possibility) into action.
 
@@ -100,10 +116,14 @@ Solution *(Rashenne)*
 Outcome *(Vynik)*
 : what executing a `Solution` produces.
 
+> `"Outcome" :: Outcome: Solution ⇒ State`
+
 ---
 
 Success *(Pospex)*
 : achievement of a `Goal` without worsening overall `Potency`.
+
+> `"Success" :: Success: Agent ⨉ Solution ⇒ {U, Z}`
 
 *NOTE*: the baseline criterion for a sound `Solution` — a "success" that depletes future capability is not `Success`.
 
@@ -112,6 +132,8 @@ Success *(Pospex)*
 Victory *(Peremoga)*
 : a `Solution` whose `Success` is at the expense of other `Agent`s.
 
+> `"Victory" :: <A> Victory ∈ Solution ; Success[(A, Victory)] IS U ; |{ B -> (B ∈ Agent ∧ Success[(B, Victory)] IS Z)[B] }| > 0`
+
 *NOTE*: Zero-sum by construction, and structurally fragile — those it costs become future `Communication` against the victor. Contrast `Synergy` below.
 
 ---
@@ -119,12 +141,16 @@ Victory *(Peremoga)*
 Synergy *(Gorazd)*
 : a `Solution` whose `Success` is shared by all participating `Agent`s.
 
+> `"Synergy" :: <S> { B -> Synergy ∈ Solution ; B ∈ S ⟹ Success[(B, Synergy)] IS U }`
+
 *NOTE*: positive-sum: mutual benefit. The highest-quality `Solution` within a multi-`Agent` `System`.
 
 ---
 
 Cost *(Cana\*)*
 : the `Resources` consumed in executing a `Solution`.
+
+> `"Cost" :: Cost: Solution ⇒ Resources`
 
 *NOTE*: deducted when evaluating whether an `Outcome` is `Success`. `Cost` is the bridge between `Resources` (a stock) and `Outcome` (a flow).
 
@@ -135,6 +161,8 @@ Whether the `Agent` authored the `Solution` at all is taken up below, in `Free-W
 Free-Will *(Svabodnaja Volia\*)*
 : the claimed capacity of an `Agent` to select a `Solution` independent of its prior `State`.
 
+> `"Free-Will" :: { (s, t) | * -> COD[Free-Will] ⊆ Solution ; Free-Will[s] IS Free-Will[t] | U }`
+
 *NOTE*: a free `Solution` in this strong sense requires a chooser exempt from physical law — a cause that is itself uncaused. The burden of proof rests on whoever asserts such a cause. No such uncaused cause has been demonstrated, so `Free-Will` taken literally is unsupported. What survives is a weaker, useful sense given below.
 
 ---
@@ -142,12 +170,16 @@ Free-Will *(Svabodnaja Volia\*)*
 Determinism *(Pradvyznaqanasc\*)*
 : every `Transition`, including a `Solution`, follows necessarily from the prior `State` under fixed law.
 
+> `"Determinism" :: { (s, t) | * -> s IS t ⟹ Determinism[s] IS Determinism[t] | U }`
+
 *NOTE*: the brain is a physical `System` and runs by the same law as the rest of the world. Given the exact same brain `State`, the same `Solution` results, however often it is rerun. The sense that one *could have done otherwise* compares the past `State` against present `Knowledge` the past `State` did not contain; with the actual prior `State`, no other branch was available. `Determinism` does not entail fatalism: see `Computational-Irreducibility` below.
 
 ---
 
 Authorship-Illusion *(Maroka Dzejstva\*)*
 : the conscious sense of being the source of a `Solution` that was in fact produced unconsciously.
+
+> `"Authorship-Illusion" :: Authorship-Illusion: Solution ⇒ Opinion`
 
 *NOTE*: most `Cognition` runs below awareness. The conscious `Agent` is shown a finished result and reads it as its own command.
 
@@ -158,6 +190,8 @@ Authorship-Illusion *(Maroka Dzejstva\*)*
 Veto *(Zaborona\*)*
 : the proposed capacity to cancel an impulse after it surfaces — "free won't" rather than free will.
 
+> `"Veto" :: Veto: Thought ⇒ {U, Z}`
+
 *NOTE*: offered as a fallback once initiation was shown to be unconscious. But the cancellation, too, is initiated unconsciously before the `Agent` is aware of vetoing. Across initiation and veto alike, awareness reads as a live report of work already done, not the order that started it.
 
 ---
@@ -165,12 +199,16 @@ Veto *(Zaborona\*)*
 Forward-Responsibility *(Napieradnaja Adkaznasc\*)*
 : responsibility treated as a lever to change future `Behavior`, not as retributive blame for a freely chosen past act.
 
+> `"Forward-Responsibility" :: Forward-Responsibility: Outcome ⇒ Behavior`
+
 *NOTE*: dropping `Free-Will` does not abolish responsibility; it changes its purpose. If the aim is to assign ultimate blame, the only true culprit recedes to the first cause. If the aim is practical — to prevent recurrence — the `Agent` is still responsible in the way failed brakes are responsible for a crash: we isolate and repair what is dangerous without hating it. Reward and punishment remain valid as programming, shaping the `System` toward useful `Behavior`. This reframes punishment from suffering inflicted for its own sake toward rehabilitation.
 
 ---
 
 Computational-Irreducibility *(Nieskaratnasc Liku\*)*
 : the only way to learn what a `System` will do is to let it run; no shortcut predicts it.
+
+> `"Computational-Irreducibility" :: Computational-Irreducibility: System ⨉ Time ⇒ State`
 
 *NOTE*: why `Determinism` need not feel like a sealed fate. A perfect predictor of every particle — a Laplace's demon — is not buildable: the brain's `Neuron` count and its links give a state space beyond enumeration, coupled to an environment that feeds back each instant. A determined future therefore stays practically unknowable. Moreover the universe may not be deterministic at all: at the smallest scale events appear genuinely random, and randomness can propagate upward (e.g. mutation). But randomness does not restore `Free-Will` — a `Solution` driven partly by chance is still not authored by the `Agent`; it is merely unpredetermined.
 

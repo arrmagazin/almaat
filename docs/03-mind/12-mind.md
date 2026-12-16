@@ -68,12 +68,16 @@ Codebook *(Kodavik\*)*
 Message *(Vestka)*
 : a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
 
+> `"Message" :: <K> Message ∈ Signal ; K ∈ Codebook ; K[Message] ∈ Thought`
+
 *NOTE*: the unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.
 
 ---
 
 Memory *(Pamiac)*
 : a persistent modification of `Neuron` weights such that prior `Thought` can be re-evoked by partial `Signal`.
+
+> `"Memory" :: Memory: Signal ⇒ Thought`
 
 *NOTE*: Compression of past `Signals` into the structure of the `Mind` itself. `Memory` is not storage of past `Thought` — it is the *disposition to reproduce them*. Re-evocation is reconstruction, not retrieval.
 

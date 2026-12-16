@@ -14,7 +14,7 @@ Sections 04–08 continue in `../gumanitarium`. Its pages use the terms defined 
 
 | Part | Rule |
 | --- | --- |
-| Formula | Most definitions carry one: a `> formula` line in the notation of [09-aton-grammar.md](../docs/_references/09-aton-grammar.md). In `01-math` and `02-reality` every definition does, `Aton` aside, and `check:formula` reads each with the model. |
+| Formula | Every definition carries one, `Aton` aside: a `> formula` line in the notation of [09-aton-grammar.md](../docs/_references/09-aton-grammar.md). `check:formula` reads each with the model. |
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | `_references` | A folder the book leaves out. The index inside it and the index of its section list its pages; the root index does not. |
 | Sources | A page has no `Sources` section: its sources go under its title in [sources.md](../docs/01-math/sources.md). A `[^n]` footnote stays on its page. |

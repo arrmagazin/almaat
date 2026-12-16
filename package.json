@@ -47,7 +47,7 @@
     "check:links": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-links.ts",
     "check:index": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-index.ts",
     "check:terms": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-terms.ts --also ../gumanitarium/docs",
-    "check:formula": "bun scripts/check-formula.ts docs/01-math docs/02-reality",
+    "check:formula": "bun scripts/check-formula.ts docs/01-math docs/02-reality docs/03-mind",
     "check:logitrons": "bun scripts/check-logitrons.ts docs/01-math/02-predicates.md",
     "check:model": "bun test src/aton",
     "check:laws": "git ls-files 'docs/*.md' | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",

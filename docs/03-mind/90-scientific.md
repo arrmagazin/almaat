@@ -8,13 +8,19 @@ keywords: [mind, scientific]
 Scientific Method *(Navukovy Sposab\*)*
 : a generalized empirical *a posteriori* approach to earning `Scientific Knowledge` from experimental data, with awareness of cognitive abilities and `Bias`.
 
+> `"ScientificMethod" :: ScientificMethod: Data ⇒ ScientificKnowledge`
+
 ## Scientific Criteria
 
 Scientific Criteria *(Navukovyja Merki\*)*
 : the nine requirements a `Knowledge` claim must satisfy, from Inner Correctness to Reproducibility.
 
+> `"ScientificCriteria" :: { i -> DOM[ScientificCriteria] == Interval[9] ; i ∈ Interval[9] ⟹ ScientificCriteria[i] ∈ Predicate }`
+
 Scientific Knowledge *(Navukovaja Veda\*)*
 : `Knowledge` that definitely meets `Scientific Criteria`.
+
+> `"ScientificKnowledge" :: <C> { i -> ScientificKnowledge ∈ Knowledge ; C ∈ ScientificCriteria ; i ∈ Interval[9] ⟹ C[i][ScientificKnowledge] IS U }`
 
 ---
 
@@ -40,6 +46,8 @@ Scientific Process *(Navukovy Praces\*)*
 3. **Predictions** — inductive and deductive `Reasoning` from the hypothesis or theory.
 4. **Experiments** — tests of the predictions under described conditions.
 5. **Review** — independent scrutiny of all of the above.
+
+> `"ScientificProcess" :: ScientificProcess: Knowledge ⨉ Data ⇒ Knowledge`
 
 ```svg
 <Panel flow="LR">
