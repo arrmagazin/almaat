@@ -9,5 +9,6 @@ build/
 firebase-debug*.log
 www/dist/
 www/index.json
+www/glossary.json
 www/sitemap.xml
 dist-newstyle/
