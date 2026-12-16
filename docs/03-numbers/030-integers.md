@@ -1,0 +1,33 @@
+---
+title: "Integers"
+description: "Integers as Tuples of Numbers, their Negation, and Integer Arithmetic."
+keywords: [numbers, integers]
+---
+## Integers
+
+Integer *(Cely Lik)*
+: `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
+
+> `"Integer" := <p,q> { (r, s) | * -> (p + s == r + q)[(r, s)] | Z }`
+
+*NOTE*: every `Number` `n` is the `Integer` `Integer[n][0]`. `Total Order` extends to `Integers` by `Integer[p][q] < Integer[r][s] ⟺ p + s < r + q`.
+
+---
+
+Negation (−)
+: the `Integer` that swaps the two sides of another.
+
+> `"−Integer" := <p,q> Integer[q][p]`
+
+*NOTE*: `Subtraction` is `Add` of a `Negation`: `a − b := a + (−b)`, defined for any two `Integers`.
+
+---
+
+Integer Arithmetic
+: `Add` and `Times` carried to `Integers`, side by side.
+
+> `Integer[p][q] + Integer[r][s] := Integer[p + r][q + s]`
+>
+> `Integer[p][q] × Integer[r][s] := Integer[p × r + q × s][p × s + q × r]`
+
+*NOTE*: on `Integer[n][0]` both agree with `Add` and `Times` of `Numbers`.

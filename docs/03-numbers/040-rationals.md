@@ -1,0 +1,42 @@
+---
+title: "Rational Numbers"
+description: "Ratios of Integers, their Proportion, the Rationals, and Rational Arithmetic."
+keywords: [numbers, rationals]
+---
+## Rational Numbers
+
+Ratio
+: `Tuple` of two `Integers`, the second not `0`.
+
+> `"/" := <p,q> (![q == 0])[(p, q)]` — short `p / q`
+
+---
+
+Proportion
+: `Equivalence` of `Ratios` by cross-multiplication.
+
+> `"≃" := { (p, q) | * -> { (r, s) | * -> p × s == r × q | Z } | Z }` — short `(p, q) ≃ (r, s)`
+
+---
+
+Rational
+: `Set` of all `Proportion`-equivalent `Ratios`.
+
+> `"Rational" := <p,q> DOM[≃[(p, q)]]`
+
+*DEF*: the `Set` of all `Rationals` *called* **`ℚ`**.
+
+*NOTE*: every `Integer` `n` is the `Rational` `Rational[n][1]`. `Total Order` extends to `Rationals` by `p / q < r / s ⟺ p × s < r × q`, for `q` and `s` above `0`: a `Ratio` with a negative second is first read as `(−p) / (−q)`.
+
+---
+
+Rational Arithmetic
+: `Add`, `Times` and their reversals carried to `Rationals`.
+
+> `p / q + r / s := (p × s + r × q) / (q × s)`
+>
+> `(p / q) × (r / s) := (p × r) / (q × s)`
+>
+> `(p / q) / (r / s) := (![r == 0])[(p × s) / (q × r)]`
+
+*NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.

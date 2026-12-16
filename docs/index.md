@@ -31,7 +31,9 @@ The `Numbers` are the chains of `Plus`, the `Tuples` run over them, and the `Int
 
 - [Numerals](03-numbers/010-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility.
 - [Sequences](03-numbers/020-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, Matrices, and the counts of combinatorics over them.
-- [Integers and Rationals](03-numbers/030-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
+- [Integers](03-numbers/030-integers.md) — Integers as Tuples of Numbers, their Negation, and Integer Arithmetic.
+- [Rational Numbers](03-numbers/040-rationals.md) — Ratios of Integers, their Proportion, the Rationals, and Rational Arithmetic.
+- [Complex Numbers](03-numbers/050-complex.md) — Complexes as Tuples of two Rationals, the Imaginary Unit, the Conjugate, and Complex Arithmetic.
 
 ## 04 — Structures · Relating
 
