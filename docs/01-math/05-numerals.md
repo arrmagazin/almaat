@@ -75,6 +75,15 @@ Times
 
 ---
 
+Exponent
+: `Times` of a `Number` by itself, as many times as another `Number` counts.
+
+> `"↑" := <n, k> ((×[n])^k)[1]` — infix `n ↑ k`, and `n²` is `n ↑ 2`
+
+*NOTE*: `^` composes, so on `Numbers` `n^k` is `n × k`; `↑` multiplies: `2 ↑ 3` is `8`.
+
+---
+
 LessThan
 : a `Number` that reaches another by adding a `Number` other than `Proston`.
 

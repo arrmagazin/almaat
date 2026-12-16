@@ -87,7 +87,7 @@ describe("parser", () => {
     };
     expect(body('"Eq" := <O, S> R[O][S], T[O][S]')).toBe(body('"Eq" := <O, S> R[O][S] ; T[O][S]'));
     expect(k("(a, −b)")).toBe(k("(a, 0 − b)"));
-    expect(k("√n × (x − m)²")).toBe(k("×[√[n]][^[−[x][m]][2]]"));
+    expect(k("√n × (x − m)²")).toBe(k("×[√[n]][↑[−[x][m]][2]]"));
     expect(k("W[u]⁻¹")).toBe(k("⁻¹[W[u]]"));
     expect(k("Aₙ₋₁")).toBe("Aₙ₋₁");
   });

@@ -23,7 +23,7 @@ const LEVELS: string[][] = [
   ["∪", "∖", "+", "−", "⧺"],
   ["∩", "×", "⨉", "/"],
   ["."],
-  ["^"],
+  ["^", "↑"],
 ];
 const RIGHT = new Set(["⟹", "⇒", "⟺"]);
 const INFIX = new Set(LEVELS.flat());
@@ -153,7 +153,7 @@ export class Parser {
         e = { kind: "apply", fn: e, arg };
       } else if (this.is("²")) {
         this.next();
-        e = { kind: "infix", op: "^", left: e, right: { kind: "name", name: "2" } };
+        e = { kind: "infix", op: "↑", left: e, right: { kind: "name", name: "2" } };
       } else if (this.is("⁻¹")) {
         this.next();
         e = { kind: "apply", fn: { kind: "name", name: "⁻¹" }, arg: e };
