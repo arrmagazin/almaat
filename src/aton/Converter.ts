@@ -5,6 +5,8 @@
 // - η: `{ x -> f[x] }` is `f` when `x` is not free in `f`.
 // - `same` is `IS`: `true` once both become the same text, `false` once both are reached and still
 //   differ, `undefined` otherwise (an open name, or no normal form within the fuel).
+// - Case split: two literals are compared on a fresh name for their Arg; a pattern test on that name
+//   that cannot be decided splits it, once the name *is* the pattern and once it *is not*.
 
 import { Divergent } from "./Divergent";
 import { Fuel } from "./Fuel";
@@ -12,7 +14,17 @@ import { app } from "./impl/app";
 import { key } from "./impl/key";
 import type { Clause, Defs, Pat, Same, Term } from "./types";
 
+/** How many case splits one comparison of two literals may take. */
+const SPLITS = 6;
+
 export class Converter {
+  /** Fresh names that stand for the Arg of two literals under comparison. */
+  private readonly rigid = new Set<string>();
+  /** Per fresh name, the keys of the Atons it is known not to be. */
+  private readonly unlike = new Map<string, Set<string>>();
+  /** Pattern tests on a fresh name that could not be decided: the cases to split on. */
+  private readonly blocked: { name: string; term: Term }[] = [];
+
   constructor(
     readonly defs: Defs,
     readonly limit = 20_000
@@ -52,8 +64,11 @@ export class Converter {
         if (a.t === "tuple" || a.t === "lit" || a.t === "set") continue;
         return undefined;
       }
-      const m = this.same(c.pat.term, arg, fuel);
-      if (m === undefined) return undefined;
+      const m = this.isNot(c.pat.term, arg) ? false : this.same(c.pat.term, arg, fuel);
+      if (m === undefined) {
+        this.block(c.pat.term, arg);
+        return undefined;
+      }
       if (m) return subst(c.body, arg);
     }
     return undefined;
@@ -106,8 +121,44 @@ export class Converter {
     }
   }
 
+  /** Whether a fresh name is known not to be the other side: the `*is not*` case of a split. */
+  private isNot(a: Term, b: Term): boolean {
+    const not = (n: Term, other: Term) => n.t === "ref" && this.unlike.get(n.name)?.has(key(other)) === true;
+    return not(a, b) || not(b, a);
+  }
+
+  /** Records an undecided test of a fresh name against a closed Aton, to split on. */
+  private block(a: Term, b: Term): void {
+    for (const [n, other] of [
+      [a, b],
+      [b, a],
+    ] as const)
+      if (n.t === "ref" && this.rigid.has(n.name) && closed(other, this.rigid))
+        this.blocked.push({ name: n.name, term: other });
+  }
+
+  /** Compares two terms in each case of the fresh names they get stuck on. */
+  private cases(a: Term, b: Term, fuel: Fuel, depth: number, bound: Set<string>, splits: number): Same {
+    const mark = this.blocked.length;
+    const result = this.eq(this.nf(a, fuel), this.nf(b, fuel), fuel, depth, bound);
+    const found = this.blocked.splice(mark);
+    if (result === true || splits === 0) return result;
+    const pick = found.find((x) => !this.unlike.get(x.name)?.has(key(x.term)));
+    if (!pick) return result;
+    const yes = this.cases(put(a, pick), put(b, pick), fuel, depth, bound, splits - 1);
+    const not = this.unlike.get(pick.name) ?? new Set<string>();
+    this.unlike.set(pick.name, not);
+    const k = key(pick.term);
+    not.add(k);
+    try {
+      return all([yes, this.cases(a, b, fuel, depth, bound, splits - 1)]);
+    } finally {
+      not.delete(k);
+    }
+  }
+
   /** Compares two normal forms; a named Aton unfolds to its formula when the texts differ. */
-  private eq(a: Term, b: Term, fuel: Fuel, depth = 0): Same {
+  private eq(a: Term, b: Term, fuel: Fuel, depth = 0, bound = new Set<string>()): Same {
     if (key(a) === key(b)) return true;
     for (const [x, y] of [
       [a, b],
@@ -116,23 +167,22 @@ export class Converter {
       const formula = x.t === "ref" ? this.defs.get(x.name) : undefined;
       if (formula) {
         fuel.tick();
-        return this.eq(this.nf(formula, fuel), y, fuel, depth);
+        return this.eq(this.nf(formula, fuel), y, fuel, depth, bound);
       }
     }
-    const differ = (): Same => (open(a, this.defs, depth) || open(b, this.defs, depth) ? undefined : false);
-    const all = (results: Same[]): Same =>
-      results.includes(false) ? false : results.includes(undefined) ? undefined : true;
+    const differ = (): Same =>
+      open(a, this.defs, bound, depth) || open(b, this.defs, bound, depth) ? undefined : false;
     if (a.t !== b.t) return differ();
     switch (a.t) {
       case "app": {
         const y = b as typeof a;
-        return all([this.eq(a.fn, y.fn, fuel, depth), this.eq(a.arg, y.arg, fuel, depth)]);
+        return all([this.eq(a.fn, y.fn, fuel, depth, bound), this.eq(a.arg, y.arg, fuel, depth, bound)]);
       }
       case "tuple":
       case "set": {
         const y = b as typeof a;
         if (a.items.length !== y.items.length) return differ();
-        return all(a.items.map((x, i) => this.eq(x, y.items[i], fuel, depth)));
+        return all(a.items.map((x, i) => this.eq(x, y.items[i], fuel, depth, bound)));
       }
       case "lit": {
         const y = b as typeof a;
@@ -140,13 +190,25 @@ export class Converter {
         return all(
           a.clauses.flatMap((c, i) => {
             const d = y.clauses[i];
+            if (c.pat.p === "any" && d.pat.p === "any") {
+              const name = `·${this.rigid.size}`;
+              const r: Term = { t: "ref", name };
+              this.rigid.add(name);
+              try {
+                const opened = new Set([...bound, name]);
+                return [this.cases(subst(c.body, r), subst(d.body, r), fuel, depth, opened, SPLITS)];
+              } finally {
+                this.rigid.delete(name);
+                this.unlike.delete(name);
+              }
+            }
             const pats: Same =
               c.pat.p === "is" && d.pat.p === "is"
-                ? this.eq(c.pat.term, d.pat.term, fuel, depth)
+                ? this.eq(c.pat.term, d.pat.term, fuel, depth, bound)
                 : patKeyEq(c.pat, d.pat)
                   ? true
                   : differ();
-            return [pats, this.eq(c.body, d.body, fuel, depth + 1)];
+            return [pats, this.eq(c.body, d.body, fuel, depth + 1, bound)];
           })
         );
       }
@@ -222,23 +284,69 @@ function uses(t: Term, level: number): boolean {
   }
 }
 
-/** Whether `t` holds a name with no formula, or a var bound outside `t` (`depth` literals in). */
-function open(t: Term, defs: Defs, depth = 0): boolean {
+/** Whether `t` holds a name with no formula and not `bound`, or a var bound outside `t` (`depth` literals in). */
+function open(t: Term, defs: Defs, bound: Set<string>, depth = 0): boolean {
   switch (t.t) {
     case "var":
       return t.up >= depth;
     case "ref":
-      return !defs.has(t.name);
+      return !defs.has(t.name) && !bound.has(t.name);
     case "app":
-      return open(t.fn, defs, depth) || open(t.arg, defs, depth);
+      return open(t.fn, defs, bound, depth) || open(t.arg, defs, bound, depth);
     case "tuple":
     case "set":
-      return t.items.some((x) => open(x, defs, depth));
+      return t.items.some((x) => open(x, defs, bound, depth));
     case "lit":
       return t.clauses.some(
-        (c) => (c.pat.p === "is" && open(c.pat.term, defs, depth)) || open(c.body, defs, depth + 1)
+        (c) => (c.pat.p === "is" && open(c.pat.term, defs, bound, depth)) || open(c.body, defs, bound, depth + 1)
       );
   }
+}
+
+/** Whether `t` uses no var bound outside it and no fresh name: a split may put it in for one. */
+function closed(t: Term, rigid: Set<string>, depth = 0): boolean {
+  switch (t.t) {
+    case "var":
+      return t.up < depth;
+    case "ref":
+      return !rigid.has(t.name);
+    case "app":
+      return closed(t.fn, rigid, depth) && closed(t.arg, rigid, depth);
+    case "tuple":
+    case "set":
+      return t.items.every((x) => closed(x, rigid, depth));
+    case "lit":
+      return t.clauses.every(
+        (c) => (c.pat.p !== "is" || closed(c.pat.term, rigid, depth)) && closed(c.body, rigid, depth + 1)
+      );
+  }
+}
+
+/** Puts a closed Aton in place of a fresh name: the `*is*` case of a split. */
+function put(t: Term, at: { name: string; term: Term }): Term {
+  switch (t.t) {
+    case "ref":
+      return t.name === at.name ? at.term : t;
+    case "var":
+      return t;
+    case "app":
+      return { t: "app", fn: put(t.fn, at), arg: put(t.arg, at) };
+    case "tuple":
+    case "set":
+      return { t: t.t, items: t.items.map((x) => put(x, at)) };
+    case "lit":
+      return {
+        t: "lit",
+        clauses: t.clauses.map((c) => ({
+          pat: c.pat.p === "is" ? { p: "is", term: put(c.pat.term, at) } : c.pat,
+          body: put(c.body, at),
+        })),
+      };
+  }
+}
+
+function all(results: Same[]): Same {
+  return results.includes(false) ? false : results.includes(undefined) ? undefined : true;
 }
 
 function head(t: Term): Term {

@@ -194,6 +194,13 @@ describe("IS: the same text, now or after conversion", () => {
     expect(is("⊤", "{ * -> U }")).toBe(true);
   });
   test("undecided on an open name", () => expect(is("x", "Z")).toBeUndefined());
+  test("a pattern test on the Arg of two literals splits it: it is the pattern, or it is not", () => {
+    expect(is("@[U].@[U] == @[U]", "⊤")).toBe(true);
+    expect(is("@[U] ⊆ @[U]", "U")).toBe(true);
+    expect(is("#.# == #", "⊤")).toBe(true);
+    expect(is("{ x -> @[U][x] }", "{ x -> x }")).toBe(false);
+    expect(is("!.! == U", "⊤")).toBe(false);
+  });
 
   test("A30: reflexive on a `divergent` Aton", () => {
     const b = new Book([]);
