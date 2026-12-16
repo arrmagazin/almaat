@@ -14,7 +14,7 @@ Composition *(Tvor)*
 
 *NOTE*: the `.` may be dropped in infix form after a one-character punctuation symbol (`#` and `!`): `#P` is `#.P`.
 
-## Identities and Nil
+## Identities
 
 LeftIdentity
 : any `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
@@ -37,7 +37,7 @@ Identity
 
 *NOTE*: `Proston` is the *universal* `Identity`.
 
----
+## Nil
 
 LeftNil
 : any `Aton` that `Composition` with any `Aton` turns into itself, on the left.
