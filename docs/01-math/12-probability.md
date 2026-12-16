@@ -170,9 +170,9 @@ Additivity Axiom
 ---
 
 Countable Additivity Axiom
-: the same sum over any countable `Cluster` of `Events`.
+: the same sum over the `Events` of any countable `Cluster`.
 
-> `{ K -> K ∈ Cluster ⟹ P[⋃[K]] = ΣA ∈ K: P[A] }`
+> `{ K -> K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] = ΣA ∈ K: P[A] }`
 
 *NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Random Variables](13-randomness.md#named-distributions) need it.
 

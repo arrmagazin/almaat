@@ -36,9 +36,9 @@ PowerSet *(Gurba)*
 ---
 
 Cluster *(Kryga)*
-: a `Collection` no two of whose (`Parts` =: **`Fragments`**) share an `Element`.
+: a `Collection` that splits a `Set`: no two of its (`Parts` =: **`Fragments`**) share an `Element`, and their `Union` is that `Set`.
 
-> `"&" := <K> !⋂[K]`
+> `"&" :: <S> { (A, B) | * -> & ⊆ 2^S ; ⋃[&] IS S ; A ∈ & ∧ B ∈ & ⟹ A IS B ∨ A ∩ B IS Z | U }`
 
 ---
 
