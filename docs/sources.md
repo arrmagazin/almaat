@@ -16,6 +16,7 @@ The sources behind each page, under the page's title: the main pages in reading 
 - Samson Abramsky, "The Lazy Lambda Calculus" — convergence to weak head normal form as the observation. (1990)
 - Horatiu Cirstea and Claude Kirchner, "The Rewriting Calculus — Part I" — the ρ-calculus. (2001)
 - Jan Willem Klop, Vincent van Oostrom and Roel de Vrijer, "Lambda Calculus with Patterns" — `λP. M` and its confluence. (2008)
+- Barry Jay and Thomas Given-Wilson, "A Combinatory Account of Internal Structure" — the SF-calculus and its equality of normal forms. (2011)
 
 ## Aton
 

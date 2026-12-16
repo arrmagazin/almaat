@@ -19,6 +19,29 @@ The untyped λ-calculus is the `Aton` core with one kind of literal: a single fr
 
 ## Closest Calculi
 
-- **ρ-calculus** — abstraction over a pattern, `P → M`, with matching as its main rule and non-deterministic results; it encodes both λ and first-order rewriting (Cirstea & Kirchner, 2001). It is the nearest match to a literal `{ p | q -> r | s }`.
-- **λ-calculus with patterns** — `λP. M` abstracts over a whole term, with a condition on the patterns that keeps it confluent (Klop, van Oostrom & de Vrijer, 2008).
-- **SF-calculus** — a factorization combinator `F` reads the inner structure of a term, so it decides the structural equality of normal forms, as `IS` does once both `Args` are reached (Jay & Given-Wilson, 2011).
+Three calculi come closest to the `Aton`: each lets a term read the structure of its argument, which plain λ cannot.
+
+### ρ-Calculus
+
+The rewriting calculus of Cirstea and Kirchner (2001) makes a rewrite rule a term of its own. An abstraction `P → M` takes a pattern `P` in place of a variable. Applied to `N`, it matches `N` against `P` and, for each match found, applies its substitution to `M`. It encodes both the λ-calculus, writing `λx. M` as `x → M`, and first-order term rewriting. It is the nearest match to a literal `{ p | q -> r | s }`.
+
+- **Rule as a term** — `P → M` is a value: it can be passed, returned and applied like any other term.
+- **Matching theory** — the calculus is built over a chosen matching, syntactic or modulo laws such as associativity and commutativity.
+- **Result structure** — a match may fail or succeed in several ways, so an application yields a collection of results: empty on failure, several when the matching theory finds several. The `Aton` takes the first matching pattern and gives `Z` on failure, so its response is always one `Aton`.
+- **Confluence by restriction** — with results collected and patterns unrestricted, the calculus is not confluent; it is shown confluent under restrictions on patterns and evaluation.
+
+### λ-Calculus with Patterns
+
+Klop, van Oostrom and de Vrijer (2008) let λ bind a whole term: `λP. M` abstracts over a pattern `P`. Its β-rule fires only on an argument that is an instance of `P`: `(λP. M) Pσ → Mσ`, where `σ` is a substitution.
+
+- **Pattern abstraction** — one pattern per abstraction, as in λ; a case split still takes several abstractions.
+- **Rigid Pattern Condition** — a condition on the set of patterns that keeps the calculus confluent; pair patterns such as `λ⟨x, y⟩. M` meet it.
+- **Loss of confluence** — patterns that fail the condition, such as an application pattern whose head is a variable, let one term reduce to two that never meet.
+
+### SF-Calculus
+
+Jay and Given-Wilson (2011) replace the `K` of combinatory logic by a factorization combinator `F`, beside the usual `S`. `F` asks whether its first argument is an atom or a compound, and splits a compound into its two parts.
+
+- **Factorable forms** — the arguments `F` may inspect: the operators `S` and `F` and their partial applications. On anything else `F` waits, so it never reads an unfinished computation, and the calculus stays confluent.
+- **Factorization rules** — `F O M N → M` for an operator `O`, and `F (P Q) M N → N P Q` for a compound `P Q`. `K` returns as `F F`: `F F M N → M`, since `F` is an operator.
+- **Structure completeness** — through `F`, a term can compute any function of the inner structure of normal forms, their equality included, which no λ-term or `S K` combination can. It decides the structural equality of normal forms, as `IS` does once both `Args` are reached.
