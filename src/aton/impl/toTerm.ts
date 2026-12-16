@@ -41,7 +41,7 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
     case "match": {
       const clauses = e.match.patterns.map((pattern, k) => {
         const frame: Frame = new Map();
-        const pat = toPat(pattern, frame, globals, scope);
+        const pat = toPat(pattern, frame, globals, scope, e.match.patterns.length);
         return { pat, body: toTerm(e.match.responses[k], globals, [...scope, frame]) };
       });
       if (clauses[clauses.length - 1].pat.p !== "any")
@@ -51,14 +51,15 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
   }
 }
 
-/** A name pattern binds the Arg unless the name is bound already (an arg): then it matches that Arg. A defined name binds too; `"Name"` matches its Aton. */
-function toPat(pattern: Pattern, frame: Frame, globals: Set<string>, scope: Frame[]): Pat {
+/** A name pattern binds the Arg, unless it is an arg (it matches that Arg) or a defined name in a Match of several patterns (it matches that Aton). */
+function toPat(pattern: Pattern, frame: Frame, globals: Set<string>, scope: Frame[], arms: number): Pat {
   switch (pattern.kind) {
     case "star":
       return { p: "any" };
     case "name": {
       const bound = lookup(scope, pattern.name);
       if (bound) return { p: "is", term: bound };
+      if (arms > 1 && globals.has(pattern.name)) return { p: "is", term: { t: "ref", name: pattern.name } };
       frame.set(pattern.name, undefined);
       return { p: "any" };
     }

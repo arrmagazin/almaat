@@ -18,8 +18,8 @@ Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖"
 Match ::= `x -> Expr` # one pattern, a name: the 'Expr' calls the `Arg` 'x': `"U" := { x -> x }`.
 Match ::= `Pattern… | * -> Expr… | Expr` # patterns stand left of `->`, responses right of it, paired by position; the last pattern is `*`, so every `Arg` gets a response. Tried left to right, the first matching pattern gives its response.
 
-Pattern ::= `name` # a name that is not an arg matches any `Arg` and names it in the response, even a name defined before: `{ i -> … }`.
-Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': an arg, `A` in `@`, or a defined name in quotes, `"Z"` in `#`.
+Pattern ::= `name` # a name that is not an arg matches any `Arg` and names it in the response; a defined name does so only as the one pattern of its Match: `{ i -> … }`.
+Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': an arg, `A` in `@`, or a defined name in a Match of several patterns, `Z` in `#`.
 Pattern ::= `(name…)` # matches a `Tuple` and names its parts.
 Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names none: a response that uses the `Arg` takes a `name` pattern instead.
 

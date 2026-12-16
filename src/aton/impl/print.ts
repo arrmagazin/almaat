@@ -52,7 +52,7 @@ export function print(t: Term, names: Names = [], outer = -1): string {
         const parts = c.pat.p === "parts" ? Array.from({ length: c.pat.n }, (_, i) => letter + SUB[i]) : [];
         const whole = c.pat.p === "parts" ? `(${parts.join(", ")})` : uses(c.body) ? letter : "*";
         const is = c.pat.p === "is" && c.pat.term;
-        pats.push(!is ? whole : is.t === "ref" ? `"${is.name}"` : print(is, names));
+        pats.push(!is ? whole : print(is, names));
         bodies.push(print(c.body, [...names, { whole, part: letter }]));
       }
       return `{ ${pats.join(" | ")} -> ${bodies.join(" | ")} }`;

@@ -6,7 +6,7 @@
 //
 // A connective is a `> \`"Name" := Logitron[{ patterns -> responses }]\`` line: `Logitron` with its `TT` fixed. Its
 // table is `TT[#P][#Q]` for the four pairs of `Z` and `U`, written as `P Q` = `00 01 10 11`:
-// a pattern `"Z"` or `"U"` matches that value, `*` or a bare name any (a name binds the Arg); a response `Z`, `U`, `!` or `⊤` is applied to `#Q`.
+// a pattern `Z` or `U` matches that value, `*` or another name any (it binds the Arg); a response `Z`, `U`, `!` or `⊤` is applied to `#Q`.
 
 import { readFileSync } from "node:fs";
 
@@ -39,7 +39,7 @@ function tableOf(patterns: string[], responses: string[]): string {
   let table = "";
   for (const p of [0, 1])
     for (const q of [0, 1]) {
-      const i = patterns.findIndex((pattern) => pattern === `"${"ZU"[p]}"` || !pattern.startsWith('"'));
+      const i = patterns.findIndex((pattern) => pattern === "ZU"[p] || (pattern !== "Z" && pattern !== "U"));
       const response = RESPONSE[responses[i]];
       if (i < 0 || !response) return `no response for P = ${"ZU"[p]}`;
       table += response(q);

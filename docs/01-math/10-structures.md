@@ -45,7 +45,7 @@ Constant
 
 > `"Constant" :: <S> Constant ∈ Operation[S][0]`
 
-*NOTE*: `unit { "Z" | * -> 1 | Z }` and `zero { "Z" | * -> 0 | Z }` are two.
+*NOTE*: `unit { Z | * -> 1 | Z }` and `zero { Z | * -> 0 | Z }` are two.
 
 ---
 

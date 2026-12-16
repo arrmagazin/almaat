@@ -39,7 +39,7 @@ Puston
 Indicator
 : `Aton` responding `empty` only to `Puston`, otherwise `upper`.
 
-> `"#" := { "Z" | * -> Z | U }`
+> `"#" := { Z | * -> Z | U }`
 
 *HINT*: `#[Z]`: the `Arg` `Z` matches the first pattern `"Z"`, so the response is `Z`. `#[x]` for any other `x`: `Z` misses, `*` matches, so the response is `U`.
 
@@ -48,7 +48,7 @@ Indicator
 Invertor
 : `Aton` responding `upper` only to `Puston`, otherwise `empty`.
 
-> `"!" := { "Z" | * -> U | Z }`
+> `"!" := { Z | * -> U | Z }`
 
 ---
 
@@ -62,7 +62,7 @@ Veron (`⊤`)
 Also
 : `Aton` responding with its second `Arg` where the first is `upper` or `Veron`, otherwise `empty`.
 
-> `";" := <L, M> { "U" | "⊤" | * -> M | M | Z }[L]`
+> `";" := <L, M> { U | ⊤ | * -> M | M | Z }[L]`
 
 *NOTE*: written infix: `L ; M`, and `L ; M ; N` for three.
 

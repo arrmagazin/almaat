@@ -82,7 +82,7 @@ Slice *(Zrez)*
 Concatenation *(Zluqenne)*
 : `Tuple` that runs through one `Tuple`, then through another.
 
-> `"⧺" := <a,b> { i -> { "U" | * -> a[i] | b[i − |DOM[a]|] }[i < |DOM[a]|] }` — short `a ⧺ b`
+> `"⧺" := <a,b> { i -> { U | * -> a[i] | b[i − |DOM[a]|] }[i < |DOM[a]|] }` — short `a ⧺ b`
 
 *NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
 
@@ -98,7 +98,7 @@ Matrix (2D-array) *(Mantra)*
 Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
-> `"⊕" := { "Z" | M -> Z | ⊕[M.Interval[|DOM[M]| − 1]] ⧺ M[|DOM[M]| − 1] }`
+> `"⊕" := { Z | m -> Z | ⊕[m.Interval[|DOM[m]| − 1]] ⧺ m[|DOM[m]| − 1] }`
 
 *NOTE*: the rows before the last are flattened first, so `⊕[M]` is `M[0] ⧺ M[1] ⧺ … ⧺ M[|DOM[M]| − 1]`; the empty `Matrix` `Puston` gives the empty `Tuple`.
 

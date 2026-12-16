@@ -255,9 +255,8 @@ export class Parser {
     return { patterns, responses };
   }
 
-  /** `"Name"` matches the Aton a name stands for; a bare name binds the Arg. */
+  /** A name, a `Tuple` of names, `*`, or an `Expr` the Arg must be. */
   private pattern(): Pattern {
-    if (this.peek()?.kind === "string") return { kind: "expr", expr: { kind: "name", name: this.next().text } };
     const e = this.expr();
     if (e.kind === "star") return { kind: "star" };
     if (e.kind === "name") return { kind: "name", name: e.name };

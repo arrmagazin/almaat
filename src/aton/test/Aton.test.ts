@@ -43,7 +43,7 @@ describe("parser", () => {
     expect(print(toTerm(Parser.expr("(Σi ∈ S: |f[i]|) > max j: g[j]"), new Set()))).toBe(
       "(Σx ∈ S: |f[x]|) > (max x: g[x])"
     );
-    expect(k('{ "U" | * -> a[i] | b[i − |DOM[a]|] }')).toBe(k('{ "U" | * -> a[i] | b[−[i][Cardinality[DOM[a]]]] }'));
+    expect(k("{ U | * -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ U | * -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
   });
 
   test("the definitions and statements of both books print and parse back to the same term", () => {
@@ -93,20 +93,20 @@ describe("parser", () => {
   });
 
   test("a match pairs patterns and responses by position", () => {
-    expect(() => Parser.expr('{ "Z" | * -> Z }')).toThrow("2 patterns, 1 responses");
+    expect(() => Parser.expr("{ Z | * -> Z }")).toThrow("2 patterns, 1 responses");
   });
 
   test("a match ends with `*` or a new name, so every Arg gets a response", () => {
-    expect(() => book.aton('{ "Z" | "U" -> U | Z }')).toThrow("a Match ends with `*`");
+    expect(() => book.aton("{ Z | U -> U | Z }")).toThrow("a Match ends with `*`");
     expect(() => book.aton("{ (a, b) -> a }")).toThrow("a Match ends with `*`");
     expect(String(book.aton("{ (a, b) | * -> a | Z }[U]").normal())).toBe("Z");
   });
 
-  test('a pattern name binds the Arg, a defined one too; `"Name"` matches the Aton', () => {
+  test("a pattern name binds the Arg; a defined one matches its Aton, unless it is the one pattern", () => {
     const b = new Book(['"U" := { x -> x }', '"Z" := { x -> Z }', '"i" := (0, 1)']);
     expect(String(b.aton("{ i -> i }[Z]").normal())).toBe("Z");
-    expect(String(b.aton('{ "i" | * -> U | Z }[i]').normal())).toBe("U");
-    expect(String(b.aton('{ "Z" | * -> U | Z }[U]').normal())).toBe("Z");
+    expect(String(b.aton("{ i | * -> U | Z }[i]").normal())).toBe("U");
+    expect(String(b.aton("{ Z | * -> U | Z }[U]").normal())).toBe("Z");
     expect(String(b.aton("{i < N}"))).toBe(String(b.aton("{ i -> (i < N)[i] }")));
   });
 
