@@ -146,7 +146,7 @@ Bijective
 Presence
 : `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.
 
-> `"APPEAR" := <a> { * -> (a ∈ DOM[*] ∨ a ∈ COD[*]) }`
+> `"APPEAR" := <a> { x -> (a ∈ DOM[x] ∨ a ∈ COD[x]) }`
 
 *NOTE*: the existential scope of an entity — every context in which it participates.
 

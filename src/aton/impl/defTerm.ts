@@ -9,10 +9,7 @@ export function defTerm(def: NamedDef, globals: Set<string>): Term {
   let body: Term;
   if (def.kind === "define") body = toTerm(def.formula.body, globals, scope);
   else {
-    const frame: Frame = new Map([
-      ["*", undefined],
-      [def.name, undefined],
-    ]);
+    const frame: Frame = new Map([[def.name, undefined]]);
     body = app({ t: "ref", name: "::" }, lit1(toTerm(def.law, globals, [...scope, frame])));
   }
   return args.reduceRight((b) => lit1(b), body);

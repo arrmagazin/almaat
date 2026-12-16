@@ -17,7 +17,7 @@ Predicate
 Logitron
 : it builds a `Predicate` from `P` and `Q`, applying `TT` to `#P`, then the result to `#Q`.
 
-> `"Logitron" := <TT, P, Q> { * -> TT[#P[*]][#Q[*]] }`
+> `"Logitron" := <TT, P, Q> { x -> TT[#P[x]][#Q[x]] }`
 
 *NOTE*: `TT` is the one from truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`.
 

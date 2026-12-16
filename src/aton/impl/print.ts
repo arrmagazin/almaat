@@ -49,14 +49,9 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       const pats: string[] = [];
       const bodies: string[] = [];
       for (const c of t.clauses) {
-        const whole = c.pat.p === "any" && usedInside(c.body) ? letter : "*";
-        pats.push(
-          c.pat.p === "any"
-            ? whole
-            : c.pat.p === "parts"
-              ? `(${Array.from({ length: c.pat.n }, (_, i) => letter + SUB[i]).join(", ")})`
-              : print(c.pat.term, names)
-        );
+        const parts = c.pat.p === "parts" ? Array.from({ length: c.pat.n }, (_, i) => letter + SUB[i]) : [];
+        const whole = c.pat.p === "parts" ? `(${parts.join(", ")})` : uses(c.body) ? letter : "*";
+        pats.push(c.pat.p === "is" ? print(c.pat.term, names) : whole);
         bodies.push(print(c.body, [...names, { whole, part: letter }]));
       }
       return `{ ${pats.join(" | ")} -> ${bodies.join(" | ")} }`;
@@ -64,20 +59,18 @@ export function print(t: Term, names: Names = [], outer = -1): string {
   }
 }
 
-/** Whether a literal nested in `t` refers to the Arg bound `level` literals out. */
-function usedInside(t: Term, level = 0, inside = false): boolean {
+/** Whether `t` refers to the whole Arg bound `level` literals out: a response names it, never `*`. */
+function uses(t: Term, level = 0): boolean {
   switch (t.t) {
     case "var":
-      return inside && t.up === level;
+      return t.up === level && t.part === undefined;
     case "app":
-      return usedInside(t.fn, level, inside) || usedInside(t.arg, level, inside);
+      return uses(t.fn, level) || uses(t.arg, level);
     case "tuple":
     case "set":
-      return t.items.some((x) => usedInside(x, level, inside));
+      return t.items.some((x) => uses(x, level));
     case "lit":
-      return t.clauses.some(
-        (c) => (c.pat.p === "is" && usedInside(c.pat.term, level, true)) || usedInside(c.body, level + 1, true)
-      );
+      return t.clauses.some((c) => (c.pat.p === "is" && uses(c.pat.term, level)) || uses(c.body, level + 1));
     case "ref":
       return false;
   }

@@ -8,11 +8,8 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
   switch (e.kind) {
     case "name":
       return lookup(scope, e.name) ?? { t: "ref", name: e.name };
-    case "star": {
-      const star = lookup(scope, "*");
-      if (!star) throw new Error("`*` outside a literal");
-      return star;
-    }
+    case "star":
+      throw new Error("`*` in a response: name the Arg with a pattern, `{ x -> … }`");
     case "apply":
       return app(go(e.fn), go(e.arg));
     case "tuple":
@@ -45,7 +42,7 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
       return {
         t: "lit",
         clauses: e.match.patterns.map((pattern, k) => {
-          const frame: Frame = new Map([["*", undefined]]);
+          const frame: Frame = new Map();
           const pat = toPat(pattern, frame, globals, scope);
           return { pat, body: toTerm(e.match.responses[k], globals, [...scope, frame]) };
         }),

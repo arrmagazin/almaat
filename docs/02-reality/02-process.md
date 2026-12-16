@@ -101,7 +101,7 @@ deterministic
 periodic
 : a `Circuit` that is a `Flow` composed of infinite repetitions of a `Plan`.
 
-> `"periodic" :: |{ (m, k) -> (|Ray[k + 1] ∖ { n -> (periodic[m + n] IS periodic[n])[n] }| < 1)[*] }| > 0`
+> `"periodic" :: |{ (m, k) -> (|Ray[k + 1] ∖ { n -> (periodic[m + n] IS periodic[n])[n] }| < 1)[(m, k)] }| > 0`
 
 *NOTE*: `periodic[i]` is the `State` at `Step` `i`, as in `memoryless`.
 

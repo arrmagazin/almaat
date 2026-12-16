@@ -98,14 +98,16 @@ describe("parser", () => {
 
   test("a law is `:=` of `::` over a literal that binds its name", () => {
     const law = defTerm(Parser.def('"LeftId" :: <A> LeftId.A == A') as NamedDef, new Set(["LeftId"]));
-    expect(print(law)).toBe("{ x -> ::[{ * -> *.x == x }] }");
+    expect(print(law)).toBe("{ x -> ::[{ y -> y.x == x }] }");
   });
 });
 
 describe("α: bound names do not count", () => {
-  test("`{ a -> a }`, `{ b -> b }` and `{ * -> * }` are one Aton", () => {
-    expect(book.aton("{ a -> a }")).toBe(book.aton("{ * -> * }"));
-    expect(book.aton("{ b -> b }")).toBe(book.aton("{ * -> * }"));
+  test("`{ a -> a }` and `{ b -> b }` are one Aton", () => {
+    expect(book.aton("{ a -> a }")).toBe(book.aton("{ b -> b }"));
+  });
+  test("`*` names no Arg: a response that uses it is refused", () => {
+    expect(() => book.aton("{ * -> * }")).toThrow("`*` in a response");
   });
   test("a free name counts", () => {
     expect(book.aton("{ a -> b }")).not.toBe(book.aton("{ a -> c }"));
@@ -147,7 +149,7 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("U ∉ @[U]")).toBe("Z");
   });
   test("Composition is associative: `(A.B).C == A.(B.C)`", () => {
-    expect(nf("(A.B).C")).toBe("{ * -> A[B[C[*]]] }");
+    expect(nf("(A.B).C")).toBe("{ x -> A[B[C[x]]] }");
     expect(book.aton("(A.B).C").is(book.aton("A.(B.C)"))).toBe(true);
   });
 });
@@ -157,7 +159,7 @@ describe("η: `{ x -> f[x] }` is `f`", () => {
     expect(nf("{ x -> f[x] }")).toBe("f");
     expect(nf("{ x -> { y -> g[y] } }")).toBe("{ * -> g }");
   });
-  test("not when it is", () => expect(nf("{ x -> x[x] }")).toBe("{ * -> *[*] }"));
+  test("not when it is", () => expect(nf("{ x -> x[x] }")).toBe("{ x -> x[x] }"));
 });
 
 describe("IS: the same text, now or after conversion", () => {
@@ -174,13 +176,13 @@ describe("IS: the same text, now or after conversion", () => {
   test("A30: reflexive on a `divergent` Aton", () => {
     const b = new Book([]);
     for (const line of [
-      '"U" := { * -> * }',
+      '"U" := { x -> x }',
       '"Z" := { * -> Z }',
       '"⊤" := { * -> U }',
       '"IS" := <A> { A | * -> U | Z }',
-      '"==" := <A,B> { * -> A[*] IS B[*] }',
-      '"===" := <A,B> { * -> *[A] IS *[B] }',
-      '"W" := { * -> W[*] }',
+      '"==" := <A,B> { x -> A[x] IS B[x] }',
+      '"===" := <A,B> { x -> x[A] IS x[B] }',
+      '"W" := { x -> W[x] }',
     ])
       b.define(line);
     expect(b.aton("W[x]").normal(500)).toBeUndefined();

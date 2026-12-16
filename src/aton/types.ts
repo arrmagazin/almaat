@@ -23,7 +23,7 @@ export type Pattern =
 
 export type Expr =
   | { kind: "name"; name: string } // an arg, a bound name or a named Aton (operators too: `!`, `⊤`)
-  | { kind: "star" } // in a response, the Arg itself
+  | { kind: "star" } // parsed only to become a Pattern: a response names its Arg
   | { kind: "apply"; fn: Expr; arg: Expr } // `A[x]`
   | { kind: "match"; match: Match } // `{ Match }`
   | { kind: "tuple"; items: Expr[] } // `(a, b)`
@@ -47,7 +47,7 @@ export type Term =
 export type Pat = { p: "any" } | { p: "is"; term: Term } | { p: "parts"; n: number };
 export type Clause = { pat: Pat; body: Term };
 
-/** One literal's names: `*` and a bound name are the whole Arg; a tuple name is a part. */
+/** One literal's names: a bound name is the whole Arg; a tuple name is a part. */
 export type Frame = Map<string, number | undefined>;
 
 export type Defs = ReadonlyMap<string, Term>;

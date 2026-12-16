@@ -16,14 +16,14 @@ Aton ::= `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' ho
 Formula ::= `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
 Formula ::= `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
-Match ::= `Pattern | … | * -> Expr | … | Expr<*>` # patterns stand left of `->`, responses right of it, paired by position; `Expr<*>` is a response that uses `*`, the `Arg` itself.
+Match ::= `Pattern | … -> Expr | …` # patterns stand left of `->`, responses right of it, paired by position.
 
 # *NOTE*: Tried left to right, the first matching pattern gives its response.
 
 Pattern ::= `name` # a name not bound yet matches any `Arg` and names it in the response: `{ x -> … }`.
 Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': `Z` in `#`, `A` in `@`.
 Pattern ::= `(name, …)` # matches a `Tuple` and names its parts.
-Pattern ::= `*` # matches any `Arg` the patterns before it missed; in a response, `*` is that `Arg`.
+Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names none: a response that uses the `Arg` takes a `name` pattern instead.
 
 Expr ::= `name` # an arg, a name a Pattern bound, or a name defined before.
 Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, into an `Aton`; several args go one at a time: `F[a][b]`.
@@ -38,7 +38,7 @@ Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, i
 Proston
 : `Aton` responding *always* with `Arg`.
 
-> `"U" := { * -> * }`
+> `"U" := { x -> x }`
 
 *DEF*: response with the `Arg` itself *called* **`straight`**.
 
@@ -93,7 +93,7 @@ Also
 
 It can be inferred by sequence of following *conversions*:
 
-- α-renaming a name of a bound parameter, `*` included: `{ a -> a }` <=> `{ b -> b }` <=> `{ * -> * }`,
+- α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`,
 - β-application: `(a -> {a})[s]` <=> `{s}`
 - η-conversion: `x -> f[x]` <=> `f` .
 
@@ -118,7 +118,7 @@ IsSame
 Intensional Equality *(Sutnaja Rownost)*
 : every `Aton`-probe responds to `A` and `B` with coinciding responses.
 
-> `"===" := <A,B> { * -> *[A] IS *[B] }`
+> `"===" := <A,B> { x -> x[A] IS x[B] }`
 
 *NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Aton` probes, not over a separate universe of predicates.
 
@@ -131,7 +131,7 @@ Intensional Equality *(Sutnaja Rownost)*
 Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
-> `"==" := <A,B> { * -> A[*] IS B[*] }`
+> `"==" := <A,B> { x -> A[x] IS B[x] }`
 
 *NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
 
@@ -144,7 +144,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `"=" := <A,B> { * -> (A === B)[*] ; (A == B)[*] }`
+> `"=" := <A,B> { x -> (A === B)[x] ; (A == B)[x] }`
 
 *HINT*: `Also` gives `(A == B)[x]` only where `(A === B)[x]` is `U`, and `Z` elsewhere: both must give `U`.
 

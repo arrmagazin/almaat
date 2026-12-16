@@ -13,7 +13,7 @@ The untyped λ-calculus is the `Aton` core with one kind of literal: a single fr
 | **Application** | `A[x]` | `A x` |
 | **Parameters** | `<x, y> {…}` | `λx. λy. …`, the curried form |
 | **Definition** | `"N" := e` | a δ-rule; a name may call itself, as in `letrec` |
-| **Proston** | `{ * -> * }` | `I`, that is `λx. x` |
+| **Proston** | `{ x -> x }` | `I`, that is `λx. x` |
 | **Puston** | `{ * -> Z }` | `Y K`, which eats every argument: `Y K x = Y K` |
 | **Verxon** | `{ * -> U }` | `K I`, that is `λx. λy. y`: Church's *false*, while the `Aton` tells truth by `U` and `Z` |
 | **Tuple** | `{ 0 \| 1 \| * -> a \| b \| Z }` | `λf. f a b`: an index pattern picks the part, where λ passes a selector |
