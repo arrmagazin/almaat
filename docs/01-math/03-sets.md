@@ -56,7 +56,9 @@ Contains
 Sub *(Qastka)*
 : a `Set` that has the reference `Set` as its `LeftIdentity`.
 
-> `"⊆" := <Hover, Sub> (Hover.Sub == Sub) IS ⊤`
+> `"Sub" :: <Hover> Hover.Sub == Sub`
+
+> `"⊆" := <Hover, S> Sub[Hover][S] IS S`
 
 *NOTE*: passing through `Hover` changes nothing `Sub` lets out. The same is `Sub ∖ Hover IS Z`: nothing of `Sub` is left outside `Hover`.
 
