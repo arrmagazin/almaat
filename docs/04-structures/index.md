@@ -11,4 +11,5 @@ A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a 
 - [Signatures](020-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
 - [Structures](030-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Algebras](040-algebras.md) — The standard algebras built on Structure: magmas and their descendants, ringoids, and lattices.
-- [Data Structures](050-data-structures.md) — The data structures of computing as Atons narrowed by one constraint: indexed, keyed, and tree-shaped.
+- [Data Structures](050-data-structures.md) — The data structures of computing as Atons narrowed by one constraint: indexed and keyed.
+- [Tree-Shaped Structures](060-trees.md) — Data structures shaped as a Tree: the Heap, the balanced B-tree, AVL and Red-Black Trees, the Segment and Fenwick Trees, and the K-Tree.
