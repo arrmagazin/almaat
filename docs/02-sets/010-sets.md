@@ -1,6 +1,6 @@
 ---
 title: "Sets"
-description: "Set and its Elements, OneOf and Contains, the Sole Set, Subset and Difference."
+description: "Set and its Elements, OneOf and Contains, and the Sole Set."
 keywords: [sets]
 ---
 
@@ -60,30 +60,3 @@ Sole
 > `ι[@[a]] := a`
 
 *NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. The equation holds up to `==`: any `Set` `== @[a]` gives `a`. It turns a `Class` that a law narrows to one `Aton` into that `Aton`, as `Slice` does with `Rank`.
-
-## Subset and Difference
-
-Sub *(Qastka)*
-: any `Set` that has the reference (`Set` =: **`Hover`**) as its `LeftIdentity`.
-
-> `"Sub" :: <Hover> Hover.Sub == Sub`
-
-*NOTE*: passing through `Hover` changes nothing `Sub` lets out. The same is `Sub ∖ Hover IS Z`: nothing of `Sub` is left outside `Hover`.
-
----
-
-SubOf ("is a sub of")
-: a `Set` is a `Sub` of another `Set`.
-
-> `"⊆" := <Hover, S> Sub[Hover][S] IS S`
-
-*NOTE*: the short form puts the `Arg` on the left: `S ⊆ Hover` is `⊆[Hover][S]`.
-
-*NOTE*: Reflexive: `S ⊆ S`. Transitive: `(A ⊆ B ∧ B ⊆ C) ⟹ A ⊆ C`. Min/Max: `Z ⊆ S`, `S ⊆ U`.
-
----
-
-Diff
-: `Sub` of all `Elements` from `A` that are not in `B`.
-
-> `"∖" := <A,B> DOM[!B].A`
