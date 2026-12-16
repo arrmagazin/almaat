@@ -47,7 +47,7 @@ Countable Additivity Axiom
 
 > `{ K -> K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] == ΣA ∈ K: P[A] }`
 
-*NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Random Variables](020-randomness.md#named-distributions) need it.
+*NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Named Distributions](025-distributions.md) need it.
 
 ## Derived Rules
 
