@@ -61,23 +61,23 @@ Grammar *(Pravapis)*
 Rewriting *(Perapis\*)*
 : `Graph` of every `Pair` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
 
-> `"Rewriting" := <G> COD[{ (r, (u, v)) | * -> Wrap[u][v].Arrow[r].Wrap[u][v]⁻¹ | Z }.(G ⨉ (W ⨉ W))]`
+> `"Rewriting" := <G> COD[{ (r, (u, v)) | * -> (u ⧺ r[0] ⧺ v, u ⧺ r[1] ⧺ v) | Z }.(G ⨉ (W ⨉ W))]`
 
-*NOTE*: `W` is `Word[Alphabet]` of the `Grammar`'s `Dictionary`, `Wrap[u][v]` is `{ Z | x -> Z | u ⧺ x ⧺ v }`, and `⧺` is `Concatenation`. `Wrap[u][v]⁻¹` strips `u` and `v`, the `Rule` rewrites what is left, and `Wrap[u][v]` puts them back; `Wrap[u][v]` keeps `Z` as `Z`, so a `Word` the `Rule` does not take gets no response. With `u` and `v` empty, the `Rule` applies to the whole `Word`.
+*NOTE*: `W` is `Word[Alphabet]` of the `Grammar`'s `Dictionary`, and `⧺` is `Concatenation`. Each `Pair` puts both sides of the `Rule` between the same `u` and `v`; with `u` and `v` empty, the `Rule` applies to the whole `Word`.
 
 ---
 
 Conclusion *(Vyvod)*
-: `Composition` of some `Path` in the `Rewriting` of a given `Grammar`.
+: `Pair` of the first `Subject` and the last `Object` of some `Path` in the `Rewriting` of a given `Grammar`.
 
-> `"Conclusion" := <Grammar> COD[{ p -> p[|DOM[p]| − 1].….p[0] }.Paths[Rewriting[Grammar]]]`
+> `"Conclusion" := <Grammar> COD[{ p -> (p[0][0], p[|DOM[p]| − 1][1]) }.Paths[Rewriting[Grammar]]]`
 
 ## Theories
 
 Expression *(Vyraz)*
 : `Word` produced by a `Conclusion` from a given input `Word`.
 
-> `"Expression" := <Word, Conclusion> Conclusion[Word]`
+> `"Expression" := <Word, Conclusion> (Conclusion[0] IS Word)[Conclusion[1]]`
 
 ---
 
@@ -91,14 +91,14 @@ Theory *(Vyznanne)*
 Axiom *(Padvalina\*)*
 : any `Word` that no `Rewriting` of the given `Grammar` yields.
 
-> `"Axiom" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ Axiom ∉ COD[r] }`
+> `"Axiom" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[1] IS Axiom] }`
 
 ---
 
 Terminal *(Nazva)*
 : any `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-> `"Terminal" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ Terminal ∉ DOM[r] }`
+> `"Terminal" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[0] IS Terminal] }`
 
 ---
 

@@ -33,6 +33,13 @@ Tuple *(Radok)*
 
 ---
 
+List
+: any `Tuple` over a given `Set`, of any length.
+
+> `"List" :: <S> List ∈ Tuple[|DOM[List]|][S]`
+
+---
+
 Queue *(Qerga)*
 : any `Aton` over `Ray`.
 
