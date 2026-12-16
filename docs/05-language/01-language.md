@@ -1,6 +1,6 @@
 ---
 title: "Formal Language"
-description: "How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar."
+description: "How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, the four nested classes of Grammar, and the Tries that store Words."
 keywords: [language]
 ---
 ## Texts
@@ -148,3 +148,23 @@ Regular Grammar *(Regularny Pravapis\*)*
 *NOTE*: recognized by a finite automaton. Example: `a*b*`.
 
 *NOTE*: the four nest as `Languages` — `Regular ⊂ Context-free ⊂ Context-sensitive ⊂ Unrestricted`. The nesting is one-way: each step buys expressive power and gives up decidability. As `Grammars` they nest the same way: a `Rule`'s `Object` is never the `empty` `Word`, which is `Z`, so a `Context-free` `Rule` never shortens its `Subject`.
+
+## Tries
+
+A `Tree` labeled by `Letters` stores `Words`, a shared prefix in a shared `Path`.
+
+Trie
+: any `Tree` whose `Pairs` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
+
+> `"Trie" :: <Alphabet> { P -> Trie ∈ Tree ; label: Trie ⇒ Alphabet ; P ∈ Path[Trie][{Root}][Vertex[Trie]] ⟹ label.P ∈ Word[Alphabet] }`
+
+*NOTE*: lookup cost follows `Word` length, not the count of stored `Words`, and a shared prefix is a shared `Path`. String matching, spell checkers, IP routing tables.
+
+---
+
+Suffix Tree
+: any `Trie` holding every suffix of one `Word`.
+
+> `"SuffixTree" :: <w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P -> label.P }.Path[SuffixTree][{Root}][Leaf]] = COD[suffix[w].Interval[|w|]]`
+
+*NOTE*: every substring of `w` is a prefix of some suffix, hence a `Path` from the `Root` — so substring search reduces to one descent. Longest repeated substring, occurrence counting.

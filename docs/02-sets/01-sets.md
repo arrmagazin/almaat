@@ -114,6 +114,8 @@ Function Space (`⇒`)
 
 *NOTE*: `A: T` is short for `A ∈ T` and binds loosest: `A: X ⇒ Y` is `A ∈ (X ⇒ Y)`. Every `Aton` goes from its `Domain` into its `Codomain`: `A: DOM[A] ⇒ COD[A]`. So viewed, an `Aton` is a **`Morphism`** of category theory, with no extra structure.
 
+*NOTE*: an `Aton` `K ⇒ V` is a **`Map`** of computing, from `Keys` into `Values`: `K` carries a `KeyMask`, so no two entries share a `Key`. An `Array` is the `Map` whose `K` is an `Interval`; a dictionary is the `Map` whose `K` is a `Set` of `Words`.
+
 *NOTE*: with a bound name on the left, the `Codomain` may depend on it, position by position: `A: (x ∈ X) ⇒ Y[x]` says `DOM[A] == X` and `A[x] ∈ Y[x]` for each `x ∈ X`.
 
 ## Properties by Domain and Codomain

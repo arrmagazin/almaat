@@ -34,13 +34,13 @@ A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a 
 
 - [Graph](04-structures/01-graphs.md) — Mesh as a Set of Pairs and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, what makes a Graph connected, and the Category, Functor and Natural Transformation recovered from Composition.
 - [Signatures](04-structures/02-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
-- [Structures](04-structures/03-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
+- [Structures](04-structures/03-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, the Laws that constrain them, and the data structures of computing built on them.
 
 ## 05 — Language · Expressing
 
 A `Language` grows from binary `Letters` into `Words`, and a `Grammar` derives a `Theory`.
 
-- [Formal Language](05-language/01-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
+- [Formal Language](05-language/01-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, the four nested classes of Grammar, and the Tries that store Words.
 
 ## 06 — Chance · Uncertainty
 

@@ -38,6 +38,8 @@ List
 
 > `"List" :: <S> List ∈ Tuple[|DOM[List]|][S]`
 
+*NOTE*: a `List` over a `Set` `X` is an **`Array`** of computing: a `Tuple` is already indexed access, and `X` adds only homogeneity of the `Codomain`. As the `Domain` is an `Interval`, an index locates its `Element` without traversal: the carrier of sorting and searching.
+
 ---
 
 Cardinality
@@ -76,6 +78,15 @@ Slice *(Zrez)*
 > `"Slice" := <M,T> T.ι[Rank[DOM[M]]]`
 
 *NOTE*: the `Slice` closes the gaps: its places run from `0` up to the count of picked places, so it is a `Tuple` again.
+
+---
+
+Tuple Space
+: `Set` of `Tuples` shared between participants and read by `Mask` rather than by `Key`.
+
+> `"read" := <S,Mask,pattern> { t -> (t ∈ S ∧ Slice[Mask][t] IS pattern)[t] }`
+
+*NOTE*: the `Mask` leaves positions free, so one read matches a whole `Cluster` of `Tuples` — addressing by shape, not by identity. This lets participants coordinate without naming each other, the basis of distributed coordination.
 
 ---
 
