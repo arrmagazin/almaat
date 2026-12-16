@@ -1,8 +1,9 @@
 ---
 title: "Branches of Intellectual Work"
 description: "A map of the scientific, applied, and humanistic disciplines, each given by what it studies."
-keywords: [mind, science, disciplines, ontology]
+keywords: [paradigm, science, disciplines, ontology]
 ---
+
 ## Scientific
 
 ### Philosophy

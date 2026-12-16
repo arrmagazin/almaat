@@ -1,0 +1,85 @@
+---
+title: "Mind"
+description: "Mind as a System of Neuron and Sensor — thought as state and memory as disposition."
+keywords: [mind]
+---
+
+## The Substrate
+
+In a `System`, a source is any `Aton` characterized primarily by the values it produces for other `Participant`s.
+
+---
+
+Mind *(Razvaga)*
+: any `System` of `Neuron` and `Sensor`.
+
+> `"Mind" :: { P -> Mind ∈ System ; P ∈ Mind ⟹ (P ∈ Neuron ∨ P ∈ Sensor) }`
+
+*NOTE*: a `Mind` is a `System` whose **`State`** is `Thought` (the distribution of weights across `Neuron`s), whose internal **`Communication`** is the weighted signals between `Neuron`s, and whose **`Behavior`** is the projection of `Thought` into actions or expressed words (speech, motor output, writing).
+
+---
+
+Sensor *(Datqyk)*
+: any source that outputs a numerical Weight in response to external `Communication`.
+
+> `"Sensor" :: Sensor: Communication ⇒ Number`
+
+*NOTE*: within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
+
+---
+
+Neuron *(Nejron)*
+: a source that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
+
+> `"Neuron" := <w, C> Σi ∈ DOM[C]: w[i] × C[i]` — `C` is the Context, `w` its weights
+
+*NOTE*: each `Neuron` is a tiny weighted `Composition` over its Context.
+
+*NOTE*: a brain cell works the same way with a threshold. Excitatory inputs push it toward the threshold and inhibitory inputs away; once it crosses, it fires an all-or-none spike, and a stronger stimulus shows as more spikes per second, not bigger ones.[^1]
+
+---
+
+Thought *(Dumka)*
+: any distribution of Weight across `Neuron`s.
+
+> `"Thought" :: Thought: Neuron ⇒ Number`
+
+*NOTE*: the internal representation — the pattern of activation across the network. `Thought` is the `Mind`'s `State`, not its `Behavior`.
+
+---
+
+Signal *(Zyk\*)*
+: any distribution of Weight across `Sensor`s.
+
+> `"Signal" :: Signal: Sensor ⇒ Number`
+
+*NOTE*: the external stimulus pattern — the input projection from the `Environment` into the `Mind`.
+
+---
+
+Codebook *(Kodavik\*)*
+: any mapping a `Mind` holds between `Signal` and `Thought`.
+
+> `"Codebook" :: Codebook: Signal ⇒ Thought`
+
+*NOTE*: what encodes a `Thought` for transmission and decodes an arriving `Signal`. Two `Minds` communicate reliably only where their `Codebooks` agree.
+
+---
+
+Message *(Vestka)*
+: a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
+
+> `"Message" :: <K: Codebook> Message ∈ Signal ; K[Message] ∈ Thought`
+
+*NOTE*: the unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.
+
+---
+
+Memory *(Pamiac)*
+: a persistent modification of `Neuron` weights such that prior `Thought` can be re-evoked by partial `Signal`.
+
+> `"Memory" :: Memory: Signal ⇒ Thought`
+
+*NOTE*: Compression of past `Signals` into the structure of the `Mind` itself. `Memory` is not storage of past `Thought` — it is the *disposition to reproduce them*. Re-evocation is reconstruction, not retrieval.
+
+[^1]: John H. Byrne, UTHealth — [Neuroscience Online, chapter 1: resting potentials and action potentials](https://nba.uth.tmc.edu/neuroscience/s1/chapter01.html) (accessed 2026); Newcastle University — [Properties of action potentials](https://teaching.ncl.ac.uk/bms/wiki/index.php/Properties_of_Action_Potentials) (accessed 2026) · from [Intro to Neuroscience 15:28](https://www.youtube.com/watch?v=nlSL7Qg7-Po&t=928s)

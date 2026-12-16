@@ -4,7 +4,7 @@ description: "Master index of the ALMAAT framework."
 keywords: [almaat]
 ---
 
-The book builds one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and mind. The appendices recover the classical disciplines from that formal core.
+The book builds one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and mind.
 
 ## 01 — Aton · The Primitive
 
@@ -72,9 +72,9 @@ A `Probability` measures the `Events` of a `SampleSpace`, and a `Random Variable
 - [Named Distributions](06-chance/025-distributions.md) — The named Distributions, Uniform, Bernoulli, Binomial, Geometric, Poisson and Normal, each with its Expected Value and Variance.
 - [Limit Laws](06-chance/030-limits.md) — The Sample and its Sample Mean, and the two limit laws over a growing Sample: the Law of Large Numbers and the Central Limit Theorem.
 
-## 07 — Reality · Dynamics & Metaphysics
+## 07 — Reality · Dynamics
 
-How static primitives become living systems that act, and how `Reality` itself is read: Process → System → Entropy → Evolution → Metaphysics.
+How static primitives become living systems that act: Frame → Process → System → Entropy → Evolution.
 
 - [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it.
 - [Normal Forms](07-reality/015-normal-forms.md) — The relational normal forms 1NF, 2NF, 3NF and BCNF of a Frame, stated over its Attributes, KeyMask and Reference.
@@ -83,21 +83,27 @@ How static primitives become living systems that act, and how `Reality` itself i
 - [Systems](07-reality/070-system.md) — Things as queues of presentations over a flow: the participants, and the communication that couples them.
 - [The Whole](07-reality/080-whole.md) — What a System as a whole exhibits that no Participant does: Emergence, Equilibrium, Entropy and Order, Dissipation, and Self-Organization.
 - [Evolution](07-reality/150-evolution.md) — Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes.
-- [Metaphysics](07-reality/220-metaphysics.md) — Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters.
 
 ## 08 — Mind · Knowing
 
-The framework's cognitive core: Content → Form → Mechanism → Process → Purpose → Capacity → Substrate → Method.
+The framework's cognitive core: Content → Form → Mechanism → Process → Purpose → Capacity → Substrate.
 
-- [Knowledge](08-mind/050-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept — and the forms Knowledge is organized into.
-- [Proof](08-mind/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, the three bounds every logic runs into, and type theory, where a proof is a program.
-- [Computation](08-mind/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
-- [Reasoning](08-mind/080-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
-- [Agency & Teleology](08-mind/090-teleos.md) — The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged.
-- [Intellect](08-mind/110-intellect.md) — The capacity to form, validate, and apply one's own Reality — cognition, validation, learning, skill, bias, and judgment under uncertainty.
-- [Mind](08-mind/120-mind.md) — Mind as a System of Neuron and Sensor — thought as state, memory as disposition, and the social origin of the inner voice.
-- [The Scientific Method](08-mind/900-scientific.md) — The empirical route to Scientific Knowledge: the nine criteria a claim must meet, and the five phases that produce it.
-- [Branches of Intellectual Work](08-mind/950-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
+- [Knowledge](08-info/050-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept.
+- [Proof](08-info/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, the three bounds every logic runs into, and type theory, where a proof is a program.
+- [Computation](08-info/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
+- [Reasoning](08-info/080-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
+- [Agency & Teleology](08-info/090-teleos.md) — The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged.
+- [Intellect](08-info/110-intellect.md) — The capacity to form, validate, and apply one's own Reality — cognition, validation, learning, skill, bias, and judgment under uncertainty.
+- [Mind](08-info/120-mind.md) — Mind as a System of Neuron and Sensor — thought as state and memory as disposition.
+- [Knowledge Organization](08-info/910-organization.md) — Knowledge as a Set of Opinions, its four properties, and the five forms it is organized into: Taxonomy, Ontology, Knowledge Base, Data Model and Domain-Specific Language.
+
+## 09 — Paradigm · Worldview
+
+How the whole is read and how knowledge of it is earned: Metaphysics → Scientific Method → Branches.
+
+- [Metaphysics](09-paradigm/220-metaphysics.md) — Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters.
+- [The Scientific Method](09-paradigm/900-scientific.md) — The empirical route to Scientific Knowledge: the nine criteria a claim must meet, and the five phases that produce it.
+- [Branches of Intellectual Work](09-paradigm/950-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
 
 ## Sources
 

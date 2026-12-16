@@ -3,6 +3,7 @@ title: "Agency & Teleology"
 description: "The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged."
 keywords: [mind, teleos]
 ---
+
 ## The Agent
 
 Agent *(Dzejaq)*
@@ -220,7 +221,7 @@ To bind a constantly-renewing process to its own future, one part must hold a un
 
 This makes the illusion functionally real. Believing one is the author strengthens the control and motivation that produce better `Solution` — the same point as `Self-Efficacy` being itself causal.
 
-So even if `Free-Will` is not metaphysically given, it earns its keep: an illusion that reliably shapes `Behavior` is, on the plane where the `Agent` lives, real. Compare the idealist framing in [Metaphysics](../07-reality/220-metaphysics.md), where the choice is yours because it follows from what you are.
+So even if `Free-Will` is not metaphysically given, it earns its keep: an illusion that reliably shapes `Behavior` is, on the plane where the `Agent` lives, real. Compare the idealist framing in [Metaphysics](../09-paradigm/220-metaphysics.md), where the choice is yours because it follows from what you are.
 
 ## Compassion as Corollary
 

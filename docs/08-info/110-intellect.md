@@ -3,6 +3,7 @@ title: "Intellect"
 description: "The capacity to form, validate, and apply one's own Reality — cognition, validation, learning, skill, bias, and judgment under uncertainty."
 keywords: [mind, intellect]
 ---
+
 ## What Intellect Is
 
 Intellect *(Rozum)*

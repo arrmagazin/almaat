@@ -92,7 +92,3 @@ The sources behind each page, under the page's title: the main pages in reading 
 - David Hume, "A Treatise of Human Nature" — causal connection is supplied by the mind, not found in the phenomena. (1739)
 - Arthur Schopenhauer, "The World as Will and Representation" — only the present is actually existent. (1818)
 - Edmund Husserl, "Ideas I" — *epoché*, the deliberate suspension of inherited cosmology and "common sense" so the given can be seen plainly. (1913)
-
-## Mind
-
-- Lev Vygotsky, "Thinking and Speech" — cultural-historical psychology and the social origin of mind, with A. Luria and A. Leontiev.

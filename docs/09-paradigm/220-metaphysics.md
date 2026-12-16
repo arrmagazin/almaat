@@ -1,8 +1,9 @@
 ---
 title: "Metaphysics"
 description: "Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters."
-keywords: [reality, metaphysics, being, consciousness, transcendence, free-will, given, perception, epoche]
+keywords: [paradigm, metaphysics, being, consciousness, transcendence, free-will, given, perception, epoche]
 ---
+
 ## The Three Sides
 
 Being *(Najavnoe)*
@@ -65,7 +66,7 @@ This is not solipsism: the manifest is `Being` disclosing itself, shared and mut
 
 **Free will as agency without alternatives.** You choose, and the choice is yours — but it follows from what you are, so there is no "could have done otherwise." A choice still matters, because it reveals what you are.
 
-No one can know it in advance: a `System` complex enough is [computationally irreducible](../08-mind/090-teleos.md). On this view even the whole cannot anticipate its own choices.
+No one can know it in advance: a `System` complex enough is [computationally irreducible](../08-info/090-teleos.md). On this view even the whole cannot anticipate its own choices.
 
 ## What Is Given
 
