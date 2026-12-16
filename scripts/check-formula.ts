@@ -6,7 +6,7 @@
 //
 // It reads the pages right inside each given folder. A definition is a term line followed by a `: ` line; its
 // formula is a `> \`…\`` line before the next `---`, heading or definition. A formula is valid when `Book`
-// (src/aton) parses it by the grammar of `_references/09-aton-grammar.md` and converts it to a term. `Aton` needs no formula: it is
+// (src/aton) parses it by the grammar of `01-aton/00-grammar.md` and converts it to a term. `Aton` needs no formula: it is
 // the primitive, and the grammar page defines it.
 
 import { readdirSync, readFileSync } from "node:fs";
