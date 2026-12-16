@@ -35,7 +35,7 @@ Setoid
 Magma / Groupoid
 : any `Structure` with a single binary `Operation`.
 
-> `"Magma" :: <O> O: Magma ⨉ Magma ⇒ Magma`
+> `"Magma" :: <O: Magma ⨉ Magma ⇒ Magma>`
 
 ---
 

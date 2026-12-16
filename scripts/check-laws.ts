@@ -7,7 +7,7 @@
 // letter, with optional subscripts or primes (`x`, `S₁`, `P'`); longer names are named Atons.
 // A variable is bound when the law names it:
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`,
-//   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`);
+//   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`); a typed arg binds its name, and its type is checked (`<O: M ⇒ M>`);
 // - the pattern of an enclosing literal (`{ (x, y) -> … }`);
 // - an index (`Σk ∈ K: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
@@ -29,6 +29,22 @@ const OPEN = "([{";
 const CLOSE = ")]}";
 
 const namesIn = (text: string): string[] => text.match(TOKEN_RE) ?? [];
+
+/** The parts of `text` between its top-level commas: the args of a `<…>`. */
+function topLevel(text: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < text.length; i++) {
+    if (OPEN.includes(text[i])) depth++;
+    else if (CLOSE.includes(text[i])) depth--;
+    else if (text[i] === "," && depth === 0) {
+      parts.push(text.slice(start, i));
+      start = i + 1;
+    }
+  }
+  return [...parts, text.slice(start)];
+}
 
 /** The index of the `->` at the top level of the group that opens at `start`, or -1. */
 function arrowOf(text: string, start: number): number {
@@ -158,10 +174,11 @@ for (const file of files) {
     laws++;
     const body = rest.join(" :: ");
     const after = AFTER_RE.exec(body);
-    const params = `${head.match(/<(.*)>/)?.[1] ?? ""}, ${after?.[1] ?? ""}`;
+    const params = topLevel(`${head.match(/<(.*)>/)?.[1] ?? ""}, ${after?.[1] ?? ""}`);
+    const types = params.flatMap((p) => (p.includes(":") ? [p.slice(p.indexOf(":") + 1)] : []));
     const heads = namesIn(head.replace(/<.*>/, "").replace(/⁻¹/g, " "));
-    const bound = new Set([...terms, ...pageNames, ...heads, ...namesIn(params)]);
-    const free = freeIn(body.slice(after?.[0].length ?? 0), bound);
+    const bound = new Set([...terms, ...pageNames, ...heads, ...params.flatMap((p) => namesIn(p.split(":")[0]))]);
+    const free = freeIn([...types, body.slice(after?.[0].length ?? 0)].join(" ; "), bound);
     if (free.length) errors.push(`${file}:${n + 1}: free ${free.join(", ")} in \`${span}\``);
   });
 }

@@ -16,6 +16,9 @@ Aton ::= `"Name" :: <arg…> Expr` # names every Aton that makes the 'Expr' hold
 Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more `Arg`; `<>` is omitted when there are no args
 Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
+arg ::= `name` # an arg the formula takes.
+arg ::= `name: Expr` # a typed arg: a Formula responds `Z` where the arg is not in the 'Expr', a law fails there; the law may then be omitted: `"Magma" :: <O: Magma ⨉ Magma ⇒ Magma>`.
+
 Match ::= `x -> Expr` # one pattern, a name: the 'Expr' calls the `Arg` 'x': `"U" := { x -> x }`.
 Match ::= `Pattern… | * -> Expr… | Expr` # patterns stand left of `->`, responses right of it, paired by position; the last pattern is `*`, so every `Arg` gets a response. Tried left to right, the first matching pattern gives its response.
 
