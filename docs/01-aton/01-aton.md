@@ -114,13 +114,13 @@ Intensional Equality *(Sutnaja Rownost)*
 
 > `"===" := <A,B> { x -> x[A] IS x[B] } IS ⊤`
 
-*NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Aton` probes, not over a separate universe of predicates.
+*NOTE*: the quantifier of Leibniz equality here ranges over `Aton` probes, not over a separate universe of predicates.
 
 *NOTE*: its negation, *intensional distinguishability*, holds when some probe tells `A` from `B`.
 
 *NOTE*: `A === B` holds exactly when `A IS B` does: the probe `U` gives `U[A] IS U[B]`, that is `A IS B`, and *textually identical* `Atons` give *textually identical* responses to every probe.
 
-*REF*: conversion itself (λ-calculus), since `===` coincides with `IS`.
+*REF*: identity of indiscernibles (Leibniz), `∀F: F(a) ⟺ F(b) ⟹ a = b`; Leibniz equality, the definition of equality (second-order logic); conversion itself (λ-calculus), since `===` coincides with `IS`.
 
 ---
 
@@ -129,13 +129,9 @@ Extensional Equality *(Zmestavaja Rownost)*
 
 > `"==" := <A,B> { x -> A[x] IS B[x] } IS ⊤`
 
-*NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
+*NOTE*: the axiom of extensionality and function extensionality coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
 
-*NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
-
-*NOTE*: the two coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
-
-*REF*: conversion plus the ω-rule: equal responses to every closed argument make two terms equal (λ-calculus).
+*REF*: axiom of extensionality (ZFC), `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`; function extensionality (type theory), `(∀x: f(x) = g(x)) ⟹ f = g`; conversion plus the ω-rule: equal responses to every closed argument make two terms equal (λ-calculus).
 
 ---
 
@@ -146,7 +142,7 @@ Equality *(Pownaja Rownost)*
 
 *HINT*: `Also` gives `A == B` only where `A === B` is `U`, and `Z` elsewhere: both must give `U`.
 
-*NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
+*REF*: equality (classical set theory), where an object *is* its extension and the two halves collapse into one.
 
 ## Class
 
@@ -155,10 +151,10 @@ Class
 
 > `"::" := <L> { X -> L[X] ; X }`
 
-*NOTE*: set theory's class `{ x | φ(x) }`, with the law as `φ`.
-
 *NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
 
 *NOTE*: a comparison such as `x ∈ S` or `X.A == A` gives `U`. A literal law over every `Arg`, such as `{ x -> x ∈ X ⟹ x ∈ S }`, gives `⊤`: it responds `U` to each.
 
 *NOTE*: a literal inside a law ends with `| * -> U`, as in `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
+
+*REF*: class `{ x | φ(x) }` (set theory), with the law as `φ`.
