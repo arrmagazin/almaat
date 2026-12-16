@@ -41,7 +41,7 @@ Indicator
 
 > `"#" := { Z | * -> Z | U }`
 
-*HINT*: `#[Z]`: the `Arg` `Z` matches the first pattern `"Z"`, so the response is `Z`. `#[x]` for any other `x`: `Z` misses, `*` matches, so the response is `U`.
+*HINT*: `#[Z]`: the `Arg` `Z` matches the first pattern `Z`, so the response is `Z`. `#[x]` for any other `x`: `Z` misses, `*` matches, so the response is `U`.
 
 ---
 
