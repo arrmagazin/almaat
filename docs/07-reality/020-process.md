@@ -1,7 +1,7 @@
 ---
 title: "Dynamic Processes"
-description: "Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps."
-keywords: [reality, process, time, flow, circuit, ergodic]
+description: "Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, and the landmarks of a Flow."
+keywords: [reality, process, time, flow, circuit]
 ---
 ## Time and Flow
 
@@ -151,41 +151,3 @@ Bifurcation *(Razvoda\*)*
 > `"Bifurcation" :: |support[Circuit[Bifurcation]]| > 1`
 
 *NOTE*: a weighted branch — the `Circuit` assigns each next `State` its transition probability. The realized choice samples from that distribution; `Communication` from outside the `State` biases the weights. `Crisis` is a `State` at a `Bifurcation`.
-
-## Long-Run Behavior
-
-Recurrent *(Zvarotny\*)*
-: any `State` returned to with probability 1.
-
-> `"Recurrent" :: Pc[Recurrent][Return[Recurrent]] = 1`
-
-*NOTE*: `Return[s]` is the `Event` that the `Flow` comes back to the `State` `s`.
-
----
-
-Transient *(Perexodny\*)*
-: any `State` eventually abandoned — returned to with probability less than 1.
-
-> `"Transient" :: Pc[Transient][Return[Transient]] < 1`
-
-*NOTE*: recurrent `State` are the long-run support of the `Flow`; the stochastic generalization of a `Circuit`. Transient `State` carry only the approach.
-
----
-
-Stationary Distribution *(Stalae Razmerkavanne\*)*
-: any `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
-
-> `"Stationary" :: <T> { j -> j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] × T[i][j]) IS Stationary[j] ; Σi ∈ DOM[Stationary]: Stationary[i] = 1 }`
-
-*NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
-
----
-
-Ergodic *(Ergadyqny\*)*
-: any `Flow` that converges to a unique `Stationary Distribution` regardless of the starting `State`.
-
-> `"Ergodic" :: <π> { i -> i ∈ DOM[Ergodic] ⟹ Lim[{ k -> Ergodic^k[i] }] IS π }`
-
-*NOTE*: `Lim[Q]` is the value a `Queue` `Q` converges to; `i` ranges over every initial `State`.
-
-*NOTE*: requires irreducibility (every `State` reachable) and aperiodicity (no fixed cycle length). The long-run fraction of time in each `State` equals `π`, independent of where the `Flow` began.
