@@ -21,7 +21,7 @@ Proston
 
 *DEF*: response with the `Arg` itself *called* **`straight`**.
 
-*DEF*: response with the `Proston` itself *called* **`upper`**.
+*DEF*: response with the `Proston` *called* **`upper`**.
 
 ---
 
