@@ -6,7 +6,7 @@ keywords: [math, collections]
 Collection *(Kupa)*
 : any `Set` of (`Sets` =: **`Parts`**).
 
-> `"K" :: K ⊆ Set`
+> `"Coll" :: Coll ⊆ Set`
 
 ---
 
