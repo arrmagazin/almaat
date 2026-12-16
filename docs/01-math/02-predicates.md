@@ -39,28 +39,28 @@ Contradiction
 Joint Denial
 : `Logitron` that `holds` where neither `P` nor `Q` `holds`.
 
-> `"JointDenial" := Logitron[{ (Z) | * -> ! | Z }]`
+> `"JointDenial" := Logitron[{ "Z" | * -> ! | Z }]`
 
 ---
 
 Converse Nonimplication
 : `Logitron` that `holds` where `Q` `holds` and `P` does not.
 
-> `"ConverseNonimplication" := Logitron[{ (Z) | * -> U | Z }]`
+> `"ConverseNonimplication" := Logitron[{ "Z" | * -> U | Z }]`
 
 ---
 
 NotFirst
 : `Logitron` that `holds` where `P` does not.
 
-> `"NotFirst" := Logitron[{ (Z) | * -> ⊤ | Z }]`
+> `"NotFirst" := Logitron[{ "Z" | * -> ⊤ | Z }]`
 
 ---
 
 Nonimplication
 : `Logitron` that `holds` where `P` `holds` and `Q` does not.
 
-> `"Nonimplication" := Logitron[{ (Z) | * -> Z | ! }]`
+> `"Nonimplication" := Logitron[{ "Z" | * -> Z | ! }]`
 
 ---
 
@@ -74,28 +74,28 @@ NotSecond
 Exclusive Disjunction
 : `Logitron` that `holds` where exactly one of `P` and `Q` `holds`.
 
-> `"ExclusiveDisjunction" := Logitron[{ (Z) | * -> U | ! }]`
+> `"ExclusiveDisjunction" := Logitron[{ "Z" | * -> U | ! }]`
 
 ---
 
 Alternative Denial
 : `Logitron` that `holds` where `P` and `Q` do not both `hold`.
 
-> `"AlternativeDenial" := Logitron[{ (Z) | * -> ⊤ | ! }]`
+> `"AlternativeDenial" := Logitron[{ "Z" | * -> ⊤ | ! }]`
 
 ---
 
 Conjunction
 : `Logitron` that `holds` where both `P` and `Q` `hold`.
 
-> `"∧" := Logitron[{ (Z) | * -> Z | U }]`
+> `"∧" := Logitron[{ "Z" | * -> Z | U }]`
 
 ---
 
 Biconditional
 : `Logitron` that `holds` where `P` and `Q` both `hold` or both do not.
 
-> `"Biconditional" := Logitron[{ (Z) | * -> ! | U }]`
+> `"Biconditional" := Logitron[{ "Z" | * -> ! | U }]`
 
 ---
 
@@ -109,28 +109,28 @@ SecondOnly
 Implication
 : `Logitron` that `holds` where `Q` `holds` or `P` does not.
 
-> `"⟹" := Logitron[{ (Z) | * -> ⊤ | U }]`
+> `"⟹" := Logitron[{ "Z" | * -> ⊤ | U }]`
 
 ---
 
 FirstOnly
 : `Logitron` that `holds` where `P` `holds`.
 
-> `"FirstOnly" := Logitron[{ (Z) | * -> Z | ⊤ }]`
+> `"FirstOnly" := Logitron[{ "Z" | * -> Z | ⊤ }]`
 
 ---
 
 Converse Implication
 : `Logitron` that `holds` where `P` `holds` or `Q` does not.
 
-> `"ConverseImplication" := Logitron[{ (Z) | * -> ! | ⊤ }]`
+> `"ConverseImplication" := Logitron[{ "Z" | * -> ! | ⊤ }]`
 
 ---
 
 Disjunction
 : `Logitron` that `holds` where `P` or `Q` `holds`.
 
-> `"∨" := Logitron[{ (Z) | * -> U | ⊤ }]`
+> `"∨" := Logitron[{ "Z" | * -> U | ⊤ }]`
 
 ---
 
@@ -144,7 +144,7 @@ Tautology
 Ternary Conditional
 : `Aton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
 
-> `"?:" := <C, A, B> { x -> { (Z) | * -> B | A }[#C[x]][x] }`
+> `"?:" := <C, A, B> { x -> { "Z" | * -> B | A }[#C[x]][x] }`
 
 *NOTE*: it reads *if `C` then `A` else `B`*.
 
