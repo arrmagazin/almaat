@@ -13,9 +13,9 @@ Collection *(Kupa)*
 Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Part` of the `Collection`.
 
-> `"⋂" := <{S₁, … ,Sₙ}> S₁. … .Sₙ`
+> `"⋂" := <Coll> { x -> (Coll ∖ ∋[x] IS Z)[x] }`
 
-*NOTE*: `Sets` commute under `Composition` and `S.S == S`, so neither the order of the `Part` nor a repeat matters.
+*NOTE*: for two `Parts` `A` and `B`, it is their `Composition` `A.B`. `Sets` commute under `Composition` and `S.S == S`, so neither the order of the `Parts` nor a repeat matters.
 
 *NOTE*: With no `Part` it is `Proston`, as `A^0` is.
 
@@ -24,7 +24,7 @@ Intersection *(Vseqa)*
 Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
-> `"⋃" := <K> { x -> #[K ∩ ∋[x]][x] }`
+> `"⋃" := <Coll> { x -> #[Coll ∩ ∋[x]][x] }`
 
 ---
 
