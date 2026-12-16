@@ -20,7 +20,7 @@ const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
 describe("parser", () => {
   test("every formula of the core pages parses", () => {
     expect(book.failed).toEqual([]);
-    expect(book.defs.size).toBe(58);
+    expect(book.defs.size).toBe(59);
   });
 
   test("infix is `op[L][R]`, but `∈`, `∉`, `∋`, `⊆` put the Arg on the left; prefix `#P` is `#.P`; a chain reads as `;`", () => {
@@ -72,7 +72,7 @@ describe("parser", () => {
       const def = Parser.def(line);
       return def.kind === "statement" ? key(toTerm(def.expr, new Set())) : def.kind;
     };
-    expect(statement("P: 2^SampleSpace ⇒ Probability")).toBe(k(":[P][⇒[^[2][SampleSpace]][Probability]]"));
+    expect(statement("P: 2^SampleSpace ⇒ Probability")).toBe(k("∈[⇒[^[2][SampleSpace]][Probability]][P]"));
     expect(statement("(a, b) + (c, d) := (a + c, b + d)")).toBe(k(":=[+[(a, b)][(c, d)]][(+[a][c], +[b][d])]"));
     expect(statement("Pc[B][A] = Pc[A][B] × P[A] / P[B]")).toBe(k("=[Pc[B][A]][/[×[Pc[A][B]][P[A]]][P[B]]]"));
     expect(Parser.def('"Unary" :: <S> Unary: S ⇒ S').kind).toBe("law");
@@ -170,6 +170,14 @@ describe("β: the first matching pattern gives its response", () => {
     expect(is("@[U] ∋ U", "@[U]")).toBe(true);
     expect(nf("⊤ ∉ @[U]")).toBe("U");
     expect(nf("U ∉ @[U]")).toBe("Z");
+  });
+  test("`A: X ⇒ Y` is `A ∈ (X ⇒ Y)`: `DOM[A] == X` and `COD[A] ⊆ Y`", () => {
+    expect(nf("U: U ⇒ U")).toBe("U");
+    expect(nf("⊤: U ⇒ U")).toBe("U");
+    expect(nf("U: Z ⇒ U")).toBe("Z");
+    expect(nf("U: U ⇒ Z")).toBe("Z");
+    expect(nf("!: Z ⇒ U")).toBe("U");
+    expect(nf("!: U ⇒ Z")).toBe("Z");
   });
   test("Composition is associative: `(A.B).C == A.(B.C)`", () => {
     expect(nf("(A.B).C")).toBe("{ x -> A[B[C[x]]] }");

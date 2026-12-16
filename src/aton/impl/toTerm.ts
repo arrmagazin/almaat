@@ -2,7 +2,7 @@ import { Parser } from "../Parser";
 import type { Expr, Frame, Pat, Pattern, Term } from "../types";
 import { app } from "./app";
 
-/** Resolves the names of an expression: bound ones become `var`, the rest `ref`. `{i < N}` becomes `{ i -> (i < N)[i] }`. */
+/** Resolves the names of an expression: bound ones become `var`, the rest `ref`. `{i < N}` becomes `{ i -> (i < N)[i] }`, `A: T` becomes `A ∈ T`. */
 export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term {
   const go = (x: Expr) => toTerm(x, globals, scope);
   switch (e.kind) {
@@ -33,6 +33,7 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
       return e.over ? app(op, go(e.over), lit) : app(op, lit);
     }
     case "infix":
+      if (e.op === ":") return go({ ...e, op: "∈" });
       return Parser.ARG_LEFT.has(e.op)
         ? app({ t: "ref", name: e.op }, go(e.right), go(e.left))
         : app({ t: "ref", name: e.op }, go(e.left), go(e.right));

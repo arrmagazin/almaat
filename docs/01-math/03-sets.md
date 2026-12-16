@@ -105,7 +105,14 @@ Codomain *(Vydaqa)*
 
 *NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
 
-*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] == X` and `COD[A] ⊆ Y`, as `Tuple` reads `{i < N} ⇒ S`.
+---
+
+Function Space (`⇒`)
+: any `Aton` going *from* one `Set` *into* another: its `Domain` is the first, and its `Codomain` lies in the second.
+
+> `"⇒" :: <X, Y> DOM[⇒] == X ; COD[⇒] ⊆ Y` — infix `X ⇒ Y`
+
+*NOTE*: `A: T` is short for `A ∈ T` and binds loosest: `A: X ⇒ Y` is `A ∈ (X ⇒ Y)`. Every `Aton` goes from its `Domain` into its `Codomain`: `A: DOM[A] ⇒ COD[A]`.
 
 *NOTE*: with a bound name on the left, the `Codomain` may depend on it, position by position: `A: (x ∈ X) ⇒ Y[x]` says `DOM[A] == X` and `A[x] ∈ Y[x]` for each `x ∈ X`.
 
