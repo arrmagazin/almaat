@@ -26,22 +26,84 @@ Event *(Zjava)*
 
 > `"Event" :: Event ⊆ SampleSpace`
 
-*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Collections](04-collections.md), with the `SampleSpace` as the enclosing `Set` of every `Complement`:
+*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Collections](04-collections.md), with the `SampleSpace` as the enclosing `Set` of every `Complement`.
 
-| Event | Set form | Formula |
-| --- | --- | --- |
-| **elementary event** | `Ton` of an `Outcome` | `{ω}` |
-| **certain event** | the `SampleSpace` itself | `SampleSpace` |
-| **impossible event** | `Puston` | `Z` |
-| **A and B** | `Intersection` | `A ∩ B` |
-| **A or B** | `Union` | `A ∪ B` |
-| **not A** | `Complement` | `∁[SampleSpace][A]` |
-| **A implies B** | `Sub` | `A ⊆ B` |
-| **mutually exclusive** | `non-intersecting` | `A ∩ B IS Z` |
-| **exhaustive** | saturated to the `SampleSpace` | `K ∈ saturated[SampleSpace]` |
-| **complete group of events** | `Cluster` | `K ∈ Cluster[SampleSpace]` |
+### Event Algebra
+
+Each `Event` below is a `Set` form of [Collections](04-collections.md), read over the `SampleSpace`.
+
+Elementary Event
+: `Ton` of one `Outcome`.
+
+> `"ElementaryEvent" := <ω> (ω ∈ SampleSpace)[{ω}]`
 
 ---
+
+Certain Event
+: the `SampleSpace` itself, as an `Event`: it always occurs.
+
+> `"CertainEvent" := SampleSpace`
+
+---
+
+Impossible Event
+: `Puston`, as an `Event`: it never occurs.
+
+> `"ImpossibleEvent" := Z`
+
+---
+
+Event Intersection
+: `Intersection` of two `Events`: it occurs when both occur.
+
+> `"EventIntersection" := <A, B> A ∩ B`
+
+*NOTE*: classically *A and B*.
+
+---
+
+Event Union
+: `Union` of two `Events`: it occurs when either occurs.
+
+> `"EventUnion" := <A, B> A ∪ B`
+
+*NOTE*: classically *A or B*.
+
+---
+
+Complementary Event
+: `Complement` of an `Event` in the `SampleSpace`: it occurs when that `Event` does not.
+
+> `"ComplementaryEvent" := <A> ∁[SampleSpace][A]`
+
+*NOTE*: classically *not A*.
+
+---
+
+Subevent
+: any `Sub` of an `Event`: when it occurs, that `Event` occurs too.
+
+> `"Subevent" :: <B> Subevent ⊆ B`
+
+*NOTE*: classically *A implies B*.
+
+---
+
+Mutually Exclusive
+: pair of `Events` with no `Outcome` in common: they never occur together.
+
+> `"MutuallyExclusive" := <A, B> (A ∩ B IS Z)[(A, B)]`
+
+---
+
+Exhaustive
+: `Set` of `Events` whose `Union` is the `SampleSpace`: one of them always occurs.
+
+> `"Exhaustive" :: ⋃[Exhaustive] IS SampleSpace`
+
+*NOTE*: mutually exclusive and exhaustive, the `Events` form the classical *complete group of events*: see `CompleteGroup`.
+
+### Conditional Events
 
 Context *(Ataqenne\*)*
 : any `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
@@ -78,29 +140,87 @@ Probability *(Veragodnasc\*)*
 ---
 
 Probability Measure / P *(Mera Veragodnasci\*)*
-: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under four axioms.
+: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](12-probability.md#kolmogorov-axioms).
 
 > `P: 2^SampleSpace ⇒ Probability`
 
-| Axiom | Formula |
-| --- | --- |
-| **Non-negativity** | `P[A] ≥ 0` |
-| **Normalization** | `P[SampleSpace] = 1` |
-| **Additivity** | `A ∩ B IS Z ⟹ P[A ∪ B] = P[A] + P[B]` |
-| **Countable additivity** | `K ∈ non-intersecting ⟹ P[⋃[K]] = ΣA ∈ K: P[A]` |
+*NOTE*: on a discrete `SampleSpace` every `Sub` is measurable, so the `PowerSet` plays the σ-algebra.
 
-*NOTE*: Kolmogorov's axioms. On a discrete `SampleSpace` every `Sub` is measurable, so the `PowerSet` plays the σ-algebra. Countable additivity does not follow from the finite one on an infinite `SampleSpace`: the Geometric and Poisson `Distributions` below need it. What follows from them:
+### Kolmogorov Axioms
 
-| Rule | Formula |
-| --- | --- |
-| **Impossible** | `P[Z] = 0` |
-| **Complement** | `P[∁[SampleSpace][A]] = 1 − P[A]` |
-| **Monotone** | `A ⊆ B ⟹ P[A] ≤ P[B]` |
-| **Inclusion–exclusion** | `P[A ∪ B] = P[A] + P[B] − P[A ∩ B]` |
-| **Sum over outcomes** | `P[A] = Σω ∈ A: P[{ω}]` |
-| **Laplace** | `P[A] = \|A\| / \|SampleSpace\|` when every `Outcome` is equally likely |
+Non-negativity Axiom
+: `P` responds to no `Event` with a negative value.
+
+> `{ A -> P[A] ≥ 0 }`
 
 ---
+
+Normalization Axiom
+: the `Certain Event` has `Probability` 1.
+
+> `P[SampleSpace] = 1`
+
+---
+
+Additivity Axiom
+: the `Probability` of the `Event Union` of two `Mutually Exclusive` `Events` is the sum of theirs.
+
+> `{ (A, B) | * -> A ∩ B IS Z ⟹ P[A ∪ B] = P[A] + P[B] | U }`
+
+---
+
+Countable Additivity Axiom
+: the same sum over any countable `Set` of `Events` no two of which share an `Outcome`.
+
+> `{ K -> K ∈ non-intersecting ⟹ P[⋃[K]] = ΣA ∈ K: P[A] }`
+
+*NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Random Variables](13-randomness.md#named-distributions) need it.
+
+### Derived Rules
+
+These follow from the axioms.
+
+Impossible Event Rule
+: the `Impossible Event` has `Probability` 0.
+
+> `P[Z] = 0`
+
+---
+
+Complement Rule
+: the `Complementary Event` takes the rest of the `Probability`.
+
+> `{ A -> P[∁[SampleSpace][A]] = 1 − P[A] }`
+
+---
+
+Monotonicity Rule
+: a `Subevent` is no more probable than its `Event`.
+
+> `{ (A, B) | * -> A ⊆ B ⟹ P[A] ≤ P[B] | U }`
+
+---
+
+Inclusion–Exclusion Rule
+: the `Probability` of an `Event Union` is the sum of the two, less that of their `Event Intersection`.
+
+> `{ (A, B) | * -> P[A ∪ B] = P[A] + P[B] − P[A ∩ B] | U }`
+
+---
+
+Outcome Sum Rule
+: the `Probability` of an `Event` is the sum over its `Elementary Events`.
+
+> `{ A -> P[A] = Σω ∈ A: P[{ω}] }`
+
+---
+
+Laplace Rule
+: where every `Outcome` is equally likely, the `Probability` of an `Event` is its share of the `SampleSpace`.
+
+> `{ A -> P[A] = |A| / |SampleSpace| }`
+
+### Probability Space and Distributions
 
 Probability Space *(Shyr Veragodnasci\*)*
 : pair of a `SampleSpace` and a `Probability Measure` on it.
@@ -116,7 +236,7 @@ Normalization *(Narmavanne\*)*
 
 > `{ K -> K ∈ Cluster[SampleSpace] ⟹ (ΣA ∈ K: P[A]) = 1 }`
 
-*NOTE*: Additivity applied to the certain event. Holds for every `CompleteGroup`. Not the `Law of Total Probability`, which is a statement about conditioning.
+*NOTE*: the `Additivity Axiom` applied to the `Certain Event`. Holds for every `CompleteGroup`. Not the `Law of Total Probability`, which is a statement about conditioning.
 
 ---
 
@@ -186,7 +306,7 @@ Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 
 > `{ (K, A) | * -> K ∈ Cluster[SampleSpace] ⟹ P[A] = ΣB ∈ Support[P][K]: Pc[B][A] × P[B] | U }`
 
-*NOTE*: the `Cluster` splits A into `non-intersecting` pieces `A ∩ B`; Additivity sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
+*NOTE*: the `Cluster` splits A into `non-intersecting` pieces `A ∩ B`; the `Additivity Axiom` sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 
 ---
 

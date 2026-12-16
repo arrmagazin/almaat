@@ -114,12 +114,16 @@ Unrestricted Grammar *(Volny Pravapis)*
 
 > `"Unrestricted" :: <D> Unrestricted ⊆ Rule[D]`
 
+*NOTE*: recognized by a Turing machine. Example: any `Language` a `Conclusion` can enumerate.
+
 ---
 
 Context-sensitive Grammar *(Kantekstny Pravapis)*
 : any `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
 > `"Context-sensitive" :: <D> { r -> Context-sensitive ∈ Unrestricted[D] ; r ∈ Context-sensitive ⟹ |DOM[r[0]]| ≤ |DOM[r[1]]| }`
+
+*NOTE*: recognized by a linear-bounded automaton. Example: `aⁿbⁿcⁿ`.
 
 ---
 
@@ -130,6 +134,8 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 
 *NOTE*: a `Subject` is never a `Terminal`, since a `Rule` takes it.
 
+*NOTE*: recognized by a pushdown automaton. Examples: balanced brackets, `aⁿbⁿ`.
+
 ---
 
 Regular Grammar *(Regularny Pravapis\*)*
@@ -139,11 +145,6 @@ Regular Grammar *(Regularny Pravapis\*)*
 
 *NOTE*: mirroring every `Object` to `(N, t)` gives the left-linear form and the same `Language`.
 
-| Grammar | Recognized by | Example `Language` |
-| --- | --- | --- |
-| **Unrestricted** | a Turing machine | any `Language` a `Conclusion` can enumerate |
-| **Context-sensitive** | a linear-bounded automaton | `aⁿbⁿcⁿ` |
-| **Context-free** | a pushdown automaton | balanced brackets, `aⁿbⁿ` |
-| **Regular** | a finite automaton | `a*b*` |
+*NOTE*: recognized by a finite automaton. Example: `a*b*`.
 
 *NOTE*: the four nest as `Languages` — `Regular ⊂ Context-free ⊂ Context-sensitive ⊂ Unrestricted`. The nesting is one-way: each step buys expressive power and gives up decidability. As `Grammars` they nest the same way: a `Rule`'s `Object` is never the `empty` `Word`, which is `Z`, so a `Context-free` `Rule` never shortens its `Subject`.

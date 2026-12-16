@@ -77,16 +77,73 @@ Covariance *(Kavaryjacyja\*)*
 
 ## Named Distributions
 
-| Distribution | Support | `P[{X = k}]` | `E[X]` | `Var[X]` | Models |
-| --- | --- | --- | --- | --- | --- |
-| **Uniform** `(n)` | `{1, …, n}` | `1/n` | `(n+1)/2` | `(n²−1)/12` | a fair die; Laplace's equally likely `Outcomes` |
-| **Bernoulli** `(p)` | `{0, 1}` | `p^k × (1−p)^(1−k)` | `p` | `p × (1−p)` | one trial with two `Outcomes`; the `Indicator Variable` of an `Event` with `P[A] = p` |
-| **Binomial** `(n, p)` | `{0, …, n}` | `C[n][k] × p^k × (1−p)^(n−k)` | `n × p` | `n × p × (1−p)` | count of successes in a `Sample` of `n` Bernoulli trials |
-| **Geometric** `(p)` | `{1, 2, …}` | `(1−p)^(k−1) × p` | `1/p` | `(1−p)/p²` | trials until the first success; memoryless |
-| **Poisson** `(λ)` | `{0, 1, …}` | `e^(−λ) × λ^k / k!` | `λ` | `λ` | count of rare `Independent` occurrences at rate `λ`; the limit of Binomial as `n → ∞`, `np → λ` |
-| **Normal** `(μ, σ²)` | `ℝ` | density `e^(−(x−μ)²/2σ²) / √(2πσ²)` | `μ` | `σ²` | the limit of a `Sample Mean` (`Central Limit Theorem`) |
+Uniform Distribution
+: `Distribution` of `n` equally likely values, from 1 to `n`.
 
-*NOTE*: Poisson and Normal leave the `Rationals` (`e`, `π`, a density in place of a mass); they are named here as the limits the discrete ones approach.
+> `"Uniform" := <n> { k -> (k ∈ ℕ ∧ 1 ≤ k ≤ n)[1/n] }`
+
+*NOTE*: a fair die; the equally likely `Outcomes` of the `Laplace Rule`.
+
+- **Expected Value** — `(n+1)/2`.
+- **Variance** — `(n²−1)/12`.
+
+---
+
+Bernoulli Distribution
+: `Distribution` of one trial with two `Outcomes`: 1 with `Probability` `p`, else 0.
+
+> `"Bernoulli" := <p> { k -> (k ∈ Interval[2])[p^k × (1−p)^(1−k)] }`
+
+*NOTE*: the `Distribution` of the `Indicator Variable` of an `Event` with `P[A] = p`.
+
+- **Expected Value** — `p`.
+- **Variance** — `p × (1−p)`.
+
+---
+
+Binomial Distribution
+: `Distribution` of the count of successes in a `Sample` of `n` Bernoulli trials.
+
+> `"Binomial" := <n, p> { k -> (k ∈ Interval[n + 1])[C[n][k] × p^k × (1−p)^(n−k)] }`
+
+- **Expected Value** — `n × p`.
+- **Variance** — `n × p × (1−p)`.
+
+---
+
+Geometric Distribution
+: `Distribution` of the count of trials until the first success.
+
+> `"Geometric" := <p> { k -> (k ∈ ℕ ∧ k ≥ 1)[(1−p)^(k−1) × p] }`
+
+*NOTE*: memoryless.
+
+- **Expected Value** — `1/p`.
+- **Variance** — `(1−p)/p²`.
+
+---
+
+Poisson Distribution
+: `Distribution` of the count of rare `Independent` occurrences at rate `λ`.
+
+> `"Poisson" := <λ> { k -> (k ∈ ℕ)[e^(−λ) × λ^k / (Πi ∈ Interval[k]: i + 1)] }`
+
+*NOTE*: the limit of the `Binomial Distribution` as `n → ∞`, `np → λ`. The product is `k!`.
+
+- **Expected Value** — `λ`.
+- **Variance** — `λ`.
+
+---
+
+Normal Distribution
+: `Distribution` that a `Sample Mean` approaches, by the `Central Limit Theorem`.
+
+> `"Normal" := <μ, σ> { x -> (x ∈ ℝ)[e^(−(x−μ)²/2σ²) / √(2πσ²)] }`
+
+*NOTE*: a density in place of a mass. With the `Poisson Distribution` it leaves the `Rationals` (`e`, `π`); both are named here as the limits the discrete ones approach.
+
+- **Expected Value** — `μ`.
+- **Variance** — `σ²`.
 
 ## Limit Laws
 
