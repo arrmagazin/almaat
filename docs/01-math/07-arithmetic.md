@@ -97,9 +97,9 @@ Imaginary Unit
 Conjugate
 : `Complex` with its `Image` negated.
 
-> `(a, b)* := (a, −b)`
+> `"Conjugate" := { (a, b) | * -> (a, −b) | Z }`
 
-*NOTE*: `(a, b) × (a, b)* IS (a × a + b × b, 0)`: a `Rational` not below `0`, and `0` only for `(0, 0)`.
+*NOTE*: `(a, b) × Conjugate[(a, b)] IS (a × a + b × b, 0)`: a `Rational` not below `0`, and `0` only for `(0, 0)`.
 
 ---
 
