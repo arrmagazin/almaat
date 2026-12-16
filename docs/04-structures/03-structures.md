@@ -1,6 +1,6 @@
 ---
 title: "Structures"
-description: "The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, the Laws that constrain them, and the data structures of computing built on them."
+description: "The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, the Laws that constrain them, and the algebras and data structures of computing built on them."
 keywords: [structures]
 ---
 Dependency *(Zavisimost)*
@@ -55,6 +55,8 @@ Unary
 > `"Unary" :: <S> Unary: S ⇒ S`
 
 *NOTE*: `inc { a -> (a ∈ S)[a + 1] }`, `neg { a -> (a ∈ S)[0 − a] }`, `inv { a -> (a ∈ S)[1 / a] }` and `⊥ { a -> ![a] }` are four.
+
+*REF*: pointed unary system (universal algebra): a `Structure` with `Constants` and one `Unary` `Operation`.
 
 ---
 
@@ -142,7 +144,9 @@ Equivalence
 
 > `"Equivalence" := <O, S> Reflexive[O][S] ; Symmetric[O][S] ; Transitive[O][S]`
 
-*NOTE*: it partitions `S` into classes of interchangeable elements; it defines a setoid.
+*NOTE*: it partitions `S` into classes of interchangeable elements.
+
+*REF*: setoid (abstract algebra), a `Set` under an `Equivalence`.
 
 ---
 
@@ -151,7 +155,11 @@ PartialOrder
 
 > `"PartialOrder" := <O, S> Reflexive[O][S] ; Antisymmetric[O][S] ; Transitive[O][S]`
 
-*NOTE*: it orders `S` without requiring every pair to be comparable; it defines a poset.
+*NOTE*: it orders `S` without requiring every pair to be comparable.
+
+*NOTE*: it differs from `Equivalence` by one law: `Antisymmetric` in place of `Symmetric`.
+
+*REF*: poset (order theory), a `Set` under a `PartialOrder`.
 
 ---
 
@@ -181,7 +189,7 @@ Absorption
 
 > `"Absorption" := <O, P, S> O[(a, P[(a, b)])] == a ; P[(a, O[(a, b)])] == a`
 
-*NOTE*: it couples two operations in a lattice.
+*NOTE*: it couples two operations in a `Lattice`.
 
 ---
 
@@ -190,7 +198,9 @@ LatinSquare
 
 > `"LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x -> (O[(a, x)] == b)[x] }| == 1 ∧ |S ∩ { y -> (O[(y, a)] == b)[y] }| == 1)`
 
-*NOTE*: it defines a quasigroup.
+*NOTE*: it defines a `Quasi-group`.
+
+*REF*: Latin square (combinatorics): the `Operation` table of a finite `Quasi-group`.
 
 ---
 
@@ -207,6 +217,152 @@ Structure *(Stroj)*
 : any `Set` of `Dependencies` under a law `L`.
 
 > `"Structure" :: <L> L[Structure]`
+
+## Algebras
+
+The standard algebras built on `Structure`: each a `Set` under one or two `Operations` and the laws above.
+
+### Magma and Descendants
+
+Magma / Groupoid
+: any `Structure` with a single binary `Operation`.
+
+> `"Magma" :: <O: Magma ⨉ Magma ⇒ Magma>`
+
+---
+
+Quasi-group
+: any `Magma` under the Latin square law.
+
+> `"Quasi-group" :: <O> Quasi-group ∈ Magma[O] ; LatinSquare[O][Quasi-group]`
+
+---
+
+Loop
+: any `Quasi-group` with identity.
+
+> `"Loop" :: <O> Loop ∈ Quasi-group[O] ; Neutral[O][Loop]`
+
+---
+
+Semi-group
+: any `associative` `Magma`.
+
+> `"Semi-group" :: <O> Semi-group ∈ Magma[O] ; Associative[O][Semi-group]`
+
+*NOTE*: `Composition` is one: `combine { (a, b) | * -> a.b | Z }`.
+
+---
+
+Semi-lattice
+: any idempotent and commutative `Semi-group`.
+
+> `"Semi-lattice" :: <O> Semi-lattice ∈ Semi-group[O] ; Idempotent[O][Semi-lattice] ; Commutative[O][Semi-lattice]`
+
+---
+
+Monoid
+: any `Semi-group` with an `Identity` on both sides.
+
+> `"Monoid" :: <O> Monoid ∈ Semi-group[O] ; Neutral[O][Monoid]`
+
+---
+
+Group
+: any `Monoid` with an `inverse` (LR-inverse).
+
+> `"Group" :: <O> Group ∈ Monoid[O] ; Invertible[O][Group]`
+
+---
+
+Abelian Group
+: any `Group` with commutative `sum`.
+
+> `"AbelianGroup" :: <O> AbelianGroup ∈ Group[O] ; Commutative[O][AbelianGroup]`
+
+### Ringoids
+
+Ringoid
+: any `Set` with `add` and `multiply`, multiplication distributing over addition.
+
+> `"Ringoid" :: <add, mul> Distributive[mul][add][Ringoid]`
+
+---
+
+Semiring
+: any `Ringoid` that is also a `Monoid` under each `Operation`.
+
+> `"Semiring" :: <add, mul> Semiring ∈ Ringoid[add][mul] ; Semiring ∈ Monoid[add] ; Semiring ∈ Monoid[mul]`
+
+---
+
+Near-ring
+: any `Set` whose `add` is a `Group` and whose `multiply` is a `Semi-group`, distributing on one side only.
+
+> `"Near-ring" :: <add, mul> { (a, b, c) | * -> Near-ring ∈ Group[add] ; Near-ring ∈ Semi-group[mul] ; mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])] | U }`
+
+---
+
+Ring
+: any `Semiring` whose `add` is an `Abelian Group`.
+
+> `"Ring" :: <add, mul> Ring ∈ Semiring[add][mul] ; Ring ∈ AbelianGroup[add]`
+
+---
+
+Boolean Ring
+: any commutative `Ring` with idempotent multiplication.
+
+> `"BooleanRing" :: <add, mul> BooleanRing ∈ Ring[add][mul] ; Commutative[mul][BooleanRing] ; Idempotent[mul][BooleanRing]`
+
+---
+
+Algebraic Field
+: any commutative `Ring` with a multiplicative `inverse` for every nonzero element.
+
+> `"AlgebraicField" :: <add, mul> { a -> AlgebraicField ∈ Ring[add][mul] ; Commutative[mul][AlgebraicField] ; (a ∈ AlgebraicField ∧ ![a IS 0]) ⟹ |AlgebraicField ∩ { b -> (mul[(a, b)] IS 1)[b] }| > 0 }`
+
+### Lattices
+
+Lattice
+: any `Set` under a `PartialOrder`, with `∧` (meet, infimum) and `∨` (join, supremum).
+
+> `"Lattice" :: <meet, join> Commutative[meet][Lattice] ; Commutative[join][Lattice] ; Associative[meet][Lattice] ; Associative[join][Lattice] ; Absorption[meet][join][Lattice]`
+
+---
+
+Complete Lattice
+: any `Lattice` with arbitrary meets and joins.
+
+> `"CompleteLattice" :: <meet, join> { K -> CompleteLattice ∈ Lattice[meet][join] ; K ⊆ CompleteLattice ⟹ (⋀[K] ∈ CompleteLattice ∧ ⋁[K] ∈ CompleteLattice) }`
+
+---
+
+Bounded Lattice
+: any `Lattice` with `1` (greatest, top) and `0` (least, bottom).
+
+> `"BoundedLattice" :: <meet, join> { x -> BoundedLattice ∈ Lattice[meet][join] ; x ∈ BoundedLattice ⟹ 0 ≤ x ≤ 1 }`
+
+---
+
+Complemented Lattice
+: any `Bounded Lattice` with unary `⊥` complementation.
+
+> `"ComplementedLattice" :: <meet, join, ⊥> { a -> ComplementedLattice ∈ BoundedLattice[meet][join] ; join[(a, ⊥[a])] = 1 ; meet[(a, ⊥[a])] = 0 }`
+
+---
+
+Distributive Lattice
+: any `Lattice` where meet and join distribute over each other.
+
+> `"DistributiveLattice" :: <meet, join> DistributiveLattice ∈ Lattice[meet][join] ; Distributive[meet][join][DistributiveLattice]`
+
+---
+
+Boolean Algebra
+: any `Complemented Lattice` that is also a `Distributive Lattice`.
+
+> `"BooleanAlgebra" :: <meet, join, ⊥> BooleanAlgebra ∈ ComplementedLattice[meet][join][⊥] ; BooleanAlgebra ∈ DistributiveLattice[meet][join]`
 
 ## Data Structures
 

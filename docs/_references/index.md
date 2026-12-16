@@ -5,6 +5,5 @@ keywords: [appendices]
 ---
 Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`).
 
-- [Common Structures](06-common-structures.md) — The standard algebras built on Structure — setoids, magmas, ringoids, and lattices.
 - [Correspondence to Data Normalization](07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference.
 - [Branches of Intellectual Work](08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
