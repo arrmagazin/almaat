@@ -92,13 +92,13 @@ Fan-In
 ---
 
 Path *(Cug)*
-: `Tuple` of `Pairs` of a `Graph`, each starting where the one before ends.
+: any `Tuple` of `Pairs` of a `Graph`, each starting where the one before ends.
 
-> `"Paths" := <G> { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![Arrow[p[|DOM[p]| − 1]].….Arrow[p[0]] IS Z])[p] }`
+> `"Paths" :: <G> { i -> Paths ∈ Tuple[|DOM[Paths]|] ; COD[Paths] ⊆ G ; i + 1 ∈ DOM[Paths] ⟹ Paths[i][1] IS Paths[i + 1][0] }`
 >
 > `"Path" :: <G,A,B> Path ∈ Paths[G] ; Path[0][0] ∈ A ; Path[|DOM[Path]| − 1][1] ∈ B`
 
-*NOTE*: the `Tuple` chains exactly when its `Composition` is `valent`; `|DOM[p]|` is its length, and `Path[G][A][B]` starts in `A` and ends in `B`.
+*NOTE*: `|DOM[Paths]|` is the length of the `Tuple`: each `Pair` starts at the `Object` of the one before, and `Path[G][A][B]` starts in `A` and ends in `B`.
 
 ---
 
