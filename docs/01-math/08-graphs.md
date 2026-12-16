@@ -96,7 +96,7 @@ Path *(Cug)*
 
 > `"Paths" := <G> { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![Arrow[p[|DOM[p]| − 1]].….Arrow[p[0]] IS Z])[p] }`
 >
-> `"Path" := <G,A,B> { p -> (p ∈ Paths[G] ∧ DOM[Arrow[p[0]]] ⊆ A ∧ COD[Arrow[p[|DOM[p]| − 1]]] ⊆ B)[p] }`
+> `"Path" :: <G,A,B> Path ∈ Paths[G] ; Path[0][0] ∈ A ; Path[|DOM[Path]| − 1][1] ∈ B`
 
 *NOTE*: the `Tuple` chains exactly when its `Composition` is `valent`; `|DOM[p]|` is its length, and `Path[G][A][B]` starts in `A` and ends in `B`.
 
