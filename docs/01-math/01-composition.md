@@ -1,6 +1,6 @@
 ---
 title: "Composition"
-description: "Composition of Atons, the Identities and the Nil it leaves unchanged."
+description: "Composition of Atons, the Identities and the Nils it leaves unchanged."
 keywords: [math, composition]
 ---
 ## Composition
