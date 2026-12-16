@@ -37,7 +37,7 @@ Integer Arithmetic
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.
 
-> `"Ratio" := <p,q> (![q IS 0])[(p, q)]` — short `p / q`
+> `"/" := <p,q> (![q IS 0])[(p, q)]` — short `p / q`
 
 ---
 
@@ -86,11 +86,11 @@ Complex
 ---
 
 Imaginary Unit
-: the `Complex` whose square is `−1`.
+: the (`Complex` =: **`Im`**) whose square is `−1`.
 
-> `"i" := (0, 1)`
+> `"Im" := (0, 1)`
 
-*NOTE*: `i × i IS (−1, 0)`, by `Complex Arithmetic` below. No `Rational` squares to a negative, so `i` lies outside `ℚ`.
+*NOTE*: `Im × Im IS (−1, 0)`, by `Complex Arithmetic` below. No `Rational` squares to a negative, so `Im` lies outside `ℚ`.
 
 ---
 

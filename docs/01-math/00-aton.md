@@ -15,13 +15,11 @@ Aton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
 Aton ::= `"Name" :: <arg…> Expr` # names every Aton that makes the 'Expr' hold in place of 'Name': see Class below
 
-Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
+Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more `Arg`; `<>` is omitted when there are no args
 Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
 Match ::= `x -> Expr` # one pattern, a name: the 'Expr' calls the `Arg` 'x': `"U" := { x -> x }`.
-Match ::= `Pattern… | * -> Expr… | Expr` # patterns stand left of `->`, responses right of it, paired by position; the last pattern is `*`, so every `Arg` gets a response.
-
-# *NOTE*: Tried left to right, the first matching pattern gives its response.
+Match ::= `Pattern… | * -> Expr… | Expr` # patterns stand left of `->`, responses right of it, paired by position; the last pattern is `*`, so every `Arg` gets a response. Tried left to right, the first matching pattern gives its response.
 
 Pattern ::= `name` # a name that is not an arg matches any `Arg` and names it in the response, even a name defined before: `{ i -> … }`.
 Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': an arg, `A` in `@`, or a defined name in quotes, `"Z"` in `#`.
@@ -92,11 +90,11 @@ Also
 
 ## Sameness
 
-*DEF*: `Atons` are `identical` when one's formula text is or can become equal to the other's.
+*DEF*: `Atons` are `identical` when one's formula text 'is or can become' equal to the other's.
 
-It can be inferred by sequence of following *conversions*:
+This equality can be *inferred* by sequence of following *conversions*:
 
-- α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`,
+- α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`
 - β-application: `(a -> {a})[s]` <=> `{s}`
 - η-conversion: `x -> f[x]` <=> `f` .
 - case split: a pattern test on the `Arg` of two literals that stays undecided splits that `Arg`: once it *is* the pattern, once it *is not*; the literals are the same when every case agrees: `@[U].@[U]` <=> `@[U]`, both `U` on `U` and `Z` elsewhere.
@@ -157,7 +155,7 @@ Equality *(Pownaja Rownost)*
 ## Law
 
 Class
-: `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
+: any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
 
 > `"::" := <L> { X -> { "U" | "⊤" | * -> X | X | Z }[L[X]] }`
 

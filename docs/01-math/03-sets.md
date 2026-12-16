@@ -54,7 +54,7 @@ Contains
 ## Subset and Difference
 
 Sub *(Qastka)*
-: a `Set` that has the reference `Set` as its `LeftIdentity`.
+: any `Set` that has the reference (`Set` =: **`Hover`**) as its `LeftIdentity`.
 
 > `"Sub" :: <Hover> Hover.Sub == Sub`
 

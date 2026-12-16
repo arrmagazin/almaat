@@ -27,7 +27,7 @@ Logitron
 
 ## Logical Connectives
 
-There are sixteen fixations of `Logitrons`, one per `TT`.
+There are sixteen applications of `Logitrons`, one per `TT`.
 
 Contradiction
 : `Logitron` that `holds` nowhere.

@@ -19,17 +19,10 @@ Mesh *(Klubok)*
 
 > `"Mesh" :: Mesh ⊆ Pair`
 
----
-
-Graph *(Tiaga)*
-: any `Mesh` that holds none of its own `Vertex`: no `Pair` of it is also its `Subject` or `Object`.
-
-> `"Graph" :: Graph ∈ Mesh ; Graph.Vertex[Graph] IS Z`
-
----
+## Vertexes
 
 Vertex *(Styk)*
-: one of `Arg` or `Spond` of `Pairs` of `Graph`.
+: one of `Arg` or `Spond` of `Pairs` of `Mesh`.
 
 > `"Vertex" := <G> ⋃[COD[{ a -> {a[0], a[1]} }.G]]`
 
@@ -81,6 +74,13 @@ Fan-In
 : `Vertex` with many `Pairs` in and one out.
 
 > `"Fan-In" := <G> { v -> (v ∈ Vertex[G] ∧ |Ingoing[G][v]| > 1 ∧ |Outgoing[G][v]| IS 1)[v] }`
+
+## Graphs
+
+Graph *(Tiaga)*
+: any `Mesh` that holds none of its own `Vertex`: no `Pair` of it is also its `Subject` or `Object`.
+
+> `"Graph" :: Graph ∈ Mesh ; Graph.Vertex[Graph] IS Z`
 
 ---
 
