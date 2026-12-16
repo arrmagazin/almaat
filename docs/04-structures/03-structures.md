@@ -1,7 +1,7 @@
 ---
 title: "Structures"
 description: "The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them."
-keywords: [math, structures]
+keywords: [structures]
 ---
 Dependency *(Zavisimost)*
 : any `Aton` that responds:
@@ -11,7 +11,7 @@ Dependency *(Zavisimost)*
 
 > `"Dependency" :: <Origin, SourceMask, TargetMask> { p -> p ∈ Origin ⟹ Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p] }`
 
-*NOTE*: the `Origin` (see [Signatures](09-places.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
+*NOTE*: the `Origin` (see [Signatures](02-signatures.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
 ---
 

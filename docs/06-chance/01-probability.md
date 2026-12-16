@@ -1,7 +1,7 @@
 ---
 title: "Probability"
 description: "The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem."
-keywords: [math, probability, bayes, random variable]
+keywords: [chance, probability, bayes, random variable]
 ---
 ## Sample Space and Events
 
@@ -26,11 +26,11 @@ Event *(Zjava)*
 
 > `"Event" :: Event ⊆ SampleSpace`
 
-*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Collections](04-collections.md), with the `SampleSpace` as the enclosing `Set` of every `Complement`.
+*NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Collections](../02-sets/02-collections.md), with the `SampleSpace` as the enclosing `Set` of every `Complement`.
 
 ### Event Algebra
 
-Each `Event` below is a `Set` form of [Collections](04-collections.md), read over the `SampleSpace`.
+Each `Event` below is a `Set` form of [Collections](../02-sets/02-collections.md), read over the `SampleSpace`.
 
 Elementary Event
 : `Ton` of one `Outcome`.
@@ -140,7 +140,7 @@ Probability *(Veragodnasc\*)*
 ---
 
 Probability Measure / P *(Mera Veragodnasci\*)*
-: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](12-probability.md#kolmogorov-axioms).
+: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](01-probability.md#kolmogorov-axioms).
 
 > `P: 2^SampleSpace ⇒ Probability`
 
@@ -174,7 +174,7 @@ Countable Additivity Axiom
 
 > `{ K -> K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] == ΣA ∈ K: P[A] }`
 
-*NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Random Variables](13-randomness.md#named-distributions) need it.
+*NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Random Variables](02-randomness.md#named-distributions) need it.
 
 ### Derived Rules
 

@@ -1,7 +1,7 @@
 ---
 title: "Collections"
 description: "Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set."
-keywords: [math, collections]
+keywords: [sets, collections]
 ---
 Collection *(Kupa)*
 : any `Set` of (`Sets` =: **`Parts`**).

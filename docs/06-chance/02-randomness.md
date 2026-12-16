@@ -1,7 +1,7 @@
 ---
 title: "Random Variables"
 description: "Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample."
-keywords: [math, probability, random variable]
+keywords: [chance, probability, random variable]
 ---
 ## Random Variables
 

@@ -8,7 +8,7 @@ Proof *(Dokaz)*
 
 > `"Proof" :: <a: Axiom[Grammar], Grammar> Proof ∈ Conclusion[Grammar] ; Expression[a][Proof] ∈ Thesis`
 
-*NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../01-math/11-language.md#theories).
+*NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../05-language/01-language.md#theories).
 
 ---
 
@@ -72,7 +72,7 @@ Type Theory
 
 *NOTE*: its basic statement is the *typing judgment* `t : A` — "term `t` has type `A`": `42 : Nat`, `true : Bool`. Membership `t : A` is fixed when `t` is built, and `1 + 1 = 2` holds by computation: `1 + 1` reduces to `2`.
 
-It began as the fix for [Russell's paradox](../01-math/03-sets.md#sets): types form a strict hierarchy, and a collection holds only members of a lower type. So `x ∈ x` cannot even be written, and the paradox has no way to start (Russell and Whitehead, *Principia Mathematica*).
+It began as the fix for [Russell's paradox](../02-sets/01-sets.md#sets): types form a strict hierarchy, and a collection holds only members of a lower type. So `x ∈ x` cannot even be written, and the paradox has no way to start (Russell and Whitehead, *Principia Mathematica*).
 
 Set Theory
 : a foundation of mathematics on first-order logic, plus axioms about sets.

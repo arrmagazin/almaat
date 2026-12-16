@@ -1,7 +1,7 @@
 ---
 title: "Numerals"
 description: "Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add and Times."
-keywords: [math, numerals]
+keywords: [numbers, numerals]
 ---
 ## Natural Numbers
 

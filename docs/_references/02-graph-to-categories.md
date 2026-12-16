@@ -11,7 +11,7 @@ Category
 ---
 
 Object *(Pradmet\*)*
-: a `Domain` or `Codomain` of some `Aton` in `C` — itself a `Set`, hence an `Aton` (see [Sets](../01-math/03-sets.md)).
+: a `Domain` or `Codomain` of some `Aton` in `C` — itself a `Set`, hence an `Aton` (see [Sets](../02-sets/01-sets.md)).
 
 > `"Obj" := <C> COD[{ A -> DOM[A] }.C] ∪ COD[{ A -> COD[A] }.C]`
 
@@ -31,12 +31,12 @@ Identity Morphism
 
 > `"1_X" := X`
 
-*NOTE*: `A.DOM[A] = A` and `COD[A].A = A` (see [Composition](../01-math/01-composition.md)).
+*NOTE*: `A.DOM[A] = A` and `COD[A].A = A` (see [Composition](../01-aton/02-composition.md)).
 
 ---
 
 Isomorphism
-: any `Bijective` `Aton` (see [Composition](../01-math/01-composition.md)).
+: any `Bijective` `Aton` (see [Composition](../01-aton/02-composition.md)).
 
 > `"Isomorphism" :: Isomorphism.Isomorphism⁻¹ == COD[Isomorphism] ; Isomorphism⁻¹.Isomorphism == DOM[Isomorphism]`
 
@@ -69,6 +69,6 @@ Natural Transformation
 
 - A `Category` is *itself* an `Aton` — a `Set` of `Atons`. Nothing leaves the framework.
 - An `Object` is not a separate kind of entity: it is a `Set`, which is an `Aton`.
-- The categorical axioms (left and right unit, associativity, chain-composability) are the properties of `Composition` in [Composition](../01-math/01-composition.md#composition) — renamed, not re-asserted.
-- A `Functor` maps each `Path` of a [Graph](../01-math/08-graphs.md) to a `Path`: preserving `Composition` is preserving `Paths`.
+- The categorical axioms (left and right unit, associativity, chain-composability) are the properties of `Composition` in [Composition](../01-aton/02-composition.md#composition) — renamed, not re-asserted.
+- A `Functor` maps each `Path` of a [Graph](../04-structures/01-graphs.md) to a `Path`: preserving `Composition` is preserving `Paths`.
 - ALMAAT does not depend on category theory, but every `Composition`-based chapter (`Plus` in `Numerals`, `Feedback` in `System`, `Validation` in `Mind`) inherits categorical structure for free.

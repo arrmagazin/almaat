@@ -1,7 +1,7 @@
 ---
 title: "Sequences"
 description: "Ranges of Numbers, the Tuples over them, their Slices, and Matrices."
-keywords: [math, sequences]
+keywords: [numbers, sequences]
 ---
 ## Ranges
 

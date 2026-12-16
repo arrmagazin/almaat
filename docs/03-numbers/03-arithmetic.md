@@ -1,7 +1,7 @@
 ---
 title: "Integers and Rationals"
 description: "Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them."
-keywords: [math, integers, rationals, complex]
+keywords: [numbers, integers, rationals, complex]
 ---
 ## Integers
 

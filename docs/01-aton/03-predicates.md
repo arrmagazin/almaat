@@ -1,7 +1,7 @@
 ---
 title: "Binary Predicates"
 description: "Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional."
-keywords: [math, predicates]
+keywords: [aton, predicates]
 ---
 ## Definitions
 

@@ -1,7 +1,7 @@
 ---
 title: "Sets"
 description: "Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe."
-keywords: [math, sets]
+keywords: [sets]
 ---
 ## Sets
 

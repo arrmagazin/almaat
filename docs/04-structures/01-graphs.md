@@ -1,7 +1,7 @@
 ---
 title: "Graph"
 description: "Mesh as a Set of Pairs and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected."
-keywords: [math, graphs]
+keywords: [structures, graphs]
 ---
 ## Definitions
 

@@ -1,7 +1,7 @@
 ---
 title: "Formal Language"
 description: "How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar."
-keywords: [math, language]
+keywords: [language]
 ---
 ## Texts
 

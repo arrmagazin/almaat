@@ -65,7 +65,7 @@ This is not solipsism: the manifest is `Being` disclosing itself, shared and mut
 
 **Free will as agency without alternatives.** You choose, and the choice is yours — but it follows from what you are, so there is no "could have done otherwise." A choice still matters, because it reveals what you are.
 
-No one can know it in advance: a `System` complex enough is [computationally irreducible](../03-mind/09-teleos.md). On this view even the whole cannot anticipate its own choices.
+No one can know it in advance: a `System` complex enough is [computationally irreducible](../08-mind/09-teleos.md). On this view even the whole cannot anticipate its own choices.
 
 ## What Is Given
 

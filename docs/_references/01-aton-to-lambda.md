@@ -31,7 +31,7 @@ The untyped λ-calculus is the `Aton` core with one kind of literal: a single fr
 
 ## The Cost of IsSame
 
-`IS` is λ-conversion with definitions, and λ-conversion is undecidable (Church, 1936). So [Aton](../01-math/00-aton.md#sameness) lets `IS` give `Z` only once both `Args` are reached.
+`IS` is λ-conversion with definitions, and λ-conversion is undecidable (Church, 1936). So [Aton](../01-aton/01-aton.md#sameness) lets `IS` give `Z` only once both `Args` are reached.
 
 A rule that compares two subterms is not left-linear, and such a rule can cost λ its confluence: adding surjective pairing does (Klop, 1980). `IS` and every constant pattern are tests of this kind, so the Church–Rosser theorem does not carry over from λ for free.
 

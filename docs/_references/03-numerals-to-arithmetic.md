@@ -3,7 +3,7 @@ title: "Correspondence to Arithmetic"
 description: "Arithmetic recovered from Plus, Power, and Composition rather than introduced as a new primitive."
 keywords: [appendices, arithmetic, successor, numerals]
 ---
-Arithmetic is not introduced as a new primitive — it is *recovered* from `Plus`, `Power`, and `Composition`, as [Numerals](../01-math/05-numerals.md#natural-numbers) defines them.
+Arithmetic is not introduced as a new primitive — it is *recovered* from `Plus`, `Power`, and `Composition`, as [Numerals](../03-numbers/01-numerals.md#natural-numbers) defines them.
 
 ---
 
@@ -47,7 +47,7 @@ Subtraction
 
 > `b − a := ι[{ c -> (a + c == b)[c] }]`
 
-*NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](../01-math/07-arithmetic.md#integers)).
+*NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](../03-numbers/03-arithmetic.md#integers)).
 
 ---
 
@@ -68,7 +68,7 @@ Exponentiation
 ---
 
 Less-than
-: `less than` of [Numerals](../01-math/05-numerals.md#natural-numbers): `b` is `a` plus a non-zero `Number`.
+: `less than` of [Numerals](../03-numbers/01-numerals.md#natural-numbers): `b` is `a` plus a non-zero `Number`.
 
 > `a < b ⟺ ∃c ∈ Numerals ∖ @[0]: b = a + c`
 

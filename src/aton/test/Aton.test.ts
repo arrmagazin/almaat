@@ -8,9 +8,9 @@ import { toTerm } from "../impl/toTerm";
 import { Parser } from "../Parser";
 import type { NamedDef } from "../types";
 
-const DOCS = `${import.meta.dir}/../../../docs/01-math/`;
-const CORE = ["00-aton", "01-composition", "02-predicates", "03-sets"].map((p) => `${DOCS}${p}.md`);
-const ALL = [DOCS.replace("/01-math/", ""), `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
+const DOCS = `${import.meta.dir}/../../../docs`;
+const CORE = ["01-aton/01-aton", "01-aton/02-composition", "01-aton/03-predicates", "02-sets/01-sets"].map((p) => `${DOCS}/${p}.md`);
+const ALL = [DOCS, `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
   readdirSync(d, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${d}/${f}`] : []))
 );
 const book = Book.fromPages(CORE);

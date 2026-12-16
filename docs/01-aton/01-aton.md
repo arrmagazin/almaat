@@ -1,7 +1,7 @@
 ---
 title: "Aton"
 description: "Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law."
-keywords: [math, aton]
+keywords: [aton]
 ---
 ## Aton
 

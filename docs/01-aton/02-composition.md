@@ -1,7 +1,7 @@
 ---
 title: "Composition"
 description: "Composition of Atons, the Identities and the Nils it leaves unchanged."
-keywords: [math, composition]
+keywords: [aton, composition]
 ---
 ## Composition
 
