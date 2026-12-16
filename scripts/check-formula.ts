@@ -2,9 +2,9 @@
 // Fails on a definition with no formula, and on a formula the model cannot read. Run in this repo, as its
 // `npm run check:formula`:
 //
-//   bun scripts/check-formula.ts docs/01-math
+//   bun scripts/check-formula.ts docs/01-math docs/02-reality
 //
-// It reads the pages right inside the given folder. A definition is a term line followed by a `: ` line; its
+// It reads the pages right inside each given folder. A definition is a term line followed by a `: ` line; its
 // formula is a `> \`…\`` line before the next `---`, heading or definition. A formula is valid when `Book`
 // (src/aton) parses it by the grammar of `00-aton.md` and converts it to a term. `Aton` needs no formula: it is
 // the primitive, and the grammar block under it defines it.
@@ -16,10 +16,12 @@ import { Book } from "../src/aton/Book";
 const FORMULA_RE = /^> `([^`]+)`/;
 const PRIMITIVE = "Aton";
 
-const dir = process.argv[2];
-const files = readdirSync(dir)
-  .filter((f) => f.endsWith(".md"))
-  .map((f) => join(dir, f));
+const dirs = process.argv.slice(2);
+const files = dirs.flatMap((dir) =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => join(dir, f))
+);
 
 const errors: string[] = [];
 const formulas: { at: string; text: string }[] = [];
@@ -55,4 +57,6 @@ for (const { line, error } of new Book(formulas.map((f) => f.text)).failed)
 
 for (const error of errors) console.error(`❌ ${error}`);
 if (errors.length) process.exit(1);
-console.log(`✅ check-formula: ${definitions} definition(s) and ${formulas.length} formula(s) in ${dir}, all valid`);
+console.log(
+  `✅ check-formula: ${definitions} definition(s) and ${formulas.length} formula(s) in ${dirs.join(", ")}, all valid`
+);

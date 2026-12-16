@@ -68,6 +68,10 @@ KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 Reference (foreign key) *(Spasylka\*)*
 : `Attribute` who are `KeyAttribute` of other `Frames`.
 
+> `"Reference" :: <Basis, Palette, K> Reference ∈ Attribute[Basis][Palette] ; COD[Reference] ⊆ COD[K]`
+
+*NOTE*: `K` is the `KeyAttribute` of the other `Frame`: each value of a `Reference` is one of its keys.
+
 ---
 
 Schema *(Skema)*

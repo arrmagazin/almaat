@@ -8,6 +8,8 @@ keywords: [reality, metaphysics, being, consciousness, transcendence, free-will,
 Being *(Najavnoe)*
 : the transcendent process by which the whole experiences, invents, and instantiates itself from many points at once.
 
+> `"Being" := (Sensation, Consciousness, Reality)`
+
 `Being` is considered as comprised of three sides:
 
 - perceptive `Sensation` experience,
@@ -18,6 +20,8 @@ Being *(Najavnoe)*
 
 Sensation *(Adquvanne\*)*
 : the perceptive side of `Being` — what is given before any representation is built from it.
+
+> `"Sensation" :: Sensation == DOM[Consciousness]`
 
 *NOTE*: what `Reality` is assembled out of. Solidity, weight, color, sound — every property of the "physical" world reaches an observer only through it, and it occurs within experience.
 
@@ -34,6 +38,8 @@ Consciousness *(Svedomost)*
 
 Reality *(Realia)*
 : a `System` used by `Consciousness` to represent perceived `Being` as a whole and in each of its parts — intended to be logically consistent, and to provide explanatory and predictive functions.
+
+> `"Reality" :: Reality ∈ System ; Reality == COD[Consciousness]`
 
 *NOTE*: `Reality` is the readout, not the source: with no observer there is no representation, yet the thing represented remains.
 

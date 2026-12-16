@@ -50,6 +50,8 @@ State *(Stan)*
 Ingress *(Uvod\*)*
 : the `State` presented to a `Controller[Schema]` at a given `Step`, typed by that `Schema`.
 
+> `"Ingress" :: <Q, t, Schema> Ingress IS Q[t] ; Ingress ∈ Schema[0]`
+
 ## Kinds of Circuit
 
 Generator
@@ -77,6 +79,8 @@ memoryless
 
 context-free
 : a `Circuit` whose distribution does not depend on the `Context` at all — for all `Conditional Events` with the same `Event`, the `Probability` is the same.
+
+> `"context-free" :: { (c, d, A) | * -> context-free ∈ Circuit ; context-free[c][A] = context-free[d][A] | U }`
 
 *NOTE*: its `Flow` is a `Sample`: `Independent` draws from one `Distribution`, to which the `Law of Large Numbers` and `Central Limit Theorem` apply directly. A context-free `Circuit` is `memoryless` with nothing to remember.
 
@@ -110,12 +114,16 @@ periodic
 Circumstances *(Varunki)*
 : the `State` bearing on a `Plan`'s evaluation that the `Plan` does not determine.
 
+> `"Circumstances" :: <Plan> Circumstances ∈ State ; Circumstances ∈ DOM[Potency[Plan]]`
+
 *NOTE*: what an actor does not set — outcome, timing, and other participants' responses. `Circumstances` is what a `Paradigm` must track: see [Evolution](15-evolution.md).
 
 ---
 
 Potency *(Magna)*
 : an evaluation of a `Plan`, under given `Circumstances`.
+
+> `"Potency" :: Potency: Plan ⇒ Circumstances ⇒ Number`
 
 *NOTE*: written `Potency[Plan][Circumstances]` for one `Plan`, `Potency[Paradigm][Circumstances]` for the `Paradigm` as a whole, and `PotencyIn[Plan][Paradigm][Circumstances]` where a `Plan` is evaluated within a specific `Paradigm`.
 

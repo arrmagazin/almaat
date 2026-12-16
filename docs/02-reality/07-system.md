@@ -85,7 +85,7 @@ Environment *(Aserodde)*
 Interface *(Oblik)*
 : a constraint on the `Behavior` of `Participants` relative to each other.
 
-> `Interface { (b, a) -> ( U | Z ) }`
+> `"Interface" :: { (b, a) | * -> #[Interface[(b, a)]] IS Interface[(b, a)] | U }`
 
 *NOTE*: `b` is a `Behavior`, `a` an `Attention`; `Proston` admits the pair. A behavioral contract — a formal specification of admissible `Communication` patterns.
 

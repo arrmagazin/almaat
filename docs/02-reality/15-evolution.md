@@ -36,6 +36,8 @@ Regression *(Adkat\*)*
 Freedom *(Svaboda)*
 : a `Participant`'s independence from `Communication` that would coerce a change of its `Paradigm`.
 
+> `"Freedom" := <A> { c -> (Accessible[A][Z] ⊆ Accessible[A][c])[c] }`
+
 *NOTE*: always relative to specified `Communication` — never absolute.
 
 ---
