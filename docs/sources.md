@@ -67,9 +67,9 @@ The sources behind each page, under the page's title: the main pages in reading 
 - [Category theory (Wikipedia)](https://en.wikipedia.org/wiki/Category_theory) — the classical theory the `Categories` section restates.
 - [Functor (Wikipedia)](https://en.wikipedia.org/wiki/Functor) — maps between categories that preserve composition and identities.
 
-## Structures
+## Algebras
 
-- [Algebraic structure (Wikipedia)](https://en.wikipedia.org/wiki/Algebraic_structure) — the classical algebras the Algebras section restates.
+- [Algebraic structure (Wikipedia)](https://en.wikipedia.org/wiki/Algebraic_structure) — the classical algebras the page restates.
 
 ## Metaphysics
 

@@ -35,7 +35,9 @@ A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a 
 
 - [Graph](04-structures/01-graphs.md) — Mesh as a Set of Pairs and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, what makes a Graph connected, and the Category, Functor and Natural Transformation recovered from Composition.
 - [Signatures](04-structures/02-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
-- [Structures](04-structures/03-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, the Laws that constrain them, and the algebras and data structures of computing built on them.
+- [Structures](04-structures/03-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
+- [Algebras](04-structures/04-algebras.md) — The standard algebras built on Structure: magmas and their descendants, ringoids, and lattices.
+- [Data Structures](04-structures/05-data-structures.md) — The data structures of computing as Atons narrowed by one constraint: indexed, keyed, and tree-shaped.
 
 ## 05 — Language · Expressing
 
