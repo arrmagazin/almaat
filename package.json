@@ -32,8 +32,9 @@
     "start:serve": "arrmatura-web serve --hot",
     "start:css": "npm run build:css -- --watch",
     "start:index": "npm run build:index -- --watch",
+    "start:vibe": "vibetron",
     "start:open": "npx --yes wait-on http://localhost:${PORT:-8091} && open http://localhost:${PORT:-8091}/",
-    "stop": "lsof -t -sTCP:LISTEN -i tcp:${PORT:-8091} | xargs -r kill -9",
+    "stop": "lsof -t -sTCP:LISTEN -i tcp:${PORT:-8091},$(jq .vibePort project.json) | xargs -r kill -9",
     "build": "npx --yes npm-run-all --parallel build:*",
     "build:ts": "arrmatura-web build",
     "build:index": "arrmatura-support index-docs docs",
@@ -69,6 +70,7 @@
     "arrmatura-web": "file://../../libs/arrmatura-web",
     "daisyui": "^5.7.50",
     "tailwindcss": "^4.3.3",
-    "ultimus": "file://../../libs/ultimus"
+    "ultimus": "file://../../libs/ultimus",
+    "vibetron": "file://../../libs/vibetron"
   }
 }
