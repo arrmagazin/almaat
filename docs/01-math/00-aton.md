@@ -73,7 +73,7 @@ Also
 This equality can be *inferred* by sequence of following *conversions*:
 
 - α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`
-- β-application: `{ a -> F[a] }[s]` <=> `F[s]`
+- β-application: `{ a -> {a} }[s]` <=> `{s}`
 - η-conversion: `{ x -> f[x] }` <=> `f`
 - case split: a pattern test on the `Arg` of two literals that stays undecided splits that `Arg`: once it *is* the pattern, once it *is not*; the literals are the same when every case agrees: `@[U].@[U]` <=> `@[U]`, both `U` on `U` and `Z` elsewhere.
 
