@@ -9,7 +9,7 @@ import { Parser } from "../Parser";
 import type { NamedDef } from "../types";
 
 const DOCS = `${import.meta.dir}/../../../docs`;
-const CORE = ["01-aton/010-aton", "01-aton/015-equality", "01-aton/020-composition", "01-aton/030-predicates", "01-aton/040-logicals", "02-sets/010-sets", "02-sets/012-subsets", "02-sets/013-domains", "02-sets/016-presence"].map((p) => `${DOCS}/${p}.md`);
+const CORE = ["01-aton/010-aton", "01-aton/015-compare", "01-aton/020-compose", "01-aton/030-predicates", "01-aton/040-logicals", "02-sets/010-sets", "02-sets/012-subsets", "02-sets/013-domains", "02-sets/016-presence"].map((p) => `${DOCS}/${p}.md`);
 const ALL = [DOCS, `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
   readdirSync(d, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${d}/${f}`] : []))
 );

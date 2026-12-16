@@ -1,4 +1,4 @@
-// α, β and η conversion, and Sameness, as `docs/01-aton/015-equality.md` states them.
+// α, β and η conversion, and Sameness, as `docs/01-aton/015-compare.md` states them.
 // - α: free, since `key` ignores bound names.
 // - β: a literal applied to an Arg gives the response of its first matching pattern; a named Aton
 //   unfolds to its formula when applied, and stays folded when that leads nowhere.

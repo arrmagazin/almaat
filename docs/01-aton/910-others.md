@@ -4,6 +4,8 @@ description: "The untyped λ-calculus as the Aton core, what the Aton adds to it
 keywords: [aton, lambda, calculus]
 ---
 
+## Compare with λ-calculus
+
 The untyped λ-calculus is the `Aton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Aton`; the `Aton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
 
 - `{ x -> r }` is the abstraction `λx. r`: a fresh name binds, as a λ binds its variable.
@@ -11,7 +13,16 @@ The untyped λ-calculus is the `Aton` core with one kind of literal: a single fr
 - `<x, y> {…}` is the curried `λx. λy. …`.
 - `"N" := e` is a δ-rule; a name may call itself, as in `letrec`.
 
-## What Aton Adds
+The combinators the pages cite, each as a λ-term and, where one fits, as an `Aton`:
+
+- **I** — `λx. x`, the identity: it is the `Proston`, `{ x -> x }`.
+- **K** — `λx. λy. x`, keeps its first arg and drops the second: `<x, y> x`.
+- **K I** - `λx. λy. y`, Church's *false*.
+- **Y** — `λf. (λx. f (x x)) (λx. f (x x))`, the fixed-point combinator: `Y f` reduces to `f (Y f)`. A name that calls itself, `"N" := e`, takes its place, so no `Aton` needs it.
+- **Ω** — `(λx. x x) (λx. x x)`, which reduces only to itself: it has no normal form, so its `Spond` is `divergent`. `K I Ω` still reaches `I`, by dropping `Ω` unread.
+- **Y K** — `K (Y K)`, so applied to any `x` it gives `Y K` again: it eats every arg, as the `Puston` does.
+
+### What Aton Adds
 
 - **Several patterns** — a λ binder has one body, so a case split needs an encoding, Church's or Scott's; a literal tries its patterns left to right.
 - **Constant patterns** — `X` matches by `IS`, so an `Aton` reads the text of its `Arg`. No λ-term can: `I` and `λx. λy. x y` differ as text, yet no context tells them apart, since λβη is consistent.
