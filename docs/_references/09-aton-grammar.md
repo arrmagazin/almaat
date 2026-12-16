@@ -26,5 +26,3 @@ Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names non
 Expr ::= `name` # an arg, a name a Pattern bound, or a name defined before.
 Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, into an `Aton`; several args go one at a time: `F[a][b]`.
 ```
-
-See [Aton → Law](../01-math/00-aton.md#law).

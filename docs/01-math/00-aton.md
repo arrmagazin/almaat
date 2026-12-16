@@ -130,7 +130,7 @@ Equality *(Pownaja Rownost)*
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
 
-## Law
+## Class
 
 Class
 : any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
