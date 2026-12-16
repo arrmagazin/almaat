@@ -4,8 +4,6 @@ description: "Set and its Elements, OneOf and Contains, and the Sole Set."
 keywords: [sets]
 ---
 
-## Sets
-
 Set *(Sito)*
 : any `Aton` whose `Sponds` are `straight` or `empty`: each passes unchanged through the `Ton` of its `Arg`.
 
