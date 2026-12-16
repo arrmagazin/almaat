@@ -25,7 +25,8 @@ Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': `Z` in `#`, `A` 
 Pattern ::= `(name, …)` # matches a `Tuple` and names its parts.
 Pattern ::= `*` # matches any `Arg` the patterns before it missed; in a response, `*` is that `Arg`.
 
-Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, into an `Aton`; several args go one at a time: `F[a][b]`. The recursion ends in a name: an arg, a name a Pattern bound, or a name defined before.
+Expr ::= `name` # an arg, a name a Pattern bound, or a name defined before.
+Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, into an `Aton`; several args go one at a time: `F[a][b]`.
 ```
 
 *DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
