@@ -10,7 +10,8 @@ The book builds one ontology from a single primitive (the `Aton`) up through the
 The primitive and its first steps: the `Aton`, `Composition`, and the truth values a `Predicate` gives.
 
 - [Aton Grammar](01-aton/000-grammar.md) — The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form, and what it adds to the untyped λ-calculus.
-- [Aton](01-aton/010-aton.md) — Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law.
+- [Aton](01-aton/010-aton.md) — Aton, the sole primitive, and the primitive Atons: Proston and Puston, Indicator, Invertor, Veron and Also.
+- [Equality](01-aton/015-equality.md) — Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality, and the Class of a law.
 - [Composition](01-aton/020-composition.md) — Composition of Atons, the Identities and the Nils it leaves unchanged.
 - [Binary Predicates](01-aton/030-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 

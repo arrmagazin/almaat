@@ -19,9 +19,10 @@ Equality follows the same rule: an `Aton` is known only by how it responds. `Int
 
 ## Content
 
-The primitive and its first steps: the `Aton`, `Composition`, and the truth values a `Predicate` gives.
+The primitive and its first steps: the `Aton`, `Equality`, `Composition`, and the truth values a `Predicate` gives.
 
 - [Aton Grammar](000-grammar.md) — The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form, and what it adds to the untyped λ-calculus.
-- [Aton](010-aton.md) — Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law.
+- [Aton](010-aton.md) — Aton, the sole primitive, and the primitive Atons: Proston and Puston, Indicator, Invertor, Veron and Also.
+- [Equality](015-equality.md) — Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality, and the Class of a law.
 - [Composition](020-composition.md) — Composition of Atons, the Identities and the Nils it leaves unchanged.
 - [Binary Predicates](030-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
