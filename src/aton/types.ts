@@ -1,4 +1,4 @@
-// The types of the Aton model: the grammar of `docs/01-math/00-aton.md`, one type per rule, and the core term.
+// The types of the Aton model: the grammar of `docs/_references/09-aton-grammar.md`, one type per rule, and the core term.
 
 /** `Aton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is a statement (`P: 2^S ⇒ Probability`). */
 export type Def =

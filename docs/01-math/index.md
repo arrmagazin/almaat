@@ -21,7 +21,7 @@ Equality follows the same rule: an `Aton` is known only by how it responds. `Int
 
 The formal core: the structures built directly on the primitive `Aton`.
 
-- [Aton](00-aton.md) — Aton, the sole primitive: its grammar, the primitive Atons, Sameness, the Equalities, and the Class of a law.
+- [Aton](00-aton.md) — Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law.
 - [Composition](01-composition.md) — Composition of Atons, the Identities and the Nil it leaves unchanged.
 - [Binary Predicates](02-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 - [Sets](03-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe.
@@ -38,7 +38,7 @@ The formal core: the structures built directly on the primitive `Aton`.
 
 ## Correspondences to others
 
-Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), and the sources behind each page.
+Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), the grammar of the Aton notation (`09`), and the sources behind each page.
 
 - [Correspondence to Lambda Calculus](../_references/01-aton-to-lambda.md) — The untyped lambda calculus inside the Aton core: the mapping of forms and equalities, what pattern matching adds, and the cost of IsSame.
 - [Correspondence from Graphs to Category Theory](../_references/02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition.
@@ -48,4 +48,5 @@ Correspondences from the formal core to the classical disciplines it recovers (`
 - [Common Structures](../_references/06-common-structures.md) — The standard algebras built on Structure — setoids, magmas, ringoids, and lattices.
 - [Correspondence to Data Normalization](../_references/07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference.
 - [Branches of Intellectual Work](../_references/08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
+- [Aton Grammar](../_references/09-aton-grammar.md) — The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form.
 - [Sources](sources.md) — The sources behind the pages of the book, one section per page, under its title.

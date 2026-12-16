@@ -3,7 +3,7 @@ title: "Correspondence to Lambda Calculus"
 description: "The untyped lambda calculus inside the Aton core: the mapping of forms and equalities, what pattern matching adds, and the cost of IsSame."
 keywords: [appendices, lambda calculus, aton, pattern matching]
 ---
-The untyped λ-calculus is the `Aton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Aton`, written as a [pattern-matching formula](../01-math/00-aton.md#aton); the `Aton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
+The untyped λ-calculus is the `Aton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Aton`, written as a [pattern-matching formula](09-aton-grammar.md); the `Aton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
 
 ## Mapping
 
