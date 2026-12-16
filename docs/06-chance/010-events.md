@@ -1,9 +1,8 @@
 ---
-title: "Probability"
-description: "The SampleSpace and its Events, the algebra of Events, and the Conditional Events."
-keywords: [chance, probability, random variable]
+title: "Sample Space and Events"
+description: "The SampleSpace, its Outcomes and Events, and the algebra of Events."
+keywords: [chance, probability, events]
 ---
-## Sample Space and Events
 
 SampleSpace *(Prastor Vynikaw\*)*
 : `Dictionary` whose `Words` are the mutually exclusive outcomes of one trial.
@@ -28,7 +27,7 @@ Event *(Zjava)*
 
 *NOTE*: an `Event` *occurs* when the `Outcome` belongs to it. The event algebra is the `Set` algebra of [Collections](../02-sets/020-collections.md), with the `SampleSpace` as the enclosing `Set` of every `Complement`.
 
-### Event Algebra
+## Event Algebra
 
 Each `Event` below is a `Set` form of [Collections](../02-sets/020-collections.md), read over the `SampleSpace`.
 
@@ -102,28 +101,3 @@ Exhaustive
 > `"Exhaustive" :: ⋃[Exhaustive] == SampleSpace`
 
 *NOTE*: mutually exclusive and exhaustive, the `Events` form the classical *complete group of events*: see `CompleteGroup`.
-
-### Conditional Events
-
-Context *(Ataqenne\*)*
-: any `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
-
-> `"Context" :: Context ∈ Text[SampleSpace]`
-
----
-
-Conditional Event *(Umownaja Zjava\*)*
-: pair of `Context`, `Event`.
-
-> `"ConditionalEvent" := <c: Context, A: Event> (c, A)`
-
-*NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
-
----
-
-CompleteGroup *(Pownaja Grupa Zjaw\*)*
-: `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
-
-> `"CompleteGroup" := <c, K: Cluster[SampleSpace]> COD[{ A -> (c, A) }.K]`
-
-*NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.

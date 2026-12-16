@@ -1,8 +1,35 @@
 ---
 title: "Conditioning"
-description: "Conditional Probability, the Chain Rule, the Law of Total Probability, Bayes' Theorem, Independent Events, and the Conditional Distribution."
+description: "Conditional Events with their Context and CompleteGroup, then Conditional Probability, the Chain Rule, the Law of Total Probability, Bayes' Theorem, Independent Events, and the Conditional Distribution."
 keywords: [chance, probability, conditioning, bayes]
 ---
+
+## Conditional Events
+
+Context *(Ataqenne\*)*
+: any `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
+
+> `"Context" :: Context ∈ Text[SampleSpace]`
+
+---
+
+Conditional Event *(Umownaja Zjava\*)*
+: pair of `Context`, `Event`.
+
+> `"ConditionalEvent" := <c: Context, A: Event> (c, A)`
+
+*NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
+
+---
+
+CompleteGroup *(Pownaja Grupa Zjaw\*)*
+: `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
+
+> `"CompleteGroup" := <c, K: Cluster[SampleSpace]> COD[{ A -> (c, A) }.K]`
+
+*NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.
+
+## Conditional Probabilities
 
 Conditional Probability *(Umownaja Veragodnasc\*)*
 : the `Probability` of an `Event` A given that an `Event` B of non-zero `Probability` occurred.
