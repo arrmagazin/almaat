@@ -1,8 +1,8 @@
 /// <reference types="node" />
-// Fails when a connective of `040-connectives.md` computes a truth table other than its name's.
+// Fails when a connective of `040-logicals.md` computes a truth table other than its name's.
 // Run in the almaat repo, as its `npm run check:logitrons`:
 //
-//   bun scripts/check-logitrons.ts docs/01-aton/040-connectives.md
+//   bun scripts/check-logitrons.ts docs/01-aton/040-logicals.md
 //
 // A connective is a `> \`"Name" := Logitron[{ patterns -> responses }]\`` line: `Logitron` with its `TT` fixed. Its
 // table is `TT[#P][#Q]` for the four pairs of `Z` and `U`, written as `P Q` = `00 01 10 11`:

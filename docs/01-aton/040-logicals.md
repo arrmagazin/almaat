@@ -1,8 +1,23 @@
 ---
 title: "Logical Connectives"
-description: "The sixteen logical connectives, one Logitron per truth table, from Contradiction to Tautology."
+description: "The Logitron, which builds a Predicate from a truth table, and the sixteen logical connectives it gives, from Contradiction to Tautology."
 keywords: [aton, predicates, logic]
 ---
+## Logitron
+
+Logitron
+: it builds a `Predicate` from `P` and `Q`, applying `TT` to `#P`, then the result to `#Q`; from two `Verdicts` it builds a `Verdict`.
+
+> `"Logitron" := <TT, P, Q> { U | * -> TT[P][Q] | { x -> TT[#P[x]][#Q[x]] } }[Verdict[P] ; Verdict[Q]]`
+
+*NOTE*: on two `Verdicts` the table reads them at once: `U ∧ U` is `U`, so `(a ∧ b)[x]` passes `x` where both hold. Applied point by point, `U ∧ U` would be `#`.
+
+*NOTE*: `TT` is the one from truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`.
+
+*NOTE*: a `Logitron` is **`commutative`** where `TT[U][Z] IS TT[Z][U]`.
+
+*NOTE*: a named `Logitron` can be written infix, between its two `Predicates`: `∧[P][Q]` is `P ∧ Q`.
+
 ## Logical Connectives
 
 There are sixteen applications of `Logitrons`, one per `TT`.
