@@ -1,9 +1,8 @@
 ---
 title: "Appendices"
-description: "Correspondences from the formal core to the classical disciplines it recovers, plus a map of the branches of intellectual work."
+description: "A map of the branches of intellectual work, which the book leaves out."
 keywords: [appendices]
 ---
-Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`).
+A map of the branches of intellectual work, which the book leaves out.
 
-- [Correspondence to Data Normalization](07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference.
 - [Branches of Intellectual Work](08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
