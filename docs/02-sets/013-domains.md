@@ -3,6 +3,7 @@ title: "Domain and Codomain"
 description: "Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective."
 keywords: [sets, functions]
 ---
+
 Domain *(Pryjom)*
 : `Set` of the `Args` that get a `valent` `Spond` from an `Aton`.
 

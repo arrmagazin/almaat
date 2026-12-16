@@ -3,6 +3,7 @@ title: "Aton"
 description: "The primitive Aton and its first steps: the primitive Atons, Composition with its Identities and Nils, and the Binary Predicates."
 keywords: [aton]
 ---
+
 ## Core idea
 
 All of mathematics here grows from one primitive, the `Aton`: a transition that takes an `Arg` and gives a `Spond`, by a pattern-matching formula. Nothing else is assumed: each structure below is an `Aton` made of `Atons`.

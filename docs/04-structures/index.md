@@ -3,6 +3,7 @@ title: "Structures"
 description: "Graph, Signatures, and Structure: relations, space, and the laws over them."
 keywords: [structures]
 ---
+
 A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a `Structure` is a `Set` of `Dependencies` under a law.
 
 - [Meshes](010-meshes.md) — Pair and Mesh as a Set of Pairs, its Vertex, and the Vertex types classified by in/out connectivity.

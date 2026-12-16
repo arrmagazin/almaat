@@ -3,6 +3,7 @@ title: "Tree-Shaped Structures"
 description: "Data structures shaped as a Tree: the Heap, the balanced B-tree, AVL and Red-Black Trees, the Segment and Fenwick Trees, and the K-Tree."
 keywords: [structures, data-structures, trees]
 ---
+
 Heap
 : any `Tree` whose every `Vertex` precedes its children under a `Total Order`.
 

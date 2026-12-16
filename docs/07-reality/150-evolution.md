@@ -3,6 +3,7 @@ title: "Evolution"
 description: "Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes."
 keywords: [reality, evolution, adaptation, freedom, constraint, excellence, breakthrough, crisis]
 ---
+
 ## Trajectories
 
 Evolution *(Razvoj)*

@@ -3,6 +3,7 @@ title: "Data Structures"
 description: "The data structures of computing as Atons narrowed by one constraint: indexed and keyed."
 keywords: [structures, data-structures]
 ---
+
 The concrete data structures of computing, each an `Aton` already available from the earlier parts and narrowed by one constraint. Their carriers `Set`, `Graph`, `Path`, `Cycle` and `Tree` are not redefined here, an `Array` is a `List`, and a `Map` is a `Function Space`.
 
 ## Indexed

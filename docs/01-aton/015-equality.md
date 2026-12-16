@@ -3,6 +3,7 @@ title: "Equality"
 description: "Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality, and the Class of a law."
 keywords: [aton, equality, class]
 ---
+
 ## Sameness
 
 *DEF*: `Atons` are `identical` when one's formula text 'is or can become' equal to the other's.

@@ -3,6 +3,7 @@ title: "Logical Connectives"
 description: "The Logitron, which builds a Predicate from a truth table, and the sixteen logical connectives it gives, from Contradiction to Tautology."
 keywords: [aton, predicates, logic]
 ---
+
 ## Logitron
 
 Logitron

@@ -3,6 +3,7 @@ title: "Aton Grammar"
 description: "The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form, and what it adds to the untyped λ-calculus."
 keywords: [aton, grammar, notation]
 ---
+
 The Aton notation writes every formula of the book. Its grammar gives one `::=` line per form:
 
 ```sh

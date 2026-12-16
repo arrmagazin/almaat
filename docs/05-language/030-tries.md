@@ -3,6 +3,7 @@ title: "Tries"
 description: "The Trie, a Tree labeled by Letters that stores Words, and the Suffix Tree that holds every suffix of one Word."
 keywords: [language, tries]
 ---
+
 A `Tree` labeled by `Letters` stores `Words`, a shared prefix in a shared `Path`.
 
 Trie

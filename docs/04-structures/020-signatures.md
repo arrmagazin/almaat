@@ -3,6 +3,7 @@ title: "Signatures"
 description: "The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions."
 keywords: [structures, signatures]
 ---
+
 ## Signature, Point, Place, Volume
 
 Signature

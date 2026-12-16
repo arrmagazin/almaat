@@ -3,6 +3,7 @@ title: "Long-Run Behavior"
 description: "What a Flow settles into over many Steps: Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it."
 keywords: [reality, process, flow, ergodic]
 ---
+
 Recurrent *(Zvarotny\*)*
 : any `State` returned to with probability 1.
 

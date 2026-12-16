@@ -3,6 +3,7 @@ title: "Random Variables"
 description: "Random Variables with their Distribution and moments."
 keywords: [chance, probability, random variable]
 ---
+
 ## Random Variables
 
 Random Variable / RV *(Vypadkovaja Veliqynia\*)*

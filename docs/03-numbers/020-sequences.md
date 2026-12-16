@@ -3,6 +3,7 @@ title: "Sequences"
 description: "Ranges of Numbers, the Tuples over them, their Slices, Matrices, and the counts of combinatorics over them."
 keywords: [numbers, sequences]
 ---
+
 ## Ranges
 
 Interval *(Dlina)*

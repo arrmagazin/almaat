@@ -3,6 +3,7 @@ title: "Aton"
 description: "Aton, the sole primitive, and the primitive Atons: Proston and Puston, Indicator, Invertor, Veron and Also."
 keywords: [aton]
 ---
+
 ## Aton
 
 Aton

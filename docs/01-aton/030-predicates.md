@@ -3,6 +3,7 @@ title: "Binary Predicates"
 description: "The Predicate, the Verdict, and the Ternary Conditional that responds as one Aton or another."
 keywords: [aton, predicates]
 ---
+
 ## Definitions
 
 Predicate

@@ -3,6 +3,7 @@ title: "Dynamic Processes"
 description: "Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, and the landmarks of a Flow."
 keywords: [reality, process, time, flow, circuit]
 ---
+
 ## Time and Flow
 
 Time *(Chasis\*)*

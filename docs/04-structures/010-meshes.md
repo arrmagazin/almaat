@@ -3,6 +3,7 @@ title: "Meshes"
 description: "Pair and Mesh as a Set of Pairs, its Vertex, and the Vertex types classified by in/out connectivity."
 keywords: [structures, meshes]
 ---
+
 ## Definitions
 
 Pair

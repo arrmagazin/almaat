@@ -3,6 +3,7 @@ title: "Limit Laws"
 description: "The Sample and its Sample Mean, and the two limit laws over a growing Sample: the Law of Large Numbers and the Central Limit Theorem."
 keywords: [chance, probability, limits]
 ---
+
 Sample *(Vybarka\*)*
 : any `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 

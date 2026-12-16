@@ -3,6 +3,7 @@ title: "Formal Language"
 description: "How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, and the Theory derivable from an Axiom."
 keywords: [language]
 ---
+
 ## Texts
 
 Letter *(Bukva)*

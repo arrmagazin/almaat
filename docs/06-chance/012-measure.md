@@ -3,6 +3,7 @@ title: "Measure"
 description: "Probability as the Rationals from 0 to 1, the Probability Measure under the Kolmogorov Axioms and the rules derived from them, and the Probability Space with its Distributions."
 keywords: [chance, probability, measure]
 ---
+
 Probability *(Veragodnasc\*)*
 : `Set` of the `Rationals` from 0 to 1.
 

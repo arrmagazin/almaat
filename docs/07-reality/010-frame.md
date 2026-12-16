@@ -3,6 +3,7 @@ title: "Frame"
 description: "Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it."
 keywords: [reality, frame, attribute, schema]
 ---
+
 ## Definitions
 
 Attribute *(Ulastivost)*

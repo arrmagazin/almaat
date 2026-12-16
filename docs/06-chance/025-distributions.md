@@ -3,6 +3,7 @@ title: "Named Distributions"
 description: "The named Distributions, Uniform, Bernoulli, Binomial, Geometric, Poisson and Normal, each with its Expected Value and Variance."
 keywords: [chance, probability, distributions]
 ---
+
 Uniform Distribution
 : `Distribution` of `n` equally likely values, from 1 to `n`.
 

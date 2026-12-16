@@ -3,6 +3,7 @@ title: "Classification of Grammars"
 description: "The four nested classes of Grammar, Unrestricted, Context-sensitive, Context-free and Regular, each with the automaton that recognizes it."
 keywords: [language, grammars]
 ---
+
 Unrestricted Grammar *(Volny Pravapis)*
 : any `Grammar` that constrains its `Rules` in no way.
 

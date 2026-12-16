@@ -3,6 +3,7 @@ title: "Numbers"
 description: "Numbers built from Plus, the Sequences over them, and the Integers, Rationals and Complexes."
 keywords: [numbers]
 ---
+
 The `Numbers` are the chains of `Plus`, the `Tuples` run over them, and the `Integers` and `Rationals` are built from both.
 
 - [Numerals](010-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility.

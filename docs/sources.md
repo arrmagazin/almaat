@@ -3,6 +3,7 @@ title: "Sources"
 description: "The sources behind the pages of the book, one section per page, under its title."
 keywords: [sources]
 ---
+
 The sources behind each page, under the page's title: the main pages in reading order, then the appendices.
 
 ## Aton Grammar

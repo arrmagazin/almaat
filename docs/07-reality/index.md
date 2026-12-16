@@ -3,6 +3,7 @@ title: "Reality"
 description: "Dynamics and metaphysics: how static primitives become living systems that act — Frame, Process, System, Entropy, Evolution, and Metaphysics."
 keywords: [reality]
 ---
+
 How static primitives become living systems that act, and how `Reality` itself is read: Process → System → Entropy → Evolution → Metaphysics.
 
 - [Frame](010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it.

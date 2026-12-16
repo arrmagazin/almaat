@@ -3,6 +3,7 @@ title: "Conditioning"
 description: "Conditional Probability, the Chain Rule, the Law of Total Probability, Bayes' Theorem, Independent Events, and the Conditional Distribution."
 keywords: [chance, probability, conditioning, bayes]
 ---
+
 Conditional Probability *(Umownaja Veragodnasc\*)*
 : the `Probability` of an `Event` A given that an `Event` B of non-zero `Probability` occurred.
 

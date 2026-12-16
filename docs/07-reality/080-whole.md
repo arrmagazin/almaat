@@ -3,6 +3,7 @@ title: "The Whole"
 description: "What a System as a whole exhibits that no Participant does: Emergence, Equilibrium, Entropy and Order, Dissipation, and Self-Organization."
 keywords: [reality, system, emergence, entropy]
 ---
+
 Emergence
 : a `Behavior` of a `System` not present in any individual `Participant`.
 

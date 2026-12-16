@@ -3,6 +3,7 @@ title: "Sets"
 description: "Set and its Elements, Domain and Codomain, and the Collections of Sets."
 keywords: [sets]
 ---
+
 A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` of `Sets`.
 
 - [Sets](010-sets.md) — Set and its Elements, OneOf and Contains, the Sole Set, Subset and Difference.

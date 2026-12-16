@@ -3,6 +3,7 @@ title: "Categories"
 description: "The Category, Functor and Natural Transformation, recovered from Composition."
 keywords: [structures, categories]
 ---
+
 Category theory, recovered from `Composition`: ALMAAT does not depend on it, but every `Composition`-based chapter (`Plus` in `Numerals`, `Feedback` in `System`, `Validation` in `Mind`) inherits its structure for free.
 
 Category

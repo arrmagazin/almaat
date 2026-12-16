@@ -3,6 +3,7 @@ title: "Systems"
 description: "Things as queues of presentations over a flow: the participants, and the communication that couples them."
 keywords: [reality, system, participant, communication]
 ---
+
 ## Thing and Trajectory
 
 Transition<Thing> *(Perexod)*

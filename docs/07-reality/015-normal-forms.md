@@ -3,6 +3,7 @@ title: "Normal Forms"
 description: "The relational normal forms 1NF, 2NF, 3NF and BCNF of a Frame, stated over its Attributes, KeyMask and Reference."
 keywords: [reality, frame, normal forms]
 ---
+
 The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyMask` and `Reference`.
 
 1NF

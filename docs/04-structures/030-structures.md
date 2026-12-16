@@ -3,6 +3,7 @@ title: "Structures"
 description: "The Structure: a Set of Dependencies under a law — Dependency, KeyMask, Key, and the Operations of each arity."
 keywords: [structures]
 ---
+
 Dependency *(Zavisimost)*
 : any `Aton` that responds:
 

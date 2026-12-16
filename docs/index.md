@@ -3,6 +3,7 @@ title: "ALMAAT"
 description: "Master index of the ALMAAT framework."
 keywords: [almaat]
 ---
+
 The book builds one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and mind. The appendices recover the classical disciplines from that formal core.
 
 ## 01 — Aton · The Primitive
