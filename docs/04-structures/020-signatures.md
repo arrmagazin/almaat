@@ -15,6 +15,13 @@ Signature
 
 ---
 
+EndoSignature
+: `Signature` whose `Axes` are all one `Set`.
+
+> `"EndoSignature" := <A,n> { i -> (i < n)[A] }`
+
+---
+
 Point *(Kropka)*
 : any `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
 
@@ -37,6 +44,15 @@ Volume (Cartesian product) *(Obshar)*
 > `"⨉" := <A, B> Volume[(A, B)]`
 
 *NOTE*: the classical product `S[0] ⨉ S[1] ⨉ … ⨉ S[n − 1]`; `A ⨉ B` is the `Volume` of two `Axes`.
+
+---
+
+EndoVolume
+: `Volume` of an `EndoSignature`.
+
+> `"EndoVolume" := <S, n> {i < n} ⇒ S` — classically `S⨉ⁿ`
+
+*NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 
 ## Partials
 
@@ -65,19 +81,3 @@ Region *(Ramka)*
 : `Volume` of a `Zone` of a `Signature`.
 
 > `"Region" := <Q: Zone[S], S> Volume[Q]`
-
----
-
-EndoSignature
-: `Signature` whose `Axes` are all one `Set`.
-
-> `"EndoSignature" := <A,n> { i -> (i < n)[A] }`
-
----
-
-EndoVolume
-: `Volume` of an `EndoSignature`.
-
-> `"EndoVolume" := <S, n> {i < n} ⇒ S` — classically `S⨉ⁿ`
-
-*NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
