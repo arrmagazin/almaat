@@ -73,8 +73,8 @@ Also
 This equality can be *inferred* by sequence of following *conversions*:
 
 - α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`
-- β-application: `(a -> {a})[s]` <=> `{s}`
-- η-conversion: `x -> f[x]` <=> `f` .
+- β-application: `{ a -> F[a] }[s]` <=> `F[s]`
+- η-conversion: `{ x -> f[x] }` <=> `f`
 - case split: a pattern test on the `Arg` of two literals that stays undecided splits that `Arg`: once it *is* the pattern, once it *is not*; the literals are the same when every case agrees: `@[U].@[U]` <=> `@[U]`, both `U` on `U` and `Z` elsewhere.
 
 *NOTE*: whether two `Atons` can become the same text is undecidable in general (Church, 1936). So `IS` responds `U` once its `Args` become the same text, in every case of a split, and `Z` only once both are reached in finitely many steps and still differ; otherwise its `Spond` is `divergent`. The SF-calculus likewise decides equality on normal forms only (Jay & Given-Wilson, 2011).
