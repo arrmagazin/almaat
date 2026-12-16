@@ -10,7 +10,7 @@ Combinatorics is the *counting* discipline over finite `Set` and `Tuple`. Every 
 ---
 
 Permutation
-: a bijective `Tuple` from `Interval[n]` onto itself.
+: any bijective `Tuple` from `Interval[n]` onto itself.
 
 > `"π" :: <n> π: Interval[n] ⇒ Interval[n] ; π ∈ Injective ; π ∈ Surjective[Interval[n]]`
 
@@ -54,7 +54,7 @@ Power-Count
 ---
 
 Multiset
-: a `Scoring` `Aton` over a `Set`: it counts the occurrences of each `Element`.
+: any `Scoring` `Aton` over a `Set`: it counts the occurrences of each `Element`.
 
 > `"M" :: <S> M: S ⇒ Number`
 
@@ -72,7 +72,7 @@ Composition-of-Number
 ---
 
 Partition-of-Number
-: a `Multiset` of positive `Number` summing to `n`.
+: any `Multiset` of positive `Number` summing to `n`.
 
 > `"Partition" :: <n> { j -> Partition ∈ M[Numerals] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n ; j ∈ DOM[Partition] ⟹ j > 0 }`
 

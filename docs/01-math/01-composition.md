@@ -17,21 +17,21 @@ Composition *(Tvor)*
 ## Identities and Nil
 
 LeftIdentity
-: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
+: any `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
 
 > `"LeftId" :: <A> LeftId.A == A`
 
 ---
 
 RightIdentity
-: `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
+: any `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
 
 > `"RightId" :: <A> A.RightId == A`
 
 ---
 
 Identity
-: `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
+: any `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
 
 > `"Id" :: <A> Id.A == A.Id == A`
 
@@ -40,7 +40,7 @@ Identity
 ---
 
 Nil
-: `Aton` that `Composition` with any `Aton` turns into itself, on either side.
+: any `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
 > `"Nil" :: <A> Nil.A == A.Nil == Nil`
 

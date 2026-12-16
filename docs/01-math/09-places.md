@@ -15,14 +15,14 @@ Signature
 ---
 
 Point *(Kropka)*
-: `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
+: any `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
 
 > `"Point" :: <S> Point: (i ∈ DOM[S]) ⇒ S[i]`
 
 ---
 
 Place *(Mesto)*
-: `Set` of `Points` of one `Signature`.
+: any `Set` of `Points` of one `Signature`.
 
 > `"Place" :: <S> Place ⊆ Point[S]`
 
@@ -52,7 +52,7 @@ Subsignature *(Padshyr)*
 ---
 
 Zone
-: `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
+: any `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
 
 > `"Zone" :: <S> { i -> DOM[Zone] == DOM[S] ; i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i] }`
 

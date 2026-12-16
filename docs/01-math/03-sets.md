@@ -6,7 +6,7 @@ keywords: [math, sets]
 ## Sets
 
 Set *(Sito)*
-: `Aton` whose `Sponds` are `straight` or `empty`: each passes unchanged through the `Ton` of its `Arg`.
+: any `Aton` whose `Sponds` are `straight` or `empty`: each passes unchanged through the `Ton` of its `Arg`.
 
 > `"Set" :: { x -> @[x][Set[x]] } == Set`
 
@@ -94,7 +94,7 @@ Codomain *(Vydaqa)*
 ## Properties by Domain and Codomain
 
 Endogenous
-: an `Aton` whose `Domain` and `Codomain` coincide.
+: any `Aton` whose `Domain` and `Codomain` coincide.
 
 > `"Endogenous" :: DOM[Endogenous] == COD[Endogenous]`
 
@@ -110,14 +110,14 @@ Endemic
 ---
 
 Injective
-: `Aton` whose distinct `Args` never get the same `Spond`.
+: any `Aton` whose distinct `Args` never get the same `Spond`.
 
 > `"Injective" :: { (x, y) | * -> ({x, y} ⊆ DOM[Injective] ∧ (Injective[x] IS Injective[y])) ⟹ x IS y | U }`
 
 ---
 
 Surjective
-: `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
+: any `Aton` *onto* a given `Set` — its `Codomain` *is* that `Set`.
 
 > `"Surjective" :: <S> COD[Surjective] == S`
 
@@ -135,7 +135,7 @@ Fitted
 ---
 
 Bijective
-: `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
+: any `Aton` that has an (`Aton` =: **`Inverse`**) whose `Composition` with it leaves only its `Domain` on one side and its `Codomain` on the other.
 
 > `"A⁻¹" :: A⁻¹.A == DOM[A] ; A.A⁻¹ == COD[A]`
 
@@ -153,7 +153,7 @@ Presence
 ---
 
 Universe
-: `Set` closed under `Presence`.
+: any `Set` closed under `Presence`.
 
 > `"Universe" :: { k -> k ∈ Universe ⟹ APPEAR[k] ⊆ Universe }`
 

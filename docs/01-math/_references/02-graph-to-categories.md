@@ -4,7 +4,7 @@ description: "Category theory recovered from Graph: Category, Object, Morphism, 
 keywords: [appendices, categories, morphism, functor]
 ---
 Category
-: a `Set` of `Atons` closed under `Composition`, holding an `Identity` for each `Domain` and `Codomain` of its members.
+: any `Set` of `Atons` closed under `Composition`, holding an `Identity` for each `Domain` and `Codomain` of its members.
 
 > `"Category" :: { (A, B, X) | * -> ({A, B} ⊆ Category ∧ COD[B] ⊆ DOM[A]) ⟹ A.B ∈ Category ; X ∈ Obj[Category] ⟹ X ∈ Category | U }`
 
@@ -36,14 +36,14 @@ Identity Morphism
 ---
 
 Isomorphism
-: a `Bijective` `Aton` (see [Composition](../01-composition.md)).
+: any `Bijective` `Aton` (see [Composition](../01-composition.md)).
 
 > `"Isomorphism" :: Isomorphism.Isomorphism⁻¹ == COD[Isomorphism] ; Isomorphism⁻¹.Isomorphism == DOM[Isomorphism]`
 
 ---
 
 One-Object Category
-: a `Category` over a single `Object` `X`: every member goes from `X` into `X`.
+: any `Category` over a single `Object` `X`: every member goes from `X` into `X`.
 
 > `"M" :: <X> { A -> A ∈ M ⟹ DOM[A] == COD[A] == X }`
 
@@ -52,14 +52,14 @@ One-Object Category
 ---
 
 Functor
-: an `Aton` that maps one `Category` into another, preserving `Composition` and `Identities`.
+: any `Aton` that maps one `Category` into another, preserving `Composition` and `Identities`.
 
 > `"F" :: { (A, B, X) -> F[A.B] = F[A].F[B] ; F[1_X] = 1_{F[X]} }`
 
 ---
 
 Natural Transformation
-: an `Aton` `η` assigning to each `Object` `X` an `Aton` `η[X]: F[X] ⇒ G[X]` that commutes with two `Functors` `F` and `G`.
+: any `Aton` `η` assigning to each `Object` `X` an `Aton` `η[X]: F[X] ⇒ G[X]` that commutes with two `Functors` `F` and `G`.
 
 > `"η" :: <C, F, G> { A -> A ∈ C ⟹ η[COD[A]].F[A] = G[A].η[DOM[A]] }`
 

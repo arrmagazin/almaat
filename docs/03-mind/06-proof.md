@@ -4,7 +4,7 @@ description: "The formal apparatus that carries a Thesis to a Proof — formalis
 keywords: [mind, proof, logic, types]
 ---
 Proof *(Dokaz)*
-: a `Conclusion` that yields `Thesis` under a given `Theory`.
+: any `Conclusion` that yields `Thesis` under a given `Theory`.
 
 > `"Proof" :: <a, Grammar> Proof ∈ Conclusion[Grammar] ; a ∈ Axiom[Grammar] ; Expression[a][Proof] ∈ Thesis`
 
@@ -20,7 +20,7 @@ Formalism *(Farmalizm\*)*
 ## Interpretation
 
 Interpretation *(Vytlumaqenne\*)*
-: a predefined mapping from each formula of a given theory into an external structure.
+: any predefined mapping from each formula of a given theory into an external structure.
 
 > `"Interpretation" :: <Theory> { f -> f ∈ Theory ⟹ (Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate) }`
 

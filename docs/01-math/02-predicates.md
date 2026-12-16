@@ -6,7 +6,7 @@ keywords: [math, predicates]
 ## Definitions
 
 Predicate
-: `Aton` with `Indicator` as its `LeftIdentity`.
+: any `Aton` with `Indicator` as its `LeftIdentity`.
 
 > `"Predicate" :: #Predicate == Predicate`
 

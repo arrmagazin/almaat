@@ -29,28 +29,28 @@ Range *(Adrezok)*
 ## Tuple and Queue
 
 Tuple *(Radok)*
-: `Aton` over `Interval`.
+: any `Aton` over `Interval`.
 
 > `"Tuple" :: <N, S> (DOM[Tuple] == Interval[N]) ∧ (COD[Tuple] ⊆ S)` - short  `{i < N} ⇒ S`
 
 ---
 
 Queue *(Qerga)*
-: `Aton` over `Ray`.
+: any `Aton` over `Ray`.
 
 > `"Queue" :: <N, S> (DOM[Queue] == Ray[N]) ∧ (COD[Tuple] ⊆ S)` - short  `{i ≥ N} ⇒ S`
 
 ## Slice
 
 Mask
-: `Predicate` over `{i < N}`: `Proston` at the places it picks, `Puston` at the rest.
+: any `Predicate` over `{i < N}`: `Proston` at the places it picks, `Puston` at the rest.
 
 > `"Mask" :: <N> Mask ∈ Predicate ; DOM[Mask] ⊆ Interval[N]`
 
 ---
 
 Rank
-: `Tuple` that lists a `Set` of `Numbers` in ascending order.
+: any `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
 > `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; Rank ∈ Injective ; { (i, j) | * -> i < j ⟹ Rank[i] < Rank[j] | U }`
 
@@ -75,7 +75,7 @@ Concatenation *(Zluqenne)*
 ## Matrices
 
 Matrix (2D-array) *(Mantra)*
-: a `Tuple` of `Tuples`.
+: any `Tuple` of `Tuples`.
 
 > `"Matrix" :: <n> { i -> Matrix ∈ Tuple[n] ; i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|] }`
 

@@ -6,7 +6,7 @@ keywords: [math, probability, random variable]
 ## Random Variables
 
 Random Variable / RV *(Vypadkovaja Veliqynia\*)*
-: `Aton` *from* the `SampleSpace` *into* the `Rationals`.
+: any `Aton` *from* the `SampleSpace` *into* the `Rationals`.
 
 > `"RandomVariable" :: RandomVariable: SampleSpace ⇒ ℚ`
 
@@ -91,7 +91,7 @@ Covariance *(Kavaryjacyja\*)*
 ## Limit Laws
 
 Sample *(Vybarka\*)*
-: `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
+: any `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
 > `"Sample" :: <n, X> { i -> Sample ∈ Tuple[n] ; i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X] }`
 

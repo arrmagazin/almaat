@@ -36,7 +36,7 @@ Experience *(Dosved)*
 ## The Cognitive Cycle
 
 Cognition *(Paznanne)*
-: the process of creating new or accessing existing `Knowledge`.
+: any process of creating new or accessing existing `Knowledge`.
 
 > `"Cognition" :: Cognition: Signal ⨉ Knowledge ⇒ Knowledge`
 
@@ -45,7 +45,7 @@ Cognition *(Paznanne)*
 ---
 
 Validation *(Dostip)*
-: the rational transformation of existing `Knowledge` toward improvement.
+: any rational transformation of existing `Knowledge` toward improvement.
 
 > `"Validation" :: Validation: Knowledge ⇒ Knowledge`
 
@@ -54,7 +54,7 @@ Validation *(Dostip)*
 ---
 
 Learning *(Vuqba\*)*
-: the update of `Memory` — and thereby of `Knowledge` and `Skill` — driven by `Validation` against `Experience`.
+: any update of `Memory` — and thereby of `Knowledge` and `Skill` — driven by `Validation` against `Experience`.
 
 > `"Learning" :: Learning: Knowledge ⨉ Experience ⇒ Knowledge` — the new `Knowledge` better predicts further `Experience`
 
@@ -70,7 +70,7 @@ Prediction *(Vesqun\*)*
 ---
 
 Skill *(Navyk)*
-: `Knowledge` operationalized through `Experience` into reliable `Behavior` under varying `Circumstances`.
+: any `Knowledge` operationalized through `Experience` into reliable `Behavior` under varying `Circumstances`.
 
 > `"Skill" :: Skill: Knowledge ⨉ Experience ⇒ Behavior`
 
@@ -97,14 +97,14 @@ Rationale *(Racyja)*
 ---
 
 Paradigm *(Vega)*
-: a method that generates `Plans` for a `System`.
+: any method that generates `Plans` for a `System`.
 
 > `"Paradigm" :: Paradigm: System ⇒ {Plan}`
 
 ---
 
 Strategy *(Strategia)*
-: a method of making `Solution` within `Communication` considering external `Circumstances`.
+: any method of making `Solution` within `Communication` considering external `Circumstances`.
 
 > `"Strategy" :: Strategy: Communication ⨉ Circumstances ⇒ Solution`
 
@@ -113,7 +113,7 @@ Strategy *(Strategia)*
 ---
 
 Wisdom *(Mudra\*)*
-: the integration of `Knowledge`, `Experience`, and `Rationale` into reliable `Solution` across diverse `Circumstances`.
+: any integration of `Knowledge`, `Experience`, and `Rationale` into reliable `Solution` across diverse `Circumstances`.
 
 > `"Wisdom" :: Wisdom: Knowledge ⨉ Experience ⨉ Rationale ⇒ Solution`
 
@@ -121,7 +121,7 @@ Wisdom *(Mudra\*)*
 ---
 
 Predictive-Perception *(Napieradnae Uspryjmanne\*)*
-: Perception as a running `Prediction` built from past `Experience` and corrected by sensory data, rather than assembled from sensory data alone.
+: any Perception as a running `Prediction` built from past `Experience` and corrected by sensory data, rather than assembled from sensory data alone.
 
 > `"Predictive-Perception" :: Predictive-Perception: Experience ⨉ Signal ⇒ Thought`
 

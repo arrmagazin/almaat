@@ -12,7 +12,7 @@ Five carriers are defined upstream and are *not* redefined here: `Set`, `Graph`,
 ## Indexed
 
 Array<X>
-: `Tuple` all of whose `Sponds` are `Elements` of a single `Set`.
+: any `Tuple` all of whose `Sponds` are `Elements` of a single `Set`.
 
 > `"Array" :: <X> DOM[Array] ∈ COD[Interval] ; COD[Array] ⊆ X`
 
@@ -21,7 +21,7 @@ Array<X>
 ---
 
 Linked List<X>
-: `Path` whose `Vertex` are `Elements` of a `Set`.
+: any `Path` whose `Vertex` are `Elements` of a `Set`.
 
 > `"LinkedList" :: <X> { V -> LinkedList ∈ Paths[COD[LinkedList]] ; Vertex[COD[LinkedList]] ⊆ X ; V ∈ Vertex[COD[LinkedList]] ⟹ |out[V]| ≤ 1 }`
 
@@ -30,7 +30,7 @@ Linked List<X>
 ---
 
 Stack
-: `Linked List` admitting insertion and removal at the same end.
+: any `Linked List` admitting insertion and removal at the same end.
 
 > `"Stack" :: <X> { x -> Stack ∈ LinkedList[X] ; x ∈ X ⟹ Root[push[Stack][x]] IS x ; pop[Stack] IS Root[Stack] }`
 
@@ -39,7 +39,7 @@ Stack
 ---
 
 Fifo
-: `Linked List` admitting insertion at one end and removal at the other.
+: any `Linked List` admitting insertion at one end and removal at the other.
 
 > `"Fifo" :: <X> { x -> Fifo ∈ LinkedList[X] ; x ∈ X ⟹ Leaf[push[Fifo][x]] IS x ; pop[Fifo] IS Root[Fifo] }`
 
@@ -48,7 +48,7 @@ Fifo
 ## Keyed
 
 Map<K,V>
-: `Aton` from a `Set` of `Keys` into a `Set` of `Values`.
+: any `Aton` from a `Set` of `Keys` into a `Set` of `Values`.
 
 > `"Map" :: <K, V> Map: K ⇒ V`
 
@@ -66,7 +66,7 @@ Hash Table
 ---
 
 Bloom Filter
-: `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
+: any `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
 
 > `"add" :: <B, hash, x> { (i, j) | * -> B[j] IS U ⟹ add[j] IS U ; i ∈ DOM[hash] ⟹ add[hash[i][x]] IS U | U }`
 >
@@ -77,7 +77,7 @@ Bloom Filter
 ## Tree-shaped
 
 Trie
-: `Tree` whose `Arrows` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
+: any `Tree` whose `Arrows` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
 
 > `"Trie" :: <Alphabet> { P -> Trie ∈ Tree ; label: Trie ⇒ Alphabet ; P ∈ Path[Trie][{Root}][Vertex[Trie]] ⟹ label.P ∈ Word[Alphabet] }`
 
@@ -86,7 +86,7 @@ Trie
 ---
 
 Suffix Tree
-: `Trie` holding every suffix of one `Word`.
+: any `Trie` holding every suffix of one `Word`.
 
 > `"SuffixTree" :: <w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P -> label.P }.Path[SuffixTree][{Root}][Leaf]] = COD[suffix[w].Interval[|w|]]`
 
@@ -95,7 +95,7 @@ Suffix Tree
 ---
 
 Heap
-: `Tree` whose every `Vertex` precedes its children under a `Total Order`.
+: any `Tree` whose every `Vertex` precedes its children under a `Total Order`.
 
 > `"Heap" :: { (C, V) | * -> Heap ∈ Tree ; C ∈ children[V] ⟹ V ≤ C | U }`
 
@@ -104,7 +104,7 @@ Heap
 ---
 
 Balanced Tree<k>
-: `Tree` whose `Root`-to-`Leaf` `Paths` differ in length by at most `k`.
+: any `Tree` whose `Root`-to-`Leaf` `Paths` differ in length by at most `k`.
 
 > `"BalancedTree" :: <k> { (P, P') | * -> BalancedTree ∈ Tree ; {P, P'} ⊆ Path[BalancedTree][{Root}][Leaf] ⟹ |DOM[P]| ≤ |DOM[P']| + k | U }`
 
@@ -113,7 +113,7 @@ Balanced Tree<k>
 ---
 
 B-tree<m>
-: `Balanced 0 ∈ Tree` whose `Fan-Out` lies between `m/2` and `m`.
+: any `Balanced 0 ∈ Tree` whose `Fan-Out` lies between `m/2` and `m`.
 
 > `"BTree" :: <m> { V -> BTree ∈ BalancedTree[0] ; V ∈ Vertex[BTree] ∖ {Root} ⟹ m/2 ≤ |out[V]| ≤ m }`
 
@@ -122,7 +122,7 @@ B-tree<m>
 ---
 
 AVL Tree
-: `Balanced 1 ∈ Tree` with binary `Fan-Out`, measured on subtree height.
+: any `Balanced 1 ∈ Tree` with binary `Fan-Out`, measured on subtree height.
 
 > `"AVL" :: { V -> AVL ∈ Tree ; V ∈ Vertex[AVL] ⟹ (|out[V]| ≤ 2 ∧ height[left[V]] ≤ height[right[V]] + 1 ∧ height[right[V]] ≤ height[left[V]] + 1) }`
 
@@ -131,7 +131,7 @@ AVL Tree
 ---
 
 Red-Black Tree
-: binary `Tree` two-colored so that every `Root`-to-`Leaf` `Path` carries equally many black `Vertex`, and no red `Vertex` has a red parent.
+: any binary `Tree` two-colored so that every `Root`-to-`Leaf` `Path` carries equally many black `Vertex`, and no red `Vertex` has a red parent.
 
 > `"RB" :: { (P, P', V) | * -> RB ∈ Tree ; color: Vertex[RB] ⇒ {red, black} ; {P, P'} ⊆ Path[RB][{Root}][Leaf] ⟹ |black[P]| IS |black[P']| ; ![color[V] IS red ∧ color[parent[V]] IS red] | U }`
 
@@ -140,7 +140,7 @@ Red-Black Tree
 ---
 
 Segment Tree<S, op>
-: `Tree` whose `Vertex` are `Ranges` — the `Root` the whole `Range`, each `Vertex` the `Union` of its children's — carrying `op` folded over its own `Range`.
+: any `Tree` whose `Vertex` are `Ranges` — the `Root` the whole `Range`, each `Vertex` the `Union` of its children's — carrying `op` folded over its own `Range`.
 
 > `"SegmentTree" :: <S, op> { V -> SegmentTree ∈ Tree ; Root = Range[0][|DOM[S]|] ; V ∈ Vertex[SegmentTree] ⟹ (V IS ⋃[children[V]] ∧ value[V] IS op[S.V]) }`
 
@@ -158,7 +158,7 @@ Fenwick Tree
 ---
 
 K-Tree<Signature>
-: `Tree` over a `Signature` in which each level splits its `Points` on one `Axis`, cycling through the `Axes`.
+: any `Tree` over a `Signature` in which each level splits its `Points` on one `Axis`, cycling through the `Axes`.
 
 > `"KTree" :: <Signature> { d -> KTree ∈ Tree ; d ∈ DOM[Signature] ⟹ split[level[d]] IS Axis[d] ; d ∈ Numerals ⟹ split[level[d + |DOM[Signature]|]] IS split[level[d]] }`
 

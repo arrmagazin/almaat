@@ -15,7 +15,7 @@ Arrow *(Strelka)*
 ---
 
 Mesh *(Klubok)*
-: `Set` of `Arrows`.
+: any `Set` of `Arrows`.
 
 > `"Mesh" :: { g -> g ∈ Mesh ⟹ |DOM[g]| ≤ 1 }`
 

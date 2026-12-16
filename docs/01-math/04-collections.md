@@ -4,7 +4,7 @@ description: "Collections of Sets: their Intersection and Union, Set-Difference 
 keywords: [math, collections]
 ---
 Collection *(Kupa)*
-: a `Set` of (`Sets` =: **`Parts`**).
+: any `Set` of (`Sets` =: **`Parts`**).
 
 > `"K" :: K ⊆ Set`
 

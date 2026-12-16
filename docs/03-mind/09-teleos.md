@@ -27,7 +27,7 @@ Will *(Volia)*
 ## Value and Drive
 
 Core-Value *(Skarb)*
-: a criterion for ranking `Future` such that, if a `Future` violates it, continued participation in the `System` is rated worse than ceasing.
+: any criterion for ranking `Future` such that, if a `Future` violates it, continued participation in the `System` is rated worse than ceasing.
 
 > `"Core-Value" :: Core-Value: Future ⨉ Future ⇒ {U, Z}`
 
@@ -66,7 +66,7 @@ Goal *(Ajmeta)*
 ---
 
 Purpose *(Pryznaqenne)*
-: a method of using a given Entity to achieve a `Goal`.
+: any method of using a given Entity to achieve a `Goal`.
 
 > `"Purpose" :: Purpose: Entity ⇒ Goal`
 
@@ -75,7 +75,7 @@ Purpose *(Pryznaqenne)*
 ---
 
 Quality-Attribute *(Jakost)*
-: an evaluation of an Entity's suitability for a given `Purpose`.
+: any evaluation of an Entity's suitability for a given `Purpose`.
 
 > `"Quality-Attribute" :: Quality-Attribute: Entity ⨉ Purpose ⇒ Number`
 

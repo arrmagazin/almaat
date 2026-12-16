@@ -4,7 +4,7 @@ description: "The Structure: a Set of Dependencies under a Law — Dependency, K
 keywords: [math, structures]
 ---
 Dependency *(Zavisimost)*
-: `Aton` that responds:
+: any `Aton` that responds:
 
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
@@ -16,7 +16,7 @@ Dependency *(Zavisimost)*
 ---
 
 KeyMask *(Zrez Kliuchow\*)*
-: `Mask` whose `Slice` responds *back* with its own `Point`, for *every* `Point` of the `Origin`.
+: any `Mask` whose `Slice` responds *back* with its own `Point`, for *every* `Point` of the `Origin`.
 
 > `"KeyMask" :: <Origin> |{ D -> (|Origin ∖ { p -> (D[Slice[KeyMask][p]] IS p)[p] }| < 1)[D] }| > 0`
 
@@ -34,14 +34,14 @@ Key *(Kluq)*
 ---
 
 Operation *(Aperacya)*
-: `Dependency` *from* `S⨉ⁿ` *into* `S`.
+: any `Dependency` *from* `S⨉ⁿ` *into* `S`.
 
 > `"Operation" :: <S, n> Operation: ({i < n} ⇒ S) ⇒ S`
 
 ---
 
 Constant
-: `0-ary` `Operation`: it takes no operand.
+: any `0-ary` `Operation`: it takes no operand.
 
 > `"Constant" :: <S> Constant ∈ Operation[S][0]`
 
@@ -50,7 +50,7 @@ Constant
 ---
 
 Unary
-: `1-ary` `Operation`: it takes one operand.
+: any `1-ary` `Operation`: it takes one operand.
 
 > `"Unary" :: <S> Unary: S ⇒ S`
 
@@ -59,7 +59,7 @@ Unary
 ---
 
 Binary
-: `2-ary` `Operation`: it takes two operands.
+: any `2-ary` `Operation`: it takes two operands.
 
 > `"Binary" :: <S> Binary: S ⨉ S ⇒ S`
 
@@ -68,7 +68,7 @@ Binary
 ---
 
 n-ary
-: `n-ary` `Operation`: it takes a `Tuple` of `n` operands.
+: any `n-ary` `Operation`: it takes a `Tuple` of `n` operands.
 
 > `"n-ary" :: <S, n> n-ary ∈ Operation[S][n]`
 
@@ -204,6 +204,6 @@ Jacobi
 ---
 
 Structure *(Stroj)*
-: `Set` of `Dependencies` under a law `L`.
+: any `Set` of `Dependencies` under a law `L`.
 
 > `"Structure" :: <L> L[Structure] IS U`

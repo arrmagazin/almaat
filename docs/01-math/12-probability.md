@@ -15,14 +15,14 @@ SampleSpace *(Prastor Vynikaw\*)*
 ---
 
 Outcome *(Vynik\*)*
-: a `Word` of the `SampleSpace` — what one trial yields.
+: any `Word` of the `SampleSpace` — what one trial yields.
 
 > `"Outcome" :: Outcome ∈ SampleSpace`
 
 ---
 
 Event *(Zjava)*
-: a `Sub` of a `SampleSpace`.
+: any `Sub` of a `SampleSpace`.
 
 > `"Event" :: Event ⊆ SampleSpace`
 
@@ -44,7 +44,7 @@ Event *(Zjava)*
 ---
 
 Context *(Ataqenne\*)*
-: the `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
+: any `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
 
 > `"Context" :: Context ∈ Text[SampleSpace] ∨ Context IS Z`
 
@@ -121,7 +121,7 @@ Normalization *(Narmavanne\*)*
 ---
 
 Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
-: `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
+: any `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
 > `"PD" :: <K> PD: K ⇒ Probability ; K ∈ Cluster[SampleSpace] ; (ΣA ∈ K: PD[A]) = 1`
 
@@ -130,7 +130,7 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 ---
 
 Stochastic Vector *(Staxastyqny Vektar\*)*
-: `Tuple` of `Probabilities` whose entries sum to 1.
+: any `Tuple` of `Probabilities` whose entries sum to 1.
 
 > `"StochasticVector" :: <n> StochasticVector: {i < n} ⇒ Probability ; (Σi ∈ Interval[n]: StochasticVector[i]) = 1`
 
@@ -139,7 +139,7 @@ Stochastic Vector *(Staxastyqny Vektar\*)*
 ---
 
 Stochastic Matrix *(Staxastyqnaja Mantra\*)*
-: `Matrix` whose every row is a `Stochastic Vector`.
+: any `Matrix` whose every row is a `Stochastic Vector`.
 
 > `"StochasticMatrix" :: <n> { i -> StochasticMatrix ∈ Matrix[n] ; i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
 
@@ -209,7 +209,7 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 ---
 
 Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
-: `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
+: any `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
 
 > `"Kernel" :: <C, K> { (c, A) | * -> c ∈ C ⟹ (Kernel[c] ∈ PD[K] ∧ Kernel[c][A] = Pc[c][A]) | U }`
 

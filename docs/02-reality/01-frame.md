@@ -6,14 +6,14 @@ keywords: [reality, frame, attribute, schema]
 ## Definitions
 
 Attribute *(Ulastivost)*
-: `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
+: any `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
 > `"Attribute" :: <Basis, Palette> DOM[Attribute] == Basis ; COD[Attribute] ∈ Palette`
 
 ---
 
 Frame *(Kadr)*
-: `Tuple` of `Attributes` with the same `Basis` and `Palette`.
+: any `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
 > `"Frame" :: <n, Basis, Palette> { i -> DOM[Frame] == Interval[n] ; i ∈ Interval[n] ⟹ Frame[i] ∈ Attribute[Basis][Palette] }`
 
@@ -36,14 +36,14 @@ Attribution
 ---
 
 Entity *(Asobnik)*
-: `Element` of the `Basis` of the `Frame`.
+: any `Element` of the `Basis` of the `Frame`.
 
 > `"Entity" :: <Basis> Entity ∈ Basis`
 
 ---
 
 Form *(Forma)*
-: `Sub` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
+: any `Sub` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
 
 > `"Form" :: <M> Form ⊆ Field[M]`
 
@@ -59,7 +59,7 @@ Content *(Zmest)*
 ## Keys, Relations, Schema
 
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
-: `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
+: any `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
 
 > `"KeyAttribute" :: <Basis, Palette> { (a, b) | * -> KeyAttribute ∈ Attribute[Basis][Palette] ; ({a, b} ⊆ Basis ∧ KeyAttribute[a] IS KeyAttribute[b]) ⟹ a IS b | U }`
 
@@ -80,7 +80,7 @@ Schema *(Skema)*
 ---
 
 Quality<Frame>
-: `Aton` *from* `Field` of `Frame`.
+: any `Aton` *from* `Field` of `Frame`.
 
 > `"Quality" :: <M> DOM[Quality] == Field[M]`
 

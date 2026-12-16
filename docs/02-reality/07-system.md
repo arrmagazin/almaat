@@ -13,7 +13,7 @@ Transition<Thing> *(Perexod)*
 ---
 
 Trajectory<Thing> *(Trajektoria)*
-: the track of a `Thing`'s `States` across its `Step`s.
+: any track of a `Thing`'s `States` across its `Step`s.
 
 > `"Trajectory" :: <X> { i -> DOM[Trajectory] == DOM[X] ; i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i] }`
 
@@ -22,14 +22,14 @@ Trajectory<Thing> *(Trajektoria)*
 ## System and Participant
 
 System *(Svarga)*
-: a `Set` of `Participants` coupled by mutual `Communication`.
+: any `Set` of `Participants` coupled by mutual `Communication`.
 
 > `"System" :: { P -> P ∈ System ⟹ (P ∈ Participant ∧ |Environment[P][System]| > 0) }`
 
 ---
 
 Participant *(Udelnik)*
-: a `Thing` that produces `Communication` toward another `Thing`.
+: any `Thing` that produces `Communication` toward another `Thing`.
 
 > `"Participant" :: |{ (F, E) | * -> (Participant IS Thing[F][E])[(F, E)] | Z }| > 0 ; |{ Q -> (![Q IS Participant] ∧ ![Communication[Participant][Q] IS Z])[Q] }| > 0`
 
@@ -38,7 +38,7 @@ Participant *(Udelnik)*
 ---
 
 State of a Participant *(Stan Udelnika\*)*
-: the `State` of a `Participant` at a given `Step`.
+: any `State` of a `Participant` at a given `Step`.
 
 > `"State" :: <U, i> U[i] ∈ State`
 
@@ -119,7 +119,7 @@ Emergence
 ---
 
 Equilibrium *(Roynja\*)*
-: a `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
+: any `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
 
 > `"Equilibrium" :: Circuit[Equilibrium] = δ[Equilibrium]`
 

@@ -6,7 +6,7 @@ keywords: [math, numerals]
 ## Natural Numbers
 
 Plus
-: an `Injective` `Aton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
+: any `Injective` `Aton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
 
 > `"Plus" :: Plus ∈ Injective ; COD[Plus] ⊆ DOM[Plus] ; ![DOM[Plus] ⊆ COD[Plus]]`
 
@@ -35,14 +35,14 @@ Numerals *(Liqby)*
 ---
 
 Number *(Lik)*
-: `Element` of `Numerals`.
+: any `Element` of `Numerals`.
 
 > `"Number" :: Number ∈ Numerals`
 
 ---
 
 Scoring
-: `Aton` whose `Sponds` are `Numbers`.
+: any `Aton` whose `Sponds` are `Numbers`.
 
 > `"Scoring" :: COD[Scoring] ⊆ Numerals`
 

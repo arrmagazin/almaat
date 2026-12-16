@@ -89,14 +89,14 @@ Theory *(Vyznanne)*
 ---
 
 Axiom *(Padvalina\*)*
-: `Word` that no `Rewriting` of the given `Grammar` yields.
+: any `Word` that no `Rewriting` of the given `Grammar` yields.
 
 > `"Axiom" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ Axiom ∉ COD[r] }`
 
 ---
 
 Terminal *(Nazva)*
-: `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
+: any `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
 > `"Terminal" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ Terminal ∉ DOM[r] }`
 
@@ -110,21 +110,21 @@ Language *(Mova)*
 ## Classification of Grammars
 
 Unrestricted Grammar *(Volny Pravapis)*
-: `Grammar` that constrains its `Rules` in no way.
+: any `Grammar` that constrains its `Rules` in no way.
 
 > `"Unrestricted" :: <D> Unrestricted ⊆ Rule[D]`
 
 ---
 
 Context-sensitive Grammar *(Kantekstny Pravapis)*
-: `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
+: any `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
 > `"Context-sensitive" :: <D> { (r, T) | * -> Context-sensitive ∈ Unrestricted[D] ; (r ∈ Context-sensitive ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]| | U }`
 
 ---
 
 Context-free Grammar *(Bezkantekstny Pravapis)*
-: `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
+: any `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
 
 > `"Context-free" :: <D> { (r, T) | * -> Context-free ∈ Unrestricted[D] ; (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1 | U }`
 
@@ -133,7 +133,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 ---
 
 Regular Grammar *(Regularny Pravapis\*)*
-: `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
+: any `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
 
 > `"Regular" :: <D> { (r, T) | * -> Regular ∈ Context-free[D] ; (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]]))) | U }`
 

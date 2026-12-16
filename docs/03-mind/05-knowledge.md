@@ -16,7 +16,7 @@ Doubt *(Sumlev\*)*
 ---
 
 Thesis *(Domysl)*
-: a `Set` of `Opinion` in Logic.
+: any `Set` of `Opinion` in Logic.
 
 > `"Thesis" :: Thesis ⊆ Opinion`
 
@@ -29,7 +29,7 @@ Thesis *(Domysl)*
 ## Naming
 
 Name *(Jmia)*
-: an `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
+: any `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
 
 > `"Name" :: Name: Expression ⇒ View`
 
@@ -38,7 +38,7 @@ Name *(Jmia)*
 ---
 
 Concept *(Paniatte)*
-: an `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
+: any `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
 
 > `"Concept" :: Concept: Expression ⇒ Place`
 

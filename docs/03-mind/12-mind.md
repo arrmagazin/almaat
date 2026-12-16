@@ -10,7 +10,7 @@ In a `System`, a source is any `Aton` characterized primarily by the values it p
 ---
 
 Mind *(Razvaga)*
-: a `System` of `Neuron` and `Sensor`.
+: any `System` of `Neuron` and `Sensor`.
 
 > `"Mind" :: { P -> Mind ∈ System ; P ∈ Mind ⟹ (P ∈ Neuron ∨ P ∈ Sensor) }`
 
@@ -19,7 +19,7 @@ Mind *(Razvaga)*
 ---
 
 Sensor *(Datqyk)*
-: a source that outputs a numerical Weight in response to external `Communication`.
+: any source that outputs a numerical Weight in response to external `Communication`.
 
 > `"Sensor" :: Sensor: Communication ⇒ Number`
 
@@ -39,7 +39,7 @@ Neuron *(Nejron)*
 ---
 
 Thought *(Dumka)*
-: a distribution of Weight across `Neuron`s.
+: any distribution of Weight across `Neuron`s.
 
 > `"Thought" :: Thought: Neuron ⇒ Number`
 
@@ -48,7 +48,7 @@ Thought *(Dumka)*
 ---
 
 Signal *(Zyk\*)*
-: a distribution of Weight across `Sensor`s.
+: any distribution of Weight across `Sensor`s.
 
 > `"Signal" :: Signal: Sensor ⇒ Number`
 
@@ -57,7 +57,7 @@ Signal *(Zyk\*)*
 ---
 
 Codebook *(Kodavik\*)*
-: the mapping a `Mind` holds between `Signal` and `Thought`.
+: any mapping a `Mind` holds between `Signal` and `Thought`.
 
 > `"Codebook" :: Codebook: Signal ⇒ Thought`
 
