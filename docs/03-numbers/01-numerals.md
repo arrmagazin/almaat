@@ -1,6 +1,6 @@
 ---
 title: "Numerals"
-description: "Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add and Times."
+description: "Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility."
 keywords: [numbers, numerals]
 ---
 ## Natural Numbers
@@ -13,6 +13,8 @@ Plus
 *NOTE*: `@` is one such `Aton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
 
 *NOTE*: Dedekind's test of an infinite set: a one-to-one map of the set into itself that is not onto it.
+
+*DEF*: `Plus.n` *called* the **`Successor`** of `n`; the `Inverse` of `Plus`, which takes every `Number` but `0` one step back, *called* the **`Predecessor`**.
 
 ---
 
@@ -45,10 +47,14 @@ Scoring
 : any `Aton` whose `Sponds` are `Numbers`.
 
 > `"Scoring" :: COD[Scoring] ⊆ Numerals`
+>
+> `"Multiset" :: <S> Multiset: S ⇒ Number`
 
-*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`, as a multiset does.
+*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`: it is a **`Multiset`**, a `Set` that allows multiplicity.
 
 ## Numeric arithmetic
+
+Arithmetic is not a new primitive: it is recovered from `Plus`, `Power` and `Composition`.
 
 Power
 : `Composition` of an `Aton` with itself as many times as a `Number` counts.
@@ -66,12 +72,16 @@ Add
 
 > `"+" := <n,m> Plus^n.Plus^m` — infix `n + m`
 
+*NOTE*: `Add` is associative, as `Composition` is, and commutative: `Powers` of one `Aton` commute, so `Plus^n.Plus^m` and `Plus^m.Plus^n` are the same chain of `Plus`.
+
 ---
 
 Times
 : `Power` of a `Number` by another.
 
 > `"×" := <n,m> (Plus^n)^m` — infix `n × m`
+
+*NOTE*: `Times` is associative, as a `Power` of a `Power` is one `Power`, and commutative, as `(Plus^n)^m` and `(Plus^m)^n` read one grid of `Plus` by rows and by columns. It distributes over `Add`, as a `Power` by a sum splits into a `Composition`: `A^(m + k) == A^m.A^k`, with `A` as `Plus^n`.
 
 ---
 
@@ -92,3 +102,21 @@ LessThan
 *NOTE*: `a > b` is `b < a`; `a ≤ b` is `a < b ∨ a IS b`; `a ≥ b` is `b ≤ a`.
 
 *DEF*: property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds, *called* **`Total Order`** *(Powny Lad)*.
+
+*NOTE*: the order is no extra relation: `Composition` alone states it, and it is total because no two `Powers` of `Plus` are the same.
+
+---
+
+Subtraction
+: the `Number` that `Add` to `a` turns into `b`, defined only when `a ≤ b`.
+
+> `b − a := ι[{ c -> (a + c == b)[c] }]`
+
+*NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](03-arithmetic.md#integers)).
+
+---
+
+Divisibility
+: the relation in which `a` divides `b`: some `Number` `c` makes `b` the `Times` of `a` by `c`.
+
+> `a ∣ b ⟺ ∃c: b = a × c`

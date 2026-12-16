@@ -1,6 +1,6 @@
 ---
 title: "Sequences"
-description: "Ranges of Numbers, the Tuples over them, their Slices, and Matrices."
+description: "Ranges of Numbers, the Tuples over them, their Slices, Matrices, and the counts of combinatorics over them."
 keywords: [numbers, sequences]
 ---
 ## Ranges
@@ -112,3 +112,71 @@ Currying
 *NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
 
 *NOTE*: a family is curried already, so `A[C]` fixes its first parameter to `C`; an `Aton` over `Tuples` takes `curry[A]` first.
+
+
+## Counting
+
+Combinatorics is the counting over finite `Sets` and `Tuples`: every classical count is the `Cardinality` of a constructed `Set` of `Tuples` or `Masks`, so it is layered on arithmetic, not beside it. Its variations, ordered or not and with repetition or not, are four toggles on one `Tuple` `{i < k} ⇒ Interval[n]`, the twelvefold way:
+
+- is it `Injective`? (no repetition)
+- is it `Surjective`? (every target hit)
+- is the source quotiented by permutation? (order ignored)
+- is the target quotiented by permutation? (labels ignored)
+
+Permutation
+: any bijective `Tuple` from `Interval[n]` onto itself.
+
+> `"π" :: <n> π: Interval[n] ⇒ Interval[n] ; π ∈ Injective ; π ∈ Surjective[Interval[n]]`
+
+---
+
+Factorial
+: the count of `Permutation` of `Interval[n]`.
+
+> `"n!" := |({i < n} ⇒ Interval[n]) ∩ Injective|`
+
+*NOTE*: recurrence: `0! := 1`, `(n + 1)! := (n + 1) × n!`.
+
+---
+
+Arrangement
+: an `Injective` `Tuple` `{i < k} ⇒ Interval[n]` (order matters).
+
+> `"A" := <n, k> Πi ∈ Interval[k]: n − i`
+
+*NOTE*: the falling factorial, n! / (n − k)!. Without `Injective` the count is an `Exponent`: `|{i < k} ⇒ Interval[n]|` is `n ↑ k`.
+
+---
+
+Combination
+: a `Mask` over `Interval[n]` that picks `k` places: an `Arrangement` with its order dropped.
+
+> `"C" := <n, k> A[n][k] / A[k][k]`
+>
+> `{ (n, k) | * -> C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }| | U }`
+>
+> `{ S -> |2^S| = 2 ↑ |S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }`
+
+*NOTE*: `A[k][k]` is k!, so `C[n][k]` is n! / (k! × (n − k)!), the **`Binomial Coefficient`**: the count of `Subs` of size `k` of `Interval[n]`. Summed over every `k`, it counts the `PowerSet` of a finite `Set`.
+
+*NOTE*: Pascal's identity `C[n][k] = C[n − 1][k − 1] + C[n − 1][k]` splits the `Subs` of size `k` by whether they hold a chosen `Element`: a `Cluster` of the `PowerSet` indexed by membership.
+
+*NOTE*: equalities between counts (`C[n][k] = C[n][n − k]`, the binomial theorem) are best shown by a bijective `Tuple` between the two `Sets` counted, inside the framework rather than by algebra.
+
+---
+
+Composition-of-Number
+: a `Tuple` of positive `Number` summing to `n`.
+
+> `"Composition-of-Number" :: <n, k> Composition-of-Number: {i < k} ⇒ Numerals ∖ @[0] ; (Σi ∈ Interval[k]: Composition-of-Number[i]) == n`
+
+*NOTE*: an ordered partition of `n`. Distinct from [Composition](../01-aton/02-composition.md#composition) of `Atons`.
+
+---
+
+Partition-of-Number
+: any `Multiset` of positive `Number` summing to `n`.
+
+> `"Partition" :: <n> { j -> Partition ∈ Multiset[Numerals] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n ; j ∈ DOM[Partition] ⟹ j > 0 }`
+
+*NOTE*: an unordered partition of `n`.

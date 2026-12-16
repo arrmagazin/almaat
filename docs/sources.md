@@ -40,6 +40,17 @@ The sources behind each page, under the page's title: the main pages in reading 
 ## Numerals
 
 - [Dedekind-infinite set (Wikipedia)](https://en.wikipedia.org/wiki/Dedekind-infinite_set) — the property that defines `Plus`.
+- [Peano axioms (Wikipedia)](https://en.wikipedia.org/wiki/Peano_axioms) — recursive definition of `Number` via `Successor`.
+- [Set-theoretic definition of natural numbers (Wikipedia)](https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers) — two classical models of `Successor`: Zermelo's `n ↦ {n}` and Von Neumann's `n ↦ n ∪ {n}`.
+- [Natural-number arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Natural_number#Algebraic_properties_satisfied_by_the_natural_numbers) — the algebraic laws `Add` and `Times` recover.
+
+## Sequences
+
+- [Combinatorics (Wikipedia)](https://en.wikipedia.org/wiki/Combinatorics) — overview of the discipline the Counting section restates.
+- [Twelvefold way (Wikipedia)](https://en.wikipedia.org/wiki/Twelvefold_way) — the four-toggle classification.
+- [Binomial coefficient (Wikipedia)](https://en.wikipedia.org/wiki/Binomial_coefficient) — Pascal's identity and the binomial theorem.
+- [Multiset (Wikipedia)](https://en.wikipedia.org/wiki/Multiset) — formal basis for a `Scoring` over a `Set`.
+- [Integer partition (Wikipedia)](https://en.wikipedia.org/wiki/Partition_(number_theory)) — partitions of `n` as `Multiset`.
 
 ## Graph
 
@@ -71,9 +82,3 @@ The sources behind each page, under the page's title: the main pages in reading 
 - Horatiu Cirstea and Claude Kirchner, "The Rewriting Calculus — Part I" — the ρ-calculus. (2001)
 - Jan Willem Klop, Vincent van Oostrom and Roel de Vrijer, "Lambda Calculus with Patterns" — `λP. M` and its confluence. (2008)
 - Barry Jay and Thomas Given-Wilson, "A Combinatory Account of Internal Structure" — the SF-calculus and its equality of normal forms. (2011)
-
-## Correspondence to Arithmetic
-
-- [Peano axioms (Wikipedia)](https://en.wikipedia.org/wiki/Peano_axioms) — recursive definition of `Number` via `Successor`.
-- [Set-theoretic definition of natural numbers (Wikipedia)](https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers) — two classical models of `Successor`: Zermelo's `n ↦ {n}` and Von Neumann's `n ↦ n ∪ {n}`.
-- [Natural-number arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Natural_number#Algebraic_properties_satisfied_by_the_natural_numbers) — the algebraic laws the page recovers.

@@ -24,8 +24,8 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 
 The `Numbers` are the chains of `Plus`, the `Tuples` run over them, and the `Integers` and `Rationals` are built from both.
 
-- [Numerals](03-numbers/01-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add and Times.
-- [Sequences](03-numbers/02-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
+- [Numerals](03-numbers/01-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility.
+- [Sequences](03-numbers/02-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, Matrices, and the counts of combinatorics over them.
 - [Integers and Rationals](03-numbers/03-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
 
 ## 04 — Structures · Relating
