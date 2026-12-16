@@ -68,9 +68,9 @@ The sources behind each page, under the page's title: the main pages in reading 
 - [Multiset (Wikipedia)](https://en.wikipedia.org/wiki/Multiset) — formal basis for a `Scoring` over a `Set`.
 - [Integer partition (Wikipedia)](https://en.wikipedia.org/wiki/Partition_(number_theory)) — partitions of `n` as `Multiset`.
 
-## Graph
+## Categories
 
-- [Category theory (Wikipedia)](https://en.wikipedia.org/wiki/Category_theory) — the classical theory the `Categories` section restates.
+- [Category theory (Wikipedia)](https://en.wikipedia.org/wiki/Category_theory) — the classical theory the page restates.
 - [Functor (Wikipedia)](https://en.wikipedia.org/wiki/Functor) — maps between categories that preserve composition and identities.
 
 ## Algebras
