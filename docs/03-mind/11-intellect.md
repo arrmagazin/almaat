@@ -53,7 +53,7 @@ Strategic Thinking
 Problem Solving
 : diagnosing with attention to detail, identifying root causes, and estimating the required effort.
 
-> `"ProblemSolving" :: ProblemSolving: Outcome ⇒ Solution ⨉ Cost`
+> `"ProblemSolving" :: ProblemSolving: Result ⇒ Solution ⨉ Cost`
 
 ---
 

@@ -8,14 +8,14 @@ keywords: [reality, system, participant, communication]
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
-> `"Transition" := <X, i, a: State[X][i], b: State[X][i + 1]> (i, a, b)`
+> `"Transition" := <X, i, a: ParticipantState[X][i], b: ParticipantState[X][i + 1]> (i, a, b)`
 
 ---
 
 Trajectory<Thing> *(Trajektoria)*
 : any track of a `Thing`'s `States` across its `Step`s.
 
-> `"Trajectory" :: <X> { i -> DOM[Trajectory] == DOM[X] ; i ∈ DOM[X] ⟹ Trajectory[i] ∈ State[X][i] }`
+> `"Trajectory" :: <X> { i -> DOM[Trajectory] == DOM[X] ; i ∈ DOM[X] ⟹ Trajectory[i] ∈ ParticipantState[X][i] }`
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
@@ -40,7 +40,7 @@ Participant *(Udelnik)*
 State of a Participant *(Stan Udelnika\*)*
 : any `State` of a `Participant` at a given `Step`.
 
-> `"State" :: <U, i> U[i] ∈ State`
+> `"ParticipantState" :: <U, i> U[i] ∈ ParticipantState`
 
 *NOTE*: read over the `Views` of `U` at that `Step`; what `Behavior` projects outward and what `Attention` of others receives.
 
@@ -130,7 +130,7 @@ Equilibrium *(Roynja\*)*
 Entropy
 : a measure of the uncertainty in the `State` of a `System` `S` at `Step` `i` — the count of micro-configurations of `Participant`s consistent with one observed macro-`State`.
 
-> `"Entropy" := <S,i> Σx ∈ State[S][i]: P[x] × log[1 / P[x]]`
+> `"Entropy" := <S,i> Σx ∈ ParticipantState[S][i]: P[x] × log[1 / P[x]]`
 
 *NOTE*: high `Entropy` means many indistinguishable `State`s, so the macro-`State` carries little information about the micro-`State`. The Boltzmann (counting) and Shannon (information) forms coincide when every micro-`State` is equally likely. Maximal at `Equilibrium`.
 

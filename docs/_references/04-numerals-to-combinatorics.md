@@ -60,7 +60,7 @@ Power-Count
 Multiset
 : any `Scoring` `Aton` over a `Set`: it counts the occurrences of each `Element`.
 
-> `"M" :: <S> M: S ⇒ Number`
+> `"Multiset" :: <S> Multiset: S ⇒ Number`
 
 *NOTE*: generalizes `Set` by allowing multiplicity.
 
@@ -78,7 +78,7 @@ Composition-of-Number
 Partition-of-Number
 : any `Multiset` of positive `Number` summing to `n`.
 
-> `"Partition" :: <n> { j -> Partition ∈ M[Numerals] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n ; j ∈ DOM[Partition] ⟹ j > 0 }`
+> `"Partition" :: <n> { j -> Partition ∈ Multiset[Numerals] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n ; j ∈ DOM[Partition] ⟹ j > 0 }`
 
 *NOTE*: an unordered partition of `n`.
 

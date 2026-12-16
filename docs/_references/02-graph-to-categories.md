@@ -45,7 +45,7 @@ Isomorphism
 One-Object Category
 : any `Category` over a single `Object` `X`: every member goes from `X` into `X`.
 
-> `"M" :: <X> { A -> A ∈ M ⟹ DOM[A] == COD[A] == X }`
+> `"OneObjectCategory" :: <X> { A -> A ∈ OneObjectCategory ⟹ DOM[A] == COD[A] == X }`
 
 *NOTE*: the classical view of a monoid as a category; the algebraic `Monoid` is in [Common Structures](06-common-structures.md).
 

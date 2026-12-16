@@ -102,7 +102,7 @@ Resources *(Majno)*
 
 *NOTE*: Matter of any sort in possession, *consumed* along a `Plan`. `Resources` are a flow concept (drained across `Step`), not a static possession.
 
-## Commitment and Outcome
+## Commitment and Result
 
 Solution *(Rashenne)*
 : a commitment to a specific `Plan`, chosen by trading expected `Core-Value`-satisfaction across `Potency`-weighted `Futures` against anticipated `Resources` `Cost` and accepted risk under `Circumstances`.
@@ -113,10 +113,10 @@ Solution *(Rashenne)*
 
 ---
 
-Outcome *(Vynik)*
+Result
 : what executing a `Solution` produces.
 
-> `"Outcome" :: Outcome: Solution ⇒ State`
+> `"Result" :: Result: Solution ⇒ State`
 
 ---
 
@@ -152,7 +152,7 @@ Cost *(Cana\*)*
 
 > `"Cost" :: Cost: Solution ⇒ Resources`
 
-*NOTE*: deducted when evaluating whether an `Outcome` is `Success`. `Cost` is the bridge between `Resources` (a stock) and `Outcome` (a flow).
+*NOTE*: deducted when evaluating whether a `Result` is `Success`. `Cost` is the bridge between `Resources` (a stock) and `Result` (a flow).
 
 Whether the `Agent` authored the `Solution` at all is taken up below, in `Free-Will`.
 
@@ -199,7 +199,7 @@ Veto *(Zaborona\*)*
 Forward-Responsibility *(Napieradnaja Adkaznasc\*)*
 : responsibility treated as a lever to change future `Behavior`, not as retributive blame for a freely chosen past act.
 
-> `"Forward-Responsibility" :: Forward-Responsibility: Outcome ⇒ Behavior`
+> `"Forward-Responsibility" :: Forward-Responsibility: Result ⇒ Behavior`
 
 *NOTE*: dropping `Free-Will` does not abolish responsibility; it changes its purpose. If the aim is to assign ultimate blame, the only true culprit recedes to the first cause. If the aim is practical — to prevent recurrence — the `Agent` is still responsible in the way failed brakes are responsible for a crash: we isolate and repair what is dangerous without hating it. Reward and punishment remain valid as programming, shaping the `System` toward useful `Behavior`. This reframes punishment from suffering inflicted for its own sake toward rehabilitation.
 
