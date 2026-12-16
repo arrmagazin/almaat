@@ -29,13 +29,38 @@ Experience *(Dosved)*
 
 ## Cognitive Skills
 
-| Skill | What it does |
-| --- | --- |
-| **Logical Thinking** | Apply analysis, formalization, verification, and reasoning on a rigorous basis |
-| **Critical Thinking** | The disciplined exercise of `Doubt` in service of `Validation`, against the [scientific criteria](90-scientific.md) |
-| **Strategic Thinking** | Make balanced decisions with regard for broader context and long-term outcomes |
-| **Problem Solving** | Diagnose with attention to detail; identify root causes and estimate required effort |
-| **Creativity** | Embrace innovation, flexibility, and paradoxical thinking to break conventional patterns |
+Logical Thinking
+: applying analysis, formalization, verification, and reasoning on a rigorous basis.
+
+> `"LogicalThinking" :: LogicalThinking: Knowledge ⇒ Inference`
+
+---
+
+Critical Thinking
+: the disciplined exercise of `Doubt` in service of `Validation`, against the `Scientific Criteria`.
+
+> `"CriticalThinking" :: CriticalThinking: ScientificCriteria ⨉ Opinion ⇒ Doubt`
+
+---
+
+Strategic Thinking
+: making balanced decisions with regard for broader context and long-term outcomes.
+
+> `"StrategicThinking" :: StrategicThinking: Circumstances ⨉ Future ⇒ Solution`
+
+---
+
+Problem Solving
+: diagnosing with attention to detail, identifying root causes, and estimating the required effort.
+
+> `"ProblemSolving" :: ProblemSolving: Outcome ⇒ Solution ⨉ Cost`
+
+---
+
+Creativity
+: embracing innovation, flexibility, and paradoxical thinking to break conventional patterns.
+
+> `"Creativity" :: Creativity: Paradigm ⇒ Paradigm`
 
 ## The Cognitive Cycle
 

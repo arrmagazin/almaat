@@ -33,14 +33,63 @@ Intuition *(Intuicyja\*)*
 
 ## Types of Reasoning
 
-| Mode | Direction |
-| --- | --- |
-| **Deduction** | From a general rule to a guaranteed specific conclusion |
-| **Induction** | From limited observations to a generalized conclusion, likely in light of accumulated evidence |
-| **Backward Induction** | From a hypothesis introduced first, back to the inference that would reach it |
-| **Abduction** | From an incomplete set of information to the likeliest explanation |
-| **Abstraction** | By cutting off details, slicing dimensions, and reducing the qualities considered |
-| **Analysis** | By narrowing context, or splitting it into particular contexts |
-| **Synthesis** | By extending context, or gathering correlated contexts |
-| **Analogy** | By partial mapping of phenomena between different contexts |
-| **Modeling** | By constructing an abstract model of the phenomena, mapped to some extent |
+Deductive Reasoning
+: `Reasoning` from a general rule to a guaranteed specific conclusion.
+
+> `"DeductiveReasoning" :: DeductiveReasoning: Concept ⨉ Name ⇒ Opinion`
+
+---
+
+Inductive Reasoning
+: `Reasoning` from limited observations to a generalized conclusion, likely in light of accumulated evidence.
+
+> `"InductiveReasoning" :: InductiveReasoning: Experience ⇒ Thesis`
+
+---
+
+Backward Reasoning
+: `Reasoning` from a hypothesis introduced first, back to the inference that would reach it.
+
+> `"BackwardReasoning" :: BackwardReasoning: Opinion ⇒ Inference`
+
+---
+
+Abductive Reasoning
+: `Reasoning` from an incomplete set of information to the likeliest explanation.
+
+> `"AbductiveReasoning" :: AbductiveReasoning: Information ⇒ Opinion`
+
+---
+
+Abstractive Reasoning
+: `Reasoning` by cutting off details, slicing dimensions, and reducing the qualities considered.
+
+> `"AbstractiveReasoning" :: AbstractiveReasoning: Frame ⇒ Frame`
+
+---
+
+Analytic Reasoning
+: `Reasoning` by narrowing context, or splitting it into particular contexts.
+
+> `"AnalyticReasoning" :: AnalyticReasoning: Context ⇒ {Context}`
+
+---
+
+Synthetic Reasoning
+: `Reasoning` by extending context, or gathering correlated contexts.
+
+> `"SyntheticReasoning" :: SyntheticReasoning: {Context} ⇒ Context`
+
+---
+
+Analogical Reasoning
+: `Reasoning` by partial mapping of phenomena between different contexts.
+
+> `"AnalogicalReasoning" :: AnalogicalReasoning: Context ⇒ Context`
+
+---
+
+Model-based Reasoning
+: `Reasoning` by constructing an abstract model of the phenomena, mapped to some extent.
+
+> `"ModelBasedReasoning" :: ModelBasedReasoning: System ⇒ DataModel`

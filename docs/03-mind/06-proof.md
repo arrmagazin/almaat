@@ -34,65 +34,127 @@ A formula maps either to one corresponding entity — *denotation*: extension, r
 
 ## The Bounds of Logic
 
-All logics are bounded along three axes:
+All logics are bounded along three axes. Each bound has a cost, and they trade against one another.
 
-1. **Completeness** — ability to prove all truths.
-2. **Consistency** — not proving both true and false.
-3. **Decidability** — proving belonging to a theory.
+Completeness
+: ability to prove all truths.
 
-Each bound has a cost, and they trade against one another:
+> `"Completeness" :: <Truths> Truths ⊆ Completeness`
 
-| Bound | What it costs to have | What it costs to lack |
-| --- | --- | --- |
-| **Completeness** | A system with a listable set of axioms, strong enough to prove every truth about arithmetic, cannot also be consistent | Some true statements are unprovable inside the system, and can only be reached by strengthening it |
-| **Consistency** | Guaranteeing it limits what the system may assert about itself | An inconsistent system proves everything, so it distinguishes nothing |
-| **Decidability** | A procedure that always terminates restricts what the system can express | No general procedure decides membership; some questions run forever |
+*NOTE*: having it costs consistency: a system with a listable set of axioms, strong enough to prove every truth about arithmetic, cannot also be consistent. Lacking it leaves some true statements unprovable inside the system: they can only be reached by strengthening it.
+
+---
+
+Consistency
+: not proving both true and false.
+
+> `"Consistency" :: { f -> ![f ∈ Consistency ∧ ![f] ∈ Consistency] }`
+
+*NOTE*: guaranteeing it limits what the system may assert about itself. Lacking it, a system proves everything, so it distinguishes nothing.
+
+---
+
+Decidability
+: proving belonging to a theory.
+
+> `"Decidability" :: <T> { f -> Decidability[f] IS (f ∈ T) }`
+
+*NOTE*: having it, a procedure that always terminates restricts what the system can express. Lacking it, no general procedure decides membership, and some questions run forever.
 
 No logic strong enough to express arithmetic escapes all three at once, and decidability fails independently of the other two.
 
 ## Type Theory
 
-Type theory is a `Formalism` in which every term carries a type. Its basic statement is the *typing judgment* `t : A` — "term `t` has type `A`": `42 : Nat`, `true : Bool`.
+Type Theory
+: a `Formalism` in which every term carries a type: its own logic, with no separate layer of axioms.
+
+> `"TypeTheory" := (TypeFormation, Typing, TypeEquality, TermEquality)`
+
+*NOTE*: its basic statement is the *typing judgment* `t : A` — "term `t` has type `A`": `42 : Nat`, `true : Bool`. Membership `t : A` is fixed when `t` is built, and `1 + 1 = 2` holds by computation: `1 + 1` reduces to `2`.
 
 It began as the fix for [Russell's paradox](../01-math/03-sets.md#sets): types form a strict hierarchy, and a collection holds only members of a lower type. So `x ∈ x` cannot even be written, and the paradox has no way to start (Russell and Whitehead, *Principia Mathematica*).
 
+Set Theory
+: a foundation of mathematics on first-order logic, plus axioms about sets.
+
+> `"SetTheory" :: <Grammar> SetTheory ⊆ Axiom[Grammar]`
+
+*NOTE*: membership `x ∈ S` is a claim that can be true or false, and `1 + 1 = 2` is proved from the axioms.
+
+### Judgments
+
 Four judgments make up the whole system. `Γ` is the context — the assumptions already in force.
 
-| Judgment | Reads |
-| --- | --- |
-| `Γ ⊢ A type` | `A` is a type |
-| `Γ ⊢ t : A` | `t` is a term of type `A` |
-| `Γ ⊢ A ≡ B` | types `A` and `B` are equal |
-| `Γ ⊢ t ≡ u : A` | terms `t` and `u` of type `A` are equal |
+Type Formation
+: the judgment `Γ ⊢ A type`: `A` is a type.
 
-New types are built from simpler ones:
+> `"TypeFormation" := <A> A ∈ Set`
 
-| Type | Notation | A value is |
-| --- | --- | --- |
-| **Function** | `A ⇒ B` | a rule that turns any `A` into a `B` |
-| **Product** | `A ⨉ B` | a pair: an `A` and a `B` |
-| **Sum** | `A + B` | either an `A` or a `B`, tagged with which |
-| **Dependent** | `Vec(n)` | a type that depends on a value — here, a list of exactly `n` items (Martin-Löf, 1970s) |
+---
 
-Set theory and type theory are two different foundations:
+Typing
+: the judgment `Γ ⊢ t : A`: `t` is a term of type `A`.
 
-| | Set theory | Type theory |
-| --- | --- | --- |
-| **Base** | first-order logic, plus axioms about sets | its own logic; no separate layer of axioms |
-| **Membership** | `x ∈ S` is a claim that can be true or false | `t : A` is fixed when `t` is built |
-| **`1 + 1 = 2`** | proved from the axioms | holds by computation: `1 + 1` reduces to `2` |
+> `"Typing" := <t, A> t ∈ A`
+
+---
+
+Type Equality
+: the judgment `Γ ⊢ A ≡ B`: types `A` and `B` are equal.
+
+> `"TypeEquality" := <A, B> A == B`
+
+---
+
+Term Equality
+: the judgment `Γ ⊢ t ≡ u : A`: terms `t` and `u` of type `A` are equal.
+
+> `"TermEquality" := <t, u, A> t ∈ A ∧ u ∈ A ∧ t == u`
+
+### Type Constructors
+
+New types are built from simpler ones.
+
+Function Type
+: the type `A ⇒ B`: its value is a rule that turns any `A` into a `B`.
+
+> `"FunctionType" := <A, B> A ⇒ B`
+
+*NOTE*: under the `Curry–Howard Correspondence`, it reads "`A` implies `B`": it turns any proof of `A` into a proof of `B`.
+
+---
+
+Product Type
+: the type `A ⨉ B`: its value is a pair, an `A` and a `B`.
+
+> `"ProductType" := <A, B> A ⨉ B`
+
+*NOTE*: under the `Curry–Howard Correspondence`, it reads "`A` and `B`": a pair of the two proofs.
+
+---
+
+Sum Type
+: the type `A + B`: its value is either an `A` or a `B`, tagged with which.
+
+> `"SumType" := <A, B> { (i, x) | * -> ((i IS 0 ∧ x ∈ A) ∨ (i IS 1 ∧ x ∈ B))[(i, x)] | Z }`
+
+*NOTE*: under the `Curry–Howard Correspondence`, it reads "`A` or `B`": a proof of one side, tagged with which.
+
+---
+
+Dependent Type
+: a type that depends on a value: `Vec(n)` is a list of exactly `n` items (Martin-Löf, 1970s).
+
+> `"DependentType" :: <X> DependentType: X ⇒ Set`
 
 ## Proofs as Programs
 
-The *Curry–Howard correspondence*: a proposition is a type, and a proof of it is a `Program` of that type. To prove a theorem is to write a program that type-checks; to check the proof is to type-check the program. This is a formal equivalence, not an analogy.
+Curry–Howard Correspondence
+: the formal equivalence, not an analogy, that reads a proposition as a type and a proof of it as a `Program` of that type.
 
-| Logic | Type theory |
-| --- | --- |
-| proposition `A` | type `A` |
-| proof of `A` | term `t : A` |
-| `A` implies `B` | function `A ⇒ B`: turns any proof of `A` into a proof of `B` |
-| `A` and `B` | product `A ⨉ B`: a pair of the two proofs |
-| `A` or `B` | sum `A + B`: a proof of one side, tagged with which |
+> `"Curry-Howard" :: Curry-Howard: Thesis ⇒ Set`
+
+*NOTE*: a proposition `A` is the type `A`, and a proof of `A` is a term `t : A`; implication, conjunction and disjunction are the `Function Type`, `Product Type` and `Sum Type`. To prove a theorem is to write a program that type-checks; to check the proof is to type-check the program.
 
 In practice the type plays the role of a `Specification`, and type-checking proves `Correctness` before the program runs. With dependent types the checker can prove exact properties — a list's length, an index in range — and so rule out whole classes of bugs. Proof assistants such as Lean, Agda and Coq check every step of a proof this way.
 

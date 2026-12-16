@@ -15,26 +15,75 @@ Scientific Method *(Navukovy Sposab\*)*
 Scientific Criteria *(Navukovyja Merki\*)*
 : the nine requirements a `Knowledge` claim must satisfy, from Inner Correctness to Reproducibility.
 
-> `"ScientificCriteria" :: { i -> DOM[ScientificCriteria] == Interval[9] ; i ∈ Interval[9] ⟹ ScientificCriteria[i] ∈ Predicate }`
+> `"ScientificCriteria" := (InnerCorrectness, OccamsRazor, CriticalResistance, FairPrinciple, PopperPrinciple, Objectiveness, ExternalConsistency, Predictability, Reproducibility)`
 
 Scientific Knowledge *(Navukovaja Veda\*)*
 : `Knowledge` that definitely meets `Scientific Criteria`.
 
-> `"ScientificKnowledge" :: <C> { i -> ScientificKnowledge ∈ Knowledge ; C ∈ ScientificCriteria ; i ∈ Interval[9] ⟹ C[i][ScientificKnowledge] IS U }`
+> `"ScientificKnowledge" :: { i -> ScientificKnowledge ∈ Knowledge ; i ∈ Interval[9] ⟹ ScientificCriteria[i][ScientificKnowledge] IS U }`
+
+### The Nine Criteria
+
+Inner Correctness
+: the requirement that a claim does not break the axioms of logic.
+
+> `"InnerCorrectness" :: InnerCorrectness: Knowledge ⇒ {U, Z}`
 
 ---
 
-| Criterion | Requirement |
-| --- | --- |
-| **Inner Correctness** | Does not break the axioms of logic |
-| **Occam's Razor** | Is minimal in the concepts it uses |
-| **Critical Resistance** | Withstands questioning from other points of view: *why*, *what if not*, *what is the alternative*, *what about edge cases* |
-| **Fair Principle** | Highlights its own weaknesses and looks for its own incorrectness |
-| **Popper Principle** | Offers ways to be dismissed (falsifiability), keeping the door open to revision |
-| **Objectiveness** | Stands apart from subjective prejudice and preference |
-| **External Consistency** | Does not contradict existing `Knowledge` in the context |
-| **Predictability** | Predicts the behavior of the object in question |
-| **Reproducibility** | Stays stable when reproduced under the described conditions and steps |
+Occam's Razor
+: the requirement that a claim is minimal in the concepts it uses.
+
+> `"OccamsRazor" :: OccamsRazor: Knowledge ⇒ {U, Z}`
+
+---
+
+Critical Resistance
+: the requirement that a claim withstands questioning from other points of view: *why*, *what if not*, *what is the alternative*, *what about edge cases*.
+
+> `"CriticalResistance" :: CriticalResistance: Knowledge ⇒ {U, Z}`
+
+---
+
+Fair Principle
+: the requirement that a claim highlights its own weaknesses and looks for its own incorrectness.
+
+> `"FairPrinciple" :: FairPrinciple: Knowledge ⇒ {U, Z}`
+
+---
+
+Popper Principle
+: the requirement that a claim offers ways to be dismissed (falsifiability), keeping the door open to revision.
+
+> `"PopperPrinciple" :: PopperPrinciple: Knowledge ⇒ {U, Z}`
+
+---
+
+Objectiveness
+: the requirement that a claim stands apart from subjective prejudice and preference.
+
+> `"Objectiveness" :: Objectiveness: Knowledge ⇒ {U, Z}`
+
+---
+
+External Consistency
+: the requirement that a claim does not contradict existing `Knowledge` in the context.
+
+> `"ExternalConsistency" :: ExternalConsistency: Knowledge ⇒ {U, Z}`
+
+---
+
+Predictability
+: the requirement that a claim predicts the behavior of the object in question.
+
+> `"Predictability" :: Predictability: Knowledge ⇒ {U, Z}`
+
+---
+
+Reproducibility
+: the requirement that a claim stays stable when reproduced under the described conditions and steps.
+
+> `"Reproducibility" :: Reproducibility: Knowledge ⇒ {U, Z}`
 
 ## The Scientific Process
 
