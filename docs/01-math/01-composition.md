@@ -39,9 +39,23 @@ Identity
 
 ---
 
+LeftNil
+: any `Aton` that `Composition` with any `Aton` turns into itself, on the left.
+
+> `"LeftNil" :: <A> LeftNil.A == LeftNil`
+
+*NOTE*: `Puston` is the *universal* `LeftNil` (not `RightNil`): `Z.A == Z`.
+
+---
+
+RightNil
+: any `Aton` that `Composition` with any `Aton` turns into itself, on the right.
+
+> `"RightNil" :: <A> A.RightNil == RightNil`
+
+---
+
 Nil
 : any `Aton` that `Composition` with any `Aton` turns into itself, on either side.
 
 > `"Nil" :: <A> Nil.A == A.Nil == Nil`
-
-*NOTE*: `Puston` is the *universal* left (not right) `Nil`: `Z.A == Z`.
