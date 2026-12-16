@@ -94,7 +94,7 @@ Fan-In
 Path *(Cug)*
 : any `Tuple` of `Pairs` of a `Graph`, each starting where the one before ends.
 
-> `"Paths" :: <G> { i -> Paths ∈ Tuple[|DOM[Paths]|] ; COD[Paths] ⊆ G ; i + 1 ∈ DOM[Paths] ⟹ Paths[i][1] IS Paths[i + 1][0] }`
+> `"Paths" :: <G> { i -> Paths ∈ Tuple[|DOM[Paths]|][G] ; i + 1 ∈ DOM[Paths] ⟹ Paths[i][1] IS Paths[i + 1][0] }`
 >
 > `"Path" :: <G,A,B> Path ∈ Paths[G] ; Path[0][0] ∈ A ; Path[|DOM[Path]| − 1][1] ∈ B`
 
