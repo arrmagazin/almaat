@@ -3,7 +3,7 @@ title: "Algebras"
 description: "The standard algebras built on Structure: magmas and their descendants, ringoids, and lattices."
 keywords: [structures, algebra]
 ---
-The standard algebras built on `Structure`: each a `Set` under one or two `Operations` and the laws of [Structures](03-structures.md).
+The standard algebras built on `Structure`: each a `Set` under one or two `Operations` and the laws of [Structures](030-structures.md).
 
 ## Magma and Descendants
 

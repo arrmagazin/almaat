@@ -6,7 +6,7 @@ keywords: [aton]
 ## Aton
 
 Aton
-: *transition* between `Atons` settled by a pattern-matching formula, written in the [Aton Grammar](00-grammar.md).
+: *transition* between `Atons` settled by a pattern-matching formula, written in the [Aton Grammar](000-grammar.md).
 
 *DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
 

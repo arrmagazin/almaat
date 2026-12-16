@@ -21,7 +21,7 @@ Equality follows the same rule: an `Aton` is known only by how it responds. `Int
 
 The primitive and its first steps: the `Aton`, `Composition`, and the truth values a `Predicate` gives.
 
-- [Aton Grammar](00-grammar.md) — The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form, and what it adds to the untyped λ-calculus.
-- [Aton](01-aton.md) — Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law.
-- [Composition](02-composition.md) — Composition of Atons, the Identities and the Nils it leaves unchanged.
-- [Binary Predicates](03-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
+- [Aton Grammar](000-grammar.md) — The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form, and what it adds to the untyped λ-calculus.
+- [Aton](010-aton.md) — Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law.
+- [Composition](020-composition.md) — Composition of Atons, the Identities and the Nils it leaves unchanged.
+- [Binary Predicates](030-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.

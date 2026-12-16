@@ -31,7 +31,7 @@ const RIGHT = new Set(["⟹", "⇒", "⟺"]);
 const INFIX = new Set(LEVELS.flat());
 /** How tightly an infix operator binds: 0 is the loosest. */
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
-/** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (03-sets.md, OneOf). */
+/** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (010-sets.md, OneOf). */
 const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆", "⊄"]);
 /** Index binders: `Σi ∈ S: body`, `max j: body`; the body runs to the end of its group. */
 const BINDERS = new Set(["Σ", "Π", "max", "min", "argmax", "argmin", "∃", "∀"]);

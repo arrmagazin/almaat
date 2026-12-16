@@ -9,7 +9,7 @@ import { Parser } from "../Parser";
 import type { NamedDef } from "../types";
 
 const DOCS = `${import.meta.dir}/../../../docs`;
-const CORE = ["01-aton/01-aton", "01-aton/02-composition", "01-aton/03-predicates", "02-sets/01-sets"].map((p) => `${DOCS}/${p}.md`);
+const CORE = ["01-aton/010-aton", "01-aton/020-composition", "01-aton/030-predicates", "02-sets/010-sets"].map((p) => `${DOCS}/${p}.md`);
 const ALL = [DOCS, `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
   readdirSync(d, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${d}/${f}`] : []))
 );
@@ -159,7 +159,7 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("{ (a, b) | * -> b[a] | Z }[(p, q)]")).toBe("q[p]");
     expect(nf("{ (a, b) | * -> a | Z }[(p, q, r)]")).toBe("Z");
   });
-  test("the Logitron tables of 02-predicates.md", () => {
+  test("the Logitron tables of 030-predicates.md", () => {
     expect(nf("(⊤ ∧ ⊤)[Z]")).toBe("U");
     expect(nf("(⊤ ∧ !)[U]")).toBe("Z");
     expect(nf("(! ∨ ⊤)[U]")).toBe("U");

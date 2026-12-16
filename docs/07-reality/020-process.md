@@ -116,7 +116,7 @@ Circumstances *(Varunki)*
 
 > `"Circumstances" :: <Plan> Circumstances ∈ State ; Circumstances ∈ DOM[Potency[Plan]]`
 
-*NOTE*: what an actor does not set — outcome, timing, and other participants' responses. `Circumstances` is what a `Paradigm` must track: see [Evolution](15-evolution.md).
+*NOTE*: what an actor does not set — outcome, timing, and other participants' responses. `Circumstances` is what a `Paradigm` must track: see [Evolution](150-evolution.md).
 
 ---
 

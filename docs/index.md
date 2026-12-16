@@ -9,72 +9,72 @@ The book builds one ontology from a single primitive (the `Aton`) up through the
 
 The primitive and its first steps: the `Aton`, `Composition`, and the truth values a `Predicate` gives.
 
-- [Aton Grammar](01-aton/00-grammar.md) — The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form, and what it adds to the untyped λ-calculus.
-- [Aton](01-aton/01-aton.md) — Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law.
-- [Composition](01-aton/02-composition.md) — Composition of Atons, the Identities and the Nils it leaves unchanged.
-- [Binary Predicates](01-aton/03-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
+- [Aton Grammar](01-aton/000-grammar.md) — The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form, and what it adds to the untyped λ-calculus.
+- [Aton](01-aton/010-aton.md) — Aton, the sole primitive: the primitive Atons, Sameness, the Equalities, and the Class of a law.
+- [Composition](01-aton/020-composition.md) — Composition of Atons, the Identities and the Nils it leaves unchanged.
+- [Binary Predicates](01-aton/030-predicates.md) — Indicator and Predicate, the Invertor, the Logitron, the sixteen logical connectives it builds from a truth table, and the Ternary Conditional.
 
 ## 02 — Sets · Collecting
 
 A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` of `Sets`.
 
-- [Sets](02-sets/01-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe.
-- [Collections](02-sets/02-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set.
+- [Sets](02-sets/010-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe.
+- [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set.
 
 ## 03 — Numbers · Counting
 
 The `Numbers` are the chains of `Plus`, the `Tuples` run over them, and the `Integers` and `Rationals` are built from both.
 
-- [Numerals](03-numbers/01-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility.
-- [Sequences](03-numbers/02-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, Matrices, and the counts of combinatorics over them.
-- [Integers and Rationals](03-numbers/03-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
+- [Numerals](03-numbers/010-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility.
+- [Sequences](03-numbers/020-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, Matrices, and the counts of combinatorics over them.
+- [Integers and Rationals](03-numbers/030-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
 
 ## 04 — Structures · Relating
 
 A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a `Structure` is a `Set` of `Dependencies` under a law.
 
-- [Graph](04-structures/01-graphs.md) — Mesh as a Set of Pairs and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, what makes a Graph connected, and the Category, Functor and Natural Transformation recovered from Composition.
-- [Signatures](04-structures/02-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
-- [Structures](04-structures/03-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
-- [Algebras](04-structures/04-algebras.md) — The standard algebras built on Structure: magmas and their descendants, ringoids, and lattices.
-- [Data Structures](04-structures/05-data-structures.md) — The data structures of computing as Atons narrowed by one constraint: indexed, keyed, and tree-shaped.
+- [Graph](04-structures/010-graphs.md) — Mesh as a Set of Pairs and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, what makes a Graph connected, and the Category, Functor and Natural Transformation recovered from Composition.
+- [Signatures](04-structures/020-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
+- [Structures](04-structures/030-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
+- [Algebras](04-structures/040-algebras.md) — The standard algebras built on Structure: magmas and their descendants, ringoids, and lattices.
+- [Data Structures](04-structures/050-data-structures.md) — The data structures of computing as Atons narrowed by one constraint: indexed, keyed, and tree-shaped.
 
 ## 05 — Language · Expressing
 
 A `Language` grows from binary `Letters` into `Words`, and a `Grammar` derives a `Theory`.
 
-- [Formal Language](05-language/01-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, the four nested classes of Grammar, and the Tries that store Words.
+- [Formal Language](05-language/010-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, the four nested classes of Grammar, and the Tries that store Words.
 
 ## 06 — Chance · Uncertainty
 
 A `Probability` measures the `Events` of a `SampleSpace`, and a `Random Variable` reads a `Number` off each `Outcome`.
 
-- [Probability](06-chance/01-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
-- [Random Variables](06-chance/02-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
+- [Probability](06-chance/010-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
+- [Random Variables](06-chance/020-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
 
 ## 07 — Reality · Dynamics & Metaphysics
 
 How static primitives become living systems that act, and how `Reality` itself is read: Process → System → Entropy → Evolution → Metaphysics.
 
-- [Frame](07-reality/01-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it, and the relational normal forms of a Frame.
-- [Dynamic Processes](07-reality/02-process.md) — Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps.
-- [Systems](07-reality/07-system.md) — Things as queues of presentations over a flow: the participants, the communication that couples them, and what the whole exhibits that no part does.
-- [Evolution](07-reality/15-evolution.md) — Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes.
-- [Metaphysics](07-reality/22-metaphysics.md) — Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters.
+- [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it, and the relational normal forms of a Frame.
+- [Dynamic Processes](07-reality/020-process.md) — Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, the landmarks of a Flow, and what a Flow settles into over many Steps.
+- [Systems](07-reality/070-system.md) — Things as queues of presentations over a flow: the participants, the communication that couples them, and what the whole exhibits that no part does.
+- [Evolution](07-reality/150-evolution.md) — Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes.
+- [Metaphysics](07-reality/220-metaphysics.md) — Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters.
 
 ## 08 — Mind · Knowing
 
 The framework's cognitive core: Content → Form → Mechanism → Process → Purpose → Capacity → Substrate → Method.
 
-- [Knowledge](08-mind/05-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept — and the forms Knowledge is organized into.
-- [Proof](08-mind/06-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, the three bounds every logic runs into, and type theory, where a proof is a program.
-- [Computation](08-mind/07-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
-- [Reasoning](08-mind/08-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
-- [Agency & Teleology](08-mind/09-teleos.md) — The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged.
-- [Intellect](08-mind/11-intellect.md) — The capacity to form, validate, and apply one's own Reality — cognition, validation, learning, skill, bias, and judgment under uncertainty.
-- [Mind](08-mind/12-mind.md) — Mind as a System of Neuron and Sensor — thought as state, memory as disposition, and the social origin of the inner voice.
-- [The Scientific Method](08-mind/90-scientific.md) — The empirical route to Scientific Knowledge: the nine criteria a claim must meet, and the five phases that produce it.
-- [Branches of Intellectual Work](08-mind/95-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
+- [Knowledge](08-mind/050-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept — and the forms Knowledge is organized into.
+- [Proof](08-mind/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, the three bounds every logic runs into, and type theory, where a proof is a program.
+- [Computation](08-mind/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
+- [Reasoning](08-mind/080-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
+- [Agency & Teleology](08-mind/090-teleos.md) — The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged.
+- [Intellect](08-mind/110-intellect.md) — The capacity to form, validate, and apply one's own Reality — cognition, validation, learning, skill, bias, and judgment under uncertainty.
+- [Mind](08-mind/120-mind.md) — Mind as a System of Neuron and Sensor — thought as state, memory as disposition, and the social origin of the inner voice.
+- [The Scientific Method](08-mind/900-scientific.md) — The empirical route to Scientific Knowledge: the nine criteria a claim must meet, and the five phases that produce it.
+- [Branches of Intellectual Work](08-mind/950-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
 
 ## Sources
 

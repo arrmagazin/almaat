@@ -14,11 +14,11 @@ Sections 09–13 continue in `../gumanitarium`. Its pages use the terms defined 
 
 | Part | Rule |
 | --- | --- |
-| Formula | Every definition carries one, `Aton` aside: a `> formula` line in the notation of [00-grammar.md](../docs/01-aton/00-grammar.md). `check:formula` reads each with the model. |
+| Formula | Every definition carries one, `Aton` aside: a `> formula` line in the notation of [000-grammar.md](../docs/01-aton/000-grammar.md). `check:formula` reads each with the model. |
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | Reference | `*REF*: concept (theory).` names the matching concept of another theory (`*REF*: setoid (abstract algebra).`), several joined by `;`, in plain words; it comes last in its definition. A name other text cites in code style is bold (`**`Morphism`**`), so it stays defined. A gloss (`KeyAttribute (primary key)`) or an existing `*NOTE*` that names the theory needs none. |
 | Sources | A page has no `Sources` section: its sources go under its title in [sources.md](../docs/sources.md). A `[^n]` footnote stays on its page. |
-| Model | `src/aton/` parses the formula lines and converts them (α, β, η, `IS`); `check:model` runs its tests: cases from the core pages (`01-aton` and `02-sets/01-sets.md`), and every parsed formula of both books printed and parsed back. A line with no head is a statement (`P: 2^S ⇒ Probability`, `L := R`). |
+| Model | `src/aton/` parses the formula lines and converts them (α, β, η, `IS`); `check:model` runs its tests: cases from the core pages (`01-aton` and `02-sets/010-sets.md`), and every parsed formula of both books printed and parsed back. A line with no head is a statement (`P: 2^S ⇒ Probability`, `L := R`). |
 
 ## Gotchas
 

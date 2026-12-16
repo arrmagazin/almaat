@@ -187,7 +187,7 @@ Composition-of-Number
 
 > `"Composition-of-Number" :: <n, k> Composition-of-Number: {i < k} ⇒ Numerals ∖ @[0] ; (Σi ∈ Interval[k]: Composition-of-Number[i]) == n`
 
-*NOTE*: an ordered partition of `n`. Distinct from [Composition](../01-aton/02-composition.md#composition) of `Atons`.
+*NOTE*: an ordered partition of `n`. Distinct from [Composition](../01-aton/020-composition.md#composition) of `Atons`.
 
 ---
 
