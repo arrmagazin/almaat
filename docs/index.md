@@ -39,7 +39,8 @@ The `Numbers` are the chains of `Plus`, the `Tuples` run over them, and the `Int
 
 A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a `Structure` is a `Set` of `Dependencies` under a law.
 
-- [Graph](04-structures/010-graphs.md) — Mesh as a Set of Pairs and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
+- [Meshes](04-structures/010-meshes.md) — Pair and Mesh as a Set of Pairs, its Vertex, and the Vertex types classified by in/out connectivity.
+- [Graphs](04-structures/012-graphs.md) — Graph as a Mesh apart from its Vertex, the Path, Cycle and Tree built on it, what makes a Graph connected, and the Functional Graph.
 - [Categories](04-structures/015-categories.md) — The Category, Functor and Natural Transformation, recovered from Composition.
 - [Signatures](04-structures/020-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
 - [Structures](04-structures/030-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
