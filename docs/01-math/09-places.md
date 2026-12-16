@@ -63,7 +63,7 @@ Zone
 Region *(Ramka)*
 : `Volume` of a `Zone` of a `Signature`.
 
-> `"Region" := <Q,S> (Q ∈ Zone[S])[Volume[Q]]`
+> `"Region" := <Q: Zone[S], S> Volume[Q]`
 
 ---
 

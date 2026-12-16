@@ -68,7 +68,7 @@ Codebook *(Kodavik\*)*
 Message *(Vestka)*
 : a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
 
-> `"Message" :: <K> Message ∈ Signal ; K ∈ Codebook ; K[Message] ∈ Thought`
+> `"Message" :: <K: Codebook> Message ∈ Signal ; K[Message] ∈ Thought`
 
 *NOTE*: the unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.
 

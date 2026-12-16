@@ -6,7 +6,7 @@ keywords: [mind, proof, logic, types]
 Proof *(Dokaz)*
 : any `Conclusion` that yields `Thesis` under a given `Theory`.
 
-> `"Proof" :: <a, Grammar> Proof ∈ Conclusion[Grammar] ; a ∈ Axiom[Grammar] ; Expression[a][Proof] ∈ Thesis`
+> `"Proof" :: <a: Axiom[Grammar], Grammar> Proof ∈ Conclusion[Grammar] ; Expression[a][Proof] ∈ Thesis`
 
 *NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](05-knowledge.md), `Theory` in [Formal Language](../01-math/11-language.md#theories).
 
@@ -109,7 +109,7 @@ Type Equality
 Term Equality
 : the judgment `Γ ⊢ t ≡ u : A`: terms `t` and `u` of type `A` are equal.
 
-> `"TermEquality" := <t, u, A> t ∈ A ∧ u ∈ A ∧ t == u`
+> `"TermEquality" := <t: A, u: A, A> t == u`
 
 ### Type Constructors
 

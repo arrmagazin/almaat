@@ -35,7 +35,7 @@ Each `Event` below is a `Set` form of [Collections](04-collections.md), read ove
 Elementary Event
 : `Ton` of one `Outcome`.
 
-> `"ElementaryEvent" := <ω> (ω ∈ SampleSpace)[{ω}]`
+> `"ElementaryEvent" := <ω: SampleSpace> {ω}`
 
 ---
 
@@ -115,7 +115,7 @@ Context *(Ataqenne\*)*
 Conditional Event *(Umownaja Zjava\*)*
 : pair of `Context`, `Event`.
 
-> `"ConditionalEvent" := <c,A> (c ∈ Context ; A ∈ Event)[(c, A)]`
+> `"ConditionalEvent" := <c: Context, A: Event> (c, A)`
 
 *NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
 
@@ -124,7 +124,7 @@ Conditional Event *(Umownaja Zjava\*)*
 CompleteGroup *(Pownaja Grupa Zjaw\*)*
 : `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
 
-> `"CompleteGroup" := <c,K> (K ∈ Cluster[SampleSpace])[COD[{ A -> (c, A) }.K]]`
+> `"CompleteGroup" := <c, K: Cluster[SampleSpace]> COD[{ A -> (c, A) }.K]`
 
 *NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.
 
@@ -245,7 +245,7 @@ Normalization *(Narmavanne\*)*
 Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 : any `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
-> `"PD" :: <K> PD: K ⇒ Probability ; K ∈ Cluster[SampleSpace] ; (ΣA ∈ K: PD[A]) == 1`
+> `"PD" :: <K: Cluster[SampleSpace]> PD: K ⇒ Probability ; (ΣA ∈ K: PD[A]) == 1`
 
 *NOTE*: the restriction of `P` to one `Cluster` — a *probability mass function*. Over a `CompleteGroup` it is a conditional one (see `Conditional Distribution`). Conversely, a `PD` over the finest `Cluster` (`Tons` of `Outcomes`) determines `P` by summation.
 
