@@ -114,7 +114,7 @@ Endogenous
 Endemic
 : `Atons` sharing both `Domain` and `Codomain`.
 
-> `"Endemic" := <A₁,A₂> ((DOM[A₁] == DOM[A₂]) ∧ (COD[A₁] == COD[A₂])) IS ⊤`
+> `"Endemic" := <A₁,A₂> DOM[A₁] == DOM[A₂] ∧ COD[A₁] == COD[A₂]`
 
 ---
 
@@ -137,7 +137,7 @@ Surjective
 Fitted
 : a `Composition` whose outer `Aton` is `valent` on exactly the output of its inner one.
 
-> `"Fitted" := <A,B> (COD[B] == DOM[A]) IS ⊤`
+> `"Fitted" := <A,B> COD[B] == DOM[A]`
 
 *NOTE*: `Fitted` *is* `Surjective`, with the target `Set` supplied by the outer `Aton`: `Fitted[A][B] ⟺ B ∈ Surjective[DOM[A]]`.
 

@@ -98,7 +98,7 @@ IsSame
 Intensional Equality *(Sutnaja Rownost)*
 : every `Aton`-probe responds to `A` and `B` with coinciding responses.
 
-> `"===" := <A,B> { x -> x[A] IS x[B] }`
+> `"===" := <A,B> { x -> x[A] IS x[B] } IS ⊤`
 
 *NOTE*: Leibniz's *identity of indiscernibles*, `∀F: F(a) ⟺ F(b) ⟹ a = b`, which second-order logic takes as the definition of equality (*Leibniz equality*). Here the quantifier ranges over `Aton` probes, not over a separate universe of predicates.
 
@@ -111,7 +111,7 @@ Intensional Equality *(Sutnaja Rownost)*
 Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
-> `"==" := <A,B> { x -> A[x] IS B[x] }`
+> `"==" := <A,B> { x -> A[x] IS B[x] } IS ⊤`
 
 *NOTE*: ZFC's *axiom of extensionality*, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`.
 
@@ -124,9 +124,9 @@ Extensional Equality *(Zmestavaja Rownost)*
 Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `"=" := <A,B> { x -> (A === B)[x] ; (A == B)[x] }`
+> `"=" := <A,B> (A === B) ; (A == B)`
 
-*HINT*: `Also` gives `(A == B)[x]` only where `(A === B)[x]` is `U`, and `Z` elsewhere: both must give `U`.
+*HINT*: `Also` gives `A == B` only where `A === B` is `U`, and `Z` elsewhere: both must give `U`.
 
 *NOTE*: the two halves collapse into one in classical set theory, where an object *is* its extension.
 
@@ -141,6 +141,6 @@ Class
 
 *NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
 
-*NOTE*: a comparison such as `x ∈ S` gives `U`. A law over every probe, such as `X.A == A`, gives `⊤`: it responds `U` to each probe. Writing `law == ⊤` adds nothing, since it holds exactly where the law does.
+*NOTE*: a comparison such as `x ∈ S` or `X.A == A` gives `U`. A literal law over every `Arg`, such as `{ x -> x ∈ X ⟹ x ∈ S }`, gives `⊤`: it responds `U` to each.
 
 *NOTE*: a literal inside a law ends with `| * -> U`, as in `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.

@@ -14,10 +14,21 @@ Predicate
 
 ---
 
-Logitron
-: it builds a `Predicate` from `P` and `Q`, applying `TT` to `#P`, then the result to `#Q`.
+Verdict
+: `Aton` responding `upper` to the two responses of a comparison, `Proston` and `Puston`, otherwise `empty`.
 
-> `"Logitron" := <TT, P, Q> { x -> TT[#P[x]][#Q[x]] }`
+> `"Verdict" := { "U" | "Z" | * -> U | U | Z }`
+
+*NOTE*: a comparison such as `x ∈ S` or `A == B` gives a `Verdict`. A literal law over every `Arg` gives `⊤`, a `Predicate`.
+
+---
+
+Logitron
+: it builds a `Predicate` from `P` and `Q`, applying `TT` to `#P`, then the result to `#Q`; from two `Verdicts` it builds a `Verdict`.
+
+> `"Logitron" := <TT, P, Q> { "U" | * -> TT[P][Q] | { x -> TT[#P[x]][#Q[x]] } }[Verdict[P] ; Verdict[Q]]`
+
+*NOTE*: on two `Verdicts` the table reads them at once: `U ∧ U` is `U`, so `(a ∧ b)[x]` passes `x` where both hold. Applied point by point, `U ∧ U` would be `#`.
 
 *NOTE*: `TT` is the one from truth table: for each value of `#P[x]`, one of `Z`, `U`, `!`, `⊤`, applied to `#Q[x]`.
 

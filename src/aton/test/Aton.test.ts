@@ -20,7 +20,7 @@ const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
 describe("parser", () => {
   test("every formula of the core pages parses", () => {
     expect(book.failed).toEqual([]);
-    expect(book.defs.size).toBe(55);
+    expect(book.defs.size).toBe(56);
   });
 
   test("infix is `op[L][R]`, but `∈`, `∉`, `∋`, `⊆` put the Arg on the left; prefix `#P` is `#.P`; a chain reads as `;`", () => {
@@ -195,11 +195,11 @@ describe("IS: the same text, now or after conversion", () => {
   });
   test("undecided on an open name", () => expect(is("x", "Z")).toBeUndefined());
   test("a pattern test on the Arg of two literals splits it: it is the pattern, or it is not", () => {
-    expect(is("@[U].@[U] == @[U]", "⊤")).toBe(true);
+    expect(is("@[U].@[U] == @[U]", "U")).toBe(true);
     expect(is("@[U] ⊆ @[U]", "U")).toBe(true);
-    expect(is("#.# == #", "⊤")).toBe(true);
+    expect(is("#.# == #", "U")).toBe(true);
     expect(is("{ x -> @[U][x] }", "{ x -> x }")).toBe(false);
-    expect(is("!.! == U", "⊤")).toBe(false);
+    expect(is("!.! == U", "U")).toBe(false);
   });
 
   test("A30: reflexive on a `divergent` Aton", () => {
@@ -209,15 +209,15 @@ describe("IS: the same text, now or after conversion", () => {
       '"Z" := { * -> Z }',
       '"⊤" := { * -> U }',
       '"IS" := <A> { A | * -> U | Z }',
-      '"==" := <A,B> { x -> A[x] IS B[x] }',
-      '"===" := <A,B> { x -> x[A] IS x[B] }',
+      '"==" := <A,B> { x -> A[x] IS B[x] } IS ⊤',
+      '"===" := <A,B> { x -> x[A] IS x[B] } IS ⊤',
       '"W" := { x -> W[x] }',
     ])
       b.define(line);
     expect(b.aton("W[x]").normal(500)).toBeUndefined();
     expect(b.aton("W[x]").is(b.aton("W[x]"))).toBe(true);
-    expect(b.aton("W == W").is(b.aton("⊤"))).toBe(true);
-    expect(b.aton("W === W").is(b.aton("⊤"))).toBe(true);
+    expect(b.aton("W == W").is(b.aton("U"))).toBe(true);
+    expect(b.aton("W === W").is(b.aton("U"))).toBe(true);
     expect(b.aton("W[x]").is(b.aton("Z"))).toBeUndefined();
   });
 });
