@@ -17,7 +17,7 @@ Formula ::= `<arg, …> { Match }` # takes the args, then the Match takes one mo
 Formula ::= `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
 Match ::= `x -> Expr` # one pattern, a name: the 'Expr' calls the `Arg` 'x': `"U" := { x -> x }`.
-Match ::= `Pattern | … -> Expr | …` # patterns stand left of `->`, responses right of it, paired by position.
+Match ::= `Pattern | … | * -> Expr | … | Expr` # patterns stand left of `->`, responses right of it, paired by position; the last pattern is `*`, so every `Arg` gets a response.
 
 # *NOTE*: Tried left to right, the first matching pattern gives its response.
 
@@ -164,4 +164,4 @@ Class
 
 *NOTE*: a comparison such as `x ∈ S` gives `U`. A law over every probe, such as `X.A == A`, gives `⊤`: it responds `U` to each probe. Writing `law == ⊤` adds nothing, since it holds exactly where the law does.
 
-*NOTE*: inside a law, a literal `{ (x, y) -> e }` is `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
+*NOTE*: a literal inside a law ends with `| * -> U`, as in `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.

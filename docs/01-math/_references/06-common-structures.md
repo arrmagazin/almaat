@@ -58,7 +58,7 @@ Semi-group
 
 > `"Semi-group" :: <O> Semi-group ∈ Magma[O] ; Associative[O][Semi-group]`
 
-*NOTE*: `Composition` is one: `combine { (a, b) -> a.b }`.
+*NOTE*: `Composition` is one: `combine { (a, b) | * -> a.b | Z }`.
 
 ---
 
@@ -107,7 +107,7 @@ Semiring
 Near-ring
 : `Set` whose `add` is a `Group` and whose `multiply` is a `Semi-group`, distributing on one side only.
 
-> `"Near-ring" :: <add, mul> { (a, b, c) -> Near-ring ∈ Group[add] ; Near-ring ∈ Semi-group[mul] ; mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])] }`
+> `"Near-ring" :: <add, mul> { (a, b, c) | * -> Near-ring ∈ Group[add] ; Near-ring ∈ Semi-group[mul] ; mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])] | U }`
 
 ---
 

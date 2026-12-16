@@ -38,15 +38,16 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
         : app({ t: "ref", name: e.op }, go(e.left), go(e.right));
     case "prefix":
       return app({ t: "ref", name: "." }, { t: "ref", name: e.op }, go(e.operand));
-    case "match":
-      return {
-        t: "lit",
-        clauses: e.match.patterns.map((pattern, k) => {
-          const frame: Frame = new Map();
-          const pat = toPat(pattern, frame, globals, scope);
-          return { pat, body: toTerm(e.match.responses[k], globals, [...scope, frame]) };
-        }),
-      };
+    case "match": {
+      const clauses = e.match.patterns.map((pattern, k) => {
+        const frame: Frame = new Map();
+        const pat = toPat(pattern, frame, globals, scope);
+        return { pat, body: toTerm(e.match.responses[k], globals, [...scope, frame]) };
+      });
+      if (clauses[clauses.length - 1].pat.p !== "any")
+        throw new Error("a Match ends with `*` or a new name, so every Arg gets a response");
+      return { t: "lit", clauses };
+    }
   }
 }
 

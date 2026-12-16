@@ -17,7 +17,7 @@ Random Variable / RV *(Vypadkovaja Veliqynia\*)*
 Indicator Variable *(Indykatarnaja Veliqynia\*)*
 : `Random Variable` responding with 1 on an `Event` and 0 outside it.
 
-> `"1" := <A> { ω -> (ω ∈ SampleSpace)[{ (U) | (Z) -> 1 | 0 }[ω ∈ A]] }`
+> `"1" := <A> { ω -> (ω ∈ SampleSpace)[{ (U) | * -> 1 | 0 }[ω ∈ A]] }`
 
 *NOTE*: the bridge from `Events` to `Random Variables`: `E[1[A]] = P[A]`.
 
@@ -35,7 +35,7 @@ Distribution *(Razmerkavanne\*)*
 Joint Distribution *(Sumesnae Razmerkavanne\*)*
 : the `Distribution` of a `Tuple` of `Random Variables`, over the pairwise `Intersections` of their `Taxons`.
 
-> `"JointDist" := <X,Y> { (x, y) -> P[{X = x} ∩ {Y = y}] }`
+> `"JointDist" := <X,Y> { (x, y) | * -> P[{X = x} ∩ {Y = y}] | Z }`
 
 *NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] = Σy ∈ COD[Y]: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.
 
@@ -71,7 +71,7 @@ Standard Deviation *(Standartnae Adxilenne\*)*
 Covariance *(Kavaryjacyja\*)*
 : the `Expected Value` of the product of two deviations.
 
-> `Cov { (X, Y) -> E[(X − E[X]) × (Y − E[Y])] }` — equal to `E[X × Y] − E[X] × E[Y]`
+> `Cov { (X, Y) | * -> E[(X − E[X]) × (Y − E[Y])] | Z }` — equal to `E[X × Y] − E[X] × E[Y]`
 
 *NOTE*: `Independent` `Random Variables` have `Cov = 0`; the converse fails — zero `Covariance` rules out linear dependence only. Divided by the two `Standard Deviations` it is the *correlation* `ρ := Cov[(X, Y)] / (SD[X] × SD[Y])`, from `−1` to `1`.
 

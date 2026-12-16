@@ -52,7 +52,7 @@ Mask
 Rank
 : `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
-> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; Rank ∈ Injective ; { (i, j) -> i < j ⟹ Rank[i] < Rank[j] }`
+> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; Rank ∈ Injective ; { (i, j) | * -> i < j ⟹ Rank[i] < Rank[j] | U }`
 
 ---
 
@@ -68,7 +68,7 @@ Slice *(Zrez)*
 Concatenation *(Zluqenne)*
 : `Tuple` that runs through one `Tuple`, then through another.
 
-> `"⧺" := <a,b> { i -> { (U) | (Z) -> a[i] | b[i − |DOM[a]|] }[i < |DOM[a]|] }` — short `a ⧺ b`
+> `"⧺" := <a,b> { i -> { (U) | * -> a[i] | b[i − |DOM[a]|] }[i < |DOM[a]|] }` — short `a ⧺ b`
 
 *NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
 

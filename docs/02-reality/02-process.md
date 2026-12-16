@@ -29,7 +29,7 @@ Thing<Entity> *(Shtuka)*
 static
 : a `Flow` whose `Frames` are all the same.
 
-> `"static" :: { (s, t) -> {s, t} ⊆ Time ⟹ static[s] IS static[t] }`
+> `"static" :: { (s, t) | * -> {s, t} ⊆ Time ⟹ static[s] IS static[t] | U }`
 
 ## Parts of a Process
 
@@ -85,7 +85,7 @@ context-free
 TransitionMatrix *(Mantra Perexodaw\*)*
 : a `Stochastic Matrix` of transition probabilities between `State`s.
 
-> `"TransitionMatrix" :: { (i, j) -> TransitionMatrix[i][j] = Pc[i][j] ; i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 }`
+> `"TransitionMatrix" :: { (i, j) | * -> TransitionMatrix[i][j] = Pc[i][j] ; i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 | U }`
 
 *NOTE*: a Markov kernel — the transition rule of a `memoryless` `Flow`. Where the `Circuit` is `memoryless`, the `Flow` is a Markov chain: the `Circuit` is the kernel, the `Flow` is the process it unrolls. Multi-`State` evolution is matrix power — the `k`-step distribution is `T^k`.
 
@@ -101,7 +101,7 @@ deterministic
 periodic
 : a `Circuit` that is a `Flow` composed of infinite repetitions of a `Plan`.
 
-> `"periodic" :: |{ (m, k) -> (|Ray[k + 1] ∖ { n -> (periodic[m + n] IS periodic[n])[n] }| < 1)[(m, k)] }| > 0`
+> `"periodic" :: |{ (m, k) | * -> (|Ray[k + 1] ∖ { n -> (periodic[m + n] IS periodic[n])[n] }| < 1)[(m, k)] | Z }| > 0`
 
 *NOTE*: `periodic[i]` is the `State` at `Step` `i`, as in `memoryless`.
 

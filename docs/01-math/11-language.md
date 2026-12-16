@@ -61,7 +61,7 @@ Grammar *(Pravapis)*
 Rewriting *(Perapis\*)*
 : `Graph` of every `Arrow` that applies a `Rule` of the `Grammar` inside a longer `Word`, keeping the `Words` on both sides.
 
-> `"Rewriting" := <G> COD[{ (r, (u, v)) -> Wrap[u][v].r.Wrap[u][v]⁻¹ }.(G ⨉ (W ⨉ W))]`
+> `"Rewriting" := <G> COD[{ (r, (u, v)) | * -> Wrap[u][v].r.Wrap[u][v]⁻¹ | Z }.(G ⨉ (W ⨉ W))]`
 
 *NOTE*: `W` is `Word[Alphabet]` of the `Grammar`'s `Dictionary`, `Wrap[u][v]` is `{ Z | x -> Z | u ⧺ x ⧺ v }`, and `⧺` is `Concatenation`. `Wrap[u][v]⁻¹` strips `u` and `v`, the `Rule` rewrites what is left, and `Wrap[u][v]` puts them back; `Wrap[u][v]` keeps `Z` as `Z`, so a `Word` the `Rule` does not take gets no response. With `u` and `v` empty, the `Rule` applies to the whole `Word`.
 
@@ -119,14 +119,14 @@ Unrestricted Grammar *(Volny Pravapis)*
 Context-sensitive Grammar *(Kantekstny Pravapis)*
 : `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
-> `"Context-sensitive" :: <D> { (r, T) -> Context-sensitive ∈ Unrestricted[D] ; (r ∈ Context-sensitive ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]| }`
+> `"Context-sensitive" :: <D> { (r, T) | * -> Context-sensitive ∈ Unrestricted[D] ; (r ∈ Context-sensitive ∧ T ∈ DOM[r]) ⟹ |DOM[T]| ≤ |DOM[r[T]]| | U }`
 
 ---
 
 Context-free Grammar *(Bezkantekstny Pravapis)*
 : `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
 
-> `"Context-free" :: <D> { (r, T) -> Context-free ∈ Unrestricted[D] ; (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1 }`
+> `"Context-free" :: <D> { (r, T) | * -> Context-free ∈ Unrestricted[D] ; (r ∈ Context-free ∧ T ∈ DOM[r]) ⟹ |DOM[T]| IS 1 | U }`
 
 *NOTE*: a `Subject` is never a `Terminal`, since a `Rule` takes it.
 
@@ -135,7 +135,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 Regular Grammar *(Regularny Pravapis\*)*
 : `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
 
-> `"Regular" :: <D> { (r, T) -> Regular ∈ Context-free[D] ; (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]]))) }`
+> `"Regular" :: <D> { (r, T) | * -> Regular ∈ Context-free[D] ; (r ∈ Regular ∧ T ∈ DOM[r]) ⟹ ((r[T][0],) ∈ Terminal[Regular] ∧ (|DOM[r[T]]| IS 1 ∨ (|DOM[r[T]]| IS 2 ∧ ![(r[T][1],) ∈ Terminal[Regular]]))) | U }`
 
 *NOTE*: mirroring every `Object` to `(N, t)` gives the left-linear form and the same `Language`.
 

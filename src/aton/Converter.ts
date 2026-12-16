@@ -43,10 +43,14 @@ export class Converter {
     for (const c of clauses) {
       if (c.pat.p === "any") return subst(c.body, arg);
       if (c.pat.p === "parts") {
-        const a = this.whnf(arg, fuel);
-        if (a.t !== "tuple") return undefined;
-        if (a.items.length === c.pat.n) return subst(c.body, a);
-        continue;
+        let a = this.whnf(arg, fuel);
+        for (let def = a.t === "ref" && this.defs.get(a.name); def; def = a.t === "ref" && this.defs.get(a.name)) {
+          fuel.tick();
+          a = this.whnf(def, fuel);
+        }
+        if (a.t === "tuple" && a.items.length === c.pat.n) return subst(c.body, a);
+        if (a.t === "tuple" || a.t === "lit" || a.t === "set") continue;
+        return undefined;
       }
       const m = this.same(c.pat.term, arg, fuel);
       if (m === undefined) return undefined;

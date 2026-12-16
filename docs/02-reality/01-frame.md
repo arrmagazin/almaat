@@ -61,7 +61,7 @@ Content *(Zmest)*
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 : `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
 
-> `"KeyAttribute" :: <Basis, Palette> { (a, b) -> KeyAttribute ∈ Attribute[Basis][Palette] ; ({a, b} ⊆ Basis ∧ KeyAttribute[a] IS KeyAttribute[b]) ⟹ a IS b }`
+> `"KeyAttribute" :: <Basis, Palette> { (a, b) | * -> KeyAttribute ∈ Attribute[Basis][Palette] ; ({a, b} ⊆ Basis ∧ KeyAttribute[a] IS KeyAttribute[b]) ⟹ a IS b | U }`
 
 ---
 

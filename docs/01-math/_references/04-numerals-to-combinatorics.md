@@ -42,7 +42,7 @@ Combination
 Binomial Coefficient
 : the count of `Sub` of size `k` of `Interval[n]`.
 
-> `{ (n, k) -> C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }| }`
+> `{ (n, k) | * -> C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }| | U }`
 
 ---
 

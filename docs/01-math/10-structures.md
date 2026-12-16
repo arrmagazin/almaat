@@ -63,7 +63,7 @@ Binary
 
 > `"Binary" :: <S> Binary: S ⨉ S ⇒ S`
 
-*NOTE*: `add { (a, b) -> ({a, b} ⊆ S)[a + b] }`, `mul { (a, b) -> ({a, b} ⊆ S)[a × b] }`, `∧` and `∨` are four.
+*NOTE*: `add { (a, b) | * -> ({a, b} ⊆ S)[a + b] | Z }`, `mul { (a, b) | * -> ({a, b} ⊆ S)[a × b] | Z }`, `∧` and `∨` are four.
 
 ---
 

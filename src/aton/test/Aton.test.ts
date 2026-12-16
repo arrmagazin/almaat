@@ -43,7 +43,7 @@ describe("parser", () => {
     expect(print(toTerm(Parser.expr("(Σi ∈ S: |f[i]|) > max j: g[j]"), new Set()))).toBe(
       "(Σx ∈ S: |f[x]|) > (max x: g[x])"
     );
-    expect(k("{ U | Z -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ U | Z -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
+    expect(k("{ (U) | * -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ (U) | * -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
   });
 
   test("the definitions and statements of both books print and parse back to the same term", () => {
@@ -94,6 +94,12 @@ describe("parser", () => {
 
   test("a match pairs patterns and responses by position", () => {
     expect(() => Parser.expr("{ (Z) | * -> Z }")).toThrow("2 patterns, 1 responses");
+  });
+
+  test("a match ends with `*` or a new name, so every Arg gets a response", () => {
+    expect(() => book.aton("{ (Z) | (U) -> U | Z }")).toThrow("a Match ends with `*`");
+    expect(() => book.aton("{ (a, b) -> a }")).toThrow("a Match ends with `*`");
+    expect(String(book.aton("{ (a, b) | * -> a | Z }[U]").normal())).toBe("Z");
   });
 
   test("a pattern name binds the Arg, a defined one too; `(Name)` matches the Aton", () => {
@@ -148,7 +154,7 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("x IS Z")).toBe("x IS Z");
   });
   test("a tuple pattern names the parts", () => {
-    expect(nf("{ (a, b) -> b[a] }[(p, q)]")).toBe("q[p]");
+    expect(nf("{ (a, b) | * -> b[a] | Z }[(p, q)]")).toBe("q[p]");
     expect(nf("{ (a, b) | * -> a | Z }[(p, q, r)]")).toBe("Z");
   });
   test("the Logitron tables of 02-predicates.md", () => {

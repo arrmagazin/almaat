@@ -68,7 +68,7 @@ Hash Table
 Bloom Filter
 : `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
 
-> `"add" :: <B, hash, x> { (i, j) -> B[j] IS U ⟹ add[j] IS U ; i ∈ DOM[hash] ⟹ add[hash[i][x]] IS U }`
+> `"add" :: <B, hash, x> { (i, j) | * -> B[j] IS U ⟹ add[j] IS U ; i ∈ DOM[hash] ⟹ add[hash[i][x]] IS U | U }`
 >
 > `"test" := <B> { x -> |Interval[n] ∖ { i -> (B[hash[i][x]] IS U)[i] }| < 1 }`
 
@@ -97,7 +97,7 @@ Suffix Tree
 Heap
 : `Tree` whose every `Vertex` precedes its children under a `Total Order`.
 
-> `"Heap" :: { (C, V) -> Heap ∈ Tree ; C ∈ children[V] ⟹ V ≤ C }`
+> `"Heap" :: { (C, V) | * -> Heap ∈ Tree ; C ∈ children[V] ⟹ V ≤ C | U }`
 
 *NOTE*: the order binds parent to child only, never sibling to sibling — a `POSet`, not a sorted `Array`. The extremum sits at the `Root` and costs nothing to read, which is the whole point: priority queues, selection, heapsort.
 
@@ -106,7 +106,7 @@ Heap
 Balanced Tree<k>
 : `Tree` whose `Root`-to-`Leaf` `Paths` differ in length by at most `k`.
 
-> `"BalancedTree" :: <k> { (P, P') -> BalancedTree ∈ Tree ; {P, P'} ⊆ Path[BalancedTree][{Root}][Leaf] ⟹ |DOM[P]| ≤ |DOM[P']| + k }`
+> `"BalancedTree" :: <k> { (P, P') | * -> BalancedTree ∈ Tree ; {P, P'} ⊆ Path[BalancedTree][{Root}][Leaf] ⟹ |DOM[P]| ≤ |DOM[P']| + k | U }`
 
 *NOTE*: bounding `Path` length is what keeps descent logarithmic in the number of `Vertex`; an unbalanced `Tree` degenerates into a `Linked List`. The three structures below are three disciplines for maintaining that bound under insertion.
 
@@ -133,7 +133,7 @@ AVL Tree
 Red-Black Tree
 : binary `Tree` two-colored so that every `Root`-to-`Leaf` `Path` carries equally many black `Vertex`, and no red `Vertex` has a red parent.
 
-> `"RB" :: { (P, P', V) -> RB ∈ Tree ; color: Vertex[RB] ⇒ {red, black} ; {P, P'} ⊆ Path[RB][{Root}][Leaf] ⟹ |black[P]| IS |black[P']| ; ![color[V] IS red ∧ color[parent[V]] IS red] }`
+> `"RB" :: { (P, P', V) | * -> RB ∈ Tree ; color: Vertex[RB] ⇒ {red, black} ; {P, P'} ⊆ Path[RB][{Root}][Leaf] ⟹ |black[P]| IS |black[P']| ; ![color[V] IS red ∧ color[parent[V]] IS red] | U }`
 
 *NOTE*: the two rules bound the longest `Path` at twice the shortest — weaker balance than an `AVL Tree`, bought with fewer rotations per write. The usual choice for in-memory ordered `Maps`.
 
