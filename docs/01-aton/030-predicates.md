@@ -4,8 +4,6 @@ description: "The Predicate, the Verdict, and the Ternary Conditional that respo
 keywords: [aton, predicates]
 ---
 
-## Definitions
-
 Predicate
 : any `Aton` with `Indicator` as its `LeftIdentity`.
 
@@ -29,4 +27,4 @@ Ternary Conditional
 
 > `"?:" := <C, A, B> { x -> { Z | * -> B | A }[#C[x]][x] }`
 
-*NOTE*: it reads *if `C` then `A` else `B`*.
+*HINT*: it reads *if `C` then `A` else `B`*.
