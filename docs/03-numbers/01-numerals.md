@@ -16,6 +16,8 @@ Plus
 
 *DEF*: `Plus.n` *called* the **`Successor`** of `n`; the `Inverse` of `Plus`, which takes every `Number` but `0` one step back, *called* the **`Predecessor`**.
 
+*REF*: successor function (Peano arithmetic).
+
 ---
 
 Induction
@@ -50,7 +52,9 @@ Scoring
 >
 > `"Multiset" :: <S> Multiset: S ⇒ Number`
 
-*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`: it is a **`Multiset`**, a `Set` that allows multiplicity.
+*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`, allowing multiplicity.
+
+*REF*: **`Multiset`** (combinatorics).
 
 ## Numeric arithmetic
 

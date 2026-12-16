@@ -40,7 +40,9 @@ List
 
 > `"List" :: <S> List ∈ Tuple[|DOM[List]|][S]`
 
-*NOTE*: a `List` over a `Set` `X` is an **`Array`** of computing: a `Tuple` is already indexed access, and `X` adds only homogeneity of the `Codomain`. As the `Domain` is an `Interval`, an index locates its `Element` without traversal: the carrier of sorting and searching.
+*NOTE*: a `Tuple` is already indexed access, and `X` adds only homogeneity of the `Codomain`. As the `Domain` is an `Interval`, an index locates its `Element` without traversal: the carrier of sorting and searching.
+
+*REF*: **`Array`** (computing), a `List` over a `Set` `X`.
 
 ---
 
@@ -170,11 +172,13 @@ Combination
 >
 > `{ S -> |2^S| = 2 ↑ |S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }`
 
-*NOTE*: `A[k][k]` is k!, so `C[n][k]` is n! / (k! × (n − k)!), the **`Binomial Coefficient`**: the count of `Subs` of size `k` of `Interval[n]`. Summed over every `k`, it counts the `PowerSet` of a finite `Set`.
+*NOTE*: `A[k][k]` is k!, so `C[n][k]` is n! / (k! × (n − k)!): the count of `Subs` of size `k` of `Interval[n]`. Summed over every `k`, it counts the `PowerSet` of a finite `Set`.
 
 *NOTE*: Pascal's identity `C[n][k] = C[n − 1][k − 1] + C[n − 1][k]` splits the `Subs` of size `k` by whether they hold a chosen `Element`: a `Cluster` of the `PowerSet` indexed by membership.
 
 *NOTE*: equalities between counts (`C[n][k] = C[n][n − k]`, the binomial theorem) are best shown by a bijective `Tuple` between the two `Sets` counted, inside the framework rather than by algebra.
+
+*REF*: binomial coefficient (combinatorics).
 
 ---
 

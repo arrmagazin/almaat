@@ -26,7 +26,9 @@ Vertex *(Styk)*
 
 > `"Vertex" := <G> ⋃[COD[{ a -> {a[0], a[1]} }.G]]`
 
-*NOTE*: a `Category` `C` read as the `Mesh` of its members' `(DOM[A], COD[A])` has `Obj[C]` for its `Vertex`: the *objects* of category theory.
+*NOTE*: a `Category` `C` read as the `Mesh` of its members' `(DOM[A], COD[A])` has `Obj[C]` for its `Vertex`.
+
+*REF*: object (category theory), as a `Vertex` of a `Category`.
 
 A `Vertex` is classified by how many `Pairs` enter and leave it.
 
