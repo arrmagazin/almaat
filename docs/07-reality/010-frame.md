@@ -92,7 +92,7 @@ Schema *(Skema)*
 
 ---
 
-Quality<Frame>
+Quality
 : any `Aton` *from* `Field` of `Frame`.
 
 > `"Quality" :: <M> DOM[Quality] == Field[M]`
