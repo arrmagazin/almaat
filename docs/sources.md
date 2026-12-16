@@ -41,6 +41,11 @@ The sources behind each page, under the page's title: the main pages in reading 
 
 - [Dedekind-infinite set (Wikipedia)](https://en.wikipedia.org/wiki/Dedekind-infinite_set) — the property that defines `Plus`.
 
+## Graph
+
+- [Category theory (Wikipedia)](https://en.wikipedia.org/wiki/Category_theory) — the classical theory the `Categories` section restates.
+- [Functor (Wikipedia)](https://en.wikipedia.org/wiki/Functor) — maps between categories that preserve composition and identities.
+
 ## Structures
 
 - [Common Structures](_references/06-common-structures.md) — the standard algebras built on Structure: setoids, magmas, ringoids, and lattices.
@@ -66,11 +71,6 @@ The sources behind each page, under the page's title: the main pages in reading 
 - Horatiu Cirstea and Claude Kirchner, "The Rewriting Calculus — Part I" — the ρ-calculus. (2001)
 - Jan Willem Klop, Vincent van Oostrom and Roel de Vrijer, "Lambda Calculus with Patterns" — `λP. M` and its confluence. (2008)
 - Barry Jay and Thomas Given-Wilson, "A Combinatory Account of Internal Structure" — the SF-calculus and its equality of normal forms. (2011)
-
-## Correspondence from Graphs to Category Theory
-
-- [Category theory (Wikipedia)](https://en.wikipedia.org/wiki/Category_theory) — the classical theory the page restates.
-- [Functor (Wikipedia)](https://en.wikipedia.org/wiki/Functor) — maps between categories that preserve composition and identities.
 
 ## Correspondence to Arithmetic
 

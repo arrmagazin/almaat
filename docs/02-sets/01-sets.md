@@ -112,7 +112,7 @@ Function Space (`⇒`)
 
 > `"⇒" :: <X, Y> DOM[⇒] == X ; COD[⇒] ⊆ Y` — infix `X ⇒ Y`
 
-*NOTE*: `A: T` is short for `A ∈ T` and binds loosest: `A: X ⇒ Y` is `A ∈ (X ⇒ Y)`. Every `Aton` goes from its `Domain` into its `Codomain`: `A: DOM[A] ⇒ COD[A]`.
+*NOTE*: `A: T` is short for `A ∈ T` and binds loosest: `A: X ⇒ Y` is `A ∈ (X ⇒ Y)`. Every `Aton` goes from its `Domain` into its `Codomain`: `A: DOM[A] ⇒ COD[A]`. So viewed, an `Aton` is a **`Morphism`** of category theory, with no extra structure.
 
 *NOTE*: with a bound name on the left, the `Codomain` may depend on it, position by position: `A: (x ∈ X) ⇒ Y[x]` says `DOM[A] == X` and `A[x] ∈ Y[x]` for each `x ∈ X`.
 
@@ -165,6 +165,8 @@ Bijective
 > `"A⁻¹" :: A⁻¹.A == DOM[A] ; A.A⁻¹ == COD[A]`
 
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
+
+*NOTE*: a `Bijective` `Aton` is an **`Isomorphism`** of category theory.
 
 ## Presence and Absence
 

@@ -6,7 +6,6 @@ keywords: [appendices]
 Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), and the grammar of the Aton notation (`09`).
 
 - [Correspondence to Lambda Calculus](01-aton-to-lambda.md) — The untyped lambda calculus inside the Aton core: the mapping of forms and equalities, what pattern matching adds, and the cost of IsSame.
-- [Correspondence from Graphs to Category Theory](02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition.
 - [Correspondence to Arithmetic](03-numerals-to-arithmetic.md) — Arithmetic recovered from Plus, Power, and Composition rather than introduced as a new primitive.
 - [Correspondence to Combinatorics](04-numerals-to-combinatorics.md) — Counting over finite Sets and Tuples: every classical count reduced to the Cardinality of a constructed Set.
 - [Fundamental Data Structures](05-data-structures.md) — The data structures of computing as Atons already available from Set, Graph, and Numerals, each narrowed by one constraint.

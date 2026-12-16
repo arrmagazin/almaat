@@ -35,7 +35,7 @@ Identity
 
 > `"Id" :: <A> Id.A == A.Id == A`
 
-*NOTE*: `Proston` is the *universal* `Identity`.
+*NOTE*: `Proston` is the *universal* `Identity`. `Proston` narrowed to a `Set` `X` is `X` itself, the **`Identity Morphism`** of category theory on `X`.
 
 ## Nil
 
