@@ -16,6 +16,7 @@ Aton ::= `"Name" :: <arg, …> Expr` # names every Aton that makes the 'Expr' ho
 Formula ::= `<arg, …> { Match }` # takes the args, then the Match takes one more `Arg`; `<…>` is omitted when there are no args
 Formula ::= `<arg, …> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
+Match ::= `x -> Expr` # one pattern, a name: the 'Expr' calls the `Arg` 'x': `"U" := { x -> x }`.
 Match ::= `Pattern | … -> Expr | …` # patterns stand left of `->`, responses right of it, paired by position.
 
 # *NOTE*: Tried left to right, the first matching pattern gives its response.
