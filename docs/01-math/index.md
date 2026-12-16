@@ -40,12 +40,12 @@ The formal core: the structures built directly on the primitive `Aton`.
 
 Correspondences from the formal core to the classical disciplines it recovers (`01`–`07`), a map of the branches of intellectual work (`08`), and the sources behind each page.
 
-- [Correspondence to Lambda Calculus](_references/01-aton-to-lambda.md) — The untyped lambda calculus inside the Aton core: the mapping of forms and equalities, what pattern matching adds, and the cost of IsSame.
-- [Correspondence from Graphs to Category Theory](_references/02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition.
-- [Correspondence to Arithmetic](_references/03-numerals-to-arithmetic.md) — Arithmetic recovered from Plus, Power, and Composition rather than introduced as a new primitive.
-- [Correspondence to Combinatorics](_references/04-numerals-to-combinatorics.md) — Counting over finite Sets and Tuples: every classical count reduced to the Cardinality of a constructed Set.
-- [Fundamental Data Structures](_references/05-data-structures.md) — The data structures of computing as Atons already available from Set, Graph, and Numerals, each narrowed by one constraint.
-- [Common Structures](_references/06-common-structures.md) — The standard algebras built on Structure — setoids, magmas, ringoids, and lattices.
-- [Correspondence to Data Normalization](_references/07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference.
-- [Branches of Intellectual Work](_references/08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
-- [Sources](_references/sources.md) — The sources behind the pages of the book, one section per page, under its title.
+- [Correspondence to Lambda Calculus](../_references/01-aton-to-lambda.md) — The untyped lambda calculus inside the Aton core: the mapping of forms and equalities, what pattern matching adds, and the cost of IsSame.
+- [Correspondence from Graphs to Category Theory](../_references/02-graph-to-categories.md) — Category theory recovered from Graph: Category, Object, Morphism, One-Object Category, Functor, and Natural Transformation as Atons under Composition.
+- [Correspondence to Arithmetic](../_references/03-numerals-to-arithmetic.md) — Arithmetic recovered from Plus, Power, and Composition rather than introduced as a new primitive.
+- [Correspondence to Combinatorics](../_references/04-numerals-to-combinatorics.md) — Counting over finite Sets and Tuples: every classical count reduced to the Cardinality of a constructed Set.
+- [Fundamental Data Structures](../_references/05-data-structures.md) — The data structures of computing as Atons already available from Set, Graph, and Numerals, each narrowed by one constraint.
+- [Common Structures](../_references/06-common-structures.md) — The standard algebras built on Structure — setoids, magmas, ringoids, and lattices.
+- [Correspondence to Data Normalization](../_references/07-data-normalization.md) — The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference.
+- [Branches of Intellectual Work](../_references/08-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
+- [Sources](sources.md) — The sources behind the pages of the book, one section per page, under its title.

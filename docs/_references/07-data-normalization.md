@@ -3,7 +3,7 @@ title: "Correspondence to Data Normalization"
 description: "The relational normal forms 1NF to BCNF stated over Schema, Frame, Attribute, and Reference."
 keywords: [appendices, normalization, relational, schema]
 ---
-The terms of [Frame](../../02-reality/01-frame.md#keys-relations-schema) align with the classical relational normal forms. A `Schema` is the database schema; a `Frame` is a table; an `Entity` is a row and an `Attribute` a column; a `KeyAttribute` is a primary key and a `Reference` a foreign key.
+The terms of [Frame](../02-reality/01-frame.md#keys-relations-schema) align with the classical relational normal forms. A `Schema` is the database schema; a `Frame` is a table; an `Entity` is a row and an `Attribute` a column; a `KeyAttribute` is a primary key and a `Reference` a foreign key.
 
 ---
 

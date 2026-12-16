@@ -3,7 +3,7 @@ title: "Correspondence to Lambda Calculus"
 description: "The untyped lambda calculus inside the Aton core: the mapping of forms and equalities, what pattern matching adds, and the cost of IsSame."
 keywords: [appendices, lambda calculus, aton, pattern matching]
 ---
-The untyped λ-calculus is the `Aton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Aton`, written as a [pattern-matching formula](../00-aton.md#aton); the `Aton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
+The untyped λ-calculus is the `Aton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Aton`, written as a [pattern-matching formula](../01-math/00-aton.md#aton); the `Aton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
 
 ## Mapping
 
@@ -31,7 +31,7 @@ The untyped λ-calculus is the `Aton` core with one kind of literal: a single fr
 
 ## The Cost of IsSame
 
-`IS` is λ-conversion with definitions, and λ-conversion is undecidable (Church, 1936). So [Aton](../00-aton.md#sameness) lets `IS` give `Z` only once both `Args` are reached.
+`IS` is λ-conversion with definitions, and λ-conversion is undecidable (Church, 1936). So [Aton](../01-math/00-aton.md#sameness) lets `IS` give `Z` only once both `Args` are reached.
 
 A rule that compares two subterms is not left-linear, and such a rule can cost λ its confluence: adding surjective pairing does (Klop, 1980). `IS` and every constant pattern are tests of this kind, so the Church–Rosser theorem does not carry over from λ for free.
 

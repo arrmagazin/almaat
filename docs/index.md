@@ -23,6 +23,7 @@ The core: the structures built directly on the `Aton`.
 - [Formal Language](01-math/11-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
 - [Probability](01-math/12-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
 - [Random Variables](01-math/13-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
+- [Sources](01-math/sources.md) — The sources behind the pages of the book, one section per page, under its title.
 
 ## 02 — Reality · Dynamics & Metaphysics
 

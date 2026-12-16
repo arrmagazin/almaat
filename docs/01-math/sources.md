@@ -43,7 +43,7 @@ The sources behind each page, under the page's title: the main pages in reading 
 
 ## Structures
 
-- [Common Structures](06-common-structures.md) — the standard algebras built on Structure: setoids, magmas, ringoids, and lattices.
+- [Common Structures](../_references/06-common-structures.md) — the standard algebras built on Structure: setoids, magmas, ringoids, and lattices.
 
 ## Metaphysics
 
