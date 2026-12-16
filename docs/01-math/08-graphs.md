@@ -38,21 +38,21 @@ Graph *(Tiaga)*
 Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Pairs` of `Graph`.
 
-> `"Vertex" := <G> ⋃[COD[{ a -> DOM[Arrow[a]] ∪ COD[Arrow[a]] }.G]]`
+> `"Vertex" := <G> ⋃[COD[{ a -> {a[0], a[1]} }.G]]`
 
 A `Vertex` is classified by how many `Pairs` enter and leave it.
 
 Ingoing
 : the `Pairs` of a `Graph` whose `Object` is a given `Vertex`.
 
-> `"Ingoing" := <G,v> G ∩ { a -> (v ∈ COD[Arrow[a]])[a] }`
+> `"Ingoing" := <G,v> G ∩ { a -> (v IS a[1])[a] }`
 
 ---
 
 Outgoing
 : the `Pairs` of a `Graph` whose `Subject` is a given `Vertex`.
 
-> `"Outgoing" := <G,v> G ∩ { a -> (v ∈ DOM[Arrow[a]])[a] }`
+> `"Outgoing" := <G,v> G ∩ { a -> (v IS a[0])[a] }`
 
 ---
 
@@ -123,7 +123,7 @@ Tree *(Dreva)*
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Pair` joins the parts.
 
-> `"Connected" := { G -> ({ S -> (S ⊆ Vertex[G] ∧ |S| > 0 ∧ |Vertex[G] ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM[Arrow[a]] ∪ COD[Arrow[a]]) ∩ S| > 0 ∧ ![DOM[Arrow[a]] ∪ COD[Arrow[a]] ⊆ S])[a] }| > 0 } == ⊤)[G] }`
+> `"Connected" := { G -> ({ S -> (S ⊆ Vertex[G] ∧ |S| > 0 ∧ |Vertex[G] ∖ S| > 0) ⟹ |G ∩ { a -> (![(a[0] ∈ S) IS (a[1] ∈ S)])[a] }| > 0 } == ⊤)[G] }`
 
 ---
 
