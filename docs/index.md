@@ -20,7 +20,9 @@ The primitive and its first steps: the `Aton`, `Composition`, and the truth valu
 
 A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` of `Sets`.
 
-- [Sets](02-sets/010-sets.md) — Set and its Elements, Subset and Difference, Domain and Codomain, Presence and Absence, and the Universe.
+- [Sets](02-sets/010-sets.md) — Set and its Elements, OneOf and Contains, the Sole Set, Subset and Difference.
+- [Domain and Codomain](02-sets/013-domains.md) — Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective.
+- [Presence and Absence](02-sets/016-presence.md) — Presence of an Aton, the Universe closed under it, and the Complement and Absence of a Set.
 - [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set.
 
 ## 03 — Numbers · Counting
