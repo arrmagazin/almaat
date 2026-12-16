@@ -54,7 +54,9 @@ One-Object Category
 Functor
 : any `Aton` that maps one `Category` into another, preserving `Composition` and `Identities`.
 
-> `"F" :: { (A, B, X) -> F[A.B] = F[A].F[B] ; F[1_X] = 1_{F[X]} }`
+> `"F" :: { (A, B) | * -> F[A.B] = F[A].F[B] | U }`
+
+*NOTE*: `Identities` keep by themselves: an `Identity Morphism` is its `Object` (`"1_X" := X`), so `F` sends it to `F[X]`, the `Identity Morphism` of `F[X]`.
 
 ---
 

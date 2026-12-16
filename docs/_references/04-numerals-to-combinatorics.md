@@ -28,14 +28,18 @@ Factorial
 Arrangement
 : an `Injective` `Tuple` `{i < k} ⇒ Interval[n]` (order matters).
 
-> `"A" := <n, k> n! / (n − k)!`
+> `"A" := <n, k> Πi ∈ Interval[k]: n − i`
+
+*NOTE*: the falling factorial, n! / (n − k)!.
 
 ---
 
 Combination
 : a `Mask` over `Interval[n]` that picks `k` places: an `Arrangement` with its order dropped.
 
-> `"C" := <n, k> A[n][k] / k! = n! / (k! × (n − k)!)`
+> `"C" := <n, k> A[n][k] / A[k][k]`
+
+*NOTE*: `A[k][k]` is k!, so `C[n][k]` is n! / (k! × (n − k)!).
 
 ---
 
@@ -65,7 +69,7 @@ Multiset
 Composition-of-Number
 : a `Tuple` of positive `Number` summing to `n`.
 
-> `[n₁, ..., nₖ] : ∑nᵢ = n, nᵢ > 0`
+> `"Composition-of-Number" :: <n, k> Composition-of-Number: {i < k} ⇒ Numerals ∖ @[0] ; (Σi ∈ Interval[k]: Composition-of-Number[i]) == n`
 
 *NOTE*: an ordered partition of `n`. Distinct from `Composition` of [Graphs](../01-math/08-graphs.md).
 

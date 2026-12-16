@@ -45,7 +45,7 @@ Addition
 Subtraction
 : the `Number` that `Addition` to `a` turns into `b`, defined only when `a ≤ b`.
 
-> `b − a := c :: a + c = b`
+> `b − a := ι[{ c -> (a + c == b)[c] }]`
 
 *NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](../01-math/07-arithmetic.md#integers)).
 
@@ -70,7 +70,7 @@ Exponentiation
 Less-than
 : `less than` of [Numerals](../01-math/05-numerals.md#natural-numbers): `b` is `a` plus a non-zero `Number`.
 
-> `a < b ⟺ ∃c > 0: b = a + c`
+> `a < b ⟺ ∃c ∈ Numerals ∖ @[0]: b = a + c`
 
 ---
 

@@ -51,14 +51,7 @@ describe("parser", () => {
     const globals = new Set(all.defs.keys());
     expect(all.defs.size).toBeGreaterThan(200);
     expect(all.statements.length).toBeGreaterThan(25);
-    const parses = (line: string) => {
-      try {
-        return Boolean(Parser.def(line));
-      } catch {
-        return false;
-      }
-    };
-    expect(all.failed.filter((f) => parses(f.line))).toEqual([]);
+    expect(all.failed).toEqual([]);
     const terms = [...all.defs, ...all.statements.map((s) => [s.line, s.term] as const)];
     for (const [name, term] of terms) {
       const again = toTerm(Parser.expr(print(term)), globals);
