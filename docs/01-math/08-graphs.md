@@ -6,18 +6,25 @@ keywords: [math, graphs]
 ## Definitions
 
 Pair
-: an `Aton` that has at most one `valent` response.
+: any `Tuple` of two `valent` `Atons`.
 
-> `"Pair" := <s,J> { s | * -> J[s] | Z }`
+> `"Pair" := Tuple[2][U]`
 
-*DEF*: the one `Arg` of a `Pair` *called* **`Subject`**, and its `Spond` **`Object`**.
+*DEF*: the first part of a `Pair` *called* **`Subject`**, and the second **`Object`**.
+
+---
+
+Arrow *(Strelka)*
+: the `Aton` a `Pair` draws: it responds to the `Subject` with the `Object`, and `empty` elsewhere.
+
+> `"Arrow" := { (s, o) | * -> { s | * -> o | Z } | Z }`
 
 ---
 
 Mesh *(Klubok)*
 : any `Set` of `Pairs`.
 
-> `"Mesh" :: { g -> g ∈ Mesh ⟹ |DOM[g]| ≤ 1 }`
+> `"Mesh" :: Mesh ⊆ Pair`
 
 ---
 
@@ -31,21 +38,21 @@ Graph *(Tiaga)*
 Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Pairs` of `Graph`.
 
-> `"Vertex" := <G> ⋃[COD[{ a -> DOM[a] ∪ COD[a] }.G]]`
+> `"Vertex" := <G> ⋃[COD[{ a -> DOM[Arrow[a]] ∪ COD[Arrow[a]] }.G]]`
 
 A `Vertex` is classified by how many `Pairs` enter and leave it.
 
 Ingoing
 : the `Pairs` of a `Graph` whose `Object` is a given `Vertex`.
 
-> `"Ingoing" := <G,v> G ∩ { a -> (v ∈ COD[a])[a] }`
+> `"Ingoing" := <G,v> G ∩ { a -> (v ∈ COD[Arrow[a]])[a] }`
 
 ---
 
 Outgoing
 : the `Pairs` of a `Graph` whose `Subject` is a given `Vertex`.
 
-> `"Outgoing" := <G,v> G ∩ { a -> (v ∈ DOM[a])[a] }`
+> `"Outgoing" := <G,v> G ∩ { a -> (v ∈ DOM[Arrow[a]])[a] }`
 
 ---
 
@@ -87,9 +94,9 @@ Fan-In
 Path *(Cug)*
 : `Tuple` of `Pairs` of a `Graph`, each starting where the one before ends.
 
-> `"Paths" := <G> { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![p[|DOM[p]| − 1].….p[0] IS Z])[p] }`
+> `"Paths" := <G> { p -> (p ∈ Tuple[|DOM[p]|] ∧ COD[p] ⊆ G ∧ ![Arrow[p[|DOM[p]| − 1]].….Arrow[p[0]] IS Z])[p] }`
 >
-> `"Path" := <G,A,B> { p -> (p ∈ Paths[G] ∧ DOM[p[0]] ⊆ A ∧ COD[p[|DOM[p]| − 1]] ⊆ B)[p] }`
+> `"Path" := <G,A,B> { p -> (p ∈ Paths[G] ∧ DOM[Arrow[p[0]]] ⊆ A ∧ COD[Arrow[p[|DOM[p]| − 1]]] ⊆ B)[p] }`
 
 *NOTE*: the `Tuple` chains exactly when its `Composition` is `valent`; `|DOM[p]|` is its length, and `Path[G][A][B]` starts in `A` and ends in `B`.
 
@@ -98,7 +105,7 @@ Path *(Cug)*
 Cycle *(Kola)*
 : a `Path` that ends at its own starting `Vertex`.
 
-> `"Cycle" := <G> { p -> (p ∈ Path[G][DOM[p[0]]][DOM[p[0]]])[p] }`
+> `"Cycle" := <G> { p -> (p ∈ Path[G][DOM[Arrow[p[0]]]][DOM[Arrow[p[0]]]])[p] }`
 
 *NOTE*: the `Composition` of a `Cycle` is `Endogenous`; the self-loop `(@[a],)` is the minimal `Cycle`.
 
@@ -116,7 +123,7 @@ Tree *(Dreva)*
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Pair` joins the parts.
 
-> `"Connected" := { G -> ({ S -> (S ⊆ Vertex[G] ∧ |S| > 0 ∧ |Vertex[G] ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM[a] ∪ COD[a]) ∩ S| > 0 ∧ ![DOM[a] ∪ COD[a] ⊆ S])[a] }| > 0 } == ⊤)[G] }`
+> `"Connected" := { G -> ({ S -> (S ⊆ Vertex[G] ∧ |S| > 0 ∧ |Vertex[G] ∖ S| > 0) ⟹ |G ∩ { a -> (|(DOM[Arrow[a]] ∪ COD[Arrow[a]]) ∩ S| > 0 ∧ ![DOM[Arrow[a]] ∪ COD[Arrow[a]] ⊆ S])[a] }| > 0 } == ⊤)[G] }`
 
 ---
 
