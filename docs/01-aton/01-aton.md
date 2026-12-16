@@ -12,6 +12,8 @@ Aton
 
 *DEF*: a `Spond` reached in finitely many steps, taken in some order, *called* **`constructive`**, *otherwise* **`divergent`**.
 
+*REF*: λ-term (λ-calculus), whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`.
+
 ## Puston and Proston
 
 Proston
@@ -23,6 +25,8 @@ Proston
 
 *DEF*: response with the `Proston` *called* **`upper`**.
 
+*REF*: `I`, that is `λx. x` (λ-calculus).
+
 ---
 
 Puston
@@ -33,6 +37,8 @@ Puston
 *DEF*: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
 *HINT*: `U[x]` is `x` and `Z[x]` is `Z`. So a condition that gives `U` or `Z` works as a guard: `(cond)[x]` passes `x` where the condition holds, and gives `Z` elsewhere.
+
+*REF*: `Y K`, which eats every argument: `Y K x = Y K` (λ-calculus).
 
 ## Indicator, Invertor, Veron, Also
 
@@ -56,6 +62,8 @@ Veron (`⊤`)
 : `Aton` responding *always* `upper`.
 
 > `"⊤" := { * -> U }`
+
+*REF*: `K I`, that is `λx. λy. y`, Church's *false* (λ-calculus), while the `Aton` tells truth by `U` and `Z`.
 
 ---
 
@@ -93,6 +101,12 @@ IsSame
 
 > `"IS" := <A> { A | * -> U | Z }` — infix `A IS B`
 
+*NOTE*: a rule that compares two subterms is not left-linear, and such a rule can cost λ its confluence: adding surjective pairing does (Klop, 1980). `IS` and every constant pattern are tests of this kind, so the Church–Rosser theorem does not carry over from λ for free.
+
+*NOTE*: two names defined alike never become the same text: resolving `Z' := { * -> Z' }` always leaves `Z'` where `Puston` leaves `Z`, and renaming reaches bound names only. As every equality here comes down to `IS`, `Z'` and `Puston` stay apart under all three, while λ gives both the same Böhm tree.
+
+*REF*: α-, β- and δ-conversion: renaming bound names, applying, resolving names (λ-calculus).
+
 ## Equality
 
 Intensional Equality *(Sutnaja Rownost)*
@@ -106,6 +120,8 @@ Intensional Equality *(Sutnaja Rownost)*
 
 *NOTE*: `A === B` holds exactly when `A IS B` does: the probe `U` gives `U[A] IS U[B]`, that is `A IS B`, and *textually identical* `Atons` give *textually identical* responses to every probe.
 
+*REF*: conversion itself (λ-calculus), since `===` coincides with `IS`.
+
 ---
 
 Extensional Equality *(Zmestavaja Rownost)*
@@ -118,6 +134,8 @@ Extensional Equality *(Zmestavaja Rownost)*
 *NOTE*: type theory's *function extensionality*, `(∀x: f(x) = g(x)) ⟹ f = g`.
 
 *NOTE*: the two coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
+
+*REF*: conversion plus the ω-rule: equal responses to every closed argument make two terms equal (λ-calculus).
 
 ---
 

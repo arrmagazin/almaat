@@ -31,6 +31,8 @@ Tuple *(Radok)*
 
 > `"Tuple" :: <N, S> DOM[Tuple] == Interval[N] ; COD[Tuple] ⊆ S` — short `{i < N} ⇒ S`
 
+*REF*: Church pair `λf. f a b` (λ-calculus): an index pattern picks the part, where λ passes a selector.
+
 ---
 
 List

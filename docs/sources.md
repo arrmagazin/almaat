@@ -9,6 +9,9 @@ The sources behind each page, under the page's title: the main pages in reading 
 
 - [Abstract syntax tree (Wikipedia)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) — what the types of the grammar block describe.
 - [Pattern matching (Wikipedia)](https://en.wikipedia.org/wiki/Pattern_matching) — first-match clauses with a catch-all, the reading of a literal.
+- Samson Abramsky, "The Lazy Lambda Calculus" — convergence to weak head normal form as the observation. (1990)
+- Horatiu Cirstea and Claude Kirchner, "The Rewriting Calculus — Part I" — the ρ-calculus. (2001)
+- Jan Willem Klop, Vincent van Oostrom and Roel de Vrijer, "Lambda Calculus with Patterns" — `λP. M` and its confluence. (2008)
 
 ## Aton
 
@@ -27,6 +30,10 @@ The sources behind each page, under the page's title: the main pages in reading 
 - [Impredicativity (Wikipedia)](https://en.wikipedia.org/wiki/Impredicativity) — a definition that quantifies over what it defines; a recursive `Equality` ranges over probes that include `Equality` itself.
 - [Scott–Curry theorem (Wikipedia)](https://en.wikipedia.org/wiki/Scott%E2%80%93Curry_theorem) — equivalence of λ-terms is undecidable; a behavioral `Equality` is never a `Predicate`.
 - [Gordon, *A Tutorial on Co-induction and Functional Programming* (1994)](https://www.microsoft.com/en-us/research/wp-content/uploads/1994/01/fp94.pdf) — induction and coinduction derived dually from Tarski–Knaster; bisimilarity coincides with contextual equivalence.
+- Alonzo Church, "An Unsolvable Problem of Elementary Number Theory" — λ-conversion is undecidable. (1936)
+- Jan Willem Klop, "Combinatory Reduction Systems" — λ with surjective pairing is not confluent. (1980)
+- Henk Barendregt, "The Lambda Calculus: Its Syntax and Semantics" — the theory `H`, solvability, Böhm trees and the ω-rule. (1984)
+- Barry Jay and Thomas Given-Wilson, "A Combinatory Account of Internal Structure" — the SF-calculus and its equality of normal forms. (2011)
 
 ## Binary Predicates
 
@@ -75,13 +82,3 @@ The sources behind each page, under the page's title: the main pages in reading 
 ## Mind
 
 - Lev Vygotsky, "Thinking and Speech" — cultural-historical psychology and the social origin of mind, with A. Luria and A. Leontiev.
-
-## Correspondence to Lambda Calculus
-
-- Alonzo Church, "An Unsolvable Problem of Elementary Number Theory" — λ-conversion is undecidable. (1936)
-- Jan Willem Klop, "Combinatory Reduction Systems" — λ with surjective pairing is not confluent. (1980)
-- Henk Barendregt, "The Lambda Calculus: Its Syntax and Semantics" — the theory `H`, solvability, Böhm trees and the ω-rule. (1984)
-- Samson Abramsky, "The Lazy Lambda Calculus" — convergence to weak head normal form as the observation. (1990)
-- Horatiu Cirstea and Claude Kirchner, "The Rewriting Calculus — Part I" — the ρ-calculus. (2001)
-- Jan Willem Klop, Vincent van Oostrom and Roel de Vrijer, "Lambda Calculus with Patterns" — `λP. M` and its confluence. (2008)
-- Barry Jay and Thomas Given-Wilson, "A Combinatory Account of Internal Structure" — the SF-calculus and its equality of normal forms. (2011)
