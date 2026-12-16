@@ -10,6 +10,9 @@ The sources behind each page, under the page's title: the main pages in reading 
 
 - [Abstract syntax tree (Wikipedia)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) — what the types of the grammar block describe.
 - [Pattern matching (Wikipedia)](https://en.wikipedia.org/wiki/Pattern_matching) — first-match clauses with a catch-all, the reading of a literal.
+
+## λ-Calculus
+
 - Samson Abramsky, "The Lazy Lambda Calculus" — convergence to weak head normal form as the observation. (1990)
 - Horatiu Cirstea and Claude Kirchner, "The Rewriting Calculus — Part I" — the ρ-calculus. (2001)
 - Jan Willem Klop, Vincent van Oostrom and Roel de Vrijer, "Lambda Calculus with Patterns" — `λP. M` and its confluence. (2008)
