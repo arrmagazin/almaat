@@ -74,6 +74,7 @@ The framework's cognitive core: Content → Form → Mechanism → Process → P
 - [Intellect](08-mind/11-intellect.md) — The capacity to form, validate, and apply one's own Reality — cognition, validation, learning, skill, bias, and judgment under uncertainty.
 - [Mind](08-mind/12-mind.md) — Mind as a System of Neuron and Sensor — thought as state, memory as disposition, and the social origin of the inner voice.
 - [The Scientific Method](08-mind/90-scientific.md) — The empirical route to Scientific Knowledge: the nine criteria a claim must meet, and the five phases that produce it.
+- [Branches of Intellectual Work](08-mind/95-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
 
 ## Sources
 
