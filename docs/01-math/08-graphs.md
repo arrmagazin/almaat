@@ -29,9 +29,9 @@ Mesh *(Klubok)*
 ---
 
 Graph *(Tiaga)*
-: `Mesh` that holds none of its own `Vertex`: no `Pair` of it is also its `Subject` or `Object`.
+: any `Mesh` that holds none of its own `Vertex`: no `Pair` of it is also its `Subject` or `Object`.
 
-> `"Graph" := OneOf(Graph, Mesh) Vertex[Graph]  Graph`
+> `"Graph" :: Graph ∈ Mesh ; Graph.Vertex[Graph] IS Z`
 
 ---
 
