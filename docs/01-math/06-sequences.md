@@ -10,8 +10,6 @@ Interval *(Dlina)*
 
 > `"Interval" := <N> { i -> (i < N)[i] }` - short `{i < N}`
 
-*DEF*: `Interval[2]` *called* **`Pair`**.
-
 ---
 
 Ray *(Promenj)*
@@ -89,7 +87,7 @@ Flat *(Sklejka)*
 ## Currying
 
 Currying
-: `Aton` that turns an `Aton` over `Pair` into one that responds to `x` with another `Aton` awaiting `y`.
+: `Aton` that turns an `Aton` over `Interval[2]` into one that responds to `x` with another `Aton` awaiting `y`.
 
 > `"curry" := <A<(x,y)>> { x -> y -> A[(x, y)] }`
 

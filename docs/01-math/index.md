@@ -13,7 +13,7 @@ Each page then builds one step on the ones before:
 
 - A `Predicate` responds with `U` or `Z`, and a `Set` passes each `Arg` unchanged or blocks it.
 - `Composition` chains `Atons`, and the `Numbers` are the chains of `Plus`: `U`, `Plus`, `Plus.Plus`, and so on.
-- A `Graph` is a `Set` of `Arrows`, a `Structure` is a `Set` of `Dependencies` under a law, and a `Language` grows from binary `Letters`.
+- A `Graph` is a `Set` of `Pairs`, a `Structure` is a `Set` of `Dependencies` under a law, and a `Language` grows from binary `Letters`.
 
 Equality follows the same rule: an `Aton` is known only by how it responds. `Intensional Equality` asks whether every probe answers alike to `A` and `B`, `Extensional Equality` whether `A` and `B` answer alike to every `Arg`, and `Equality` asks for both.
 
@@ -29,7 +29,7 @@ The formal core: the structures built directly on the primitive `Aton`.
 - [Numerals](05-numerals.md) — Numbers built from Plus, the Scoring Atons that respond with them, their Power and order, and Add and Times.
 - [Sequences](06-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
 - [Integers and Rationals](07-arithmetic.md) — Integers as Tuples of Numbers, Ratios of Integers and the Rationals, each with its arithmetic, and the Complexes built on them.
-- [Graph](08-graphs.md) — Mesh as a Set of Arrows and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
+- [Graph](08-graphs.md) — Mesh as a Set of Pairs and Graph as a Mesh apart from its Vertex, the Vertex types classified by in/out connectivity, the Path and Tree built on them, and what makes a Graph connected.
 - [Signatures](09-places.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
 - [Structures](10-structures.md) — The Structure: a Set of Dependencies under a Law — Dependency, Key, Operation, and the Laws that constrain them.
 - [Formal Language](11-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, the Theory derivable from an Axiom, and the four nested classes of Grammar.
