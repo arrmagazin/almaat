@@ -61,7 +61,8 @@ A `Language` grows from binary `Letters` into `Words`, and a `Grammar` derives a
 
 A `Probability` measures the `Events` of a `SampleSpace`, and a `Random Variable` reads a `Number` off each `Outcome`.
 
-- [Probability](06-chance/010-probability.md) — The SampleSpace and its Events, the Probability Measure and Distribution over them, and conditioning up to Bayes' Theorem.
+- [Probability](06-chance/010-probability.md) — The SampleSpace and its Events, and the Probability Measure and Distribution over them.
+- [Conditioning](06-chance/015-conditioning.md) — Conditional Probability, the Chain Rule, the Law of Total Probability, Bayes' Theorem, Independent Events, and the Conditional Distribution.
 - [Random Variables](06-chance/020-randomness.md) — Random Variables with their Distribution and moments, the named Distributions, and the limit laws over a growing Sample.
 
 ## 07 — Reality · Dynamics & Metaphysics
