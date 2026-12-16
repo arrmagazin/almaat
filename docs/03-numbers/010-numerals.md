@@ -116,7 +116,7 @@ Subtraction
 
 > `b − a := ι[{ c -> (a + c == b)[c] }]`
 
-*NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](030-integers.md#integers)).
+*NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](030-integers.md)).
 
 ---
 
