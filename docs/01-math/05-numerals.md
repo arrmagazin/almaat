@@ -10,25 +10,25 @@ Plus
 
 > `"Plus" :: Plus ∈ Injective ; COD[Plus] ⊆ DOM[Plus] ; ![DOM[Plus] ⊆ COD[Plus]]`
 
-*NOTE*: `{ S -> @[S] }` is one such `Aton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
+*NOTE*: `@` is one such `Aton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
 
 *NOTE*: Dedekind's test of an infinite set: a one-to-one map of the set into itself that is not onto it.
 
 ---
 
 Induction
-: the least `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
+: any `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
 
-> `"Induction" :: <A> { x -> U ∈ Induction[A] ; x ∈ Induction[A] ⟹ A.x ∈ Induction[A] }`
-
-*DEF*: *least* is a `Sub` of every `Set` with both properties. Its `Elements` are `U`, `A`, `A.A`, `A.A.A`, and so on.
+> `"Induction" :: <A> { x -> U ∈ Induction ; x ∈ Induction ⟹ A.x ∈ Induction }`
 
 ---
 
 Numerals *(Liqby)*
-: `Induction` of `Plus`.
+: the least `Induction` of `Plus`: the `Intersection` of them all.
 
-> `"Numerals" := Induction[Plus]`
+> `"Numerals" := ⋂[Induction[Plus]]`
+
+*NOTE*: it is a `Sub` of every `Induction` of `Plus`. Its `Elements` are `U`, `Plus`, `Plus.Plus`, `Plus.Plus.Plus`, and so on.
 
 *NOTE*: no two `Elements` of `Numerals` are the same. Take an `Arg` `s` outside `COD[Plus]`: if two chains of `Plus` of different lengths gave `s` the same `Spond`, `Injective` would cancel the shorter one and leave `s` as a `Spond` of `Plus`. So the choice of `Plus` changes nothing below: every definition reads only these chains.
 
@@ -53,7 +53,9 @@ Scoring
 Power
 : `Composition` of an `Aton` with itself as many times as a `Number` counts.
 
-> `A^U = U, A^(Plus.n) = A.A^n`
+> `A^U := U`
+>
+> `A^(Plus.n) := A.A^n`
 
 *NOTE*: so `Plus^n IS n`: the `Number` `n` is `Plus` composed `n` times, `0` is `U` and `1` is `Plus`.
 
@@ -62,21 +64,21 @@ Power
 Add
 : `Composition` of two `Numbers`, as `Powers` of `Plus`.
 
-> `"+" := <n,m> Plus^n.Plus^m` // infix `n + m`
+> `"+" := <n,m> Plus^n.Plus^m` — infix `n + m`
 
 ---
 
 Times
 : `Power` of a `Number` by another.
 
-> `"×" := <n,m> (Plus^n)^m` // infix `n × m`
+> `"×" := <n,m> (Plus^n)^m` — infix `n × m`
 
 ---
 
 LessThan
 : a `Number` that reaches another by adding a `Number` other than `Proston`.
 
-> `a < b ⟺ b ∈ COD[+[a].(Numerals ∖ @[U])]`
+> `"<" := <a, b> b ∈ COD[+[a].(Numerals ∖ @[U])]` — infix `a < b`
 
 *NOTE*: `a > b` is `b < a`; `a ≤ b` is `a < b ∨ a IS b`; `a ≥ b` is `b ≤ a`.
 

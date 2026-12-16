@@ -44,14 +44,14 @@ Ratio
 Proportion
 : `Equivalence` of `Ratios` by cross-multiplication.
 
-> `"≃" := <r,s> { (p, q) | * -> p × s IS r × q | Z }` — short `(p, q) ≃ (r, s)`
+> `"≃" := { (p, q) | * -> { (r, s) | * -> p × s IS r × q | Z } | Z }` — short `(p, q) ≃ (r, s)`
 
 ---
 
 Rational
 : `Set` of all `Proportion`-equivalent `Ratios`.
 
-> `"Rational" := <p,q> { (r, s) | * -> (p × s IS r × q)[(r, s)] | Z }`
+> `"Rational" := <p,q> DOM[≃[(p, q)]]`
 
 *DEF*: the `Set` of all `Rationals` *called* **`ℚ`**.
 
@@ -75,7 +75,7 @@ Rational Arithmetic
 Complex
 : `Tuple` of two `Rationals`: a real part and an imaginary part.
 
-> `"Complex" := <a,b> (a, b)` — short `a + b × i`
+> `"Complex" := <a,b> (a, b)` — short `a + b × Im`
 
 *DEF*: the first `Element` `z[0]` of a `Complex` *called* **`Real`**, and its second `z[1]` **`Image`**.
 
@@ -104,7 +104,7 @@ Conjugate
 ---
 
 Complex Arithmetic
-: `Rational Arithmetic` carried to `Complexes` part by part, with `i × i` read as `−1`.
+: `Rational Arithmetic` carried to `Complexes` part by part, with `Im × Im` read as `−1`.
 
 > `(a, b) + (c, d) := (a + c, b + d)`
 >
@@ -112,4 +112,4 @@ Complex Arithmetic
 >
 > `(a, b) / (c, d) := (![c × c + d × d IS 0])[((a × c + b × d) / (c × c + d × d), (b × c − a × d) / (c × c + d × d))]`
 
-*NOTE*: `/` multiplies by the `Conjugate` of the divisor, then divides both parts by the `Rational` `(c, d) × (c, d)*`. On `Complexes` `(r, 0)` all three agree with `Rational Arithmetic`, and `+` and `×` keep their laws: both associative and commutative, `×` distributing over `+`.
+*NOTE*: `/` multiplies by the `Conjugate` of the divisor, then divides both parts by the `Rational` `c × c + d × d`, the first part of `(c, d) × Conjugate[(c, d)]`. On `Complexes` `(r, 0)` all three agree with `Rational Arithmetic`, and `+` and `×` keep their laws: both associative and commutative, `×` distributing over `+`.

@@ -32,15 +32,17 @@ Volume (Cartesian product) *(Obshar)*
 : `Place` of *all* `Points` of the `Signature`.
 
 > `"Volume" := <S> Point[S]`
+>
+> `"⨉" := <A, B> Volume[(A, B)]`
 
-*NOTE*: the classical product `S[0] ⨉ S[1] ⨉ … ⨉ S[n − 1]`.
+*NOTE*: the classical product `S[0] ⨉ S[1] ⨉ … ⨉ S[n − 1]`; `A ⨉ B` is the `Volume` of two `Axes`.
 
 ## Partials
 
 View *(Vid)*
 : `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
 
-> `"View" := <Origin,M> COD[{ p -> Slice[M][p] }.Origin]`
+> `"View" := <Origin,M> COD[Slice[M].Origin]`
 
 ---
 
@@ -54,14 +56,14 @@ Subsignature *(Padshyr)*
 Zone
 : any `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
 
-> `"Zone" :: <S> { i -> DOM[Zone] == DOM[S] ; i ∈ DOM[S] ⟹ Zone[i] ⊆ S[i] }`
+> `"Zone" :: <S> Zone: (i ∈ DOM[S]) ⇒ Sub[S[i]]`
 
 ---
 
 Region *(Ramka)*
 : `Volume` of a `Zone` of a `Signature`.
 
-> `"Region" := <Z,S> (Z ∈ Zone[S])[Volume[Z]]`
+> `"Region" := <Q,S> (Q ∈ Zone[S])[Volume[Q]]`
 
 ---
 
@@ -75,7 +77,7 @@ EndoSignature
 EndoVolume
 : `Volume` of an `EndoSignature`.
 
-> `"S⨉ⁿ" := {i < n} ⇒ S`
+> `"EndoVolume" := <S, n> {i < n} ⇒ S` — classically `S⨉ⁿ`
 
 *NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 

@@ -8,28 +8,28 @@ keywords: [math, sequences]
 Interval *(Dlina)*
 : `Set` of all `Numbers` less than (`N` =: **`Cardinality`**).
 
-> `"Interval" := <N> { i -> (i < N)[i] }` - short `{i < N}`
+> `"Interval" := <N> { i -> (i < N)[i] }` — short `{i < N}`
 
 ---
 
 Ray *(Promenj)*
 : `Set` of all `Numbers` not less than `N`.
 
-> `"Ray" := <N> { i -> (i ≥ N)[i] }` - short `{i ≥ N}`
+> `"Ray" := <N> { i -> (i ≥ N)[i] }` — short `{i ≥ N}`
 
 ---
 
 Range *(Adrezok)*
 : `Set` of all `Numbers` strictly greater than `N` and at most `M`, with `N < M`.
 
-> `"Range" := <N, M> { i -> (N < i ≤ M)[i] }` - short `{N < i ≤ M}`
+> `"Range" := <N, M> { i -> (N < i ≤ M)[i] }` — short `{N < i ≤ M}`
 
 ## Tuple and Queue
 
 Tuple *(Radok)*
 : any `Aton` over `Interval`.
 
-> `"Tuple" :: <N, S> (DOM[Tuple] == Interval[N]) ∧ (COD[Tuple] ⊆ S)` - short  `{i < N} ⇒ S`
+> `"Tuple" :: <N, S> DOM[Tuple] == Interval[N] ; COD[Tuple] ⊆ S` — short `{i < N} ⇒ S`
 
 ---
 
@@ -43,7 +43,7 @@ List
 Queue *(Qerga)*
 : any `Aton` over `Ray`.
 
-> `"Queue" :: <N, S> (DOM[Queue] == Ray[N]) ∧ (COD[Tuple] ⊆ S)` - short  `{i ≥ N} ⇒ S`
+> `"Queue" :: <N, S> DOM[Queue] == Ray[N] ; COD[Queue] ⊆ S` — short `{i ≥ N} ⇒ S`
 
 ## Slice
 
@@ -57,7 +57,7 @@ Mask
 Rank
 : any `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
-> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; Rank ∈ Injective ; { (i, j) | * -> i < j ⟹ Rank[i] < Rank[j] | U }`
+> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; { (i, j) | * -> i < j < |D| ⟹ Rank[i] < Rank[j] | U }`
 
 ---
 
@@ -82,14 +82,16 @@ Concatenation *(Zluqenne)*
 Matrix (2D-array) *(Mantra)*
 : any `Tuple` of `Tuples`.
 
-> `"Matrix" :: <n> { i -> Matrix ∈ Tuple[n] ; i ∈ Interval[n] ⟹ Matrix[i] ∈ Tuple[|DOM[Matrix[i]]|] }`
+> `"Matrix" := <n> {i < n} ⇒ List[U]`
 
 ---
 
 Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
-> `"⊕" := <M> (M ∈ Matrix[|DOM[M]|])[M[0] ⧺ M[1] ⧺ … ⧺ M[|DOM[M]| − 1]]`
+> `"⊕" := { "Z" | M -> Z | ⊕[M.Interval[|DOM[M]| − 1]] ⧺ M[|DOM[M]| − 1] }`
+
+*NOTE*: the rows before the last are flattened first, so `⊕[M]` is `M[0] ⧺ M[1] ⧺ … ⧺ M[|DOM[M]| − 1]`; the empty `Matrix` `Puston` gives the empty `Tuple`.
 
 ## Currying
 

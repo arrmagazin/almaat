@@ -18,25 +18,25 @@ Dependency *(Zavisimost)*
 KeyMask *(Zrez Kliuchow\*)*
 : any `Mask` whose `Slice` responds *back* with its own `Point`, for *every* `Point` of the `Origin`.
 
-> `"KeyMask" :: <Origin> |{ D -> (|Origin ∖ { p -> (D[Slice[KeyMask][p]] IS p)[p] }| < 1)[D] }| > 0`
+> `"KeyMask" :: <Origin> Slice[KeyMask].Origin ∈ Injective`
 
-*NOTE*: the `Slice` determines the whole `Point`, so `{ p -> Slice[KeyMask][p] }` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
+*NOTE*: the `Slice` determines the whole `Point`, so `Slice[KeyMask].Origin` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
 
 ---
 
 Key *(Kluq)*
 : `Slice` of a `Point` under a `KeyMask`.
 
-> `"Key" := <M,Origin,p> (M ∈ KeyMask[Origin] ∧ p ∈ Origin)[Slice[M][p]]`
+> `"Key" := <M,Origin,p> (M ∈ KeyMask[Origin] ; p ∈ Origin)[Slice[M][p]]`
 
 *NOTE*: a `Key` identifies its `Point` — no two `Points` of the `Origin` carry the same `Key`, and the `View` under a `KeyMask` is the `Set` of all `Keys` of the `Origin`.
 
 ---
 
 Operation *(Aperacya)*
-: any `Dependency` *from* `S⨉ⁿ` *into* `S`.
+: any `Dependency` *from* an `EndoVolume` of `S` *into* `S`.
 
-> `"Operation" :: <S, n> Operation: ({i < n} ⇒ S) ⇒ S`
+> `"Operation" :: <S, n> Operation: EndoVolume[S][n] ⇒ S`
 
 ---
 
@@ -45,7 +45,7 @@ Constant
 
 > `"Constant" :: <S> Constant ∈ Operation[S][0]`
 
-*NOTE*: `unit { Z | * -> 1 | Z }` and `zero { Z | * -> 0 | Z }` are two.
+*NOTE*: `unit { "Z" | * -> 1 | Z }` and `zero { "Z" | * -> 0 | Z }` are two.
 
 ---
 
@@ -76,7 +76,7 @@ n-ary
 
 ---
 
-A law on an `Operation` and its `Set` is a `Predicate` that holds when its formula holds for every choice of `Elements`. A law `L` is written `L[O][S]` for `L[(O, S)]`.
+A law on an `Operation` and its `Set` is a `Predicate` that holds when its formula holds for every choice of `Elements`. A law `L` takes the `Operation` and its `Set` in turn: `L[O][S]`.
 
 *NOTE*: in the laws below `O` is the `Operation` (or relation) a law constrains and `P` a second one; `O[(a, b)]` is the response to the `Tuple` `(a, b)`, and a free `a`, `b` or `c` ranges over `S`. A name of two words is written as one (`PartialOrder`, `AbelianGroup`).
 
@@ -85,16 +85,16 @@ A law on an `Operation` and its `Set` is a `Predicate` that holds when its formu
 Neutral
 : some element `e` leaves every operand unchanged, from both sides.
 
-> `"Neutral" := <O, S> |S ∩ { e -> (|S ∖ { a -> (O[(e, a)] IS a ∧ O[(a, e)] IS a)[a] }| < 1)[e] }| > 0`
+> `"Neutral" := <O, S> |S ∩ { e -> (S ⊆ { a -> (O[(e, a)] IS a ; O[(a, e)] IS a)[a] })[e] }| > 0`
 
 ---
 
 Invertible
 : every element is undoable.
 
-> `"Invertible" := <O, S> a ∈ S ⟹ |S ∩ { b -> (O[(a, b)] IS e ∧ O[(b, a)] IS e)[b] }| > 0`
+> `"Invertible" := <O, S, e> a ∈ S ⟹ |S ∩ { b -> (O[(a, b)] IS e ; O[(b, a)] IS e)[b] }| > 0`
 
-*NOTE*: it requires `Neutral`: `e` is the element it finds.
+*NOTE*: it requires `Neutral`: `e` is the element `Neutral` finds.
 
 ---
 
@@ -140,7 +140,7 @@ Transitive
 Equivalence
 : a relation that is `Reflexive`, `Symmetric` and `Transitive`.
 
-> `"Equivalence" := <O, S> Reflexive[O][S], Symmetric[O][S], Transitive[O][S]`
+> `"Equivalence" := <O, S> Reflexive[O][S] ; Symmetric[O][S] ; Transitive[O][S]`
 
 *NOTE*: it partitions `S` into classes of interchangeable elements; it defines a setoid.
 
@@ -149,7 +149,7 @@ Equivalence
 PartialOrder
 : a relation that is `Reflexive`, `Antisymmetric` and `Transitive`.
 
-> `"PartialOrder" := <O, S> Reflexive[O][S], Antisymmetric[O][S], Transitive[O][S]`
+> `"PartialOrder" := <O, S> Reflexive[O][S] ; Antisymmetric[O][S] ; Transitive[O][S]`
 
 *NOTE*: it orders `S` without requiring every pair to be comparable; it defines a poset.
 
@@ -179,7 +179,7 @@ Distributive
 Absorption
 : `O` and `P` absorb each other.
 
-> `"Absorption" := <O, P, S> O[(a, P[(a, b)])] = a, P[(a, O[(a, b)])] = a`
+> `"Absorption" := <O, P, S> O[(a, P[(a, b)])] = a ; P[(a, O[(a, b)])] = a`
 
 *NOTE*: it couples two operations in a lattice.
 
@@ -206,4 +206,4 @@ Jacobi
 Structure *(Stroj)*
 : any `Set` of `Dependencies` under a law `L`.
 
-> `"Structure" :: <L> L[Structure] IS U`
+> `"Structure" :: <L> L[Structure]`

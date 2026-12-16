@@ -15,7 +15,7 @@ Letter *(Bukva)*
 Alphabet *(Bukvar)*
 : finite `Set` of all `Letters` of same length.
 
-> `"Alphabet" := <N> Set[Letter[N]]`
+> `"Alphabet" := <N> Letter[N]`
 
 ---
 
@@ -31,7 +31,7 @@ Word *(Slogva)*
 Dictionary *(Slogvar)*
 : `Set` of `Words` of the same `Alphabet`.
 
-> `Dictionary[Alphabet] ⊆ Word[Alphabet]`
+> `"Dictionary" :: <A> Dictionary ⊆ Word[A]`
 
 ---
 
@@ -47,14 +47,14 @@ Text<Dictionary> / Plan
 Rule *(Pravilo)*
 : `Pair` between `Words` from same `Dictionary`.
 
-> `"Rule" := <Dictionary> { r -> (r ∈ Pair ∧ {r[0], r[1]} ⊆ Dictionary)[r] }`
+> `"Rule" := <D> D ⨉ D`
 
 ---
 
 Grammar *(Pravapis)*
 : `Graph` of `Rules` on given `Dictionary`.
 
-> `Grammar[Dictionary] ⊆ Rule[Dictionary]`
+> `"Grammar" :: <D> Grammar ⊆ Rule[D]`
 
 ---
 
@@ -84,7 +84,7 @@ Expression *(Vyraz)*
 Theory *(Vyznanne)*
 : `Dictionary` of all `Expressions` derived from the `Word` within the `Grammar`.
 
-> `"Theory" := <Word, Grammar> COD[{ c -> Expression[Word][c] }.Conclusion[Grammar]]`
+> `"Theory" := <Word, Grammar> COD[Expression[Word].Conclusion[Grammar]]`
 
 ---
 
@@ -112,7 +112,7 @@ Language *(Mova)*
 Unrestricted Grammar *(Volny Pravapis)*
 : any `Grammar` that constrains its `Rules` in no way.
 
-> `"Unrestricted" :: <D> Unrestricted ⊆ Rule[D]`
+> `"Unrestricted" := Grammar`
 
 *NOTE*: recognized by a Turing machine. Example: any `Language` a `Conclusion` can enumerate.
 

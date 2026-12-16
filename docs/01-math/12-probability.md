@@ -108,14 +108,14 @@ Exhaustive
 Context *(Ataqenne\*)*
 : any `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
 
-> `"Context" :: Context ∈ Text[SampleSpace] ∨ Context IS Z`
+> `"Context" :: Context ∈ Text[SampleSpace]`
 
 ---
 
 Conditional Event *(Umownaja Zjava\*)*
 : pair of `Context`, `Event`.
 
-> `"ConditionalEvent" := <c,A> (c ∈ Context ∧ A ∈ Event)[(c, A)]`
+> `"ConditionalEvent" := <c,A> (c ∈ Context ; A ∈ Event)[(c, A)]`
 
 *NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
 
@@ -133,7 +133,7 @@ CompleteGroup *(Pownaja Grupa Zjaw\*)*
 Probability *(Veragodnasc\*)*
 : `Set` of the `Rationals` from 0 to 1.
 
-> `Probability { x -> (x ∈ ℚ ∧ 0 ≤ x ≤ 1)[x] }`
+> `"Probability" := { x -> (x ∈ ℚ ; 0 ≤ x ≤ 1)[x] }`
 
 *NOTE*: classical theory takes a real number; `01-math` has only `Rationals`, which suffice for a discrete `SampleSpace`. Irrational values enter only through roots and limits.
 
@@ -259,9 +259,9 @@ Stochastic Vector *(Staxastyqny Vektar\*)*
 ---
 
 Stochastic Matrix *(Staxastyqnaja Mantra\*)*
-: any `Matrix` whose every row is a `Stochastic Vector`.
+: any square `Matrix` whose every row is a `Stochastic Vector`.
 
-> `"StochasticMatrix" :: <n> { i -> StochasticMatrix ∈ Matrix[n] ; i ∈ Interval[n] ⟹ StochasticMatrix[i] ∈ StochasticVector[|DOM[StochasticMatrix[i]]|] }`
+> `"StochasticMatrix" := <n> {i < n} ⇒ StochasticVector[n]`
 
 *NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] × M[i][j] }`.
 
@@ -270,7 +270,7 @@ Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 Support *(Nosbit\*)*
 : `Set` of `Events` of a `Cluster` with non-zero `Probability`.
 
-> `"Support" := <D,K> { A -> (A ∈ K ∧ D[A] > 0)[A] }`
+> `"Support" := <D,K> { A -> (A ∈ K ; D[A] > 0)[A] }`
 
 ---
 

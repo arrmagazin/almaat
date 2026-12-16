@@ -25,7 +25,7 @@ Set *(Sito)*
 OneOf ("belongs to")
 : an `Element` is *inside* a `Set`, not *outside*.
 
-> `"∈" := <S> { x -> #[S[x]] }`
+> `"∈" := <S> #S`
 
 *NOTE*: for a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈[S][x]`.
 
@@ -94,9 +94,9 @@ Codomain *(Vydaqa)*
 
 > `"COD" := <A> { y -> #[DOM[@[y].A]][y] }`
 
-*NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`
+*NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
 
-*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] ⊆ X, COD[A] ⊆ Y`.
+*NOTE*: an `Aton` goes *from* its `Domain` *into* its `Codomain`, noted with *⇒*: `A: DOM[A] ⇒ COD[A]`. In general `A: X ⇒ Y` says `DOM[A] == X` and `COD[A] ⊆ Y`, as `Tuple` reads `{i < N} ⇒ S`.
 
 *NOTE*: with a bound name on the left, the `Codomain` may depend on it, position by position: `A: (x ∈ X) ⇒ Y[x]` says `DOM[A] == X` and `A[x] ∈ Y[x]` for each `x ∈ X`.
 
@@ -155,7 +155,7 @@ Bijective
 Presence
 : `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.
 
-> `"APPEAR" := <a> { x -> (a ∈ DOM[x] ∨ a ∈ COD[x]) }`
+> `"APPEAR" := <a> { x -> (a ∈ DOM[x] ∪ COD[x])[x] }`
 
 *NOTE*: the existential scope of an entity — every context in which it participates.
 
@@ -184,6 +184,6 @@ Complement *(Reshta)*
 Absence *(Nigda)*
 : `Set` of all `Atons` that do NOT belong to the `Universe`.
 
-> `"Absence" := <P> { x -> (x ∉ P)[x] }`
+> `"Absence" := <P> U ∖ P`
 
 *NOTE*: `Complement` is complement *within* `P`; `Absence` is complement *of* `P` — the impossible relative to a given `Universe` of discourse.

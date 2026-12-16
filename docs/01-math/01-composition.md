@@ -8,11 +8,11 @@ keywords: [math, composition]
 Composition *(Tvor)*
 : the `Aton` that feeds the `Sponds` of one `Aton` to another as its `Args`.
 
-> `"." := <A, B> { x -> A[B[x]] }` // infix `A.B`
+> `"." := <A, B> { x -> A[B[x]] }` — infix `A.B`
 
 *NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C == A.(B.C)`.
 
-*NOTE*: the `.` may be dropped in infix form after a one-character punctuation symbol (`#`, and `!` below): `#P` is `#.P`.
+*NOTE*: the `.` may be dropped in infix form after a one-character punctuation symbol (`#` and `!`): `#P` is `#.P`.
 
 ## Identities and Nil
 

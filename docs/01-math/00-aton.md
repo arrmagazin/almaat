@@ -91,7 +91,7 @@ Ton
 IsSame
 : `Aton` responding `upper` on `identical` `Args`, otherwise `empty`.
 
-> `"IS" := <A> { A | * -> U | Z }` # infix: `A IS B`
+> `"IS" := <A> { A | * -> U | Z }` — infix `A IS B`
 
 ## Equality
 
@@ -135,7 +135,7 @@ Equality *(Pownaja Rownost)*
 Class
 : any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
 
-> `"::" := <L> { X -> { "U" | "⊤" | * -> X | X | Z }[L[X]] }`
+> `"::" := <L> { X -> L[X] ; X }`
 
 *NOTE*: set theory's class `{ x | φ(x) }`, with the law as `φ`.
 

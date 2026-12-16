@@ -17,16 +17,16 @@ Random Variable / RV *(Vypadkovaja Veliqynia\*)*
 Indicator Variable *(Indykatarnaja Veliqynia\*)*
 : `Random Variable` responding with 1 on an `Event` and 0 outside it.
 
-> `"1" := <A> { ω -> (ω ∈ SampleSpace)[{ "U" | * -> 1 | 0 }[ω ∈ A]] }`
+> `"𝟙" := <A> { ω -> (ω ∈ SampleSpace)[{ "U" | * -> 1 | 0 }[ω ∈ A]] }`
 
-*NOTE*: the bridge from `Events` to `Random Variables`: `E[1[A]] = P[A]`.
+*NOTE*: the bridge from `Events` to `Random Variables`: `E[𝟙[A]] = P[A]`.
 
 ---
 
 Distribution *(Razmerkavanne\*)*
 : the `Probability Distribution` a `Random Variable` induces over its `Taxon`.
 
-> `"Dist" := <X> { x -> P[{X = x}] }`
+> `"Dist" := <X> { x -> P[DOM[@[x].X]] }`
 
 *NOTE*: the *law* of X — the pushforward of `P` along X. Two `Random Variables` on different `SampleSpaces` may share a `Distribution`; everything below depends on the `Distribution` alone.
 
@@ -35,7 +35,7 @@ Distribution *(Razmerkavanne\*)*
 Joint Distribution *(Sumesnae Razmerkavanne\*)*
 : the `Distribution` of a `Tuple` of `Random Variables`, over the pairwise `Intersections` of their `Taxons`.
 
-> `"JointDist" := <X,Y> { (x, y) | * -> P[{X = x} ∩ {Y = y}] | Z }`
+> `"JointDist" := <X,Y> { (x, y) | * -> P[DOM[@[x].X] ∩ DOM[@[y].Y]] | Z }`
 
 *NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] = Σy ∈ COD[Y]: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.
 
@@ -44,7 +44,7 @@ Joint Distribution *(Sumesnae Razmerkavanne\*)*
 Expected Value / Mean *(Qakanae Znaqenne\*)*
 : the `Probability`-weighted sum of the values of a `Random Variable`.
 
-> `E { X -> Σx ∈ COD[X]: x × P[{X = x}] }`
+> `"E" := <X> Σx ∈ COD[X]: x × Dist[X][x]`
 
 *NOTE*: the center of mass of the `Distribution`. Linear without any independence: `E[a × X + b × Y] = a × E[X] + b × E[Y]`. For `Independent` X, Y also `E[X × Y] = E[X] × E[Y]`.
 
@@ -53,16 +53,16 @@ Expected Value / Mean *(Qakanae Znaqenne\*)*
 Variance *(Dyspersija\*)*
 : the `Expected Value` of the squared deviation from the `Expected Value`.
 
-> `Var { X -> E[(X − E[X])²] }` — equal to `E[X²] − E[X]²`
+> `"Var" := <X> E[(X − E[X])²]` — equal to `E[X²] − E[X]²`
 
-*NOTE*: the spread of the `Distribution`. `Var[a × X + b] = a² × Var[X]`; `Var[X + Y] = Var[X] + Var[Y] + 2 × Cov[(X, Y)]`, so `Variances` add for `Independent` `Random Variables`.
+*NOTE*: the spread of the `Distribution`. `Var[a × X + b] = a² × Var[X]`; `Var[X + Y] = Var[X] + Var[Y] + 2 × Cov[X][Y]`, so `Variances` add for `Independent` `Random Variables`.
 
 ---
 
 Standard Deviation *(Standartnae Adxilenne\*)*
 : the square root of the `Variance`.
 
-> `SD { X -> √Var[X] }`
+> `"SD" := <X> √Var[X]`
 
 *NOTE*: spread in the units of X itself. Irrational in general — the one place this file leaves the `Rationals`.
 
@@ -71,16 +71,16 @@ Standard Deviation *(Standartnae Adxilenne\*)*
 Covariance *(Kavaryjacyja\*)*
 : the `Expected Value` of the product of two deviations.
 
-> `Cov { (X, Y) | * -> E[(X − E[X]) × (Y − E[Y])] | Z }` — equal to `E[X × Y] − E[X] × E[Y]`
+> `"Cov" := <X, Y> E[(X − E[X]) × (Y − E[Y])]` — equal to `E[X × Y] − E[X] × E[Y]`
 
-*NOTE*: `Independent` `Random Variables` have `Cov = 0`; the converse fails — zero `Covariance` rules out linear dependence only. Divided by the two `Standard Deviations` it is the *correlation* `ρ := Cov[(X, Y)] / (SD[X] × SD[Y])`, from `−1` to `1`.
+*NOTE*: `Independent` `Random Variables` have `Cov = 0`; the converse fails — zero `Covariance` rules out linear dependence only. Divided by the two `Standard Deviations` it is the *correlation* `ρ := Cov[X][Y] / (SD[X] × SD[Y])`, from `−1` to `1`.
 
 ## Named Distributions
 
 Uniform Distribution
 : `Distribution` of `n` equally likely values, from 1 to `n`.
 
-> `"Uniform" := <n> { k -> (k ∈ ℕ ∧ 1 ≤ k ≤ n)[1/n] }`
+> `"Uniform" := <n> { k -> (k ∈ Range[0][n])[1 / n] }`
 
 *NOTE*: a fair die; the equally likely `Outcomes` of the `Laplace Rule`.
 
@@ -114,7 +114,7 @@ Binomial Distribution
 Geometric Distribution
 : `Distribution` of the count of trials until the first success.
 
-> `"Geometric" := <p> { k -> (k ∈ ℕ ∧ k ≥ 1)[(1−p)^(k−1) × p] }`
+> `"Geometric" := <p> { k -> (k ∈ Ray[1])[(1−p)^(k−1) × p] }`
 
 *NOTE*: memoryless.
 
@@ -126,7 +126,7 @@ Geometric Distribution
 Poisson Distribution
 : `Distribution` of the count of rare `Independent` occurrences at rate `λ`.
 
-> `"Poisson" := <λ> { k -> (k ∈ ℕ)[e^(−λ) × λ^k / (Πi ∈ Interval[k]: i + 1)] }`
+> `"Poisson" := <λ> { k -> (k ∈ Numerals)[e^(−λ) × λ^k / (Πi ∈ Interval[k]: i + 1)] }`
 
 *NOTE*: the limit of the `Binomial Distribution` as `n → ∞`, `np → λ`. The product is `k!`.
 
@@ -138,7 +138,7 @@ Poisson Distribution
 Normal Distribution
 : `Distribution` that a `Sample Mean` approaches, by the `Central Limit Theorem`.
 
-> `"Normal" := <μ, σ> { x -> (x ∈ ℝ)[e^(−(x−μ)²/2σ²) / √(2πσ²)] }`
+> `"Normal" := <μ, σ> { x -> (x ∈ ℝ)[e^(−(x − μ)² / (2 × σ²)) / √(2 × π × σ²)] }`
 
 *NOTE*: a density in place of a mass. With the `Poisson Distribution` it leaves the `Rationals` (`e`, `π`); both are named here as the limits the discrete ones approach.
 
@@ -150,7 +150,7 @@ Normal Distribution
 Sample *(Vybarka\*)*
 : any `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `"Sample" :: <n, X> { i -> Sample ∈ Tuple[n] ; i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X] }`
+> `"Sample" :: <n, X> { i -> Sample ∈ Tuple[n][RandomVariable] ; i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X] }`
 
 *NOTE*: *independent and identically distributed* (i.i.d.); the independence is mutual, as for `Independent Events` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 
@@ -159,7 +159,7 @@ Sample *(Vybarka\*)*
 Sample Mean *(Serednjae Vybarki\*)*
 : the average of a `Sample`.
 
-> `"X̄ₙ" := (1 / n) × Σi ∈ Interval[n]: S[i]`
+> `"X̄ₙ" := <n, S> (1 / n) × Σi ∈ Interval[n]: S[i]`
 
 *NOTE*: itself a `Random Variable`, with `E[X̄ₙ] = E[X]` and `Var[X̄ₙ] = Var[X] / n` — the spread shrinks as the `Sample` grows. The two laws below unpack this.
 
