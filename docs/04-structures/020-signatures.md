@@ -80,10 +80,3 @@ EndoVolume
 > `"EndoVolume" := <S, n> {i < n} ⇒ S` — classically `S⨉ⁿ`
 
 *NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
-
----
-
-Vector
-: `Scoring` `Tuple`.
-
-> `"Vector" := <N> {i < N} ⇒ Numerals`

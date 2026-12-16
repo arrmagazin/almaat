@@ -46,6 +46,13 @@ List
 
 ---
 
+Vector
+: `Scoring` `Tuple`.
+
+> `"Vector" := <N> {i < N} ⇒ Numerals`
+
+---
+
 Cardinality
 : the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
 
@@ -127,7 +134,6 @@ Currying
 *NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
 
 *NOTE*: a family is curried already, so `A[C]` fixes its first parameter to `C`; an `Aton` over `Tuples` takes `curry[A]` first.
-
 
 ## Counting
 
