@@ -255,10 +255,12 @@ export class Parser {
     return { patterns, responses };
   }
 
+  /** `(Name)` matches the Aton a name stands for; a bare name binds the Arg. */
   private pattern(): Pattern {
+    const paren = this.is("(");
     const e = this.expr();
     if (e.kind === "star") return { kind: "star" };
-    if (e.kind === "name") return { kind: "name", name: e.name };
+    if (e.kind === "name") return paren ? { kind: "expr", expr: e } : { kind: "name", name: e.name };
     if (e.kind === "tuple" && e.items.every((x) => x.kind === "name"))
       return { kind: "tuple", names: e.items.map((x) => (x as { name: string }).name) };
     return { kind: "expr", expr: e };

@@ -18,7 +18,7 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
       const [cond] = e.items;
       const name =
         cond?.kind === "infix" && Parser.RELATIONS.has(cond.op) && cond.left.kind === "name" && cond.left.name;
-      if (e.items.length === 1 && name && !lookup(scope, name) && !globals.has(name)) {
+      if (e.items.length === 1 && name && !lookup(scope, name)) {
         const pick: Expr = { kind: "apply", fn: cond, arg: { kind: "name", name } };
         return go({ kind: "match", match: { patterns: [{ kind: "name", name }], responses: [pick] } });
       }
@@ -50,16 +50,17 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
   }
 }
 
-/** A name pattern binds when the name is not bound yet and names no Aton; otherwise it matches that Aton. */
+/** A name pattern binds the Arg unless the name is bound already (an arg): then it matches that Arg. A defined name binds too; `(Name)` matches its Aton. */
 function toPat(pattern: Pattern, frame: Frame, globals: Set<string>, scope: Frame[]): Pat {
   switch (pattern.kind) {
     case "star":
       return { p: "any" };
-    case "name":
-      if (lookup(scope, pattern.name) || globals.has(pattern.name))
-        return { p: "is", term: toTerm({ kind: "name", name: pattern.name }, globals, scope) };
+    case "name": {
+      const bound = lookup(scope, pattern.name);
+      if (bound) return { p: "is", term: bound };
       frame.set(pattern.name, undefined);
       return { p: "any" };
+    }
     case "tuple":
       for (const [i, name] of pattern.names.entries()) frame.set(name, i);
       return { p: "parts", n: pattern.names.length };

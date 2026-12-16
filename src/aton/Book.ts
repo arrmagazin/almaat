@@ -46,7 +46,7 @@ export class Book {
     return new Book(lines);
   }
 
-  /** Adds one formula line: `"W" := { * -> W[*] }`. */
+  /** Adds one formula line: `"W" := { x -> W[x] }`. */
   define(line: string): void {
     const def = Parser.def(line);
     if (def.kind !== "statement") this.globals.add(def.name);

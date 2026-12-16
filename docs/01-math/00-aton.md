@@ -21,8 +21,8 @@ Match ::= `Pattern | … -> Expr | …` # patterns stand left of `->`, responses
 
 # *NOTE*: Tried left to right, the first matching pattern gives its response.
 
-Pattern ::= `name` # a name not bound yet matches any `Arg` and names it in the response: `{ x -> … }`.
-Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': `Z` in `#`, `A` in `@`.
+Pattern ::= `name` # a name that is not an arg matches any `Arg` and names it in the response, even a name defined before: `{ i -> … }`.
+Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': an arg, `A` in `@`, or a defined name in parentheses, `(Z)` in `#`.
 Pattern ::= `(name, …)` # matches a `Tuple` and names its parts.
 Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names none: a response that uses the `Arg` takes a `name` pattern instead.
 
@@ -61,16 +61,16 @@ Puston
 Indicator
 : `Aton` responding `empty` only to `Puston`, otherwise `upper`.
 
-> `"#" := { Z | * -> Z | U }`
+> `"#" := { (Z) | * -> Z | U }`
 
-*HINT*: `#[Z]`: the `Arg` `Z` matches the first pattern `Z`, so the response is `Z`. `#[x]` for any other `x`: `Z` misses, `*` matches, so the response is `U`.
+*HINT*: `#[Z]`: the `Arg` `Z` matches the first pattern `(Z)`, so the response is `Z`. `#[x]` for any other `x`: `Z` misses, `*` matches, so the response is `U`.
 
 ---
 
 Invertor
 : `Aton` responding `upper` only to `Puston`, otherwise `empty`.
 
-> `"!" := { Z | * -> U | Z }`
+> `"!" := { (Z) | * -> U | Z }`
 
 ---
 
@@ -84,7 +84,7 @@ Veron (`⊤`)
 Also
 : `Aton` responding with its second `Arg` where the first is `upper` or `Veron`, otherwise `empty`.
 
-> `";" := <L, M> { U | ⊤ | * -> M | M | Z }[L]`
+> `";" := <L, M> { (U) | (⊤) | * -> M | M | Z }[L]`
 
 *NOTE*: written infix: `L ; M`, and `L ; M ; N` for three.
 
@@ -156,7 +156,7 @@ Equality *(Pownaja Rownost)*
 Class
 : `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
 
-> `"::" := <L> { X -> { U | ⊤ | * -> X | X | Z }[L[X]] }`
+> `"::" := <L> { X -> { (U) | (⊤) | * -> X | X | Z }[L[X]] }`
 
 *NOTE*: set theory's class `{ x | φ(x) }`, with the law as `φ`.
 

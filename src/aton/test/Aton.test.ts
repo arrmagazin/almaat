@@ -51,6 +51,14 @@ describe("parser", () => {
     const globals = new Set(all.defs.keys());
     expect(all.defs.size).toBeGreaterThan(200);
     expect(all.statements.length).toBeGreaterThan(25);
+    const parses = (line: string) => {
+      try {
+        return Boolean(Parser.def(line));
+      } catch {
+        return false;
+      }
+    };
+    expect(all.failed.filter((f) => parses(f.line))).toEqual([]);
     const terms = [...all.defs, ...all.statements.map((s) => [s.line, s.term] as const)];
     for (const [name, term] of terms) {
       const again = toTerm(Parser.expr(print(term)), globals);
@@ -85,7 +93,15 @@ describe("parser", () => {
   });
 
   test("a match pairs patterns and responses by position", () => {
-    expect(() => Parser.expr("{ Z | * -> Z }")).toThrow("2 patterns, 1 responses");
+    expect(() => Parser.expr("{ (Z) | * -> Z }")).toThrow("2 patterns, 1 responses");
+  });
+
+  test("a pattern name binds the Arg, a defined one too; `(Name)` matches the Aton", () => {
+    const b = new Book(['"U" := { x -> x }', '"Z" := { x -> Z }', '"i" := (0, 1)']);
+    expect(String(b.aton("{ i -> i }[Z]").normal())).toBe("Z");
+    expect(String(b.aton("{ (i) | * -> U | Z }[i]").normal())).toBe("U");
+    expect(String(b.aton("{ (Z) | * -> U | Z }[U]").normal())).toBe("Z");
+    expect(String(b.aton("{i < N}"))).toBe(String(b.aton("{ i -> (i < N)[i] }")));
   });
 
   test("print parses back to the same term, for every definition", () => {

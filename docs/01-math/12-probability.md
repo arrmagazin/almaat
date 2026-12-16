@@ -157,7 +157,7 @@ Support *(Nosbit\*)*
 Point Mass / δ *(Kropkavaja Masa\*)*
 : `PD` whose `Support` is a `Ton`.
 
-> `"δ" := <a> { A -> (A ⊆ SampleSpace)[{ U | Z -> 1 | 0 }[a ∈ A]] }`
+> `"δ" := <a> { A -> (A ⊆ SampleSpace)[{ (U) | (Z) -> 1 | 0 }[a ∈ A]] }`
 
 *NOTE*: the *degenerate* distribution — certainty about one `Outcome` `a`. Every `Random Variable` under it has `Expected Value` `X[a]` and `Variance` 0.
 

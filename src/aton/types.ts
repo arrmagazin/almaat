@@ -16,7 +16,7 @@ export type Formula = { args: string[]; body: Expr };
 export type Match = { patterns: Pattern[]; responses: Expr[] };
 
 export type Pattern =
-  | { kind: "name"; name: string } // not bound yet: matches any Arg and names it; bound: matches the identical Arg
+  | { kind: "name"; name: string } // not an arg: matches any Arg and names it; an arg: matches the identical Arg
   | { kind: "expr"; expr: Expr } // matches the Arg identical to the Expr
   | { kind: "tuple"; names: string[] } // matches a Tuple and names its parts
   | { kind: "star" }; // matches any Arg the patterns before it missed
