@@ -6,7 +6,7 @@ keywords: [math, sequences]
 ## Ranges
 
 Interval *(Dlina)*
-: `Set` of all `Numbers` less than (`N` =: **`Cardinality`**).
+: `Set` of all `Numbers` less than `N`.
 
 > `"Interval" := <N> { i -> (i < N)[i] }` — short `{i < N}`
 
@@ -40,6 +40,15 @@ List
 
 ---
 
+Cardinality
+: the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
+
+> `"Cardinality" := <S> ι[{ N -> (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]`
+
+*NOTE*: written `|S|`. Every such `Tuple` has the same length, so `ι` finds one `Number`; no `Tuple` lists an infinite `Set`.
+
+---
+
 Queue *(Qerga)*
 : any `Aton` over `Ray`.
 
@@ -64,7 +73,7 @@ Rank
 Slice *(Zrez)*
 : `Tuple` of the entries of a `Tuple` at the places a `Mask` picks, in order.
 
-> `"Slice" := <M,T> T.Rank[DOM[M]]`
+> `"Slice" := <M,T> T.ι[Rank[DOM[M]]]`
 
 *NOTE*: the `Slice` closes the gaps: its places run from `0` up to the count of picked places, so it is a `Tuple` again.
 
