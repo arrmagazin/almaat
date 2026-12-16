@@ -107,6 +107,7 @@ describe("parser", () => {
     expect(String(b.aton("{ i -> i }[Z]").normal())).toBe("Z");
     expect(String(b.aton("{ i | * -> U | Z }[i]").normal())).toBe("U");
     expect(String(b.aton("{ Z | * -> U | Z }[U]").normal())).toBe("Z");
+    expect(String(b.aton("{ Z -> { Z | * -> U | Z } }[i][i]").normal())).toBe("U");
     expect(String(b.aton("{i < N}"))).toBe(String(b.aton("{ i -> (i < N)[i] }")));
   });
 

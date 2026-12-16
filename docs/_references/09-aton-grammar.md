@@ -7,6 +7,7 @@ The Aton notation writes every formula of the book. Its grammar gives one `::=` 
 
 ```sh
 # *NOTE*: `X…` is a row of `X`, any length, joined by the mark around it: `|` in a Match, `,` in `<…>` and `(…)`.
+# *NOTE*: a bound name, an arg or a name a Pattern bound, always overrides a free one, a name defined before: in an 'Expr' and in a 'Pattern' alike.
 
 Aton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
