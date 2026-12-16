@@ -19,7 +19,7 @@ Indicator Variable *(Indykatarnaja Veliqynia\*)*
 
 > `"𝟙" := <A> { ω -> (ω ∈ SampleSpace)[{ "U" | * -> 1 | 0 }[ω ∈ A]] }`
 
-*NOTE*: the bridge from `Events` to `Random Variables`: `E[𝟙[A]] = P[A]`.
+*NOTE*: the bridge from `Events` to `Random Variables`: `E[𝟙[A]] == P[A]`.
 
 ---
 
@@ -37,7 +37,7 @@ Joint Distribution *(Sumesnae Razmerkavanne\*)*
 
 > `"JointDist" := <X,Y> { (x, y) | * -> P[DOM[@[x].X] ∩ DOM[@[y].Y]] | Z }`
 
-*NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] = Σy ∈ COD[Y]: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.
+*NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] == Σy ∈ COD[Y]: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.
 
 ---
 
@@ -46,7 +46,7 @@ Expected Value / Mean *(Qakanae Znaqenne\*)*
 
 > `"E" := <X> Σx ∈ COD[X]: x × Dist[X][x]`
 
-*NOTE*: the center of mass of the `Distribution`. Linear without any independence: `E[a × X + b × Y] = a × E[X] + b × E[Y]`. For `Independent` X, Y also `E[X × Y] = E[X] × E[Y]`.
+*NOTE*: the center of mass of the `Distribution`. Linear without any independence: `E[a × X + b × Y] == a × E[X] + b × E[Y]`. For `Independent` X, Y also `E[X × Y] == E[X] × E[Y]`.
 
 ---
 
@@ -55,7 +55,7 @@ Variance *(Dyspersija\*)*
 
 > `"Var" := <X> E[(X − E[X])²]` — equal to `E[X²] − E[X]²`
 
-*NOTE*: the spread of the `Distribution`. `Var[a × X + b] = a² × Var[X]`; `Var[X + Y] = Var[X] + Var[Y] + 2 × Cov[X][Y]`, so `Variances` add for `Independent` `Random Variables`.
+*NOTE*: the spread of the `Distribution`. `Var[a × X + b] == a² × Var[X]`; `Var[X + Y] == Var[X] + Var[Y] + 2 × Cov[X][Y]`, so `Variances` add for `Independent` `Random Variables`.
 
 ---
 
@@ -73,7 +73,7 @@ Covariance *(Kavaryjacyja\*)*
 
 > `"Cov" := <X, Y> E[(X − E[X]) × (Y − E[Y])]` — equal to `E[X × Y] − E[X] × E[Y]`
 
-*NOTE*: `Independent` `Random Variables` have `Cov = 0`; the converse fails — zero `Covariance` rules out linear dependence only. Divided by the two `Standard Deviations` it is the *correlation* `ρ := Cov[X][Y] / (SD[X] × SD[Y])`, from `−1` to `1`.
+*NOTE*: `Independent` `Random Variables` have `Cov[X][Y] == 0`; the converse fails — zero `Covariance` rules out linear dependence only. Divided by the two `Standard Deviations` it is the *correlation* `ρ := Cov[X][Y] / (SD[X] × SD[Y])`, from `−1` to `1`.
 
 ## Named Distributions
 
@@ -94,7 +94,7 @@ Bernoulli Distribution
 
 > `"Bernoulli" := <p> { k -> (k ∈ Interval[2])[p^k × (1−p)^(1−k)] }`
 
-*NOTE*: the `Distribution` of the `Indicator Variable` of an `Event` with `P[A] = p`.
+*NOTE*: the `Distribution` of the `Indicator Variable` of an `Event` with `P[A] == p`.
 
 - **Expected Value** — `p`.
 - **Variance** — `p × (1−p)`.
@@ -150,7 +150,7 @@ Normal Distribution
 Sample *(Vybarka\*)*
 : any `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `"Sample" :: <n, X> { i -> Sample ∈ Tuple[n][RandomVariable] ; i ∈ Interval[n] ⟹ Dist[Sample[i]] = Dist[X] }`
+> `"Sample" :: <n, X> { i -> Sample ∈ Tuple[n][RandomVariable] ; i ∈ Interval[n] ⟹ Dist[Sample[i]] == Dist[X] }`
 
 *NOTE*: *independent and identically distributed* (i.i.d.); the independence is mutual, as for `Independent Events` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 
@@ -161,7 +161,7 @@ Sample Mean *(Serednjae Vybarki\*)*
 
 > `"X̄ₙ" := <n, S> (1 / n) × Σi ∈ Interval[n]: S[i]`
 
-*NOTE*: itself a `Random Variable`, with `E[X̄ₙ] = E[X]` and `Var[X̄ₙ] = Var[X] / n` — the spread shrinks as the `Sample` grows. The two laws below unpack this.
+*NOTE*: itself a `Random Variable`, with `E[X̄ₙ] == E[X]` and `Var[X̄ₙ] == Var[X] / n` — the spread shrinks as the `Sample` grows. The two laws below unpack this.
 
 ---
 

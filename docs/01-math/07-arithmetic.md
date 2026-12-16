@@ -8,7 +8,7 @@ keywords: [math, integers, rationals, complex]
 Integer *(Cely Lik)*
 : `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
 
-> `"Integer" := <p,q> { (r, s) | * -> (p + s IS r + q)[(r, s)] | Z }`
+> `"Integer" := <p,q> { (r, s) | * -> (p + s == r + q)[(r, s)] | Z }`
 
 *NOTE*: every `Number` `n` is the `Integer` `Integer[n][0]`. `Total Order` extends to `Integers` by `Integer[p][q] < Integer[r][s] ⟺ p + s < r + q`.
 
@@ -37,14 +37,14 @@ Integer Arithmetic
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.
 
-> `"/" := <p,q> (![q IS 0])[(p, q)]` — short `p / q`
+> `"/" := <p,q> (![q == 0])[(p, q)]` — short `p / q`
 
 ---
 
 Proportion
 : `Equivalence` of `Ratios` by cross-multiplication.
 
-> `"≃" := { (p, q) | * -> { (r, s) | * -> p × s IS r × q | Z } | Z }` — short `(p, q) ≃ (r, s)`
+> `"≃" := { (p, q) | * -> { (r, s) | * -> p × s == r × q | Z } | Z }` — short `(p, q) ≃ (r, s)`
 
 ---
 
@@ -66,7 +66,7 @@ Rational Arithmetic
 >
 > `(p / q) × (r / s) := (p × r) / (q × s)`
 >
-> `(p / q) / (r / s) := (![r IS 0])[(p × s) / (q × r)]`
+> `(p / q) / (r / s) := (![r == 0])[(p × s) / (q × r)]`
 
 *NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.
 
@@ -90,7 +90,7 @@ Imaginary Unit
 
 > `"Im" := (0, 1)`
 
-*NOTE*: `Im × Im IS (−1, 0)`, by `Complex Arithmetic` below. No `Rational` squares to a negative, so `Im` lies outside `ℚ`.
+*NOTE*: `Im × Im == (−1, 0)`, by `Complex Arithmetic` below. No `Rational` squares to a negative, so `Im` lies outside `ℚ`.
 
 ---
 
@@ -99,7 +99,7 @@ Conjugate
 
 > `"Conjugate" := { (a, b) | * -> (a, −b) | Z }`
 
-*NOTE*: `(a, b) × Conjugate[(a, b)] IS (a × a + b × b, 0)`: a `Rational` not below `0`, and `0` only for `(0, 0)`.
+*NOTE*: `(a, b) × Conjugate[(a, b)] == (a × a + b × b, 0)`: a `Rational` not below `0`, and `0` only for `(0, 0)`.
 
 ---
 
@@ -110,6 +110,6 @@ Complex Arithmetic
 >
 > `(a, b) × (c, d) := (a × c − b × d, a × d + b × c)`
 >
-> `(a, b) / (c, d) := (![c × c + d × d IS 0])[((a × c + b × d) / (c × c + d × d), (b × c − a × d) / (c × c + d × d))]`
+> `(a, b) / (c, d) := (![c × c + d × d == 0])[((a × c + b × d) / (c × c + d × d), (b × c − a × d) / (c × c + d × d))]`
 
 *NOTE*: `/` multiplies by the `Conjugate` of the divisor, then divides both parts by the `Rational` `c × c + d × d`, the first part of `(c, d) × Conjugate[(c, d)]`. On `Complexes` `(r, 0)` all three agree with `Rational Arithmetic`, and `+` and `×` keep their laws: both associative and commutative, `×` distributing over `+`.

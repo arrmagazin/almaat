@@ -9,7 +9,7 @@ Dependency *(Zavisimost)*
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
 
-> `"Dependency" :: <Origin, SourceMask, TargetMask> { p -> p ∈ Origin ⟹ Dependency[Slice[SourceMask][p]] IS Slice[TargetMask][p] }`
+> `"Dependency" :: <Origin, SourceMask, TargetMask> { p -> p ∈ Origin ⟹ Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p] }`
 
 *NOTE*: the `Origin` (see [Signatures](09-places.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
@@ -85,14 +85,14 @@ A law on an `Operation` and its `Set` is a `Predicate` that holds when its formu
 Neutral
 : some element `e` leaves every operand unchanged, from both sides.
 
-> `"Neutral" := <O, S> |S ∩ { e -> (S ⊆ { a -> (O[(e, a)] IS a ; O[(a, e)] IS a)[a] })[e] }| > 0`
+> `"Neutral" := <O, S> |S ∩ { e -> (S ⊆ { a -> (O[(e, a)] == a ; O[(a, e)] == a)[a] })[e] }| > 0`
 
 ---
 
 Invertible
 : every element is undoable.
 
-> `"Invertible" := <O, S, e> a ∈ S ⟹ |S ∩ { b -> (O[(a, b)] IS e ; O[(b, a)] IS e)[b] }| > 0`
+> `"Invertible" := <O, S, e> a ∈ S ⟹ |S ∩ { b -> (O[(a, b)] == e ; O[(b, a)] == e)[b] }| > 0`
 
 *NOTE*: it requires `Neutral`: `e` is the element `Neutral` finds.
 
@@ -101,7 +101,7 @@ Invertible
 Idempotent
 : repeating an operand has no effect.
 
-> `"Idempotent" := <O, S> O[(a, a)] = a`
+> `"Idempotent" := <O, S> O[(a, a)] == a`
 
 ---
 
@@ -124,7 +124,7 @@ Symmetric
 Antisymmetric
 : a relation relates two elements both ways only when they are the same.
 
-> `"Antisymmetric" := <O, S> ({a, b} ⊆ S ∧ O[(a, b)] ∧ O[(b, a)]) ⟹ a IS b`
+> `"Antisymmetric" := <O, S> ({a, b} ⊆ S ∧ O[(a, b)] ∧ O[(b, a)]) ⟹ a == b`
 
 *NOTE*: it distinguishes orders from equivalences.
 
@@ -158,28 +158,28 @@ PartialOrder
 Associative
 : the order of grouping is irrelevant.
 
-> `"Associative" := <O, S> O[(O[(a, b)], c)] = O[(a, O[(b, c)])]`
+> `"Associative" := <O, S> O[(O[(a, b)], c)] == O[(a, O[(b, c)])]`
 
 ---
 
 Commutative
 : the order of operands is irrelevant.
 
-> `"Commutative" := <O, S> O[(a, b)] = O[(b, a)]`
+> `"Commutative" := <O, S> O[(a, b)] == O[(b, a)]`
 
 ---
 
 Distributive
 : `O` distributes over a second `Operation` `P`.
 
-> `"Distributive" := <O, P, S> O[(a, P[(b, c)])] = P[(O[(a, b)], O[(a, c)])]`
+> `"Distributive" := <O, P, S> O[(a, P[(b, c)])] == P[(O[(a, b)], O[(a, c)])]`
 
 ---
 
 Absorption
 : `O` and `P` absorb each other.
 
-> `"Absorption" := <O, P, S> O[(a, P[(a, b)])] = a ; P[(a, O[(a, b)])] = a`
+> `"Absorption" := <O, P, S> O[(a, P[(a, b)])] == a ; P[(a, O[(a, b)])] == a`
 
 *NOTE*: it couples two operations in a lattice.
 
@@ -188,7 +188,7 @@ Absorption
 LatinSquare
 : every `b` has a unique left and a unique right solution under each `a`.
 
-> `"LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x -> (O[(a, x)] IS b)[x] }| IS 1 ∧ |S ∩ { y -> (O[(y, a)] IS b)[y] }| IS 1)`
+> `"LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x -> (O[(a, x)] == b)[x] }| == 1 ∧ |S ∩ { y -> (O[(y, a)] == b)[y] }| == 1)`
 
 *NOTE*: it defines a quasigroup.
 
@@ -197,7 +197,7 @@ LatinSquare
 Jacobi
 : a weakened associativity used in Lie algebras.
 
-> `"Jacobi" := <O, S> O[(a, O[(b, c)])] + O[(b, O[(c, a)])] + O[(c, O[(a, b)])] = 0`
+> `"Jacobi" := <O, S> O[(a, O[(b, c)])] + O[(b, O[(c, a)])] + O[(c, O[(a, b)])] == 0`
 
 *NOTE*: it also reads the addition `+` and the zero `0` of `S` itself, a second `Operation` that `S` carries beside `O`.
 

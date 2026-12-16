@@ -77,7 +77,7 @@ Conclusion *(Vyvod)*
 Expression *(Vyraz)*
 : `Word` produced by a `Conclusion` from a given input `Word`.
 
-> `"Expression" := <Word, Conclusion> (Conclusion[0] IS Word)[Conclusion[1]]`
+> `"Expression" := <Word, Conclusion> (Conclusion[0] == Word)[Conclusion[1]]`
 
 ---
 
@@ -91,14 +91,14 @@ Theory *(Vyznanne)*
 Axiom *(Padvalina\*)*
 : any `Word` that no `Rewriting` of the given `Grammar` yields.
 
-> `"Axiom" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[1] IS Axiom] }`
+> `"Axiom" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[1] == Axiom] }`
 
 ---
 
 Terminal *(Nazva)*
 : any `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-> `"Terminal" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[0] IS Terminal] }`
+> `"Terminal" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[0] == Terminal] }`
 
 ---
 
@@ -130,7 +130,7 @@ Context-sensitive Grammar *(Kantekstny Pravapis)*
 Context-free Grammar *(Bezkantekstny Pravapis)*
 : any `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
 
-> `"Context-free" :: <D> { r -> Context-free ∈ Unrestricted[D] ; r ∈ Context-free ⟹ |DOM[r[0]]| IS 1 }`
+> `"Context-free" :: <D> { r -> Context-free ∈ Unrestricted[D] ; r ∈ Context-free ⟹ |DOM[r[0]]| == 1 }`
 
 *NOTE*: a `Subject` is never a `Terminal`, since a `Rule` takes it.
 
@@ -141,7 +141,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 Regular Grammar *(Regularny Pravapis\*)*
 : any `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
 
-> `"Regular" :: <D> { r -> Regular ∈ Context-free[D] ; r ∈ Regular ⟹ ((r[1][0],) ∈ Terminal[Regular] ∧ (|DOM[r[1]]| IS 1 ∨ (|DOM[r[1]]| IS 2 ∧ ![(r[1][1],) ∈ Terminal[Regular]]))) }`
+> `"Regular" :: <D> { r -> Regular ∈ Context-free[D] ; r ∈ Regular ⟹ ((r[1][0],) ∈ Terminal[Regular] ∧ (|DOM[r[1]]| == 1 ∨ (|DOM[r[1]]| == 2 ∧ ![(r[1][1],) ∈ Terminal[Regular]]))) }`
 
 *NOTE*: mirroring every `Object` to `(N, t)` gives the left-linear form and the same `Language`.
 
