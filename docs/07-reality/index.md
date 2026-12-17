@@ -4,7 +4,7 @@ description: "Dynamics: how static primitives become living systems that act —
 keywords: [reality]
 ---
 
-How static primitives become living systems that act: Frame → Process → System → Entropy → Agency → Evolution.
+How static primitives become living systems that act: Frame → Process → System → Entropy → Agency → Free Will → Evolution.
 
 - [Frame](010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Field, Attribution, Entity, Form, Content, Quality and Sigma built on it.
 - [Keys and Normal Forms](015-normal-forms.md) — The keys and References that link Frames into a Schema, then the relational normal forms 1NF, 2NF, 3NF and BCNF stated over them.

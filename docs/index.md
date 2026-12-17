@@ -74,7 +74,7 @@ A `Probability` measures the `Events` of a `SampleSpace`, and a `Random Variable
 
 ## 07 — Reality · Dynamics
 
-How static primitives become living systems that act: Frame → Process → System → Entropy → Agency → Evolution.
+How static primitives become living systems that act: Frame → Process → System → Entropy → Agency → Free Will → Evolution.
 
 - [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Field, Attribution, Entity, Form, Content, Quality and Sigma built on it.
 - [Keys and Normal Forms](07-reality/015-normal-forms.md) — The keys and References that link Frames into a Schema, then the relational normal forms 1NF, 2NF, 3NF and BCNF stated over them.
