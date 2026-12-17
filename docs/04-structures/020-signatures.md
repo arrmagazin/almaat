@@ -101,3 +101,5 @@ Region *(Ramka)*
 ```aton
 "Region" := <Q, S> (Q: Refinement[S])[Volume[Q]]
 ```
+
+*REF*: (measure theory) rectangle; (interval analysis) box.
