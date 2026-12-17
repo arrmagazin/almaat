@@ -32,10 +32,10 @@ Rational
 Rational Arithmetic
 : `Add`, `Times` and their reversals carried to `Rationals`.
 
-> `p / q + r / s := (p × s + r × q) / (q × s)`
+> `"+Rational" := <p,q,r,s> (p × s + r × q) / (q × s)` — short `p / q + r / s`
 >
-> `(p / q) × (r / s) := (p × r) / (q × s)`
+> `"×Rational" := <p,q,r,s> (p × r) / (q × s)` — short `(p / q) × (r / s)`
 >
-> `(p / q) / (r / s) := (![r == 0])[(p × s) / (q × r)]`
+> `"/Rational" := <p,q,r,s> (![r == 0])[(p × s) / (q × r)]` — short `(p / q) / (r / s)`
 
 *NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.

@@ -38,10 +38,10 @@ Conjugate
 Complex Arithmetic
 : `Rational Arithmetic` carried to `Complexes` part by part, with `Im × Im` read as `−1`.
 
-> `(a, b) + (c, d) := (a + c, b + d)`
+> `"+Complex" := <a,b,c,d> (a + c, b + d)` — short `(a, b) + (c, d)`
 >
-> `(a, b) × (c, d) := (a × c − b × d, a × d + b × c)`
+> `"×Complex" := <a,b,c,d> (a × c − b × d, a × d + b × c)` — short `(a, b) × (c, d)`
 >
-> `(a, b) / (c, d) := (![c × c + d × d == 0])[((a × c + b × d) / (c × c + d × d), (b × c − a × d) / (c × c + d × d))]`
+> `"/Complex" := <a,b,c,d> (![c × c + d × d == 0])[((a × c + b × d) / (c × c + d × d), (b × c − a × d) / (c × c + d × d))]` — short `(a, b) / (c, d)`
 
 *NOTE*: `/` multiplies by the `Conjugate` of the divisor, then divides both parts by the `Rational` `c × c + d × d`, the first part of `(c, d) × Conjugate[(c, d)]`. On `Complexes` `(r, 0)` all three agree with `Rational Arithmetic`, and `+` and `×` keep their laws: both associative and commutative, `×` distributing over `+`.

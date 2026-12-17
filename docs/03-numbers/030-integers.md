@@ -25,8 +25,8 @@ Negation (−)
 Integer Arithmetic
 : `Add` and `Times` carried to `Integers`, side by side.
 
-> `Integer[p][q] + Integer[r][s] := Integer[p + r][q + s]`
+> `"+Integer" := <p,q,r,s> Integer[p + r][q + s]` — short `Integer[p][q] + Integer[r][s]`
 >
-> `Integer[p][q] × Integer[r][s] := Integer[p × r + q × s][p × s + q × r]`
+> `"×Integer" := <p,q,r,s> Integer[p × r + q × s][p × s + q × r]` — short `Integer[p][q] × Integer[r][s]`
 
 *NOTE*: on `Integer[n][0]` both agree with `Add` and `Times` of `Numbers`.
