@@ -1,6 +1,6 @@
 ---
 title: "Signatures"
-description: "The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions."
+description: "The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Refinements and Regions."
 keywords: [structures, signatures]
 ---
 
@@ -86,18 +86,18 @@ Subsignature *(Padshyr)*
 
 ---
 
-Zone
+Refinement
 : any `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
 
 ```aton
-"Zone" :: <S> Zone: (i ∈ DOM[S]) ⇒ Sub[S[i]]
+"Refinement" :: <S> Refinement: (i ∈ DOM[S]) ⇒ Sub[S[i]]
 ```
 
 ---
 
 Region *(Ramka)*
-: `Volume` of a `Zone` of a `Signature`.
+: `Volume` of a `Refinement` of a `Signature`.
 
 ```aton
-"Region" := <Q, S> (Q: Zone[S])[Volume[Q]]
+"Region" := <Q, S> (Q: Refinement[S])[Volume[Q]]
 ```
