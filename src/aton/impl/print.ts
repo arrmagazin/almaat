@@ -34,6 +34,13 @@ export function print(t: Term, names: Names = [], outer = -1): string {
           return outer === -1 ? text : `(${text})`;
         }
       }
+      const parts = ternary(t);
+      if (parts) {
+        const level = Parser.levelOf("?");
+        const [c, a, b] = parts.map((x) => print(x, names, level));
+        const text = `${c} ? ${a} : ${b}`;
+        return level > outer ? text : `(${text})`;
+      }
       if (t.fn.t === "app" && t.fn.fn.t === "ref" && Parser.INFIX.has(t.fn.fn.name)) {
         const op = t.fn.fn.name;
         const level = Parser.levelOf(op);
@@ -58,6 +65,13 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       return `{ ${pats.join(" | ")} -> ${bodies.join(" | ")} }`;
     }
   }
+}
+
+/** The `C`, `A` and `B` of `?:[C][A][B]`, printed in its short form `C ? A : B`. */
+function ternary(t: Term): [Term, Term, Term] | undefined {
+  if (t.t !== "app" || t.fn.t !== "app" || t.fn.fn.t !== "app") return undefined;
+  const head = t.fn.fn.fn;
+  return head.t === "ref" && head.name === "?:" ? [t.fn.fn.arg, t.fn.arg, t.arg] : undefined;
 }
 
 /** Whether `t` refers to the whole Arg bound `level` literals out: a response names it, never `*`. */

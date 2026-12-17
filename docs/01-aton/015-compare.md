@@ -94,6 +94,6 @@ Class
 Ternary Conditional
 : `Aton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
 
-> `"?:" := <C, A, B> { x -> { Z | * -> B | A }[#C[x]][x] }`
+> `"?:" := <C, A, B> { x -> { Z | * -> B | A }[C[x]][x] }` — short `C ? A : B`
 
 *HINT*: it reads *if `C` then `A` else `B`*.

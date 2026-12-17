@@ -31,7 +31,7 @@ export type Expr =
   | { kind: "infix"; op: string; left: Expr; right: Expr } // `L op R` is `op[L][R]` (02-predicates.md)
   | { kind: "prefix"; op: string; operand: Expr } // `#P` is `#.P` (01-composition.md)
   | { kind: "size"; of: Expr } // `|S|`, the `Cardinality` of `S`
-  | { kind: "bind"; op: string; name: string; over?: Expr; body: Expr }; // `Σi ∈ S: body`, `max j: body`
+  | { kind: "bind"; op: string; name: string; over?: Expr; body: Expr }; // `Σi ∈ S: body`, `max j: body`; `∀a, b ∈ S` nests two
 
 // The core term: the grammar with names resolved. A bound name is a `var` that counts the literals
 // out to its binder (`up`), so α-equivalent Atons share one `key`.

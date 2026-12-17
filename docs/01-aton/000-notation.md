@@ -7,8 +7,8 @@ keywords: [aton, grammar, notation]
 The Aton notation writes every formula of the book.
 
 ```sh
-# *NOTE*: `X…` is a row of `X`, any length, joined by the mark around it: `|` in a Match, `,` in `<…>` and `(…)`.
-# *NOTE*: a bound name, an arg or a name a Pattern bound, always overrides a free one, a name defined before: in an 'Expr' and in a 'Pattern' alike.
+# *NOTE*: `X…` is a row of `X`, any length, joined by the mark around it: `|` in a Match, `,` in `<…>`, `(…)` and after a binder.
+# *NOTE*: a bound name, an arg or a name a Pattern or a binder bound, always overrides a free one, a name defined before: in an 'Expr' and in a 'Pattern' alike.
 
 Aton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
@@ -27,6 +27,9 @@ Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': an arg, `A` in `
 Pattern ::= `(name…)` # matches a `Tuple` and names its parts.
 Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names none: a response that uses the `Arg` takes a `name` pattern instead.
 
-Expr ::= `name` # an arg, a name a Pattern bound, or a name defined before.
+Expr ::= `name` # an arg, a name a Pattern or a binder bound, or a name defined before.
 Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, into an `Aton`; several args go one at a time: `F[a][b]`.
+Expr ::= `Q name… ∈ Expr: Expr` # a binder 'Q' (`∀`, `∃`, `Σ`, `Π`, `max`, `min`, `argmax`, `argmin`) takes the Set, then `{ name -> Expr }`, one name at a time: `∀a, b ∈ S: e` is `∀[S][{ a -> ∀[S][{ b -> e }] }]`; the last 'Expr' runs to the end of its group.
+Expr ::= `Q name…: Expr` # the same over no Set: `max j: e` is `max[{ j -> e }]`.
+Expr ::= `Expr ? Expr : Expr` # the Ternary Conditional: `C ? A : B` is `?:[C][A][B]`, `A` where `C` holds and `B` elsewhere.
 ```

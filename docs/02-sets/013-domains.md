@@ -94,7 +94,7 @@ Universal Quantifier (`∀`)
 
 > `"∀" := <S, P> S ⊆ DOM[P]`
 
-*NOTE*: the short form binds a name, to the end of its group: `∀x ∈ S: φ` is `∀[S][{ x -> φ }]`. It stands in place of `{ x -> x ∈ S ⟹ φ }`.
+*NOTE*: the short form binds a name, to the end of its group: `∀x ∈ S: φ` is `∀[S][{ x -> φ }]`, and `∀a, b ∈ S: φ` is `∀a ∈ S: ∀b ∈ S: φ`. It stands in place of `{ x -> x ∈ S ⟹ φ }`.
 
 *REF*: (predicate logic) bounded universal quantification.
 

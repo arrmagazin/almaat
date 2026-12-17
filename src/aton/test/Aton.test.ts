@@ -6,10 +6,19 @@ import { key } from "../impl/key";
 import { print } from "../impl/print";
 import { toTerm } from "../impl/toTerm";
 import { Parser } from "../Parser";
-import type { NamedDef } from "../types";
+import type { NamedDef, Term } from "../types";
 
 const DOCS = `${import.meta.dir}/../../../docs`;
-const CORE = ["01-aton/010-aton", "01-aton/015-compare", "01-aton/020-compose", "01-aton/030-predicates", "02-sets/010-sets", "02-sets/012-subsets", "02-sets/013-domains", "02-sets/016-presence"].map((p) => `${DOCS}/${p}.md`);
+const CORE = [
+  "01-aton/010-aton",
+  "01-aton/015-compare",
+  "01-aton/020-compose",
+  "01-aton/030-predicates",
+  "02-sets/010-sets",
+  "02-sets/012-subsets",
+  "02-sets/013-domains",
+  "02-sets/016-presence",
+].map((p) => `${DOCS}/${p}.md`);
 const ALL = [DOCS, `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
   readdirSync(d, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${d}/${f}`] : []))
 );
@@ -44,6 +53,21 @@ describe("parser", () => {
       "(Σx ∈ S: |f[x]|) > (max x: g[x])"
     );
     expect(k("{ U | * -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ U | * -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
+    expect(k("∀a, b ∈ S: f[a][b]")).toBe(k("∀a ∈ S: ∀b ∈ S: f[a][b]"));
+    expect(k("∃a, b: f[a][b]")).toBe(k("∃a: ∃b: f[a][b]"));
+  });
+
+  test("`C ? A : B` is `?:[C][A][B]`: looser than a relation, tighter than `X: T`, and it prints back", () => {
+    const t = (s: string) => toTerm(Parser.expr(s), new Set());
+    const k = (s: string) => key(t(s));
+    const ref = (name: string): Term => ({ t: "ref", name });
+    const app = (fn: Term, arg: Term): Term => ({ t: "app", fn, arg });
+    expect(k("C ? A : B")).toBe(key(app(app(app(ref("?:"), ref("C")), ref("A")), ref("B"))));
+    expect(k("x ∈ S ? A : B")).toBe(k("(x ∈ S) ? A : B"));
+    expect(k("F: C ? A : B")).toBe(k("F: (C ? A : B)"));
+    expect(k("C ? A : D ? E : B")).toBe(k("C ? A : (D ? E : B)"));
+    expect(print(t("(C ? A : B)[x]"))).toBe("(C ? A : B)[x]");
+    for (const s of ["C ? (D ? E : F) : B", "x ∈ S ? A ∪ B : B", "F: C ? A : B"]) expect(k(print(t(s)))).toBe(k(s));
   });
 
   test("the definitions and statements of both books print and parse back to the same term", () => {
@@ -185,6 +209,12 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("∃x ∈ @[U]: x IS U")).toBe("U");
     expect(nf("∃x ∈ @[U]: x IS ⊤")).toBe("Z");
     expect(nf("∃x ∈ Z: x IS x")).toBe("Z");
+  });
+  test("`C ? A : B` responds as `A` where `C` holds, as `B` elsewhere", () => {
+    expect(nf("(@[U] ? ! : #)[U]")).toBe("Z");
+    expect(nf("(@[U] ? # : !)[U]")).toBe("U");
+    expect(nf("(@[U] ? ! : #)[⊤]")).toBe("U");
+    expect(nf("(@[U] ? # : !)[⊤]")).toBe("Z");
   });
   test("`A: X ⇒ Y` is `A ∈ (X ⇒ Y)`: `DOM[A] == X` and `COD[A] ⊆ Y`", () => {
     expect(nf("U: U ⇒ U")).toBe("U");

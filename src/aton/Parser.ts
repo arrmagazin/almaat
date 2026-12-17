@@ -9,13 +9,14 @@ const NAME = /^(?:[@⊤⊥]|[\p{L}\p{N}][\p{L}\p{N}\p{M}'⁻¹₋₊]*(?:-[\p{L}
 const MULTI = ["===", "==", ":=", "::", "->", "⁻¹"];
 const PUNCT = "()[]{}<>|,*";
 
-/** Infix levels, loosest first: `L := R` in a statement, `;`, the signature `X: T`, then the rest. `⟹`, `⇒` and `⟺`
- * group to the right; a chain of relations reads as `;`. */
+/** Infix levels, loosest first: `L := R` in a statement, `;`, the signature `X: T`, the Ternary Conditional
+ * `C ? A : B`, then the rest. `⟹`, `⇒` and `⟺` group to the right; a chain of relations reads as `;`. */
 const RELATIONS = new Set(["IS", "==", "===", "=", "∈", "∉", "∋", "⊆", "⊄", "<", "≤", ">", "≥", "→", "∣"]);
 const LEVELS: string[][] = [
   [":="],
   [";"],
   [":"],
+  ["?"],
   ["⟹", "⇒", "⟺"],
   ["∨"],
   ["∧"],
@@ -31,7 +32,8 @@ const INFIX = new Set(LEVELS.flat());
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
 /** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (010-sets.md, OneOf). */
 const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆", "⊄"]);
-/** Index binders: `Σi ∈ S: body`, `max j: body`; the body runs to the end of its group. */
+/** Index binders: `Σi ∈ S: body`, `max j: body`; the body runs to the end of its group. `∀a, b ∈ S: body` is
+ * `∀a ∈ S: ∀b ∈ S: body`. */
 const BINDERS = new Set(["Σ", "Π", "max", "min", "argmax", "argmin", "∃", "∀"]);
 /** One-character punctuation that composes with what follows: `#P` is `#.P`. */
 const PREFIX = new Set(["#", "!"]);
@@ -134,6 +136,12 @@ export class Parser {
     let lastRight: Expr | undefined;
     while (LEVELS[level].includes(this.peek()?.text ?? "")) {
       const op = this.next().text;
+      if (op === "?") {
+        const then = this.expr(level + 1);
+        this.expect(":");
+        const ternary = (fn: Expr, arg: Expr): Expr => ({ kind: "apply", fn, arg });
+        return ternary(ternary(ternary({ kind: "name", name: "?:" }, left), then), this.expr(level));
+      }
       const right = this.expr(RIGHT.has(op) ? level : level + 1);
       const step: Expr = { kind: "infix", op, left: lastRight ?? left, right };
       left = lastRight && RELATIONS.has(op) ? { kind: "infix", op: ";", left, right: step } : step;
@@ -199,19 +207,31 @@ export class Parser {
       this.expect("|");
       return { kind: "size", of };
     }
-    if (BINDERS.has(t.text) && this.peek()?.kind === "name" && (this.is("∈", 1) || this.is(":", 1))) {
-      const name = this.next().text;
+    if (BINDERS.has(t.text) && this.bindsNames()) {
+      const names = [this.next().text];
+      while (this.is(",")) {
+        this.next();
+        names.push(this.next().text);
+      }
       let over: Expr | undefined;
       if (this.is("∈")) {
         this.next();
         over = this.expr(levelOf(":") + 1);
       }
       this.expect(":");
-      return { kind: "bind", op: t.text, name, over, body: this.expr() };
+      const body = this.expr();
+      return names.reduceRight<Expr>((inner, name) => ({ kind: "bind", op: t.text, name, over, body: inner }), body);
     }
     if (t.kind === "name" || t.text === "<" || t.text === ">" || (t.kind === "op" && t.text !== "->"))
       return { kind: "name", name: t.text };
     throw new ParseError(`unexpected '${t.text}' at ${t.at}`);
+  }
+
+  /** Whether a binder's names come next: `a, b ∈` or `j:`. */
+  private bindsNames(): boolean {
+    let k = 0;
+    while (this.peek(k)?.kind === "name" && this.is(",", k + 1)) k += 2;
+    return this.peek(k)?.kind === "name" && (this.is("∈", k + 1) || this.is(":", k + 1));
   }
 
   private list(close: string): Expr[] {
