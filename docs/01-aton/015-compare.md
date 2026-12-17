@@ -32,7 +32,8 @@ IsSame
 : `Aton` responding `upper` on `identical` `Args`, otherwise `empty`.
 
 ```aton
-"IS" := <A> { A ➔ U | * ➔ Z } // infix A IS B
+"IS" := <A> { A ➔ U | * ➔ Z }
+// infix A IS B
 ```
 
 *NOTE*: a rule that compares two subterms is not left-linear, and such a rule can cost λ its confluence: adding surjective pairing does (Klop, 1980). `IS` and every constant pattern are tests of this kind, so the Church–Rosser theorem does not carry over from λ for free.
@@ -77,7 +78,7 @@ Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
 ```aton
-"=" := <A,B> (A === B) ; (A == B)
+"=" := <A, B> (A === B) ; (A == B)
 ```
 
 *HINT*: `Also` gives `A == B` only where `A === B` is `U`, and `Z` elsewhere: both must give `U`.
