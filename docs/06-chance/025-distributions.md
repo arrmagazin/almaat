@@ -53,7 +53,7 @@ Geometric Distribution
 Poisson Distribution
 : `Distribution` of the count of rare `Independent` occurrences at rate `λ`.
 
-> `"Poisson" := <λ> { k -> (k ∈ Numerals)[e ↑ (−λ) × λ ↑ k / (Πi ∈ Interval[k]: i + 1)] }`
+> `"Poisson" := <λ, k ∈ Numerals> e ↑ (−λ) × λ ↑ k / (Πi ∈ Interval[k]: i + 1)`
 
 *NOTE*: the limit of the `Binomial Distribution` as `n → ∞`, `np → λ`. The product is `k!`.
 
@@ -65,7 +65,7 @@ Poisson Distribution
 Normal Distribution
 : `Distribution` that a `Sample Mean` approaches, by the `Central Limit Theorem`.
 
-> `"Normal" := <μ, σ> { x -> (x ∈ ℝ)[e ↑ (−(x − μ)² / (2 × σ²)) / √(2 × π × σ²)] }`
+> `"Normal" := <μ, σ, x ∈ ℝ> e ↑ (−(x − μ)² / (2 × σ²)) / √(2 × π × σ²)`
 
 *NOTE*: a density in place of a mass. With the `Poisson Distribution` it leaves the `Rationals` (`e`, `π`); both are named here as the limits the discrete ones approach.
 

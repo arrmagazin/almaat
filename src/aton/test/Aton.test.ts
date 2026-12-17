@@ -151,9 +151,23 @@ describe("parser", () => {
     expect(print(law)).toBe("::[{ x -> x[A][U] IS U }]");
   });
 
-  test("an arg is a bare name: a typed arg `<a: T>` is refused", () => {
-    expect(() => Parser.def('"F" := <a: T, b> b')).toThrow();
-    expect(() => Parser.def('"M" :: <O> ')).toThrow();
+  test("an arg with a law `<a ∈ T>` guards a `:=` and joins a `::`; any other form is refused", () => {
+    const k = (s: string) => {
+      const d = Parser.def(s);
+      return key(defTerm(d, new Set([d.name])));
+    };
+    expect(k('"F" := <a ∈ T, b ⊆ a> b')).toBe(k('"F" := <a, b> (a ∈ T ; b ⊆ a)[b]'));
+    expect(k('"F" := <a ∈ T, b> b')).not.toBe(k('"F" := <a, b ∈ T> b'));
+    expect(k('"M" :: <S ⊆ U> M ∈ S')).toBe(k('"M" :: <S> S ⊆ U ; M ∈ S'));
+    expect(k('"F" := <a ∋ b, b ∉ T> a')).toBe(k('"F" := <a, b> (b ∈ a ; b ∉ T)[a]'));
+    expect(k('"M" :: <O :: Associative> M ∈ O')).toBe(k('"M" :: <O> Hold[Associative][O] ; M ∈ O'));
+    for (const line of ['"F" := <a: T, b> b', '"F" := <a ∈ T[b]> a', '"F" := <a ⊄ T> a', '"M" :: <O> '])
+      expect(() => Parser.def(line)).toThrow();
+    const call = (line: string, arg: string) => nf(`(${print(defTerm(Parser.def(line), new Set(book.defs.keys())))})[${arg}]`);
+    expect(call('"F" := <a ∈ U> a', "U")).toBe("U");
+    expect(call('"F" := <a ⊆ Z> a', "U")).toBe("Z");
+    expect(call('"F" := <a :: U> a', "(Z, U)")).toBe("(Z, U)");
+    expect(call('"F" := <a :: Z> a', "(Z, U)")).toBe("Z");
   });
 });
 

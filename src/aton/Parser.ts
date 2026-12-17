@@ -32,6 +32,8 @@ const INFIX = new Set(LEVELS.flat());
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
 /** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (010-sets.md, OneOf). */
 const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆", "⊄"]);
+/** The laws an arg may carry: `<a ∈ T>` (000-notation.md, arg). */
+const ARG_LAWS = new Set(["::", "∈", "∉", "∋", "⊆"]);
 /** Index binders: `Σi ∈ S: body`, `max j: body`; the body runs to the end of its group. `∀a, b ∈ S: body` is
  * `∀a ∈ S: ∀b ∈ S: body`. */
 const BINDERS = new Set(["Σ", "Π", "max", "min", "argmax", "argmin", "∃", "∀"]);
@@ -103,10 +105,16 @@ export class Parser {
     if (sign !== ":=" && sign !== "::") throw new ParseError(`expected ':=' or '::' after "${head.text}"`);
     const [, operand, operator] = OPERATOR_HEAD.exec(head.text) ?? [];
     const name = operator ?? head.text;
-    const args = [...(operand ? [operand] : []), ...this.args()];
-    if (sign === ":=") return { kind: "define", name, formula: { args, body: this.body() } };
+    const { names, laws } = this.args();
+    const args = [...(operand ? [operand] : []), ...names];
+    const law = laws.reduce<Expr | undefined>((a, b) => (a ? { kind: "infix", op: ";", left: a, right: b } : b), undefined);
+    if (sign === ":=") {
+      const body = this.body();
+      return { kind: "define", name, formula: { args, body: law ? { kind: "apply", fn: law, arg: body } : body } };
+    }
     if (operand) this.bindOperand(operand, operator);
-    return { kind: "law", name, args, law: this.body() };
+    const body = this.body();
+    return { kind: "law", name, args, law: law ? { kind: "infix", op: ";", left: law, right: body } : body };
   }
 
   /** In the law of an operator head, the operator on its operand is the bound name: `"A⁻¹" :: law` is
@@ -126,19 +134,35 @@ export class Parser {
     return e;
   }
 
-  /** `<a, b>`: the arg names. */
-  private args(): string[] {
+  /** `<a, b ∈ T>`: the arg names, and the law `b ∈ T` of each arg that carries one (`::`, `∈`, `∉`, `∋` or `⊆`, then a name). */
+  private args(): { names: string[]; laws: Expr[] } {
     const names: string[] = [];
-    if (!this.is("<")) return names;
+    const laws: Expr[] = [];
+    if (!this.is("<")) return { names, laws };
     this.next();
     while (!this.is(">")) {
       const t = this.next();
       if (t.kind !== "name") throw new ParseError(`expected an arg name at ${t.at}`);
       names.push(t.text);
+      if (ARG_LAWS.has(this.peek()?.text ?? "")) {
+        const op = this.next().text;
+        const other = this.next();
+        if (other.kind !== "name") throw new ParseError(`expected a name after '${op}' at ${other.at}`);
+        const [arg, name]: Expr[] = [{ kind: "name", name: t.text }, { kind: "name", name: other.text }];
+        // `S ∋ x` gives `S`, not `U`: as a guard it reads `x ∈ S`; `a :: P` is `a` passing `P` (030-predicates.md, Hold)
+        const hold: Expr = { kind: "apply", fn: { kind: "name", name: "Hold" }, arg: name };
+        laws.push(
+          op === "::"
+            ? { kind: "apply", fn: hold, arg }
+            : op === "∋"
+              ? { kind: "infix", op: "∈", left: name, right: arg }
+              : { kind: "infix", op, left: arg, right: name }
+        );
+      }
       if (!this.is(">")) this.expect(",");
     }
     this.next();
-    return names;
+    return { names, laws };
   }
 
   private expr(level = 0): Expr {

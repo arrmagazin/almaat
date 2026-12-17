@@ -7,7 +7,7 @@ keywords: [chance, probability, measure]
 Probability *(Veragodnasc\*)*
 : `Set` of the `Rationals` from 0 to 1.
 
-> `"Probability" := { x -> (x ∈ ℚ ; 0 ≤ x ≤ 1)[x] }`
+> `"Probability" := <x ∈ ℚ> (0 ≤ x ≤ 1)[x]`
 
 *NOTE*: classical theory takes a real number; `01-math` has only `Rationals`, which suffice for a discrete `SampleSpace`. Irrational values enter only through roots and limits.
 
@@ -146,13 +146,13 @@ Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 Support *(Nosbit\*)*
 : `Set` of `Events` of a `Cluster` with non-zero `Probability`.
 
-> `"Support" := <D,K> { A -> (A ∈ K ; D[A] > 0)[A] }`
+> `"Support" := <D, K, A ∈ K> (D[A] > 0)[A]`
 
 ---
 
 Point Mass / δ *(Kropkavaja Masa\*)*
 : `PD` whose `Support` is a `Ton`.
 
-> `"δ" := <a> { A -> (A ⊆ SampleSpace)[{ U | * -> 1 | 0 }[a ∈ A]] }`
+> `"δ" := <a, A ⊆ SampleSpace> { U | * -> 1 | 0 }[a ∈ A]`
 
 *NOTE*: the *degenerate* distribution — certainty about one `Outcome` `a`. Every `Random Variable` under it has `Expected Value` `X[a]` and `Variance` 0.

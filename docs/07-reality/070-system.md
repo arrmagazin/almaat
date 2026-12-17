@@ -77,7 +77,7 @@ Attention *(Uvaga)*
 Environment *(Aserodde)*
 : the part of the `System` that has mutual `Communication` with a `Participant`.
 
-> `"Environment" := <P, S> { Q -> (Q ∈ S ; ![Communication[P][Q] IS Z] ; ![Communication[Q][P] IS Z])[Q] }`
+> `"Environment" := <P, S, Q ∈ S> (![Communication[P][Q] IS Z] ; ![Communication[Q][P] IS Z])[Q]`
 
 *NOTE*: the `Participant`'s local neighborhood — the subset of the `System` it actually exchanges `Behavior`/`Attention` with.
 

@@ -7,7 +7,7 @@
 // letter, with optional subscripts or primes (`x`, `S₁`, `P'`); longer names are named Atons.
 // A variable is bound when the law names it:
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`,
-//   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`); a typed arg binds its name, and its type is checked (`<O: M ⇒ M>`);
+//   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`); an arg with a law binds its name, and its law is checked (`<A ⊆ S>`);
 // - the pattern of an enclosing literal (`{ (x, y) -> … }`);
 // - an index (`Σk ∈ K: …`, `∀x ∈ S: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
@@ -175,10 +175,11 @@ for (const file of files) {
     const body = rest.join(" :: ");
     const after = AFTER_RE.exec(body);
     const params = topLevel(`${head.match(/<(.*)>/)?.[1] ?? ""}, ${after?.[1] ?? ""}`);
-    const types = params.flatMap((p) => (p.includes(":") ? [p.slice(p.indexOf(":") + 1)] : []));
+    const argLaw = /\s(?:::|[∈∉∋⊆])\s/;
+    const sets = params.flatMap((p) => (argLaw.test(p) ? [p.split(argLaw)[1]] : []));
     const heads = namesIn(head.replace(/<.*>/, "").replace(/⁻¹/g, " "));
-    const bound = new Set([...terms, ...pageNames, ...heads, ...params.flatMap((p) => namesIn(p.split(":")[0]))]);
-    const free = freeIn([...types, body.slice(after?.[0].length ?? 0)].join(" ; "), bound);
+    const bound = new Set([...terms, ...pageNames, ...heads, ...params.flatMap((p) => namesIn(p.split(argLaw)[0]))]);
+    const free = freeIn([...sets, body.slice(after?.[0].length ?? 0)].join(" ; "), bound);
     if (free.length) errors.push(`${file}:${n + 1}: free ${free.join(", ")} in \`${span}\``);
   });
 }

@@ -18,6 +18,7 @@ Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more
 Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
 arg ::= `name` # an arg the formula takes.
+arg ::= `name Q Name` # an arg the formula takes with infix law where Q is one of `::, ∈, ∉, ∋, ⊆`: the law guards a `:=` and joins a `::` law; `a :: P` is `Hold[P][a]`, `a ∋ x` is `x ∈ a`: `"δ" := <a, A ⊆ SampleSpace> { U | * -> 1 | 0 }[a ∈ A]`.
 
 Match ::= `x -> Expr` # one pattern, a name: the 'Expr' calls the `Arg` 'x': `"U" := { x -> x }`.
 Match ::= `Pattern… | * -> Expr… | Expr` # patterns stand left of `->`, responses right of it, paired by position; the last pattern is `*`, so every `Arg` gets a response. Tried left to right, the first matching pattern gives its response.
