@@ -16,7 +16,7 @@ Presence
 Universe
 : any `Set` closed under `Presence`.
 
-> `"Universe" :: { k -> k ∈ Universe ⟹ APPEAR[k] ⊆ Universe }`
+> `"Universe" :: ∀k ∈ Universe: APPEAR[k] ⊆ Universe`
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 

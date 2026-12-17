@@ -49,7 +49,7 @@ Hash Table
 Bloom Filter
 : any `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
 
-> `"add" :: <B, hash, x> { (i, j) | * -> B[j] IS U ⟹ add[j] IS U ; i ∈ DOM[hash] ⟹ add[hash[i][x]] IS U | U }`
+> `"add" :: <B, hash, x> (∀j ∈ DOM[B]: B[j] IS U ⟹ add[j] IS U) ; ∀i ∈ DOM[hash]: add[hash[i][x]] IS U`
 >
 > `"test" := <B> { x -> ∀i ∈ Interval[n]: B[hash[i][x]] IS U }`
 

@@ -39,7 +39,7 @@ Normalization Axiom
 Additivity Axiom
 : the `Probability` of the `Event Union` of two `Mutually Exclusive` `Events` is the sum of theirs.
 
-> `{ (A, B) | * -> A ∩ B == Z ⟹ P[A ∪ B] == P[A] + P[B] | U }`
+> `∀A, B ∈ Event: A ∩ B == Z ⟹ P[A ∪ B] == P[A] + P[B]`
 
 ---
 
@@ -71,14 +71,14 @@ Complement Rule
 Monotonicity Rule
 : a `Subevent` is no more probable than its `Event`.
 
-> `{ (A, B) | * -> A ⊆ B ⟹ P[A] ≤ P[B] | U }`
+> `∀A, B ∈ Event: A ⊆ B ⟹ P[A] ≤ P[B]`
 
 ---
 
 Inclusion–Exclusion Rule
 : the `Probability` of an `Event Union` is the sum of the two, less that of their `Event Intersection`.
 
-> `{ (A, B) | * -> P[A ∪ B] == P[A] + P[B] − P[A ∩ B] | U }`
+> `∀A, B ∈ Event: P[A ∪ B] == P[A] + P[B] − P[A ∩ B]`
 
 ---
 
@@ -92,7 +92,7 @@ Outcome Sum Rule
 Laplace Rule
 : where every `Outcome` is equally likely, the `Probability` of an `Event` is its share of the `SampleSpace`.
 
-> `{ A -> (|COD[{ ω -> P[{ω}] }.SampleSpace]| == 1 ; A ⊆ SampleSpace) ⟹ P[A] == |A| / |SampleSpace| }`
+> `∀A ∈ Event: |COD[{ ω -> P[{ω}] }.SampleSpace]| == 1 ⟹ P[A] == |A| / |SampleSpace|`
 
 *NOTE*: the condition reads *every `Elementary Event` has the same `Probability`*: one value over all `Outcomes`.
 
@@ -110,7 +110,7 @@ Probability Space *(Shyr Veragodnasci\*)*
 Normalization *(Narmavanne\*)*
 : the `Probability` values over a `Cluster` of the `SampleSpace` sum to 1.
 
-> `{ K -> K ∈ Cluster[SampleSpace] ⟹ (ΣA ∈ K: P[A]) == 1 }`
+> `∀K ∈ Cluster[SampleSpace]: (ΣA ∈ K: P[A]) == 1`
 
 *NOTE*: the `Additivity Axiom` applied to the `Certain Event`. Holds for every `CompleteGroup`. Not the `Law of Total Probability`, which is a statement about conditioning.
 

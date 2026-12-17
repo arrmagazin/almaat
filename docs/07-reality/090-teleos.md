@@ -162,7 +162,7 @@ Whether the `Agent` authored the `Solution` at all is taken up below, in `Free-W
 Free-Will *(Svabodnaja Volia\*)*
 : the claimed capacity of an `Agent` to select a `Solution` independent of its prior `State`.
 
-> `"Free-Will" :: { (s, t) | * -> COD[Free-Will] ⊆ Solution ; Free-Will[s] IS Free-Will[t] | U }`
+> `"Free-Will" :: COD[Free-Will] ⊆ Solution ; ∀s, t ∈ U: Free-Will[s] IS Free-Will[t]`
 
 *NOTE*: a free `Solution` in this strong sense requires a chooser exempt from physical law — a cause that is itself uncaused. The burden of proof rests on whoever asserts such a cause. No such uncaused cause has been demonstrated, so `Free-Will` taken literally is unsupported. What survives is a weaker, useful sense given below.
 
@@ -171,7 +171,7 @@ Free-Will *(Svabodnaja Volia\*)*
 Determinism *(Pradvyznaqanasc\*)*
 : every `Transition`, including a `Solution`, follows necessarily from the prior `State` under fixed law.
 
-> `"Determinism" :: { (s, t) | * -> s IS t ⟹ Determinism[s] IS Determinism[t] | U }`
+> `"Determinism" :: ∀s, t ∈ U: s IS t ⟹ Determinism[s] IS Determinism[t]`
 
 *NOTE*: the brain is a physical `System` and runs by the same law as the rest of the world. Given the exact same brain `State`, the same `Solution` results, however often it is rerun. The sense that one *could have done otherwise* compares the past `State` against present `Knowledge` the past `State` did not contain; with the actual prior `State`, no other branch was available. `Determinism` does not entail fatalism: see `Computational-Irreducibility` below.
 

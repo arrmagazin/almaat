@@ -80,7 +80,7 @@ Mask
 Rank
 : any `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
-> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; { (i, j) | * -> i < j < |D| ⟹ Rank[i] < Rank[j] | U }`
+> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[i] < Rank[j]`
 
 ---
 
@@ -105,7 +105,7 @@ Tuple Space
 Concatenation *(Zluqenne)*
 : `Tuple` that runs through one `Tuple`, then through another.
 
-> `"⧺" := <a,b> { i -> { U | * -> a[i] | b[i − |DOM[a]|] }[i < |DOM[a]|] }` — short `a ⧺ b`
+> `"⧺" := <a,b> Interval[|DOM[a]|] ? a : { i -> b[i − |DOM[a]|] }` — short `a ⧺ b`
 
 *NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
 

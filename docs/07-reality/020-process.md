@@ -81,7 +81,7 @@ memoryless
 context-free
 : a `Circuit` whose distribution does not depend on the `Context` at all — for all `Conditional Events` with the same `Event`, the `Probability` is the same.
 
-> `"context-free" :: { (c, d, A) | * -> context-free ∈ Circuit ; context-free[c][A] = context-free[d][A] | U }`
+> `"context-free" :: context-free ∈ Circuit ; ∀c, d, A ∈ U: context-free[c][A] = context-free[d][A]`
 
 *NOTE*: its `Flow` is a `Sample`: `Independent` draws from one `Distribution`, to which the `Law of Large Numbers` and `Central Limit Theorem` apply directly. A context-free `Circuit` is `memoryless` with nothing to remember.
 

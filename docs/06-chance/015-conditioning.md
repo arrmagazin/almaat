@@ -52,7 +52,7 @@ Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 : the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over the `Events` of a `Cluster` with non-zero `Probability`, each weighted by the `Probability` of the condition.
 
-> `{ (K, A) | * -> K ∈ Cluster[SampleSpace] ⟹ P[A] == ΣB ∈ Support[P][K]: Pc[B][A] × P[B] | U }`
+> `∀K ∈ Cluster[SampleSpace]: ∀A ∈ Event: P[A] == ΣB ∈ Support[P][K]: Pc[B][A] × P[B]`
 
 *NOTE*: the `Cluster` splits A into `Mutually Exclusive` pieces `A ∩ B`; the `Additivity Axiom` sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 
@@ -79,6 +79,6 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
 : any `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
 
-> `"Kernel" :: <C, K> { (c, A) | * -> c ∈ C ⟹ (Kernel[c] ∈ PD[K] ∧ Kernel[c][A] == Pc[c][A]) | U }`
+> `"Kernel" :: <C, K> ∀c ∈ C: Kernel[c] ∈ PD[K] ; ∀A ∈ K: Kernel[c][A] == Pc[c][A]`
 
 *NOTE*: the *transition kernel*. Where `C` is a `Set` of `Contexts`, it assigns each `CompleteGroup` its `PD`; where `C` and the `Cluster` are indexed by the same `Interval`, it is a `Stochastic Matrix`. The `Chain Rule` unrolls a `Kernel` into a `Probability Measure` over `Texts`.

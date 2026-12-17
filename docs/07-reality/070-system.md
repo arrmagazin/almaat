@@ -32,7 +32,7 @@ System *(Svarga)*
 Participant *(Udelnik)*
 : any `Thing` that produces `Communication` toward another `Thing`.
 
-> `"Participant" :: (∃F ∈ U: ∃E ∈ U: Participant IS Thing[F][E]) ; ∃Q ∈ U: ![Q IS Participant] ; ![Communication[Participant][Q] IS Z]`
+> `"Participant" :: (∃F, E ∈ U: Participant IS Thing[F][E]) ; ∃Q ∈ U: ![Q IS Participant] ; ![Communication[Participant][Q] IS Z]`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
 
@@ -86,7 +86,7 @@ Environment *(Aserodde)*
 Interface *(Oblik)*
 : a constraint on the `Behavior` of `Participants` relative to each other.
 
-> `"Interface" :: { (b, a) | * -> #[Interface[(b, a)]] IS Interface[(b, a)] | U }`
+> `"Interface" :: ∀b, a ∈ U: #[Interface[(b, a)]] IS Interface[(b, a)]`
 
 *NOTE*: `b` is a `Behavior`, `a` an `Attention`; `Proston` admits the pair. A behavioral contract — a formal specification of admissible `Communication` patterns.
 

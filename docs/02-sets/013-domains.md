@@ -56,7 +56,7 @@ Endemic
 Injective
 : any `Aton` whose distinct `Args` never get the same `Spond`.
 
-> `"Injective" :: { (x, y) | * -> ({x, y} ⊆ DOM[Injective] ∧ (Injective[x] IS Injective[y])) ⟹ x IS y | U }`
+> `"Injective" :: ∀x, y ∈ DOM[Injective]: Injective[x] IS Injective[y] ⟹ x IS y`
 
 ---
 

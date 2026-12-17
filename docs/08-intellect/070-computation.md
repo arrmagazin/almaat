@@ -70,7 +70,7 @@ Program *(Pragrama)*
 Referential Transparency *(Spasylkavaja Prazrystasc\*)*
 : ensuring an expression can be replaced with its value without changing program behavior.
 
-> `"ReferentialTransparency" :: { (e, v) | * -> e == v ⟹ ReferentialTransparency[e] == ReferentialTransparency[v] | U }`
+> `"ReferentialTransparency" :: ∀e, v ∈ U: e == v ⟹ ReferentialTransparency[e] == ReferentialTransparency[v]`
 
 ---
 

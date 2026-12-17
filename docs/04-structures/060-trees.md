@@ -16,7 +16,7 @@ Heap
 Balanced Tree<k>
 : any `Tree` whose `Root`-to-`Leaf` `Paths` differ in length by at most `k`.
 
-> `"BalancedTree" :: <k> BalancedTree ∈ Tree ; ∀P ∈ Branch[BalancedTree]: ∀P' ∈ Branch[BalancedTree]: |DOM[P]| ≤ |DOM[P']| + k`
+> `"BalancedTree" :: <k> BalancedTree ∈ Tree ; ∀P, P' ∈ Branch[BalancedTree]: |DOM[P]| ≤ |DOM[P']| + k`
 
 *NOTE*: bounding `Path` length is what keeps descent logarithmic in the number of `Vertex`; an unbalanced `Tree` degenerates into a `Linked List`. The three structures below are three disciplines for maintaining that bound under insertion.
 
@@ -43,7 +43,7 @@ AVL Tree
 Red-Black Tree
 : any binary `Tree` two-colored so that every `Root`-to-`Leaf` `Path` carries equally many black `Vertex`, and no red `Vertex` has a red parent.
 
-> `"RB" :: RB ∈ Tree ; color: Vertex[RB] ⇒ {red, black} ; (∀P ∈ Branch[RB]: ∀P' ∈ Branch[RB]: |black[P]| IS |black[P']|) ; ∀V ∈ Vertex[RB]: ![color[V] IS red ∧ color[parent[V]] IS red]`
+> `"RB" :: RB ∈ Tree ; color: Vertex[RB] ⇒ {red, black} ; (∀P, P' ∈ Branch[RB]: |black[P]| IS |black[P']|) ; ∀V ∈ Vertex[RB]: ![color[V] IS red ∧ color[parent[V]] IS red]`
 
 *NOTE*: the two rules bound the longest `Path` at twice the shortest — weaker balance than an `AVL Tree`, bought with fewer rotations per write. The usual choice for in-memory ordered `Maps`.
 
