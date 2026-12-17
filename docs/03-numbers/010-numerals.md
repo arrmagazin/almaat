@@ -24,7 +24,7 @@ Plus
 Induction
 : any `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
 
-> `"Induction" :: <A> { x -> U ∈ Induction ; x ∈ Induction ⟹ A.x ∈ Induction }`
+> `"Induction" :: <A> U ∈ Induction ; ∀x ∈ Induction: A.x ∈ Induction`
 
 ---
 
@@ -124,4 +124,4 @@ Subtraction
 Divisibility
 : the relation in which `a` divides `b`: some `Number` `c` makes `b` the `Times` of `a` by `c`.
 
-> `a ∣ b ⟺ ∃c: b = a × c`
+> `a ∣ b ⟺ ∃c ∈ Number: b = a × c`

@@ -20,7 +20,7 @@ const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
 describe("parser", () => {
   test("every formula of the core pages parses", () => {
     expect(book.failed).toEqual([]);
-    expect(book.defs.size).toBe(59);
+    expect(book.defs.size).toBe(61);
   });
 
   test("infix is `op[L][R]`, but `∈`, `∉`, `∋`, `⊆` put the Arg on the left; prefix `#P` is `#.P`; a chain reads as `;`", () => {
@@ -175,6 +175,16 @@ describe("β: the first matching pattern gives its response", () => {
     expect(is("@[U] ∋ U", "@[U]")).toBe(true);
     expect(nf("⊤ ∉ @[U]")).toBe("U");
     expect(nf("U ∉ @[U]")).toBe("Z");
+  });
+  test("`∀x ∈ S: φ` is `∀[S][{ x -> φ }]`, `∃` alike: `∀` fails on one miss, `∃` holds on one hit", () => {
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    expect(k("∀x ∈ S: f[x] ; g[x]")).toBe(k("∀[S][{ x -> f[x] ; g[x] }]"));
+    expect(k("(∃x ∈ S: f[x]) ; a")).toBe(k("∃[S][{ x -> f[x] }] ; a"));
+    expect(nf("∀x ∈ @[U]: x IS ⊤")).toBe("Z");
+    expect(nf("∀x ∈ Z: x IS ⊤")).toBe("U");
+    expect(nf("∃x ∈ @[U]: x IS U")).toBe("U");
+    expect(nf("∃x ∈ @[U]: x IS ⊤")).toBe("Z");
+    expect(nf("∃x ∈ Z: x IS x")).toBe("Z");
   });
   test("`A: X ⇒ Y` is `A ∈ (X ⇒ Y)`: `DOM[A] == X` and `COD[A] ⊆ Y`", () => {
     expect(nf("U: U ⇒ U")).toBe("U");

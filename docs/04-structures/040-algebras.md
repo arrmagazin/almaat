@@ -83,7 +83,7 @@ Semiring
 Near-ring
 : any `Set` whose `add` is a `Group` and whose `multiply` is a `Semi-group`, distributing on one side only.
 
-> `"Near-ring" :: <add, mul> { (a, b, c) | * -> Near-ring ∈ Group[add] ; Near-ring ∈ Semi-group[mul] ; mul[(add[(a, b)], c)] = add[(mul[(a, c)], mul[(b, c)])] | U }`
+> `"Near-ring" :: <add, mul> Near-ring ∈ Ringoid[add][mul] ; Near-ring ∈ Group[add] ; Near-ring ∈ Semi-group[mul]`
 
 ---
 
@@ -104,35 +104,35 @@ Boolean Ring
 Algebraic Field
 : any commutative `Ring` with a multiplicative `inverse` for every nonzero element.
 
-> `"AlgebraicField" :: <add, mul> { a -> AlgebraicField ∈ Ring[add][mul] ; Commutative[mul][AlgebraicField] ; (a ∈ AlgebraicField ∧ ![a IS 0]) ⟹ |AlgebraicField ∩ { b -> (mul[(a, b)] IS 1)[b] }| > 0 }`
+> `"AlgebraicField" :: <add, mul> AlgebraicField ∈ Ring[add][mul] ; AlgebraicField ∖ @[0] ∈ AbelianGroup[mul]`
 
 ## Lattices
 
 Lattice
 : any `Set` under a `PartialOrder`, with `∧` (meet, infimum) and `∨` (join, supremum).
 
-> `"Lattice" :: <meet, join> Commutative[meet][Lattice] ; Commutative[join][Lattice] ; Associative[meet][Lattice] ; Associative[join][Lattice] ; Absorption[meet][join][Lattice]`
+> `"Lattice" :: <meet, join> Lattice ∈ Semi-lattice[meet] ; Lattice ∈ Semi-lattice[join] ; Absorption[meet][join][Lattice]`
 
 ---
 
 Complete Lattice
 : any `Lattice` with arbitrary meets and joins.
 
-> `"CompleteLattice" :: <meet, join> { K -> CompleteLattice ∈ Lattice[meet][join] ; K ⊆ CompleteLattice ⟹ (⋀[K] ∈ CompleteLattice ∧ ⋁[K] ∈ CompleteLattice) }`
+> `"CompleteLattice" :: <meet, join> CompleteLattice ∈ Lattice[meet][join] ; ∀K ∈ 2^CompleteLattice: {⋀[K], ⋁[K]} ⊆ CompleteLattice`
 
 ---
 
 Bounded Lattice
 : any `Lattice` with `1` (greatest, top) and `0` (least, bottom).
 
-> `"BoundedLattice" :: <meet, join> { x -> BoundedLattice ∈ Lattice[meet][join] ; x ∈ BoundedLattice ⟹ 0 ≤ x ≤ 1 }`
+> `"BoundedLattice" :: <meet, join> BoundedLattice ∈ Lattice[meet][join] ; ∀x ∈ BoundedLattice: 0 ≤ x ≤ 1`
 
 ---
 
 Complemented Lattice
 : any `Bounded Lattice` with unary `⊥` complementation.
 
-> `"ComplementedLattice" :: <meet, join, ⊥> { a -> ComplementedLattice ∈ BoundedLattice[meet][join] ; join[(a, ⊥[a])] = 1 ; meet[(a, ⊥[a])] = 0 }`
+> `"ComplementedLattice" :: <meet, join, ⊥> ComplementedLattice ∈ BoundedLattice[meet][join] ; ∀a ∈ ComplementedLattice: join[(a, ⊥[a])] = 1 ; meet[(a, ⊥[a])] = 0`
 
 ---
 

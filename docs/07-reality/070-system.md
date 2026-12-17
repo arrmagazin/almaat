@@ -16,7 +16,7 @@ Transition<Thing> *(Perexod)*
 Trajectory<Thing> *(Trajektoria)*
 : any track of a `Thing`'s `States` across its `Step`s.
 
-> `"Trajectory" :: <X> { i -> DOM[Trajectory] == DOM[X] ; i ∈ DOM[X] ⟹ Trajectory[i] ∈ ParticipantState[X][i] }`
+> `"Trajectory" :: <X> DOM[Trajectory] == DOM[X] ; ∀i ∈ DOM[X]: Trajectory[i] ∈ ParticipantState[X][i]`
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
@@ -25,14 +25,14 @@ Trajectory<Thing> *(Trajektoria)*
 System *(Svarga)*
 : any `Set` of `Participants` coupled by mutual `Communication`.
 
-> `"System" :: { P -> P ∈ System ⟹ (P ∈ Participant ∧ |Environment[P][System]| > 0) }`
+> `"System" :: ∀P ∈ System: P ∈ Participant ; |Environment[P][System]| > 0`
 
 ---
 
 Participant *(Udelnik)*
 : any `Thing` that produces `Communication` toward another `Thing`.
 
-> `"Participant" :: |{ (F, E) | * -> (Participant IS Thing[F][E])[(F, E)] | Z }| > 0 ; |{ Q -> (![Q IS Participant] ; ![Communication[Participant][Q] IS Z])[Q] }| > 0`
+> `"Participant" :: (∃F ∈ U: ∃E ∈ U: Participant IS Thing[F][E]) ; ∃Q ∈ U: ![Q IS Participant] ; ![Communication[Participant][Q] IS Z]`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
 
@@ -104,6 +104,6 @@ Coupling *(Spluq)*
 Feedback *(Vodguk)*
 : a `Composition` in which a `Participant`'s `Behavior` flows, through other `Participant`s, back into its own `Attention`.
 
-> `"Feedback" := <A, G> |{ C -> (C ∈ Cycle[G] ; A ∈ Vertex[C])[C] }| > 0`
+> `"Feedback" := <A, G> ∃C ∈ Cycle[G]: A ∈ Vertex[C]`
 
 *NOTE*: `G` is the `Graph` of `Couplings` between `Participants`. Positive `Feedback` amplifies divergence from a `State`; negative `Feedback` restores it.

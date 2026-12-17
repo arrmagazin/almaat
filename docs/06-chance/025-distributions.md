@@ -31,7 +31,7 @@ Bernoulli Distribution
 Binomial Distribution
 : `Distribution` of the count of successes in a `Sample` of `n` Bernoulli trials.
 
-> `"Binomial" := <n, p> { k -> (k ∈ Interval[n + 1])[(Πi ∈ Interval[k]: (n − i) / (i + 1)) × p ↑ k × (1 − p) ↑ (n − k)] }`
+> `"Binomial" := <n, p> { k -> (k ≤ n)[C[n][k] × p ↑ k × (1 − p) ↑ (n − k)] }`
 
 - **Expected Value** — `n × p`.
 - **Variance** — `n × p × (1−p)`.

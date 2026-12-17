@@ -7,7 +7,7 @@ keywords: [structures]
 A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a `Structure` is a `Set` of `Dependencies` under a law.
 
 - [Meshes](010-meshes.md) — Pair and Mesh as a Set of Pairs, its Vertex, and the Vertex types classified by in/out connectivity.
-- [Graphs](012-graphs.md) — Graph as a Mesh apart from its Vertex, the Path, Cycle and Tree built on it, what makes a Graph connected, and the Functional Graph.
+- [Graphs](012-graphs.md) — Graph as a Mesh apart from its Vertex, the Path, Cycle, Tree and Branch built on it, what makes a Graph connected, and the Functional Graph.
 - [Categories](015-categories.md) — The Category, Functor and Natural Transformation, recovered from Composition.
 - [Signatures](020-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
 - [Structures](030-structures.md) — The Structure: a Set of Dependencies under a law — Dependency, KeyMask, Key, and the Operations of each arity.

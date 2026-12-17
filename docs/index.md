@@ -24,7 +24,7 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 
 - [Sets](02-sets/010-sets.md) — Set and its Elements, OneOf and Contains, and the Sole Set.
 - [Subset and Difference](02-sets/012-subsets.md) — The Sub of a Set, the SubOf relation between two Sets, and the Diff of two Sets.
-- [Domain and Codomain](02-sets/013-domains.md) — Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective.
+- [Domain and Codomain](02-sets/013-domains.md) — Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective, and the Universal and Existential Quantifiers over a Set.
 - [Presence and Absence](02-sets/016-presence.md) — Presence of an Aton, the Universe closed under it, and the Complement and Absence of a Set.
 - [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set.
 
@@ -44,7 +44,7 @@ The `Numbers` are the chains of `Plus`, the `Tuples` run over them, and the `Int
 A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a `Structure` is a `Set` of `Dependencies` under a law.
 
 - [Meshes](04-structures/010-meshes.md) — Pair and Mesh as a Set of Pairs, its Vertex, and the Vertex types classified by in/out connectivity.
-- [Graphs](04-structures/012-graphs.md) — Graph as a Mesh apart from its Vertex, the Path, Cycle and Tree built on it, what makes a Graph connected, and the Functional Graph.
+- [Graphs](04-structures/012-graphs.md) — Graph as a Mesh apart from its Vertex, the Path, Cycle, Tree and Branch built on it, what makes a Graph connected, and the Functional Graph.
 - [Categories](04-structures/015-categories.md) — The Category, Functor and Natural Transformation, recovered from Composition.
 - [Signatures](04-structures/020-signatures.md) — The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Zones and Regions.
 - [Structures](04-structures/030-structures.md) — The Structure: a Set of Dependencies under a law — Dependency, KeyMask, Key, and the Operations of each arity.

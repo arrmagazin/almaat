@@ -23,7 +23,7 @@ Formalism *(Farmalizm\*)*
 Interpretation *(Vytlumaqenne\*)*
 : any predefined mapping from each formula of a given theory into an external structure.
 
-> `"Interpretation" :: <Theory> { f -> f ∈ Theory ⟹ (Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate) }`
+> `"Interpretation" :: <Theory> ∀f ∈ Theory: Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate`
 
 A formula maps either to one corresponding entity — *denotation*: extension, referent, example — or to a set of predicates over such entities — *logic*: intension, meaning, sense.
 

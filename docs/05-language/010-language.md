@@ -92,14 +92,14 @@ Theory *(Vyznanne)*
 Axiom *(Padvalina\*)*
 : any `Word` that no `Rewriting` of the given `Grammar` yields.
 
-> `"Axiom" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[1] == Axiom] }`
+> `"Axiom" :: <Grammar> ∀r ∈ Rewriting[Grammar]: ![r[1] == Axiom]`
 
 ---
 
 Terminal *(Nazva)*
 : any `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-> `"Terminal" :: <Grammar> { r -> r ∈ Rewriting[Grammar] ⟹ ![r[0] == Terminal] }`
+> `"Terminal" :: <Grammar> ∀r ∈ Rewriting[Grammar]: ![r[0] == Terminal]`
 
 ---
 

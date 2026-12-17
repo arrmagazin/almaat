@@ -1,6 +1,6 @@
 ---
 title: "Graphs"
-description: "Graph as a Mesh apart from its Vertex, the Path, Cycle and Tree built on it, what makes a Graph connected, and the Functional Graph."
+description: "Graph as a Mesh apart from its Vertex, the Path, Cycle, Tree and Branch built on it, what makes a Graph connected, and the Functional Graph."
 keywords: [structures, graphs]
 ---
 
@@ -40,10 +40,17 @@ Tree *(Dreva)*
 
 ---
 
+Branch
+: `Set` of the `Paths` of a `Tree` from its `Root` to a `Leaf`.
+
+> `"Branch" := <T> Path[T][Root[T]][Leaf[T]]`
+
+---
+
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Pair` joins the parts.
 
-> `"Connected" :: Connected ∈ Graph ; { S -> (S ⊆ Vertex[Connected] ∧ |S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ |Connected ∩ { a -> (![(a[0] ∈ S) == (a[1] ∈ S)])[a] }| > 0 }`
+> `"Connected" :: Connected ∈ Graph ; ∀S ∈ 2^Vertex[Connected]: (|S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ ∃a ∈ Connected: ![(a[0] ∈ S) == (a[1] ∈ S)]`
 
 ---
 

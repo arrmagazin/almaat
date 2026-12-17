@@ -10,7 +10,7 @@ Dependency *(Zavisimost)*
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
 
-> `"Dependency" :: <Origin, SourceMask, TargetMask> { p -> p ∈ Origin ⟹ Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p] }`
+> `"Dependency" :: <Origin, SourceMask, TargetMask> ∀p ∈ Origin: Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p]`
 
 *NOTE*: the `Origin` (see [Signatures](020-signatures.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 

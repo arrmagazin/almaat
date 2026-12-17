@@ -67,6 +67,6 @@ Composition-of-Number
 Partition-of-Number
 : any `Multiset` of positive `Number` summing to `n`.
 
-> `"Partition" :: <n> { j -> Partition ∈ Multiset[Numerals] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n ; j ∈ DOM[Partition] ⟹ j > 0 }`
+> `"Partition" :: <n> Partition ∈ Multiset[Numerals ∖ @[0]] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n`
 
 *NOTE*: an unordered partition of `n`.

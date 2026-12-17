@@ -1,6 +1,6 @@
 ---
 title: "Domain and Codomain"
-description: "Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective."
+description: "Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective, and the Universal and Existential Quantifiers over a Set."
 keywords: [sets, functions]
 ---
 
@@ -86,3 +86,25 @@ Bijective
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 
 *REF*: (category theory) isomorphism.
+
+## Quantifiers
+
+Universal Quantifier (`∀`)
+: a `Predicate` gives a `valent` `Spond` to every `Element` of a `Set`.
+
+> `"∀" := <S, P> S ⊆ DOM[P]`
+
+*NOTE*: the short form binds a name, to the end of its group: `∀x ∈ S: φ` is `∀[S][{ x -> φ }]`. It stands in place of `{ x -> x ∈ S ⟹ φ }`.
+
+*REF*: (predicate logic) bounded universal quantification.
+
+---
+
+Existential Quantifier (`∃`)
+: a `Predicate` gives a `valent` `Spond` to at least one `Element` of a `Set`.
+
+> `"∃" := <S, P> ![DOM[P].S == Z]`
+
+*NOTE*: `DOM[P].S` is the part of `S` that `P` passes. The short form is `∃x ∈ S: φ`, as for `∀`; over every `Aton` the `Set` is `Proston`: `∃x ∈ U: φ`.
+
+*REF*: (predicate logic) bounded existential quantification.

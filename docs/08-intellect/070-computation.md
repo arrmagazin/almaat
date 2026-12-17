@@ -77,7 +77,7 @@ Referential Transparency *(Spasylkavaja Prazrystasc\*)*
 Program Equivalence (≡) *(Rawnaznaqnasc\*)*
 : ensuring two expressions can be safely swapped in program text.
 
-> `"≡" := <a, b> { C -> (C ∈ ReferentialTransparency ⟹ C[a] == C[b])[C] } == U`
+> `"≡" := <a, b> ∀C ∈ ReferentialTransparency: C[a] == C[b]`
 
 ---
 

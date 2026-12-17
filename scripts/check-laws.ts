@@ -9,7 +9,7 @@
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`,
 //   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`); a typed arg binds its name, and its type is checked (`<O: M ⇒ M>`);
 // - the pattern of an enclosing literal (`{ (x, y) -> … }`);
-// - an index (`Σk ∈ K: …`, `∃c: …`), to the end of its group;
+// - an index (`Σk ∈ K: …`, `∀x ∈ S: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
 // - the name of a dependent domain (`x` in `A: (x ∈ X) ⇒ Y[x]`), to the end of its group;
 // - a single-letter head of another formula on the same page (`P: 2^SampleSpace ⇒ Probability`);
@@ -23,7 +23,7 @@ const AFTER_RE = /^<((?:[^<>]|<[^<>]*>)*)>\s*/;
 const HEAD_RE = /^> `"?([\p{L}][₀-₉']*)"?\s*(?:[:<{]|:=)/u;
 const TOKEN_RE = /[\p{L}][\p{L}\p{N}₀-₉ₙₖᵢ'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*)*/gu;
 const VARIABLE_RE = /^[\p{Lu}\p{Ll}][₀-₉ₙₖᵢ']*$/u;
-const INDEX_RE = /(?:[ΣΠ∃]|\b(?:max|min|argmax|argmin) )\s*([\p{L}][₀-₉']*(?:,\s*[\p{L}][₀-₉']*)*)/gu;
+const INDEX_RE = /(?:[ΣΠ∃∀]|\b(?:max|min|argmax|argmin) )\s*([\p{L}][₀-₉']*(?:,\s*[\p{L}][₀-₉']*)*)/gu;
 const RESERVED = new Set(["U", "Z", "ℕ", "ℤ", "ℚ", "ℝ"]);
 const OPEN = "([{";
 const CLOSE = ")]}";

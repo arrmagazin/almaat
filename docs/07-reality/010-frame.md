@@ -18,7 +18,7 @@ Attribute *(Ulastivost)*
 Frame *(Kadr)*
 : any `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-> `"Frame" :: <n, Basis, Palette> { i -> DOM[Frame] == Interval[n] ; i ∈ Interval[n] ⟹ Frame[i] ∈ Attribute[Basis][Palette] }`
+> `"Frame" :: <n, Basis, Palette> Frame: {i < n} ⇒ Attribute[Basis][Palette]`
 
 *NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a `Flow` of `Frames`.
 
@@ -68,7 +68,7 @@ Content *(Zmest)*
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 : any `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
 
-> `"KeyAttribute" :: <Basis, Palette> { (a, b) | * -> KeyAttribute ∈ Attribute[Basis][Palette] ; ({a, b} ⊆ Basis ∧ KeyAttribute[a] IS KeyAttribute[b]) ⟹ a IS b | U }`
+> `"KeyAttribute" :: <Basis, Palette> KeyAttribute ∈ Attribute[Basis][Palette] ; KeyAttribute ∈ Injective`
 
 ---
 

@@ -9,7 +9,7 @@ keywords: [reality, evolution, adaptation, freedom, constraint, excellence, brea
 Evolution *(Razvoj)*
 : a change of `Paradigm` `P` into `Q` toward strictly greater `Potency` across some `Plan`s, with no `Plan` worsened, under given `Circumstances` `C`.
 
-> `"Evolution" := <P,Q,C> { p -> PotencyIn[p][Q][C] ≥ PotencyIn[p][P][C] } ; |{ x -> (PotencyIn[x][Q][C] > PotencyIn[x][P][C])[x] }| > 0`
+> `"Evolution" := <P,Q,C> (∀p ∈ Plan: PotencyIn[p][Q][C] ≥ PotencyIn[p][P][C]) ; ∃p ∈ Plan: PotencyIn[p][Q][C] > PotencyIn[p][P][C]`
 
 ---
 

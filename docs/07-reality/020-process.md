@@ -16,7 +16,7 @@ Time *(Chasis\*)*
 Flow *(Rux)*
 : any `Queue` of `Frames` over `Time`, all with the same `Basis` and `Palette`.
 
-> `"Flow" :: <n, Basis, Palette> { t -> DOM[Flow] == Time ; t ∈ Time ⟹ Flow[t] ∈ Frame[n][Basis][Palette] }`
+> `"Flow" :: <n, Basis, Palette> Flow: Time ⇒ Frame[n][Basis][Palette]`
 
 ---
 
@@ -30,14 +30,14 @@ Thing<Entity> *(Shtuka)*
 static
 : any `Flow` whose `Frames` are all the same.
 
-> `"static" :: { (s, t) | * -> {s, t} ⊆ Time ⟹ static[s] IS static[t] | U }`
+> `"static" :: ∀t ∈ Time: static[t] IS static[0]`
 
 ## Parts of a Process
 
 Process *(Praces\*)*
 : any `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
-> `"Process" :: <G, n> { i -> DOM[Process] == Time ; i ∈ Time ⟹ Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }] }`
+> `"Process" :: <G, n> DOM[Process] == Time ; ∀i ∈ Time: Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }]`
 
 ---
 
@@ -72,7 +72,7 @@ Circuit *(Dvigun)*
 memoryless
 : any `Circuit` whose distribution depends only on the present `State`, not on prior history.
 
-> `"memoryless" :: { i -> Pc[⋂[COD[{ j -> (j ≤ i)[memoryless[j]] }]]][memoryless[i + 1]] = Pc[memoryless[i]][memoryless[i + 1]] }`
+> `"memoryless" :: ∀i ∈ Time: Pc[⋂[COD[memoryless.Interval[i + 1]]]][memoryless[i + 1]] = Pc[memoryless[i]][memoryless[i + 1]]`
 
 *NOTE*: `memoryless[i]` is the `State` at `Step` `i`, and `Pc[B][A]` is the probability of `A` given `B`. Any finite-history process is recovered by enlarging the `State` to encode it.
 
@@ -90,7 +90,7 @@ context-free
 TransitionMatrix *(Mantra Perexodaw\*)*
 : any `Stochastic Matrix` of transition probabilities between `State`s.
 
-> `"TransitionMatrix" :: { (i, j) | * -> TransitionMatrix[i][j] = Pc[i][j] ; i ∈ DOM[TransitionMatrix] ⟹ (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 | U }`
+> `"TransitionMatrix" :: ∀i ∈ DOM[TransitionMatrix]: (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 ; ∀j ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][j] = Pc[i][j]`
 
 *NOTE*: a Markov kernel — the transition rule of a `memoryless` `Flow`. Where the `Circuit` is `memoryless`, the `Flow` is a Markov chain: the `Circuit` is the kernel, the `Flow` is the process it unrolls. Multi-`State` evolution is matrix power — the `k`-step distribution is `T^k`.
 
@@ -106,7 +106,7 @@ deterministic
 periodic
 : any `Circuit` that is a `Flow` composed of infinite repetitions of a `Plan`.
 
-> `"periodic" :: |{ (m, k) | * -> (|Ray[k + 1] ∖ { n -> (periodic[m + n] IS periodic[n])[n] }| < 1)[(m, k)] | Z }| > 0`
+> `"periodic" :: ∃m ∈ Ray[1]: ∃k ∈ Time: ∀n ∈ Ray[k + 1]: periodic[m + n] IS periodic[n]`
 
 *NOTE*: `periodic[i]` is the `State` at `Step` `i`, as in `memoryless`.
 
@@ -133,7 +133,7 @@ Potency *(Magna)*
 Future<State> *(Majbutnee)*
 : `Set` of `State` accessible from a given `State`.
 
-> `"Future" := <s> { x -> (|Time ∩ { k -> (T^k[s][x] > 0)[k] }| > 0)[x] }`
+> `"Future" := <s> { x -> (∃k ∈ Time: T^k[s][x] > 0)[x] }`
 
 ---
 

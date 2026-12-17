@@ -13,14 +13,14 @@ A law on an `Operation` and its `Set` is a `Predicate` that holds when its formu
 Neutral
 : some element `e` leaves every operand unchanged, from both sides.
 
-> `"Neutral" := <O, S> |S ∩ { e -> (S ⊆ { a -> (O[(e, a)] == a ; O[(a, e)] == a)[a] })[e] }| > 0`
+> `"Neutral" := <O, S> ∃e ∈ S: ∀a ∈ S: O[(e, a)] == a ; O[(a, e)] == a`
 
 ---
 
 Invertible
 : every element is undoable.
 
-> `"Invertible" := <O, S, e> a ∈ S ⟹ |S ∩ { b -> (O[(a, b)] == e ; O[(b, a)] == e)[b] }| > 0`
+> `"Invertible" := <O, S, e> ∀a ∈ S: ∃b ∈ S: O[(a, b)] == e ; O[(b, a)] == e`
 
 *NOTE*: it requires `Neutral`: `e` is the element `Neutral` finds.
 

@@ -133,7 +133,7 @@ Success *(Pospex)*
 Victory *(Peremoga)*
 : a `Solution` whose `Success` is at the expense of other `Agent`s.
 
-> `"Victory" :: <A> Victory ∈ Solution ; Success[(A, Victory)] IS U ; |{ B -> (B ∈ Agent ∧ Success[(B, Victory)] IS Z)[B] }| > 0`
+> `"Victory" :: <A> Victory ∈ Solution ; Success[(A, Victory)] IS U ; ∃B ∈ Agent: Success[(B, Victory)] IS Z`
 
 *NOTE*: Zero-sum by construction, and structurally fragile — those it costs become future `Communication` against the victor. Contrast `Synergy` below.
 
@@ -142,7 +142,7 @@ Victory *(Peremoga)*
 Synergy *(Gorazd)*
 : a `Solution` whose `Success` is shared by all participating `Agent`s.
 
-> `"Synergy" :: <S> { B -> Synergy ∈ Solution ; B ∈ S ⟹ Success[(B, Synergy)] IS U }`
+> `"Synergy" :: <S> Synergy ∈ Solution ; ∀B ∈ S: Success[(B, Synergy)] IS U`
 
 *NOTE*: positive-sum: mutual benefit. The highest-quality `Solution` within a multi-`Agent` `System`.
 

@@ -25,7 +25,7 @@ Transient *(Perexodny\*)*
 Stationary Distribution *(Stalae Razmerkavanne\*)*
 : any `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
 
-> `"Stationary" :: <T> { j -> j ∈ DOM[Stationary] ⟹ (Σi ∈ DOM[Stationary]: Stationary[i] × T[i][j]) IS Stationary[j] ; Σi ∈ DOM[Stationary]: Stationary[i] = 1 }`
+> `"Stationary" :: <T> (Σi ∈ DOM[Stationary]: Stationary[i]) = 1 ; ∀j ∈ DOM[Stationary]: (Σi ∈ DOM[Stationary]: Stationary[i] × T[i][j]) IS Stationary[j]`
 
 *NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
 
@@ -34,7 +34,7 @@ Stationary Distribution *(Stalae Razmerkavanne\*)*
 Ergodic *(Ergadyqny\*)*
 : any `Flow` that converges to a unique `Stationary Distribution` regardless of the starting `State`.
 
-> `"Ergodic" :: <π> { i -> i ∈ DOM[Ergodic] ⟹ Lim[{ k -> Ergodic^k[i] }] IS π }`
+> `"Ergodic" :: <π> ∀i ∈ DOM[Ergodic]: Lim[{ k -> Ergodic^k[i] }] IS π`
 
 *NOTE*: `Lim[Q]` is the value a `Queue` `Q` converges to; `i` ranges over every initial `State`.
 
