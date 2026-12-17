@@ -104,7 +104,7 @@ Class
 : any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law's response is `valent`.
 
 ```aton
-"::" := <L> L ? U : Z
+"::" := <L> { x ➔ #L[x][x] }
 ```
 
 *NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N ➔ law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
