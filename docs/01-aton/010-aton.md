@@ -91,12 +91,12 @@ Conditional
 : `Aton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
 
 ```aton
-"?:" := <C, A, B> { // short C ? A : B
+"?:" := <C, A, B> {
   x ➔ { Z ➔ B | * ➔ A }[C[x]][x]
 }
 ```
 
-*HINT*: it reads *if `C` then `A` else `B`*.
+*HINT*: short `C ? A : B`, it reads *if `C` then `A` else `B`*.
 
 ## Class
 
