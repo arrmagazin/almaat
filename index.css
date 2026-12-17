@@ -96,7 +96,7 @@
   }
 
   /* Display type, in ink: the site title, markdown headings and the section bars the book renders headings into. */
-  .h-screen > header .text-xl,
+  #docHeader span,
   .md-document :is(h1, h2, h3),
   .md-document section > header {
     font-family: var(--font-display);
