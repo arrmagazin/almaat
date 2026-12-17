@@ -64,9 +64,7 @@ Arithmetic is not a new primitive: it is recovered from `Plus`, `Power` and `Com
 Power
 : `Composition` of an `Aton` with itself as many times as a `Number` counts.
 
-> `A^U := U`
->
-> `A^(Plus.n) := A.A^n`
+> `"^" :: ∀A ∈ U: A^U IS U ; ∀n ∈ Numerals: A^(Plus.n) IS A.A^n` — infix `A^n`
 
 *NOTE*: so `Plus^n IS n`: the `Number` `n` is `Plus` composed `n` times, `0` is `U` and `1` is `Plus`.
 
@@ -115,7 +113,7 @@ LessThan
 Subtraction
 : the `Number` that `Add` to `a` turns into `b`, defined only when `a ≤ b`.
 
-> `b − a := ι[{ c -> (a + c == b)[c] }]`
+> `"−" := <b, a> ι[{ c -> (a + c == b)[c] }]` — infix `b − a`
 
 *NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](030-integers.md)).
 
@@ -124,4 +122,4 @@ Subtraction
 Divisibility
 : the relation in which `a` divides `b`: some `Number` `c` makes `b` the `Times` of `a` by `c`.
 
-> `a ∣ b ⟺ ∃c ∈ Number: b = a × c`
+> `"∣" := <a, b> ∃c ∈ Number: b = a × c` — infix `a ∣ b`
