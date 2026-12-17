@@ -62,7 +62,7 @@ Grammar *(Pravapis)*
 Rewriting *(Perapis\*)*
 : `Graph` of every `Pair` that applies a `Rule` of the `Grammar` inside a `Word`, keeping the `Letters` before and after it.
 
-> `"Rewriting" := <G> COD[{ (r, w, i) | * -> (r[0] == { k -> w[i + k] }.Interval[|DOM[r[0]]|])[(w, w.Interval[i] ⧺ r[1] ⧺ { k -> w[i + |DOM[r[0]]| + k] })] | Z }.Volume[(G, List[U], Numerals)]]`
+> `"Rewriting" := <G> COD[{ (r, w, i) | * -> (r[0] == Suffix[w][i].Interval[|DOM[r[0]]|])[(w, w.Interval[i] ⧺ r[1] ⧺ Suffix[w][i + |DOM[r[0]]|])] | Z }.Volume[(G, List[U], Numerals)]]`
 
 *NOTE*: where `w` holds `r[0]` from place `i` on, the `Pair` keeps the `Letters` of `w` before `i` (`w.Interval[i]`) and after `r[0]`, and puts `r[1]` between them with `⧺`, `Concatenation`. A side with no `Letters` is `Puston`, the empty `Tuple`, which `⧺` drops: it is computed, never listed, since no `Set` holds `Puston`.
 

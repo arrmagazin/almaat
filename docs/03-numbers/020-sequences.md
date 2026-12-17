@@ -109,6 +109,15 @@ Concatenation *(Zluqenne)*
 
 *NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
 
+---
+
+Suffix
+: `Tuple` that runs through a `Tuple` from a given place to its end.
+
+> `"Suffix" := <a, i> { k -> a[i + k] }`
+
+*NOTE*: `a.Interval[i] ⧺ Suffix[a][i]` is `a`; a place past the end gives `Puston`, the empty `Tuple`.
+
 ## Matrices
 
 Matrix (2D-array) *(Mantra)*
