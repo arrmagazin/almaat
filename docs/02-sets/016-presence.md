@@ -7,7 +7,9 @@ keywords: [sets, universe]
 Presence
 : `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.
 
-> `"APPEAR" := <a, x> (a ∈ DOM[x] ∪ COD[x])[x]`
+```aton
+"APPEAR" := <a, x> (a ∈ DOM[x] ∪ COD[x])[x]
+```
 
 *NOTE*: the existential scope of an entity — every context in which it participates.
 
@@ -16,7 +18,9 @@ Presence
 Universe
 : any `Set` closed under `Presence`.
 
-> `"Universe" :: ∀k ∈ Universe: APPEAR[k] ⊆ Universe`
+```aton
+"Universe" :: ∀k ∈ Universe: APPEAR[k] ⊆ Universe
+```
 
 *NOTE*: the `Universe` of discourse for logical reasoning — every entity's full set of contexts is also inside.
 
@@ -27,7 +31,9 @@ Universe
 Complement *(Reshta)*
 : `Set` of all `Elements` of an enclosing `Set` that do NOT belong to the reference `Set`.
 
-> `"∁" := <P, S> P ∖ S`
+```aton
+"∁" := <P, S> P ∖ S
+```
 
 *NOTE*: always relative to the enclosing `Set` `P`: a `Universe`, or a narrower `Set` such as a `SampleSpace`.
 
@@ -36,6 +42,8 @@ Complement *(Reshta)*
 Absence *(Nigda)*
 : `Set` of all `Atons` that do NOT belong to the `Universe`.
 
-> `"Absence" := <P> U ∖ P`
+```aton
+"Absence" := <P> U ∖ P
+```
 
 *NOTE*: `Complement` is complement *within* `P`; `Absence` is complement *of* `P` — the impossible relative to a given `Universe` of discourse.

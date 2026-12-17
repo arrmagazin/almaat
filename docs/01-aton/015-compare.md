@@ -22,14 +22,18 @@ This equality can be *inferred* by sequence of following *conversions*:
 Ton
 : `Aton` responding `straight` on `identical` `Args`, otherwise `empty`.
 
-> `"@" := <A> { A | * -> A | Z }`
+```aton
+"@" := <A> { A | * -> A | Z }
+```
 
 ---
 
 IsSame
 : `Aton` responding `upper` on `identical` `Args`, otherwise `empty`.
 
-> `"IS" := <A> { A | * -> U | Z }` — infix `A IS B`
+```aton
+"IS" := <A> { A | * -> U | Z } // infix A IS B
+```
 
 *NOTE*: a rule that compares two subterms is not left-linear, and such a rule can cost λ its confluence: adding surjective pairing does (Klop, 1980). `IS` and every constant pattern are tests of this kind, so the Church–Rosser theorem does not carry over from λ for free.
 
@@ -42,7 +46,9 @@ IsSame
 Intensional Equality *(Sutnaja Rownost)*
 : every `Aton`-probe responds to `A` and `B` with coinciding responses.
 
-> `"===" := <A,B> { x -> x[A] IS x[B] } IS ⊤`
+```aton
+"===" := <A,B> { x -> x[A] IS x[B] } IS ⊤
+```
 
 *NOTE*: the quantifier of Leibniz equality here ranges over `Aton` probes, not over a separate universe of predicates.
 
@@ -57,7 +63,9 @@ Intensional Equality *(Sutnaja Rownost)*
 Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
-> `"==" := <A,B> { x -> A[x] IS B[x] } IS ⊤`
+```aton
+"==" := <A,B> { x -> A[x] IS B[x] } IS ⊤
+```
 
 *NOTE*: the axiom of extensionality and function extensionality coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
 
@@ -68,7 +76,9 @@ Extensional Equality *(Zmestavaja Rownost)*
 Equality *(Pownaja Rownost)*
 : both `Intensional Equality` and `Extensional Equality` hold.
 
-> `"=" := <A,B> (A === B) ; (A == B)`
+```aton
+"=" := <A,B> (A === B) ; (A == B)
+```
 
 *HINT*: `Also` gives `A == B` only where `A === B` is `U`, and `Z` elsewhere: both must give `U`.
 
@@ -79,7 +89,9 @@ Equality *(Pownaja Rownost)*
 Class
 : any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
 
-> `"::" := <L> { X -> L[X] ; X }`
+```aton
+"::" := <L> { X -> L[X] ; X }
+```
 
 *NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
 
@@ -94,6 +106,8 @@ Class
 Ternary Conditional
 : `Aton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
 
-> `"?:" := <C, A, B> { x -> { Z | * -> B | A }[C[x]][x] }` — short `C ? A : B`
+```aton
+"?:" := <C, A, B> { x -> { Z | * -> B | A }[C[x]][x] } // short C ? A : B
+```
 
 *HINT*: it reads *if `C` then `A` else `B`*.

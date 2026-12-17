@@ -7,21 +7,27 @@ keywords: [numbers, rationals]
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.
 
-> `"/" := <p,q> (![q == 0])[(p, q)]` — short `p / q`
+```aton
+"/" := <p,q> (![q == 0])[(p, q)] // short p / q
+```
 
 ---
 
 Proportion
 : `Equivalence` of `Ratios` by cross-multiplication.
 
-> `"≃" := { (p, q) | * -> { (r, s) | * -> p × s == r × q | Z } | Z }` — short `(p, q) ≃ (r, s)`
+```aton
+"≃" := { (p, q) | * -> { (r, s) | * -> p × s == r × q | Z } | Z } // short (p, q) ≃ (r, s)
+```
 
 ---
 
 Rational
 : `Set` of all `Proportion`-equivalent `Ratios`.
 
-> `"Rational" := <p,q> DOM[≃[(p, q)]]`
+```aton
+"Rational" := <p,q> DOM[≃[(p, q)]]
+```
 
 *DEF*: the `Set` of all `Rationals` *called* **`ℚ`**.
 
@@ -32,10 +38,12 @@ Rational
 Rational Arithmetic
 : `Add`, `Times` and their reversals carried to `Rationals`.
 
-> `"+Rational" := <p,q,r,s> (p × s + r × q) / (q × s)` — short `p / q + r / s`
->
-> `"×Rational" := <p,q,r,s> (p × r) / (q × s)` — short `(p / q) × (r / s)`
->
-> `"/Rational" := <p,q,r,s> (![r == 0])[(p × s) / (q × r)]` — short `(p / q) / (r / s)`
+```aton
+"+Rational" := <p,q,r,s> (p × s + r × q) / (q × s) // short p / q + r / s
+
+"×Rational" := <p,q,r,s> (p × r) / (q × s) // short (p / q) × (r / s)
+
+"/Rational" := <p,q,r,s> (![r == 0])[(p × s) / (q × r)] // short (p / q) / (r / s)
+```
 
 *NOTE*: `Proportion`-equivalent `Ratios` give `Proportion`-equivalent results, so each formula is one on `Rationals`. `Negation` is `−(p / q) := (−p) / q`, and `Subtraction` follows as on `Integers`.

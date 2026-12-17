@@ -9,7 +9,9 @@ keywords: [structures, signatures]
 Signature
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
-> `"Signature" := <K, N> {i < N} ⇒ K`
+```aton
+"Signature" := <K, N> {i < N} ⇒ K
+```
 
 *NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSignature` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
 
@@ -18,30 +20,38 @@ Signature
 EndoSignature
 : `Signature` whose `Axes` are all one `Set`.
 
-> `"EndoSignature" := <A,n> { i -> (i < n)[A] }`
+```aton
+"EndoSignature" := <A,n> { i -> (i < n)[A] }
+```
 
 ---
 
 Point *(Kropka)*
 : any `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
 
-> `"Point" :: <S> Point: (i ∈ DOM[S]) ⇒ S[i]`
+```aton
+"Point" :: <S> Point: (i ∈ DOM[S]) ⇒ S[i]
+```
 
 ---
 
 Place *(Mesto)*
 : any `Set` of `Points` of one `Signature`.
 
-> `"Place" :: <S> Place ⊆ Point[S]`
+```aton
+"Place" :: <S> Place ⊆ Point[S]
+```
 
 ---
 
 Volume (Cartesian product) *(Obshar)*
 : `Place` of *all* `Points` of the `Signature`.
 
-> `"Volume" := <S> Point[S]`
->
-> `"⨉" := <A, B> Volume[(A, B)]`
+```aton
+"Volume" := <S> Point[S]
+
+"⨉" := <A, B> Volume[(A, B)]
+```
 
 *NOTE*: the classical product `S[0] ⨉ S[1] ⨉ … ⨉ S[n − 1]`; `A ⨉ B` is the `Volume` of two `Axes`.
 
@@ -50,7 +60,9 @@ Volume (Cartesian product) *(Obshar)*
 EndoVolume
 : `Volume` of an `EndoSignature`.
 
-> `"EndoVolume" := <S, n> {i < n} ⇒ S` — classically `S⨉ⁿ`
+```aton
+"EndoVolume" := <S, n> {i < n} ⇒ S // classically S⨉ⁿ
+```
 
 *NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 
@@ -59,25 +71,33 @@ EndoVolume
 View *(Vid)*
 : `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
 
-> `"View" := <Origin,M> COD[Slice[M].Origin]`
+```aton
+"View" := <Origin,M> COD[Slice[M].Origin]
+```
 
 ---
 
 Subsignature *(Padshyr)*
 : `Slice` of a `Signature`.
 
-> `"Subsignature" := <S,M> Slice[M][S]`
+```aton
+"Subsignature" := <S,M> Slice[M][S]
+```
 
 ---
 
 Zone
 : any `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
 
-> `"Zone" :: <S> Zone: (i ∈ DOM[S]) ⇒ Sub[S[i]]`
+```aton
+"Zone" :: <S> Zone: (i ∈ DOM[S]) ⇒ Sub[S[i]]
+```
 
 ---
 
 Region *(Ramka)*
 : `Volume` of a `Zone` of a `Signature`.
 
-> `"Region" := <Q, S> (Q: Zone[S])[Volume[Q]]`
+```aton
+"Region" := <Q, S> (Q: Zone[S])[Volume[Q]]
+```

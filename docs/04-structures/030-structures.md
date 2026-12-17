@@ -10,7 +10,9 @@ Dependency *(Zavisimost)*
 - to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
 - with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
 
-> `"Dependency" :: <Origin, SourceMask, TargetMask> ∀p ∈ Origin: Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p]`
+```aton
+"Dependency" :: <Origin, SourceMask, TargetMask> ∀p ∈ Origin: Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p]
+```
 
 *NOTE*: the `Origin` (see [Signatures](020-signatures.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
@@ -19,7 +21,9 @@ Dependency *(Zavisimost)*
 KeyMask *(Zrez Kliuchow\*)*
 : any `Mask` whose `Slice` responds *back* with its own `Point`, for *every* `Point` of the `Origin`.
 
-> `"KeyMask" :: <Origin> Slice[KeyMask].Origin ∈ Injective`
+```aton
+"KeyMask" :: <Origin> Slice[KeyMask].Origin ∈ Injective
+```
 
 *NOTE*: the `Slice` determines the whole `Point`, so `Slice[KeyMask].Origin` is `Bijective` from the `Origin` onto its `View`: distinct `Points` never share a `Slice`.
 
@@ -28,7 +32,9 @@ KeyMask *(Zrez Kliuchow\*)*
 Key *(Kluq)*
 : `Slice` of a `Point` under a `KeyMask`.
 
-> `"Key" := <M, Origin, p> (M: KeyMask[Origin] ; p: Origin)[Slice[M][p]]`
+```aton
+"Key" := <M, Origin, p> (M: KeyMask[Origin] ; p: Origin)[Slice[M][p]]
+```
 
 *NOTE*: a `Key` identifies its `Point` — no two `Points` of the `Origin` carry the same `Key`, and the `View` under a `KeyMask` is the `Set` of all `Keys` of the `Origin`.
 
@@ -37,14 +43,18 @@ Key *(Kluq)*
 Operation *(Aperacya)*
 : any `Dependency` *from* an `EndoVolume` of `S` *into* `S`.
 
-> `"Operation" :: <S, n> Operation: EndoVolume[S][n] ⇒ S`
+```aton
+"Operation" :: <S, n> Operation: EndoVolume[S][n] ⇒ S
+```
 
 ---
 
 Constant
 : any `0-ary` `Operation`: it takes no operand.
 
-> `"Constant" :: <S> Constant ∈ Operation[S][0]`
+```aton
+"Constant" :: <S> Constant ∈ Operation[S][0]
+```
 
 *NOTE*: `unit { Z | * -> 1 | Z }` and `zero { Z | * -> 0 | Z }` are two.
 
@@ -53,7 +63,9 @@ Constant
 Unary
 : any `1-ary` `Operation`: it takes one operand.
 
-> `"Unary" :: <S> Unary: S ⇒ S`
+```aton
+"Unary" :: <S> Unary: S ⇒ S
+```
 
 *NOTE*: `inc { a -> (a ∈ S)[a + 1] }`, `neg { a -> (a ∈ S)[0 − a] }`, `inv { a -> (a ∈ S)[1 / a] }` and `⊥ { a -> ![a] }` are four.
 
@@ -64,7 +76,9 @@ Unary
 Binary
 : any `2-ary` `Operation`: it takes two operands.
 
-> `"Binary" :: <S> Binary: S ⨉ S ⇒ S`
+```aton
+"Binary" :: <S> Binary: S ⨉ S ⇒ S
+```
 
 *NOTE*: `add { (a, b) | * -> ({a, b} ⊆ S)[a + b] | Z }`, `mul { (a, b) | * -> ({a, b} ⊆ S)[a × b] | Z }`, `∧` and `∨` are four.
 
@@ -73,7 +87,9 @@ Binary
 n-ary
 : any `Operation`, of any arity `n`: it takes a `Tuple` of `n` operands.
 
-> `"n-ary" := Operation`
+```aton
+"n-ary" := Operation
+```
 
 *NOTE*: `Constant`, `Unary` and `Binary` are its cases `0`, `1` and `2`. The sum `{ t -> Σi ∈ DOM[t]: t[i] }` on `Numerals` is one for every `n`.
 
@@ -82,4 +98,6 @@ n-ary
 Structure *(Stroj)*
 : any `Set` of `Dependencies` under a law `L`.
 
-> `"Structure" :: <L> L[Structure]`
+```aton
+"Structure" :: <L> L[Structure]
+```

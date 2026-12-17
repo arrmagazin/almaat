@@ -7,7 +7,9 @@ keywords: [reality, process, flow, ergodic]
 Recurrent *(Zvarotny\*)*
 : any `State` returned to with probability 1.
 
-> `"Recurrent" :: Pc[Recurrent][Return[Recurrent]] = 1`
+```aton
+"Recurrent" :: Pc[Recurrent][Return[Recurrent]] = 1
+```
 
 *NOTE*: `Return[s]` is the `Event` that the `Flow` comes back to the `State` `s`.
 
@@ -16,7 +18,9 @@ Recurrent *(Zvarotny\*)*
 Transient *(Perexodny\*)*
 : any `State` eventually abandoned — returned to with probability less than 1.
 
-> `"Transient" :: Pc[Transient][Return[Transient]] < 1`
+```aton
+"Transient" :: Pc[Transient][Return[Transient]] < 1
+```
 
 *NOTE*: recurrent `State` are the long-run support of the `Flow`; the stochastic generalization of a `Circuit`. Transient `State` carry only the approach.
 
@@ -25,7 +29,9 @@ Transient *(Perexodny\*)*
 Stationary Distribution *(Stalae Razmerkavanne\*)*
 : any `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
 
-> `"Stationary" :: <T> (Σi ∈ DOM[Stationary]: Stationary[i]) = 1 ; ∀j ∈ DOM[Stationary]: (Σi ∈ DOM[Stationary]: Stationary[i] × T[i][j]) IS Stationary[j]`
+```aton
+"Stationary" :: <T> (Σi ∈ DOM[Stationary]: Stationary[i]) = 1 ; ∀j ∈ DOM[Stationary]: (Σi ∈ DOM[Stationary]: Stationary[i] × T[i][j]) IS Stationary[j]
+```
 
 *NOTE*: the stochastic `Equilibrium`: applying the `Circuit` reproduces the same distribution. Not a single resting `State` but a stable *mixture* of `State`.
 
@@ -34,7 +40,9 @@ Stationary Distribution *(Stalae Razmerkavanne\*)*
 Ergodic *(Ergadyqny\*)*
 : any `Flow` that converges to a unique `Stationary Distribution` regardless of the starting `State`.
 
-> `"Ergodic" :: <π> ∀i ∈ DOM[Ergodic]: Lim[{ k -> Ergodic^k[i] }] IS π`
+```aton
+"Ergodic" :: <π> ∀i ∈ DOM[Ergodic]: Lim[{ k -> Ergodic^k[i] }] IS π
+```
 
 *NOTE*: `Lim[Q]` is the value a `Queue` `Q` converges to; `i` ranges over every initial `State`.
 

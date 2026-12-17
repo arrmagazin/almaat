@@ -7,7 +7,9 @@ keywords: [sets, subset, difference]
 Sub *(Qastka)*
 : any `Set` that has the reference (`Set` =: **`Hover`**) as its `LeftIdentity`.
 
-> `"Sub" :: <Hover> Hover.Sub == Sub`
+```aton
+"Sub" :: <Hover> Hover.Sub == Sub
+```
 
 *NOTE*: passing through `Hover` changes nothing `Sub` lets out. The same is `Sub ∖ Hover IS Z`: nothing of `Sub` is left outside `Hover`.
 
@@ -16,7 +18,9 @@ Sub *(Qastka)*
 SubOf ("is a sub of")
 : a `Set` is a `Sub` of another `Set`.
 
-> `"⊆" := <Hover, S> Sub[Hover][S] IS S`
+```aton
+"⊆" := <Hover, S> Sub[Hover][S] IS S
+```
 
 *NOTE*: the short form puts the `Arg` on the left: `S ⊆ Hover` is `⊆[Hover][S]`.
 
@@ -27,4 +31,6 @@ SubOf ("is a sub of")
 Diff
 : `Sub` of all `Elements` from `A` that are not in `B`.
 
-> `"∖" := <A,B> DOM[!B].A`
+```aton
+"∖" := <A,B> DOM[!B].A
+```

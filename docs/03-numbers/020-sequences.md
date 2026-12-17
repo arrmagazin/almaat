@@ -9,28 +9,36 @@ keywords: [numbers, sequences]
 Interval *(Dlina)*
 : `Set` of all `Numbers` less than `N`.
 
-> `"Interval" := <N> { i -> (i < N)[i] }` — short `{i < N}`
+```aton
+"Interval" := <N> { i -> (i < N)[i] } // short {i < N}
+```
 
 ---
 
 Ray *(Promenj)*
 : `Set` of all `Numbers` not less than `N`.
 
-> `"Ray" := <N> { i -> (i ≥ N)[i] }` — short `{i ≥ N}`
+```aton
+"Ray" := <N> { i -> (i ≥ N)[i] } // short {i ≥ N}
+```
 
 ---
 
 Range *(Adrezok)*
 : `Set` of all `Numbers` strictly greater than `N` and at most `M`, with `N < M`.
 
-> `"Range" := <N, M> { i -> (N < i ≤ M)[i] }` — short `{N < i ≤ M}`
+```aton
+"Range" := <N, M> { i -> (N < i ≤ M)[i] } // short {N < i ≤ M}
+```
 
 ## Tuple and Queue
 
 Tuple *(Radok)*
 : any `Aton` over `Interval`.
 
-> `"Tuple" :: <N, S> DOM[Tuple] == Interval[N] ; COD[Tuple] ⊆ S` — short `{i < N} ⇒ S`
+```aton
+"Tuple" :: <N, S> DOM[Tuple] == Interval[N] ; COD[Tuple] ⊆ S // short {i < N} ⇒ S
+```
 
 *REF*: (λ-calculus) Church pair `λf. f a b`: an index pattern picks the part, where λ passes a selector.
 
@@ -39,7 +47,9 @@ Tuple *(Radok)*
 List
 : any `Tuple` over a given `Set`, of any length.
 
-> `"List" :: <S> List ∈ Tuple[|DOM[List]|][S]`
+```aton
+"List" :: <S> List ∈ Tuple[|DOM[List]|][S]
+```
 
 *NOTE*: a `Tuple` is already indexed access, and `X` adds only homogeneity of the `Codomain`. As the `Domain` is an `Interval`, an index locates its `Element` without traversal: the carrier of sorting and searching.
 
@@ -50,14 +60,18 @@ List
 Vector
 : `Scoring` `Tuple`.
 
-> `"Vector" := <N> {i < N} ⇒ Numerals`
+```aton
+"Vector" := <N> {i < N} ⇒ Numerals
+```
 
 ---
 
 Cardinality
 : the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
 
-> `"Cardinality" := <S> ι[{ N -> (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]`
+```aton
+"Cardinality" := <S> ι[{ N -> (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
+```
 
 *NOTE*: written `|S|`. Every such `Tuple` has the same length, so `ι` finds one `Number`; no `Tuple` lists an infinite `Set`.
 
@@ -66,28 +80,36 @@ Cardinality
 Queue *(Qerga)*
 : any `Aton` over `Ray`.
 
-> `"Queue" :: <N, S> DOM[Queue] == Ray[N] ; COD[Queue] ⊆ S` — short `{i ≥ N} ⇒ S`
+```aton
+"Queue" :: <N, S> DOM[Queue] == Ray[N] ; COD[Queue] ⊆ S // short {i ≥ N} ⇒ S
+```
 
 ## Slice
 
 Mask
 : any `Predicate` over `{i < N}`: `Proston` at the places it picks, `Puston` at the rest.
 
-> `"Mask" :: <N> Mask ∈ Predicate ; DOM[Mask] ⊆ Interval[N]`
+```aton
+"Mask" :: <N> Mask ∈ Predicate ; DOM[Mask] ⊆ Interval[N]
+```
 
 ---
 
 Rank
 : any `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
-> `"Rank" :: <D> Rank: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[i] < Rank[j]`
+```aton
+"Rank" :: <D> Rank: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[i] < Rank[j]
+```
 
 ---
 
 Slice *(Zrez)*
 : `Tuple` of the entries of a `Tuple` at the places a `Mask` picks, in order.
 
-> `"Slice" := <M,T> T.ι[Rank[DOM[M]]]`
+```aton
+"Slice" := <M,T> T.ι[Rank[DOM[M]]]
+```
 
 *NOTE*: the `Slice` closes the gaps: its places run from `0` up to the count of picked places, so it is a `Tuple` again.
 
@@ -96,7 +118,9 @@ Slice *(Zrez)*
 Tuple Space
 : `Set` of `Tuples` shared between participants and read by `Mask` rather than by `Key`.
 
-> `"read" := <S, Mask, pattern, t ∈ S> (Slice[Mask][t] IS pattern)[t]`
+```aton
+"read" := <S, Mask, pattern, t ∈ S> (Slice[Mask][t] IS pattern)[t]
+```
 
 *NOTE*: the `Mask` leaves positions free, so one read matches a whole `Cluster` of `Tuples` — addressing by shape, not by identity. This lets participants coordinate without naming each other, the basis of distributed coordination.
 
@@ -105,7 +129,9 @@ Tuple Space
 Concatenation *(Zluqenne)*
 : `Tuple` that runs through one `Tuple`, then through another.
 
-> `"⧺" := <a,b> Interval[|DOM[a]|] ? a : { i -> b[i − |DOM[a]|] }` — short `a ⧺ b`
+```aton
+"⧺" := <a,b> Interval[|DOM[a]|] ? a : { i -> b[i − |DOM[a]|] } // short a ⧺ b
+```
 
 *NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
 
@@ -114,7 +140,9 @@ Concatenation *(Zluqenne)*
 Suffix
 : `Tuple` that runs through a `Tuple` from a given place to its end.
 
-> `"Suffix" := <a, i> { k -> a[i + k] }`
+```aton
+"Suffix" := <a, i> { k -> a[i + k] }
+```
 
 *NOTE*: `a.Interval[i] ⧺ Suffix[a][i]` is `a`; a place past the end gives `Puston`, the empty `Tuple`.
 
@@ -123,14 +151,18 @@ Suffix
 Matrix (2D-array) *(Mantra)*
 : any `Tuple` of `Tuples`.
 
-> `"Matrix" := <n> {i < n} ⇒ List[U]`
+```aton
+"Matrix" := <n> {i < n} ⇒ List[U]
+```
 
 ---
 
 Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
-> `"⊕" := { Z | m -> Z | ⊕[m.Interval[|DOM[m]| − 1]] ⧺ m[|DOM[m]| − 1] }`
+```aton
+"⊕" := { Z | m -> Z | ⊕[m.Interval[|DOM[m]| − 1]] ⧺ m[|DOM[m]| − 1] }
+```
 
 *NOTE*: the rows before the last are flattened first, so `⊕[M]` is `M[0] ⧺ M[1] ⧺ … ⧺ M[|DOM[M]| − 1]`; the empty `Matrix` `Puston` gives the empty `Tuple`.
 
@@ -139,7 +171,9 @@ Flat *(Sklejka)*
 Currying
 : `Aton` that turns an `Aton` over `Interval[2]` into one that responds to `x` with another `Aton` awaiting `y`.
 
-> `"curry" := <A> { x -> { y -> A[(x, y)] } }`
+```aton
+"curry" := <A> { x -> { y -> A[(x, y)] } }
+```
 
 *NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
 

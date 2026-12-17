@@ -7,7 +7,9 @@ keywords: [intellect, proof, logic, types]
 Proof *(Dokaz)*
 : any `Conclusion` that yields `Thesis` under a given `Theory`.
 
-> `"Proof" :: <a, Grammar> a: Axiom[Grammar] ; Proof ∈ Conclusion[Grammar] ; Expression[a][Proof] ∈ Thesis`
+```aton
+"Proof" :: <a, Grammar> a: Axiom[Grammar] ; Proof ∈ Conclusion[Grammar] ; Expression[a][Proof] ∈ Thesis
+```
 
 *NOTE*: Subjects themselves remain inaccessible; we form `Opinion` about their `View` within specific Logics. `Thesis` is defined in [Knowledge](../05-language/050-knowledge.md), `Theory` in [Formal Language](../05-language/010-language.md#theories).
 
@@ -16,14 +18,18 @@ Proof *(Dokaz)*
 Formalism *(Farmalizm\*)*
 : a defined way to construct some theory — a formal or axiomatic system.
 
-> `"Formalism" := <Axioms, Grammar> Axioms ⊆ Axiom[Grammar]`
+```aton
+"Formalism" := <Axioms, Grammar> Axioms ⊆ Axiom[Grammar]
+```
 
 ## Interpretation
 
 Interpretation *(Vytlumaqenne\*)*
 : any predefined mapping from each formula of a given theory into an external structure.
 
-> `"Interpretation" :: <Theory> ∀f ∈ Theory: Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate`
+```aton
+"Interpretation" :: <Theory> ∀f ∈ Theory: Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate
+```
 
 A formula maps either to one corresponding entity — *denotation*: extension, referent, example — or to a set of predicates over such entities — *logic*: intension, meaning, sense.
 
@@ -40,7 +46,9 @@ All logics are bounded along three axes. Each bound has a cost, and they trade a
 Completeness
 : ability to prove all truths.
 
-> `"Completeness" :: <Truths> Truths ⊆ Completeness`
+```aton
+"Completeness" :: <Truths> Truths ⊆ Completeness
+```
 
 *NOTE*: having it costs consistency: a system with a listable set of axioms, strong enough to prove every truth about arithmetic, cannot also be consistent. Lacking it leaves some true statements unprovable inside the system: they can only be reached by strengthening it.
 
@@ -49,7 +57,9 @@ Completeness
 Consistency
 : not proving both true and false.
 
-> `"Consistency" :: { f -> ![f ∈ Consistency ∧ ![f] ∈ Consistency] }`
+```aton
+"Consistency" :: { f -> ![f ∈ Consistency ∧ ![f] ∈ Consistency] }
+```
 
 *NOTE*: guaranteeing it limits what the system may assert about itself. Lacking it, a system proves everything, so it distinguishes nothing.
 
@@ -58,7 +68,9 @@ Consistency
 Decidability
 : proving belonging to a theory.
 
-> `"Decidability" :: <T> { f -> Decidability[f] IS (f ∈ T) }`
+```aton
+"Decidability" :: <T> { f -> Decidability[f] IS (f ∈ T) }
+```
 
 *NOTE*: having it, a procedure that always terminates restricts what the system can express. Lacking it, no general procedure decides membership, and some questions run forever.
 
@@ -69,7 +81,9 @@ No logic strong enough to express arithmetic escapes all three at once, and deci
 Type Theory
 : a `Formalism` in which every term carries a type: its own logic, with no separate layer of axioms.
 
-> `"TypeTheory" := (TypeFormation, Typing, TypeEquality, TermEquality)`
+```aton
+"TypeTheory" := (TypeFormation, Typing, TypeEquality, TermEquality)
+```
 
 *NOTE*: its basic statement is the *typing judgment* `t : A` — "term `t` has type `A`": `42 : Nat`, `true : Bool`. Membership `t : A` is fixed when `t` is built, and `1 + 1 = 2` holds by computation: `1 + 1` reduces to `2`.
 
@@ -78,7 +92,9 @@ It began as the fix for [Russell's paradox](../02-sets/010-sets.md): types form 
 Set Theory
 : a foundation of mathematics on first-order logic, plus axioms about sets.
 
-> `"SetTheory" :: <Grammar> SetTheory ⊆ Axiom[Grammar]`
+```aton
+"SetTheory" :: <Grammar> SetTheory ⊆ Axiom[Grammar]
+```
 
 *NOTE*: membership `x ∈ S` is a claim that can be true or false, and `1 + 1 = 2` is proved from the axioms.
 
@@ -89,28 +105,36 @@ Four judgments make up the whole system. `Γ` is the context — the assumptions
 Type Formation
 : the judgment `Γ ⊢ A type`: `A` is a type.
 
-> `"TypeFormation" := <A> A ∈ Set`
+```aton
+"TypeFormation" := <A> A ∈ Set
+```
 
 ---
 
 Typing
 : the judgment `Γ ⊢ t : A`: `t` is a term of type `A`.
 
-> `"Typing" := <t, A> t ∈ A`
+```aton
+"Typing" := <t, A> t ∈ A
+```
 
 ---
 
 Type Equality
 : the judgment `Γ ⊢ A ≡ B`: types `A` and `B` are equal.
 
-> `"TypeEquality" := <A, B> A == B`
+```aton
+"TypeEquality" := <A, B> A == B
+```
 
 ---
 
 Term Equality
 : the judgment `Γ ⊢ t ≡ u : A`: terms `t` and `u` of type `A` are equal.
 
-> `"TermEquality" := <t, u, A> (t: A ; u: A)[t == u]`
+```aton
+"TermEquality" := <t, u, A> (t: A ; u: A)[t == u]
+```
 
 ### Type Constructors
 
@@ -119,7 +143,9 @@ New types are built from simpler ones.
 Function Type
 : the type `A ⇒ B`: its value is a rule that turns any `A` into a `B`.
 
-> `"FunctionType" := <A, B> A ⇒ B`
+```aton
+"FunctionType" := <A, B> A ⇒ B
+```
 
 *NOTE*: under the `Curry–Howard Correspondence`, it reads "`A` implies `B`": it turns any proof of `A` into a proof of `B`.
 
@@ -128,7 +154,9 @@ Function Type
 Product Type
 : the type `A ⨉ B`: its value is a pair, an `A` and a `B`.
 
-> `"ProductType" := <A, B> A ⨉ B`
+```aton
+"ProductType" := <A, B> A ⨉ B
+```
 
 *NOTE*: under the `Curry–Howard Correspondence`, it reads "`A` and `B`": a pair of the two proofs.
 
@@ -137,7 +165,9 @@ Product Type
 Sum Type
 : the type `A + B`: its value is either an `A` or a `B`, tagged with which.
 
-> `"SumType" := <A, B> { (i, x) | * -> ((i IS 0 ∧ x ∈ A) ∨ (i IS 1 ∧ x ∈ B))[(i, x)] | Z }`
+```aton
+"SumType" := <A, B> { (i, x) | * -> ((i IS 0 ∧ x ∈ A) ∨ (i IS 1 ∧ x ∈ B))[(i, x)] | Z }
+```
 
 *NOTE*: under the `Curry–Howard Correspondence`, it reads "`A` or `B`": a proof of one side, tagged with which.
 
@@ -146,14 +176,18 @@ Sum Type
 Dependent Type
 : a type that depends on a value: `Vec(n)` is a list of exactly `n` items (Martin-Löf, 1970s).
 
-> `"DependentType" :: <X> DependentType: X ⇒ Set`
+```aton
+"DependentType" :: <X> DependentType: X ⇒ Set
+```
 
 ## Proofs as Programs
 
 Curry–Howard Correspondence
 : the formal equivalence, not an analogy, that reads a proposition as a type and a proof of it as a `Program` of that type.
 
-> `"Curry-Howard" :: Curry-Howard: Thesis ⇒ Set`
+```aton
+"Curry-Howard" :: Curry-Howard: Thesis ⇒ Set
+```
 
 *NOTE*: a proposition `A` is the type `A`, and a proof of `A` is a term `t : A`; implication, conjunction and disjunction are the `Function Type`, `Product Type` and `Sum Type`. To prove a theorem is to write a program that type-checks; to check the proof is to type-check the program.
 

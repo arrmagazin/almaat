@@ -5,15 +5,14 @@
 //   bun scripts/check-formula.ts docs/01-aton docs/02-sets … docs/08-intellect
 //
 // It reads the pages right inside each given folder. A definition is a term line followed by a `: ` line; its
-// formula is a `> \`…\`` line before the next `---`, heading or definition. A formula is valid when `Book`
+// formula is one in an ```aton fence (`formulasOf`) before the next `---`, heading or definition. A formula is valid when `Book`
 // (src/aton) parses it by the grammar of `01-aton/000-notation.md` and converts it to a term. `Aton` needs no formula: it is
 // the primitive, and the grammar page defines it.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Book } from "../src/aton/Book";
+import { Book, formulasOf } from "../src/aton/Book";
 
-const FORMULA_RE = /^> `([^`]+)`/;
 const PRIMITIVE = "Aton";
 
 const dirs = process.argv.slice(2);
@@ -27,7 +26,9 @@ const errors: string[] = [];
 const formulas: { at: string; text: string }[] = [];
 let definitions = 0;
 for (const file of files) {
-  const lines = readFileSync(file, "utf8").split("\n");
+  const page = readFileSync(file, "utf8");
+  const lines = page.split("\n");
+  const starts = new Map(formulasOf(page).map((f) => [f.line, f.text]));
   let fenced = false;
   let term: { name: string; at: string; formula: boolean } | undefined;
   const close = () => {
@@ -35,6 +36,11 @@ for (const file of files) {
     term = undefined;
   };
   lines.forEach((line, n) => {
+    const text = starts.get(n + 1);
+    if (text) {
+      formulas.push({ at: `${file}:${n + 1}`, text });
+      if (term) term.formula = true;
+    }
     if (line.startsWith("```")) fenced = !fenced;
     if (fenced) return;
     const at = `${file}:${n + 1}`;
@@ -44,10 +50,6 @@ for (const file of files) {
       definitions++;
       term = { name: line.replace(/\s*\*\(.*$/, "").trim(), at, formula: false };
     }
-    const text = FORMULA_RE.exec(line)?.[1];
-    if (!text) return;
-    formulas.push({ at, text });
-    if (term) term.formula = true;
   });
   close();
 }

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
-import { Book } from "../Book";
+import { Book, formulasOf } from "../Book";
 import { defTerm } from "../impl/defTerm";
 import { key } from "../impl/key";
 import { print } from "../impl/print";
@@ -82,6 +82,15 @@ describe("parser", () => {
       const again = toTerm(Parser.expr(print(term)), globals);
       expect([name, key(again)]).toEqual([name, key(term)]);
     }
+  });
+
+  test("an aton fence holds formulas split by blank lines, each line continuing one, with `//` comments dropped", () => {
+    const page = ["```sh", '"X" := U', "```", "```aton", '"A" := <x> // gloss', "  x", "// note", "", '"B" := Z', "```"];
+    expect(formulasOf(page.join("\n"))).toEqual([
+      { line: 5, text: '"A" := <x>\n  x' },
+      { line: 9, text: '"B" := Z' },
+    ]);
+    expect(new Book(formulasOf(page.join("\n")).map((f) => f.text)).failed).toEqual([]);
   });
 
   test("a line with no head is refused: a signature `X: T`, an equation `L := R`, or any expression", () => {

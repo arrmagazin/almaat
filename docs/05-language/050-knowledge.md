@@ -9,21 +9,27 @@ keywords: [language, knowledge]
 Opinion *(Merkovanne)*
 : an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
 
-> `"Opinion" :: Opinion: Expression ⇒ View ⨉ Place ⇒ {U, Z}`
+```aton
+"Opinion" :: Opinion: Expression ⇒ View ⨉ Place ⇒ {U, Z}
+```
 
 ---
 
 Doubt *(Sumlev\*)*
 : a suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
 
-> `"Doubt" :: Doubt ∈ Opinion ; Doubt[View][Place] IS Z`
+```aton
+"Doubt" :: Doubt ∈ Opinion ; Doubt[View][Place] IS Z
+```
 
 ---
 
 Thesis *(Domysl)*
 : any `Set` of `Opinion` in Logic.
 
-> `"Thesis" :: Thesis ⊆ Opinion`
+```aton
+"Thesis" :: Thesis ⊆ Opinion
+```
 
 *NOTE*: `Knowledge` derived from pure reason alone — a heuristic conjecture awaiting `Validation`.
 
@@ -36,7 +42,9 @@ Thesis *(Domysl)*
 Name *(Jmia)*
 : any `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
 
-> `"Name" :: Name: Expression ⇒ View`
+```aton
+"Name" :: Name: Expression ⇒ View
+```
 
 *NOTE*: picks out particular instances. Complement: `Concept`.
 
@@ -45,6 +53,8 @@ Name *(Jmia)*
 Concept *(Paniatte)*
 : any `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
 
-> `"Concept" :: Concept: Expression ⇒ Place`
+```aton
+"Concept" :: Concept: Expression ⇒ Place
+```
 
 *NOTE*: denotes categories rather than instances.

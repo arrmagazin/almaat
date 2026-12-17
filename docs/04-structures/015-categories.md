@@ -9,9 +9,11 @@ Category theory, recovered from `Composition`: ALMAAT does not depend on it, but
 Category
 : any `Set` of `Atons` closed under `Composition`, holding an `Identity` for each `Domain` and `Codomain` of its members.
 
-> `"Obj" := <C> COD[DOM.C] ∪ COD[COD.C]`
->
-> `"Category" :: Obj[Category] ⊆ Category ; ∀A, B ∈ Category: COD[B] ⊆ DOM[A] ⟹ A.B ∈ Category`
+```aton
+"Obj" := <C> COD[DOM.C] ∪ COD[COD.C]
+
+"Category" :: Obj[Category] ⊆ Category ; ∀A, B ∈ Category: COD[B] ⊆ DOM[A] ⟹ A.B ∈ Category
+```
 
 *NOTE*: `Obj[C]` holds the *objects* of category theory: each a `Set`, hence an `Aton`, never a separate kind of entity. A `Category` is itself a `Set` of `Atons`, so nothing leaves the framework.
 
@@ -24,7 +26,9 @@ Category
 Functor
 : any `Aton` that maps one `Category` into another, preserving `Composition` and `Identities`.
 
-> `"F" :: <C> C: Category ; ∀A, B ∈ C: F[A.B] = F[A].F[B]`
+```aton
+"F" :: <C> C: Category ; ∀A, B ∈ C: F[A.B] = F[A].F[B]
+```
 
 *NOTE*: `Identities` keep by themselves: an `Identity Morphism` is its own `Set` `X`, so `F` sends it to `F[X]`, the `Identity Morphism` of `F[X]`.
 
@@ -35,4 +39,6 @@ Functor
 Natural Transformation
 : any `Aton` `η` assigning to each `X` of `Obj[C]` an `Aton` `η[X]: F[X] ⇒ G[X]` that commutes with two `Functors` `F` and `G`.
 
-> `"η" :: <C, F, G> ∀A ∈ C: η[COD[A]].F[A] = G[A].η[DOM[A]]`
+```aton
+"η" :: <C, F, G> ∀A ∈ C: η[COD[A]].F[A] = G[A].η[DOM[A]]
+```

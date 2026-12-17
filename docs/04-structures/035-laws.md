@@ -13,14 +13,18 @@ A law on an `Operation` and its `Set` is a `Predicate` that holds when its formu
 Neutral
 : some element `e` leaves every operand unchanged, from both sides.
 
-> `"Neutral" := <O, S> ∃e ∈ S: ∀a ∈ S: O[(e, a)] == a ; O[(a, e)] == a`
+```aton
+"Neutral" := <O, S> ∃e ∈ S: ∀a ∈ S: O[(e, a)] == a ; O[(a, e)] == a
+```
 
 ---
 
 Invertible
 : every element is undoable.
 
-> `"Invertible" := <O, S, e> ∀a ∈ S: ∃b ∈ S: O[(a, b)] == e ; O[(b, a)] == e`
+```aton
+"Invertible" := <O, S, e> ∀a ∈ S: ∃b ∈ S: O[(a, b)] == e ; O[(b, a)] == e
+```
 
 *NOTE*: it requires `Neutral`: `e` is the element `Neutral` finds.
 
@@ -29,21 +33,27 @@ Invertible
 Idempotent
 : repeating an operand has no effect.
 
-> `"Idempotent" := <O, S> O[(a, a)] == a`
+```aton
+"Idempotent" := <O, S> O[(a, a)] == a
+```
 
 ---
 
 Reflexive
 : a relation relates every element to itself.
 
-> `"Reflexive" := <O, S> a ∈ S ⟹ O[(a, a)]`
+```aton
+"Reflexive" := <O, S> a ∈ S ⟹ O[(a, a)]
+```
 
 ---
 
 Symmetric
 : a relation relates `b` to `a` whenever it relates `a` to `b`.
 
-> `"Symmetric" := <O, S> {a, b} ⊆ S ⟹ (O[(a, b)] ⟹ O[(b, a)])`
+```aton
+"Symmetric" := <O, S> {a, b} ⊆ S ⟹ (O[(a, b)] ⟹ O[(b, a)])
+```
 
 *NOTE*: with `Reflexive` and `Transitive`, it defines an `Equivalence`.
 
@@ -52,7 +62,9 @@ Symmetric
 Antisymmetric
 : a relation relates two elements both ways only when they are the same.
 
-> `"Antisymmetric" := <O, S> ({a, b} ⊆ S ∧ O[(a, b)] ∧ O[(b, a)]) ⟹ a == b`
+```aton
+"Antisymmetric" := <O, S> ({a, b} ⊆ S ∧ O[(a, b)] ∧ O[(b, a)]) ⟹ a == b
+```
 
 *NOTE*: it distinguishes orders from equivalences.
 
@@ -61,14 +73,18 @@ Antisymmetric
 Transitive
 : a relation chains: relating `a` to `b` and `b` to `c`, it relates `a` to `c`.
 
-> `"Transitive" := <O, S> ({a, b, c} ⊆ S ∧ O[(a, b)] ∧ O[(b, c)]) ⟹ O[(a, c)]`
+```aton
+"Transitive" := <O, S> ({a, b, c} ⊆ S ∧ O[(a, b)] ∧ O[(b, c)]) ⟹ O[(a, c)]
+```
 
 ---
 
 Equivalence
 : a relation that is `Reflexive`, `Symmetric` and `Transitive`.
 
-> `"Equivalence" := <O, S> Reflexive[O][S] ; Symmetric[O][S] ; Transitive[O][S]`
+```aton
+"Equivalence" := <O, S> Reflexive[O][S] ; Symmetric[O][S] ; Transitive[O][S]
+```
 
 *NOTE*: it partitions `S` into classes of interchangeable elements.
 
@@ -79,7 +95,9 @@ Equivalence
 PartialOrder
 : a relation that is `Reflexive`, `Antisymmetric` and `Transitive`.
 
-> `"PartialOrder" := <O, S> Reflexive[O][S] ; Antisymmetric[O][S] ; Transitive[O][S]`
+```aton
+"PartialOrder" := <O, S> Reflexive[O][S] ; Antisymmetric[O][S] ; Transitive[O][S]
+```
 
 *NOTE*: it orders `S` without requiring every pair to be comparable.
 
@@ -92,28 +110,36 @@ PartialOrder
 Associative
 : the order of grouping is irrelevant.
 
-> `"Associative" := <O, S> O[(O[(a, b)], c)] == O[(a, O[(b, c)])]`
+```aton
+"Associative" := <O, S> O[(O[(a, b)], c)] == O[(a, O[(b, c)])]
+```
 
 ---
 
 Commutative
 : the order of operands is irrelevant.
 
-> `"Commutative" := <O, S> O[(a, b)] == O[(b, a)]`
+```aton
+"Commutative" := <O, S> O[(a, b)] == O[(b, a)]
+```
 
 ---
 
 Distributive
 : `O` distributes over a second `Operation` `P`.
 
-> `"Distributive" := <O, P, S> O[(a, P[(b, c)])] == P[(O[(a, b)], O[(a, c)])]`
+```aton
+"Distributive" := <O, P, S> O[(a, P[(b, c)])] == P[(O[(a, b)], O[(a, c)])]
+```
 
 ---
 
 Absorption
 : `O` and `P` absorb each other.
 
-> `"Absorption" := <O, P, S> O[(a, P[(a, b)])] == a ; P[(a, O[(a, b)])] == a`
+```aton
+"Absorption" := <O, P, S> O[(a, P[(a, b)])] == a ; P[(a, O[(a, b)])] == a
+```
 
 *NOTE*: it couples two operations in a `Lattice`.
 
@@ -122,7 +148,9 @@ Absorption
 LatinSquare
 : every `b` has a unique left and a unique right solution under each `a`.
 
-> `"LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x -> (O[(a, x)] == b)[x] }| == 1 ∧ |S ∩ { y -> (O[(y, a)] == b)[y] }| == 1)`
+```aton
+"LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x -> (O[(a, x)] == b)[x] }| == 1 ∧ |S ∩ { y -> (O[(y, a)] == b)[y] }| == 1)
+```
 
 *NOTE*: it defines a `Quasi-group`.
 
@@ -133,6 +161,8 @@ LatinSquare
 Jacobi
 : a weakened associativity used in Lie algebras.
 
-> `"Jacobi" := <O, S> O[(a, O[(b, c)])] + O[(b, O[(c, a)])] + O[(c, O[(a, b)])] == 0`
+```aton
+"Jacobi" := <O, S> O[(a, O[(b, c)])] + O[(b, O[(c, a)])] + O[(c, O[(a, b)])] == 0
+```
 
 *NOTE*: it also reads the addition `+` and the zero `0` of `S` itself, a second `Operation` that `S` carries beside `O`.

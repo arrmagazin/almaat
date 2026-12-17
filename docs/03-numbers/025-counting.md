@@ -14,14 +14,18 @@ Combinatorics is the counting over finite `Sets` and `Tuples`: every classical c
 Permutation
 : any bijective `Tuple` from `Interval[n]` onto itself.
 
-> `"π" :: <n> π: Interval[n] ⇒ Interval[n] ; π ∈ Injective ; π ∈ Surjective[Interval[n]]`
+```aton
+"π" :: <n> π: Interval[n] ⇒ Interval[n] ; π ∈ Injective ; π ∈ Surjective[Interval[n]]
+```
 
 ---
 
 Factorial
 : the count of `Permutation` of `Interval[n]`.
 
-> `"n!" := |({i < n} ⇒ Interval[n]) ∩ Injective|`
+```aton
+"n!" := |({i < n} ⇒ Interval[n]) ∩ Injective|
+```
 
 *NOTE*: recurrence: `0! := 1`, `(n + 1)! := (n + 1) × n!`.
 
@@ -30,7 +34,9 @@ Factorial
 Arrangement
 : an `Injective` `Tuple` `{i < k} ⇒ Interval[n]` (order matters).
 
-> `"A" := <n, k> Πi ∈ Interval[k]: n − i`
+```aton
+"A" := <n, k> Πi ∈ Interval[k]: n − i
+```
 
 *NOTE*: the falling factorial, n! / (n − k)!. Without `Injective` the count is an `Exponent`: `|{i < k} ⇒ Interval[n]|` is `n ↑ k`.
 
@@ -39,11 +45,13 @@ Arrangement
 Combination
 : a `Mask` over `Interval[n]` that picks `k` places: an `Arrangement` with its order dropped.
 
-> `"C" := <n, k> A[n][k] / A[k][k]`
->
-> `"BinomialCoefficient" := ∀n, k ∈ Numerals: C[n][k] = |{ S -> (S ⊆ Interval[n] ; |S| IS k)[S] }|`
->
-> `"BinomialSum" := { S -> |PowerSet[S]| = 2 ↑ |S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }`
+```aton
+"C" := <n, k> A[n][k] / A[k][k]
+
+"BinomialCoefficient" := ∀n, k ∈ Numerals: C[n][k] = |{ S -> (S ⊆ Interval[n] ; |S| IS k)[S] }|
+
+"BinomialSum" := { S -> |PowerSet[S]| = 2 ↑ |S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }
+```
 
 *NOTE*: `A[k][k]` is k!, so `C[n][k]` is n! / (k! × (n − k)!): the count of `Subs` of size `k` of `Interval[n]`. Summed over every `k`, it counts the `PowerSet` of a finite `Set`.
 
@@ -58,7 +66,9 @@ Combination
 Composition-of-Number
 : a `Tuple` of positive `Number` summing to `n`.
 
-> `"Composition-of-Number" :: <n, k> Composition-of-Number: {i < k} ⇒ Numerals ∖ @[0] ; (Σi ∈ Interval[k]: Composition-of-Number[i]) == n`
+```aton
+"Composition-of-Number" :: <n, k> Composition-of-Number: {i < k} ⇒ Numerals ∖ @[0] ; (Σi ∈ Interval[k]: Composition-of-Number[i]) == n
+```
 
 *NOTE*: an ordered partition of `n`. Distinct from [Composition](../01-aton/020-compose.md#composition) of `Atons`.
 
@@ -67,6 +77,8 @@ Composition-of-Number
 Partition-of-Number
 : any `Multiset` of positive `Number` summing to `n`.
 
-> `"Partition" :: <n> Partition ∈ Multiset[Numerals ∖ @[0]] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n`
+```aton
+"Partition" :: <n> Partition ∈ Multiset[Numerals ∖ @[0]] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n
+```
 
 *NOTE*: an unordered partition of `n`.

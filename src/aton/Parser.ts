@@ -1,4 +1,4 @@
-// Parser for the Aton notation: a formula line (`"Name" := …` or `"Name" :: …`) or a bare expression.
+// Parser for the Aton notation: a formula (`"Name" := …` or `"Name" :: …`) or a bare expression.
 
 import type { Def, Expr, Match, Pattern } from "./types";
 
@@ -53,7 +53,7 @@ export class Parser {
   static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
   static readonly BINDERS: ReadonlySet<string> = BINDERS;
 
-  /** A formula line: `"Name" := Formula`, `"Name" :: <arg…> Expr` or `Name { Match }`; a line with no head is refused. An operator head
+  /** A formula: `"Name" := Formula`, `"Name" :: <arg…> Expr` or `Name { Match }`; a line with no head is refused. An operator head
    * (`"A⁻¹"`) names the operator and takes its operand as the first arg. */
   static def(src: string): Def {
     const p = new Parser(tokenize(src));

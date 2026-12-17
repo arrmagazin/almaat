@@ -3,7 +3,7 @@
 //
 //   git ls-files 'docs/*.md' | xargs bun ../almaat/scripts/check-laws.ts [--also <dir>]...
 //
-// A law is a `> \`HEAD :: law\`` formula line whose head has no `:=`. A variable is a name of one
+// A law is a `HEAD :: law` formula of an ```aton fence (`formulasOf`) whose head has no `:=`. A variable is a name of one
 // letter, with optional subscripts or primes (`x`, `S₁`, `P'`); longer names are named Atons.
 // A variable is bound when the law names it:
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`,
@@ -17,10 +17,10 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { formulasOf } from "../src/aton/Book";
 
-const LAW_RE = /^> `([^`]+? :: [^`]+)`/;
 const AFTER_RE = /^<((?:[^<>]|<[^<>]*>)*)>\s*/;
-const HEAD_RE = /^> `"?([\p{L}][₀-₉']*)"?\s*(?:[:<{]|:=)/u;
+const HEAD_RE = /^"?([\p{L}][₀-₉']*)"?\s*(?:[:<{]|:=)/u;
 const TOKEN_RE = /[\p{L}][\p{L}\p{N}₀-₉ₙₖᵢ'⁻¹]*(?:-[\p{L}][\p{L}\p{N}]*)*/gu;
 const VARIABLE_RE = /^[\p{Lu}\p{Ll}][₀-₉ₙₖᵢ']*$/u;
 const INDEX_RE = /(?:[ΣΠ∃∀]|\b(?:max|min|argmax|argmin) )\s*([\p{L}][₀-₉']*(?:,\s*[\p{L}][₀-₉']*)*)/gu;
@@ -164,11 +164,11 @@ const terms = new Set([...files, ...others].flatMap((file) => termsIn(read(file)
 let laws = 0;
 const errors: string[] = [];
 for (const file of files) {
-  const lines = read(file);
-  const pageNames = lines.flatMap((line) => HEAD_RE.exec(line)?.[1] ?? []);
-  lines.forEach((line, n) => {
-    const span = LAW_RE.exec(line)?.[1];
-    if (!span) return;
+  const formulas = formulasOf(readFileSync(file, "utf8"));
+  const pageNames = formulas.flatMap((f) => HEAD_RE.exec(f.text)?.[1] ?? []);
+  formulas.forEach(({ line, text }) => {
+    const span = text.replace(/\s+/g, " ");
+    if (!span.includes(" :: ")) return;
     const [head, ...rest] = span.split(" :: ");
     if (head.includes(":=")) return;
     laws++;
@@ -180,7 +180,7 @@ for (const file of files) {
     const heads = namesIn(head.replace(/<.*>/, "").replace(/⁻¹/g, " "));
     const bound = new Set([...terms, ...pageNames, ...heads, ...params.flatMap((p) => namesIn(p.split(argLaw)[0]))]);
     const free = freeIn([...sets, body.slice(after?.[0].length ?? 0)].join(" ; "), bound);
-    if (free.length) errors.push(`${file}:${n + 1}: free ${free.join(", ")} in \`${span}\``);
+    if (free.length) errors.push(`${file}:${line}: free ${free.join(", ")} in \`${span}\``);
   });
 }
 for (const error of errors) console.error(`❌ ${error}`);

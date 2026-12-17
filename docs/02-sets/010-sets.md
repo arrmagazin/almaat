@@ -7,7 +7,9 @@ keywords: [sets]
 Set *(Sito)*
 : any `Aton` whose `Sponds` are `straight` or `empty`.
 
-> `"Set" :: { x -> #Set[x][x] } == Set`
+```aton
+"Set" :: { x -> #Set[x][x] } == Set
+```
 
 *HINT*: `#Set[x]` is `U` where `Set` holds at `x`, and `U[x]` is `x`, so `#Set[x][x]` is `x` there and `Z` elsewhere. The law asks `Set` to be this at every `x`: a `Set` answers each `Arg` with itself or with `Z`.
 
@@ -28,7 +30,9 @@ Set *(Sito)*
 OneOf ("belongs to")
 : an `Element` is *inside* a `Set`, not *outside*.
 
-> `"∈" := <S> #S`
+```aton
+"∈" := <S> #S
+```
 
 *NOTE*: for a `valent` `x`, `x ∈ S` is `S[x] IS x`. The short form puts the `Arg` on the left: `x ∈ S` is `∈[S][x]`.
 
@@ -37,14 +41,18 @@ OneOf ("belongs to")
 NotOneOf ("not belongs to")
 : the negation of `belongs to`.
 
-> `"∉" := <S> !.∈[S]`
+```aton
+"∉" := <S> !.∈[S]
+```
 
 ---
 
 Contains
 : the converse, said of the `Set` toward the `Element`.
 
-> `"∋" := <x> { S -> (x ∈ S)[S] }`
+```aton
+"∋" := <x> { S -> (x ∈ S)[S] }
+```
 
 *NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `straight` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
 
@@ -59,6 +67,8 @@ Contains
 Sole
 : the one `Element` of a `Set` that has exactly one.
 
-> `"ι" :: ∀S, a ∈ U: S == @[a] ⟹ ι[S] IS a`
+```aton
+"ι" :: ∀S, a ∈ U: S == @[a] ⟹ ι[S] IS a
+```
 
 *NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. The law holds up to `==`: any `Set` `== @[a]` gives `a`. It turns a `Class` that a law narrows to one `Aton` into that `Aton`, as `Slice` does with `Rank`.
