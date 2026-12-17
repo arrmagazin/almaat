@@ -1,6 +1,6 @@
 ---
 title: "Collections"
-description: "Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set."
+description: "Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Aton."
 keywords: [sets, collections]
 ---
 
@@ -65,3 +65,25 @@ Taxon *(Gatunak)*
 ```
 
 *HINT*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `Taxon[A] ∈ Cluster[DOM[A]]`.
+
+---
+
+Closed
+: the test that an `Aton` `F` sends every `Element` of a `Set` `S` back into `S`.
+
+```aton
+"Closed" := <F, S> ∀x ∈ S: F[x] ∈ S
+```
+
+*REF*: (algebra) closure property.
+
+---
+
+Closure
+: the least `Set` that holds a `Set` `S` and is `Closed` under an `Aton` `F`: the `Intersection` of all such `Sets`.
+
+```aton
+"Closure" := <F, S> ⋂[{ T ➔ (S ⊆ T ; Closed[F][T])[T] }]
+```
+
+*REF*: (set theory) closure of a set under a function.

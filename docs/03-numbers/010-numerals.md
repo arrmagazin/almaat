@@ -27,8 +27,10 @@ Induction
 : any `Set` that holds `Proston` and is closed under `Composition` with `A`.
 
 ```aton
-"Induction" :: <A> U ∈ Induction ; ∀x ∈ Induction: A.x ∈ Induction
+"Induction" :: <A> U ∈ Induction ; Closed[.[A]][Induction]
 ```
+
+*REF*: (set theory) inductive set.
 
 ---
 
@@ -36,8 +38,10 @@ Numerals *(Liqby)*
 : the least `Induction` of `Next`: the `Intersection` of them all.
 
 ```aton
-"Numerals" := ⋂[Induction[Next]]
+"Numerals" := Closure[.[Next]][{U}]
 ```
+
+*REF*: (set theory) closure of zero under the successor function; (Peano arithmetic) natural numbers.
 
 *NOTE*: it is a `Sub` of every `Induction` of `Next`. Its `Elements` are `U`, `Next`, `Next.Next`, `Next.Next.Next`, and so on.
 

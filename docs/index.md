@@ -26,7 +26,7 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 - [Subset and Difference](02-sets/012-subsets.md) — The Sub of a Set, the SubOf relation between two Sets, and the Diff of two Sets.
 - [Domain and Codomain](02-sets/013-domains.md) — Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective, and the Universal and Existential Quantifiers over a Set.
 - [Presence and Absence](02-sets/016-presence.md) — Presence of an Aton, the Universe closed under it, and the Complement and Absence of a Set.
-- [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, and the Cluster and Taxon that split a Set.
+- [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Aton.
 
 ## 03 — Numbers · Counting
 
