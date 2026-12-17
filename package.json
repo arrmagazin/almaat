@@ -2,7 +2,7 @@
   "name": "almaat",
   "type": "module",
   "displayName": "Almaat",
-  "description": "A layered knowledge base of foundational terms",
+  "description": "A theory of human thinking, built as one layered ontology from a single primitive",
   "version": "1.0.8",
   "author": "Almaat",
   "keywords": [
@@ -13,11 +13,11 @@
   "copyright": "© 2026 Almaat. All rights reserved.",
   "book": {
     "title": "ALMAAT",
-    "subtitle": "A general-purpose framework for cognitive modeling",
+    "subtitle": "A theory of human thinking",
     "author": "Almaat",
     "language": "en-US",
     "rights": "© 2026 Almaat. All rights reserved.",
-    "description": "One ontology built from a single primitive, up through the formal layer, dynamics, and intellect.",
+    "description": "A theory of human thinking: one ontology built from a single primitive, up through the formal layer, dynamics, and intellect.",
     "subject": [
       "Cognitive modeling",
       "Ontology",

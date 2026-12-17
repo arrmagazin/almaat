@@ -4,7 +4,7 @@ description: "Master index of the ALMAAT framework."
 keywords: [almaat]
 ---
 
-The book builds one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and intellect.
+The book builds a theory of human thinking: one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and intellect.
 
 ## 01 — Aton · The Primitive
 
