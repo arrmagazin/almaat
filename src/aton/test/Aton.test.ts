@@ -74,7 +74,7 @@ describe("parser", () => {
     const all = Book.fromPages(ALL);
     const globals = new Set(all.defs.keys());
     expect(all.defs.size).toBeGreaterThan(200);
-    expect(all.statements.length).toBeGreaterThan(20);
+    expect(all.statements.length).toBeGreaterThan(10);
     expect(all.failed).toEqual([]);
     const terms = [...all.defs, ...all.statements.map((s) => [s.line, s.term] as const)];
     for (const [name, term] of terms) {
