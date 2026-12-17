@@ -1,6 +1,6 @@
 ---
 title: "Formal Language"
-description: "How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, and the Theory derivable from an Axiom."
+description: "How a Language is built from binary Letters up through Alphabet, Word and Dictionary, and the Rules and Grammar that transform them."
 keywords: [language]
 ---
 
@@ -92,49 +92,4 @@ Conclusion *(Vyvod)*
 
 ```aton
 "Conclusion" := <Grammar> COD[{ p ➔ (p[0][0], p[|DOM[p]| − 1][1]) }.Paths[Rewriting[Grammar]]]
-```
-
-## Theories
-
-Expression *(Vyraz)*
-: `Word` produced by a `Conclusion` from a given input `Word`.
-
-```aton
-"Expression" := <Word, Conclusion> (Conclusion[0] == Word)[Conclusion[1]]
-```
-
----
-
-Theory *(Vyznanne)*
-: `Dictionary` of all `Expressions` derived from the `Word` within the `Grammar`.
-
-```aton
-"Theory" := <Word, Grammar> COD[Expression[Word].Conclusion[Grammar]]
-```
-
----
-
-Axiom *(Padvalina\*)*
-: any `Word` that no `Rewriting` of the given `Grammar` yields.
-
-```aton
-"Axiom" :: <Grammar> ∀r ∈ Rewriting[Grammar]: ![r[1] == Axiom]
-```
-
----
-
-Terminal *(Nazva)*
-: any `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
-
-```aton
-"Terminal" :: <Grammar> ∀r ∈ Rewriting[Grammar]: ![r[0] == Terminal]
-```
-
----
-
-Language *(Mova)*
-: `Dictionary` of all `Terminals` expressed from given `Axioms` within given `Grammar`.
-
-```aton
-"Language" := <Axioms, Grammar> Terminal[Grammar] ∩ ⋃[COD[{ a ➔ Theory[a][Grammar] }.Axioms]]
 ```

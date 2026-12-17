@@ -57,7 +57,8 @@ A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a 
 
 A `Language` grows from binary `Letters` into `Words`, a `Grammar` derives a `Theory`, and an `Opinion` states a belief in it.
 
-- [Formal Language](05-language/010-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, and the Theory derivable from an Axiom.
+- [Formal Language](05-language/010-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, and the Rules and Grammar that transform them.
+- [Theories](05-language/015-theories.md) — How a Grammar derives Expressions and a Theory from a Word, which Words are its Axioms and Terminals, and the Language they bound.
 - [Classification of Grammars](05-language/020-grammars.md) — The four nested classes of Grammar, Unrestricted, Context-sensitive, Context-free and Regular, each with the automaton that recognizes it.
 
 ## 06 — Chance · Uncertainty
