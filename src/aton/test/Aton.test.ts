@@ -117,11 +117,8 @@ describe("parser", () => {
     expect(print(law)).toBe("{ x -> ::[{ y -> y.x == x }] }");
   });
 
-  test("a typed arg `<a: T>` guards a formula and joins a law; the law may be omitted", () => {
-    expect(Parser.def('"F" := <a: T, b> b')).toEqual(Parser.def('"F" := <a, b> (a: T)[b]'));
-    expect(Parser.def('"F" := <a: S[b], b: T> F')).toEqual(Parser.def('"F" := <a, b> (a: S[b] ; b: T)[F]'));
-    expect(Parser.def('"M" :: <O: T> L')).toEqual(Parser.def('"M" :: <O> (O: T) ; L'));
-    expect(Parser.def('"M" :: <O: M ⨉ M ⇒ M>')).toEqual(Parser.def('"M" :: <O> O: M ⨉ M ⇒ M'));
+  test("an arg is a bare name: a typed arg `<a: T>` is refused", () => {
+    expect(() => Parser.def('"F" := <a: T, b> b')).toThrow();
     expect(() => Parser.def('"M" :: <O> ')).toThrow();
   });
 });

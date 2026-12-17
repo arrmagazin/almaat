@@ -11,7 +11,7 @@ The standard algebras built on `Structure`: each a `Set` under one or two `Opera
 Magma / Groupoid
 : any `Structure` with a single binary `Operation`.
 
-> `"Magma" :: <O: Magma ⨉ Magma ⇒ Magma>`
+> `"Magma" :: <O> O: Magma ⨉ Magma ⇒ Magma`
 
 ---
 

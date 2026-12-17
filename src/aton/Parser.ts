@@ -8,8 +8,6 @@ type Token = { kind: "name" | "op" | "punct" | "string"; text: string; at: numbe
 const NAME = /^(?:[@⊤⊥]|[\p{L}\p{N}][\p{L}\p{N}\p{M}'⁻¹₋₊]*(?:-[\p{L}][\p{L}\p{N}]*)*)/u;
 const MULTI = ["===", "==", ":=", "::", "->", "⁻¹"];
 const PUNCT = "()[]{}<>|,*";
-const OPEN = new Set(["(", "[", "{"]);
-const CLOSE = new Set([")", "]", "}"]);
 
 /** Infix levels, loosest first: `L := R` in a statement, `;`, the signature `X: T`, then the rest. `⟹`, `⇒` and `⟺`
  * group to the right; a chain of relations reads as `;`. */
@@ -100,26 +98,9 @@ export class Parser {
     this.next();
     const sign = this.next().text;
     if (sign !== ":=" && sign !== "::") throw new ParseError(`expected ':=' or '::' after "${head.text}"`);
-    const { names: args, typings } = this.args();
-    const guard = typings.reduceRight<Expr | undefined>(
-      (rest, t) => (rest ? { kind: "infix", op: ";", left: t, right: rest } : t),
-      undefined
-    );
-    if (sign === ":=") {
-      const body = this.body();
-      return {
-        kind: "define",
-        name: head.text,
-        formula: { args, body: guard ? { kind: "apply", fn: guard, arg: body } : body },
-      };
-    }
-    const law = this.peek() || !guard ? this.body() : undefined;
-    return {
-      kind: "law",
-      name: head.text,
-      args,
-      law: guard && law ? { kind: "infix", op: ";", left: guard, right: law } : ((law ?? guard) as Expr),
-    };
+    const args = this.args();
+    if (sign === ":=") return { kind: "define", name: head.text, formula: { args, body: this.body() } };
+    return { kind: "law", name: head.text, args, law: this.body() };
   }
 
   /** A formula body: top-level commas join their parts as `;` does (`Reflexive[O][S], Symmetric[O][S]`). */
@@ -132,41 +113,19 @@ export class Parser {
     return e;
   }
 
-  /** `<a, b: T>`: the arg names, and the typing `b: T` of each typed arg. */
-  private args(): { names: string[]; typings: Expr[] } {
+  /** `<a, b>`: the arg names. */
+  private args(): string[] {
     const names: string[] = [];
-    const typings: Expr[] = [];
-    if (!this.is("<")) return { names, typings };
+    if (!this.is("<")) return names;
     this.next();
     while (!this.is(">")) {
       const t = this.next();
       if (t.kind !== "name") throw new ParseError(`expected an arg name at ${t.at}`);
       names.push(t.text);
-      if (this.is(":")) {
-        this.next();
-        typings.push({ kind: "infix", op: ":", left: { kind: "name", name: t.text }, right: this.argType() });
-      }
       if (!this.is(">")) this.expect(",");
     }
     this.next();
-    return { names, typings };
-  }
-
-  /** An arg's type: the tokens up to the next `,` or `>` outside brackets. */
-  private argType(): Expr {
-    let depth = 0;
-    let j = this.i;
-    for (; j < this.tokens.length; j++) {
-      const text = this.tokens[j].text;
-      if (depth === 0 && (text === "," || text === ">")) break;
-      if (OPEN.has(text)) depth++;
-      else if (CLOSE.has(text)) depth--;
-    }
-    const p = new Parser(this.tokens.slice(this.i, j));
-    const type = p.expr();
-    p.end();
-    this.i = j;
-    return type;
+    return names;
   }
 
   private expr(level = 0): Expr {

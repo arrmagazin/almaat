@@ -18,7 +18,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 2NF
 : 1NF and every non-key attribute depends on the whole `Key`.
 
-> `"2NF" :: <K: KeyMask[2NF]> { (S, T) | * -> (S ⊆ K ∧ ![S == K] ∧ T ∩ K == Z) ⟹ Dependency[2NF][S][T] == Z | U }`
+> `"2NF" :: <K> K: KeyMask[2NF] ; { (S, T) | * -> (S ⊆ K ∧ ![S == K] ∧ T ∩ K == Z) ⟹ Dependency[2NF][S][T] == Z | U }`
 
 *NOTE*: a `Frame` whose non-key `Attributes` depend on the full key only; a partial dependency splits it into separate `Frames` linked by a `Reference`.
 
@@ -27,7 +27,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 3NF
 : 2NF and no transitive dependency between non-key attributes.
 
-> `"3NF" :: <K: KeyMask[3NF]> { (S, T) | * -> (S ∩ K == Z ∧ T ∩ K == Z) ⟹ Dependency[3NF][S][T] == Z | U }`
+> `"3NF" :: <K> K: KeyMask[3NF] ; { (S, T) | * -> (S ∩ K == Z ∧ T ∩ K == Z) ⟹ Dependency[3NF][S][T] == Z | U }`
 
 *NOTE*: non-key `Attributes` depend on the key directly, not through another non-key `Attribute`; a transitive chain is factored into its own `Frame`.
 
