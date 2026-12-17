@@ -41,9 +41,9 @@ Combination
 
 > `"C" := <n, k> A[n][k] / A[k][k]`
 >
-> `∀n, k ∈ Numerals: C[n][k] = |{ S -> (S ⊆ Interval[n] ; |S| IS k)[S] }|`
+> `"BinomialCoefficient" := ∀n, k ∈ Numerals: C[n][k] = |{ S -> (S ⊆ Interval[n] ; |S| IS k)[S] }|`
 >
-> `{ S -> |PowerSet[S]| = 2 ↑ |S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }`
+> `"BinomialSum" := { S -> |PowerSet[S]| = 2 ↑ |S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }`
 
 *NOTE*: `A[k][k]` is k!, so `C[n][k]` is n! / (k! × (n − k)!): the count of `Subs` of size `k` of `Interval[n]`. Summed over every `k`, it counts the `PowerSet` of a finite `Set`.
 
