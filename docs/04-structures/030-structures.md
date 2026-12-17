@@ -1,7 +1,25 @@
 ---
 title: "Structures"
-description: "The Structure: a Set of Dependencies under a law — Dependency, KeyMask, Key, and the Operations of each arity."
+description: "The Structure: a Set of Dependencies under a law — Subsignature, View, Dependency, KeyMask, Key, and the Operations of each arity."
 keywords: [structures]
+---
+
+Subsignature *(Padshyr)*
+: `Slice` of a `Signature`.
+
+```aton
+"Subsignature" := <S,M> Slice[M][S]
+```
+
+---
+
+View *(Vid)*
+: `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
+
+```aton
+"View" := <Origin,M> COD[Slice[M].Origin]
+```
+
 ---
 
 Dependency *(Zavisimost)*
@@ -11,7 +29,7 @@ Dependency *(Zavisimost)*
 "Dependency" :: <Origin, SourceMask, TargetMask> ∀p ∈ Origin: Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p]
 ```
 
-*NOTE*: the `Origin` (see [Signatures](020-signatures.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
+*NOTE*: the `Origin` holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
 *REF*: (relational databases) functional dependency X → Y.
 

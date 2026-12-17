@@ -1,6 +1,6 @@
 ---
 title: "Signatures"
-description: "The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Views, Subsignatures, Refinements and Regions."
+description: "The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Refinements and Regions."
 keywords: [structures, signatures]
 ---
 
@@ -35,17 +35,8 @@ Point *(Kropka)*
 
 ---
 
-Place *(Mesto)*
-: any `Set` of `Points` of one `Signature`.
-
-```aton
-"Place" :: <S> Place ⊆ Point[S]
-```
-
----
-
 Volume (Cartesian product) *(Obshar)*
-: `Place` of *all* `Points` of the `Signature`.
+: `Set` of *all* `Points` of the `Signature`.
 
 ```aton
 "Volume" := <S> Point[S]
@@ -57,34 +48,25 @@ Volume (Cartesian product) *(Obshar)*
 
 ---
 
+Place *(Mesto)*
+: any `Sub` of `Volume` of one `Signature`.
+
+```aton
+"Place" :: <S> Place ⊆ Volume[S]
+```
+
+---
+
 EndoVolume
 : `Volume` of an `EndoSignature`.
 
 ```aton
-"EndoVolume" := <S, n> {i < n} ⇒ S // classically S⨉ⁿ
+"EndoVolume" := <S, n> {i < n} ⇒ S // short S⨉ⁿ
 ```
 
 *NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 
-## Partials
-
-View *(Vid)*
-: `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
-
-```aton
-"View" := <Origin,M> COD[Slice[M].Origin]
-```
-
----
-
-Subsignature *(Padshyr)*
-: `Slice` of a `Signature`.
-
-```aton
-"Subsignature" := <S,M> Slice[M][S]
-```
-
----
+## Refinement
 
 Refinement
 : any `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
