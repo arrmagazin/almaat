@@ -35,7 +35,7 @@
     "start:vibe": "vibetron --dir ../../libs/arrmatura-books",
     "start:open": "npx --yes wait-on http://localhost:${PORT:-8091} && open http://localhost:${PORT:-8091}/",
     "stop": "lsof -t -sTCP:LISTEN -i tcp:${PORT:-8091},$(jq .vibePort project.json) | xargs -r kill -9",
-    "glossary": "git ls-files 'docs/*.md' | xargs arrmatura-books build-glossary",
+    "glossary": "find docs -name '*.md' | sort | xargs arrmatura-books build-glossary",
     "prebuild": "npm run glossary",
     "build": "npx --yes npm-run-all --parallel build:*",
     "build:ts": "arrmatura-web build",
@@ -48,13 +48,13 @@
     "gates": "npm run checks",
     "checks": "npx --yes npm-run-all --parallel check:*",
     "check:deps": "arrmatura-support check-deps",
-    "check:links": "git ls-files 'docs/*.md' | xargs arrmatura-books check-links",
-    "check:index": "git ls-files 'docs/*.md' | xargs arrmatura-books check-index",
-    "check:terms": "git ls-files 'docs/*.md' | xargs arrmatura-books check-terms --also ../gumanitarium/docs",
+    "check:links": "find docs -name '*.md' | sort | xargs arrmatura-books check-links",
+    "check:index": "find docs -name '*.md' | sort | xargs arrmatura-books check-index",
+    "check:terms": "find docs -name '*.md' | sort | xargs arrmatura-books check-terms --also ../gumanitarium/docs",
     "check:formula": "bun scripts/check-formula.ts docs/01-aton docs/02-sets docs/03-numbers docs/04-structures docs/05-language docs/06-chance docs/07-reality docs/08-intellect",
     "check:model": "bun test src/aton",
-    "check:laws": "git ls-files 'docs/*.md' | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",
-    "check:diagrams": "git ls-files -z 'docs/*.md' | xargs -0 arrmatura-markdown check-diagrams"
+    "check:laws": "find docs -name '*.md' | sort | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",
+    "check:diagrams": "find docs -name '*.md' -print0 | sort -z | xargs -0 arrmatura-markdown check-diagrams"
   },
   "esbuild": {
     "entryPoints": [
