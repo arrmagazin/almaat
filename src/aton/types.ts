@@ -1,6 +1,6 @@
 // The types of the Aton model: the grammar of `docs/01-aton/000-notation.md`, one type per rule, and the core term.
 
-/** `Aton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is a statement (`P: 2^S ⇒ Probability`). */
+/** `Aton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is a statement (`P: PowerSet[S] ⇒ Probability`). */
 export type Def =
   | { kind: "define"; name: string; formula: Formula }
   | { kind: "law"; name: string; args: string[]; law: Expr }

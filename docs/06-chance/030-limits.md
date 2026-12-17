@@ -7,7 +7,7 @@ keywords: [chance, probability, limits]
 Sample *(Vybarka\*)*
 : any `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-> `"Sample" :: <n, X> Sample: {i < n} ⇒ RandomVariable ; (∀i ∈ Interval[n]: Dist[Sample[i]] == Dist[X]) ; ∀J ∈ 2^Interval[n]: ∀x ∈ U: |J| > 0 ⟹ P[⋂[COD[{ i -> DOM[@[x[i]].Sample[i]] }.J]]] == Πi ∈ J: Dist[Sample[i]][x[i]]`
+> `"Sample" :: <n, X> Sample: {i < n} ⇒ RandomVariable ; (∀i ∈ Interval[n]: Dist[Sample[i]] == Dist[X]) ; ∀J ∈ PowerSet[Interval[n]]: ∀x ∈ U: |J| > 0 ⟹ P[⋂[COD[{ i -> DOM[@[x[i]].Sample[i]] }.J]]] == Πi ∈ J: Dist[Sample[i]][x[i]]`
 
 *NOTE*: *independent and identically distributed* (i.i.d.). The last law is the mutual independence of `Independent Events`: for every non-empty `Sub` `J` of the places and any values `x`, the joint `Probability` is the product of the `Distributions` — the same trial repeated with no memory. A `Queue` of two-valued ones is the classical *Bernoulli scheme*.
 

@@ -50,7 +50,7 @@ Branch
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Pair` joins the parts.
 
-> `"Connected" :: Connected ∈ Graph ; ∀S ∈ 2^Vertex[Connected]: (|S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ ∃a ∈ Connected: ![(a[0] ∈ S) == (a[1] ∈ S)]`
+> `"Connected" :: Connected ∈ Graph ; ∀S ∈ PowerSet[Vertex[Connected]]: (|S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ ∃a ∈ Connected: ![(a[0] ∈ S) == (a[1] ∈ S)]`
 
 ---
 

@@ -89,7 +89,7 @@ describe("parser", () => {
       const def = Parser.def(line);
       return def.kind === "statement" ? key(toTerm(def.expr, new Set())) : def.kind;
     };
-    expect(statement("P: 2^SampleSpace ⇒ Probability")).toBe(k("∈[⇒[^[2][SampleSpace]][Probability]][P]"));
+    expect(statement("P: PowerSet[SampleSpace] ⇒ Probability")).toBe(k("∈[⇒[PowerSet[SampleSpace]][Probability]][P]"));
     expect(statement("(a, b) + (c, d) := (a + c, b + d)")).toBe(k(":=[+[(a, b)][(c, d)]][(+[a][c], +[b][d])]"));
     expect(statement("Pc[B][A] = Pc[A][B] × P[A] / P[B]")).toBe(k("=[Pc[B][A]][/[×[Pc[A][B]][P[A]]][P[B]]]"));
     expect(Parser.def('"Unary" :: <S> Unary: S ⇒ S').kind).toBe("law");

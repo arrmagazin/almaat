@@ -18,7 +18,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 2NF
 : 1NF and every non-key attribute depends on the whole `Key`.
 
-> `"2NF" :: <K> K: KeyMask[2NF] ; ∀S ∈ 2^K: ∀T ∈ U: (![S == K] ∧ T ∩ K == Z) ⟹ Dependency[2NF][S][T] == Z`
+> `"2NF" :: <K> K: KeyMask[2NF] ; ∀S ∈ PowerSet[K]: ∀T ∈ U: (![S == K] ∧ T ∩ K == Z) ⟹ Dependency[2NF][S][T] == Z`
 
 *NOTE*: a `Frame` whose non-key `Attributes` depend on the full key only; a partial dependency splits it into separate `Frames` linked by a `Reference`.
 

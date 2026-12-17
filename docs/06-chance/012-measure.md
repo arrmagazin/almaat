@@ -16,7 +16,7 @@ Probability *(Veragodnasc\*)*
 Probability Measure / P *(Mera Veragodnasci\*)*
 : `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](012-measure.md#kolmogorov-axioms).
 
-> `P: 2^SampleSpace ⇒ Probability`
+> `P: PowerSet[SampleSpace] ⇒ Probability`
 
 *NOTE*: on a discrete `SampleSpace` every `Sub` is measurable, so the `PowerSet` plays the σ-algebra.
 

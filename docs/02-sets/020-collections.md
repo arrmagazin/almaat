@@ -36,14 +36,14 @@ Union *(Sojma)*
 PowerSet *(Gurba)*
 : the `Collection` of all `Sub` of the reference `Set`.
 
-> `"2^" := <S> Sub[S]`
+> `"PowerSet" := <S> Sub[S]`
 
 ---
 
 Cluster *(Kryga)*
 : a `Collection` that splits a `Set`: no two of its (`Parts` =: **`Fragments`**) share an `Element`, and their `Union` is that `Set`.
 
-> `"&" :: <S> & ⊆ 2^S ; ⋃[&] IS S ; ∀A, B ∈ &: A IS B ∨ A ∩ B IS Z`
+> `"&" :: <S> & ⊆ PowerSet[S] ; ⋃[&] IS S ; ∀A, B ∈ &: A IS B ∨ A ∩ B IS Z`
 
 ---
 

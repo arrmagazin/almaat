@@ -118,7 +118,7 @@ Lattice
 Complete Lattice
 : any `Lattice` with arbitrary meets and joins.
 
-> `"CompleteLattice" :: <meet, join> CompleteLattice ∈ Lattice[meet][join] ; ∀K ∈ 2^CompleteLattice: {⋀[K], ⋁[K]} ⊆ CompleteLattice`
+> `"CompleteLattice" :: <meet, join> CompleteLattice ∈ Lattice[meet][join] ; ∀K ∈ PowerSet[CompleteLattice]: {⋀[K], ⋁[K]} ⊆ CompleteLattice`
 
 ---
 
