@@ -101,7 +101,7 @@ Conditional
 ## Class
 
 Class
-: any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law's response is `valent`.
+: `Aton` that passes each `Arg` where a law `L` gives a `valent` response, and absorbs the rest.
 
 ```aton
 "::" := <L> { x ➔ #L[x][x] }
