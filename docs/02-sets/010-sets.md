@@ -5,7 +5,7 @@ keywords: [sets]
 ---
 
 Set *(Sito)*
-: any `Aton` whose `Sponds` are `straight` or `empty`: each passes unchanged through the `Ton` of its `Arg`.
+: any `Aton` whose `Sponds` are `straight` or `empty`.
 
 > `"Set" :: { x -> #Set[x][x] } == Set`
 
