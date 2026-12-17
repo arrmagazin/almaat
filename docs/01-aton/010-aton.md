@@ -48,8 +48,6 @@ Indicator
 
 > `"#" := { Z | * -> Z | U }`
 
-*HINT*: `#[Z]`: the `Arg` `Z` matches the first pattern `Z`, so the response is `Z`. `#[x]` for any other `x`: `Z` misses, `*` matches, so the response is `U`.
-
 ---
 
 Invertor
@@ -69,7 +67,7 @@ Veron (`⊤`)
 ---
 
 Also
-: `Aton` responding with its second `Arg` where the first is `upper` or `Veron`, otherwise `empty`.
+: `Aton` responding with its second `Arg` where the first one is `upper` or `Veron`, otherwise `empty`.
 
 > `";" := <L, M> { U | ⊤ | * -> M | M | Z }[L]`
 
