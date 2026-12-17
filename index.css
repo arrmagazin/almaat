@@ -1,5 +1,6 @@
 /* Web fonts load from <link> tags in www/index.html — a CSS @import chain swaps them in late and shifts
-   layout. The design is almaat's own: it left bombarbia's deep-space theme for the Treatise on 2026-12-17. */
+   layout. The design is almaat's own: it left bombarbia's deep-space theme for the Treatise on 2026-12-17.
+   DESIGN.md mirrors the tokens below: change both. */
 @import "tailwindcss";
 
 @source "../../libs/arrmatura-web/modules/**/*.xml";
