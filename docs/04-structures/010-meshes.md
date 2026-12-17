@@ -10,7 +10,7 @@ Pair
 : any `Tuple` of two `valent` `Atons`.
 
 ```aton
-"Pair" := Tuple[2][U]
+"Pair" := {i < 2} ⇒ U
 ```
 
 *DEF*: the first part of a `Pair` *called* **`Subject`**, and the second **`Object`**.
