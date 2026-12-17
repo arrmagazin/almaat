@@ -14,7 +14,7 @@ Sections `09-human` … `15-meta` continue in `../gumanitarium`. Its pages use t
 
 | Part | Rule |
 | --- | --- |
-| Formula | Every definition carries one, `Aton` aside: a formula in an `aton` fence, in the notation of [000-notation.md](../docs/01-aton/000-notation.md): a blank line ends it, `//` starts a comment. It has a head (`"Name" := …` or `"Name" :: …`). `check:formula` reads each with the model and refuses a formula with no head; `check:laws` refuses a law with a free variable. |
+| Formula | Every definition carries one, `Aton` aside: a formula in an `aton` fence, in the notation of [000-notation.md](../docs/01-aton/000-notation.md): a blank line ends it, `//` starts a comment, and no line holds a `{…}` inside another. It has a head (`"Name" := …` or `"Name" :: …`). `check:formula` reads each with the model and refuses a formula with no head or with nested braces on one line; `check:laws` refuses a law with a free variable. |
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | Sources | A page has no `Sources` section: its sources go under its title in [sources.md](../docs/sources.md). A `[^n]` footnote stays on its page. |
 | Model | `src/aton/` reads the formulas from the fences (`formulasOf` in `Book.ts`), parses them and converts them (α, β, η, `IS`); `check:model` runs its tests: cases from the core pages (`CORE` in `src/aton/test/Aton.test.ts`: `01-aton` and the `02-sets` pages before `020-collections.md`), and every formula of the book printed and parsed back. |

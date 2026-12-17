@@ -17,7 +17,9 @@ Proportion
 : `Equivalence` of `Ratios` by cross-multiplication.
 
 ```aton
-"≃" := { (p, q) | * -> { (r, s) | * -> p × s == r × q | Z } | Z } // short (p, q) ≃ (r, s)
+"≃" := { // short (p, q) ≃ (r, s)
+  (p, q) | * -> { (r, s) | * -> p × s == r × q | Z } | Z
+}
 ```
 
 ---

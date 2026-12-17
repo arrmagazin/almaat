@@ -1,5 +1,6 @@
 /// <reference types="node" />
-// Fails on a definition with no formula, and on a formula the model cannot read, one with no head among them. Run in this repo, as its
+// Fails on a definition with no formula, on a formula the model cannot read, one with no head among them, and on a
+// formula line that holds a `{…}` inside another (the outer one opens at the end of its line instead). Run in this repo, as its
 // `npm run check:formula`:
 //
 //   bun scripts/check-formula.ts docs/01-aton docs/02-sets … docs/08-intellect
@@ -14,6 +15,13 @@ import { join } from "node:path";
 import { Book, formulasOf } from "../src/aton/Book";
 
 const PRIMITIVE = "Aton";
+
+/** Whether `line` holds a `{…}` inside another: its brace depth, counted from the line's start, reaches 2. */
+const nestsBraces = (line: string): boolean => {
+  let depth = 0;
+  for (const ch of line) if ((depth += ch === "{" ? 1 : ch === "}" ? -1 : 0) > 1) return true;
+  return false;
+};
 
 const dirs = process.argv.slice(2);
 const files = dirs.flatMap((dir) =>
@@ -39,6 +47,9 @@ for (const file of files) {
     const text = starts.get(n + 1);
     if (text) {
       formulas.push({ at: `${file}:${n + 1}`, text });
+      text.split("\n").forEach((l, k) => {
+        if (nestsBraces(l)) errors.push(`${file}:${n + 1 + k}: nested braces on one line in \`${l.trim()}\``);
+      });
       if (term) term.formula = true;
     }
     if (line.startsWith("```")) fenced = !fenced;

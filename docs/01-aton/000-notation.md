@@ -4,7 +4,7 @@ description: "The Aton notation: a definition, a Formula, a Match, a Pattern, an
 keywords: [aton, grammar, notation]
 ---
 
-The Aton notation writes every formula of the book, in an `aton` code fence under its definition. A blank line ends a formula, and any other line continues it, so one formula may span several lines. `//` starts a comment that runs to the end of its line: `"/" := <p,q> (![q == 0])[(p, q)] // short p / q`.
+The Aton notation writes every formula of the book, in an `aton` code fence under its definition. A blank line ends a formula, and any other line continues it, so one formula may span several lines. A `{…}` that holds another opens at the end of its line, its body goes one indent deeper, and its `}` closes on a line of its own. `//` starts a comment that runs to the end of its line: `"/" := <p,q> (![q == 0])[(p, q)] // short p / q`.
 
 ```sh
 # *NOTE*: `X…` is a row of `X`, any length, joined by the mark around it: `|` in a Match, `,` in `<…>`, `(…)` and after a binder.

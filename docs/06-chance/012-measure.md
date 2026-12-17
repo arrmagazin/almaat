@@ -115,7 +115,9 @@ Laplace Rule
 : where every `Outcome` is equally likely, the `Probability` of an `Event` is its share of the `SampleSpace`.
 
 ```aton
-"LaplaceRule" := ∀A ∈ Event: |COD[{ ω -> P[{ω}] }.SampleSpace]| == 1 ⟹ P[A] == |A| / |SampleSpace|
+"LaplaceRule" := ∀A ∈ Event: |COD[{
+  ω -> P[{ω}]
+}.SampleSpace]| == 1 ⟹ P[A] == |A| / |SampleSpace|
 ```
 
 *NOTE*: the condition reads *every `Elementary Event` has the same `Probability`*: one value over all `Outcomes`.

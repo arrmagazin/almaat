@@ -172,7 +172,9 @@ Currying
 : `Aton` that turns an `Aton` over `Interval[2]` into one that responds to `x` with another `Aton` awaiting `y`.
 
 ```aton
-"curry" := <A> { x -> { y -> A[(x, y)] } }
+"curry" := <A> {
+  x -> { y -> A[(x, y)] }
+}
 ```
 
 *NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.

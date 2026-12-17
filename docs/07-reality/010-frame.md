@@ -43,7 +43,9 @@ Attribution
 : `Aton` *from* `Basis` *into* the `Field` of the `Frame`.
 
 ```aton
-"Attribution" := <M> { E -> { i -> M[i][E] } }
+"Attribution" := <M> {
+  E -> { i -> M[i][E] }
+}
 ```
 
 ---
