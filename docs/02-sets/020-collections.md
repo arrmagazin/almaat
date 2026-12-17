@@ -52,7 +52,7 @@ Cluster *(Kryga)*
 : a `Collection` that splits a `Set`: no two of its (`Parts` =: **`Fragments`**) share an `Element`, and their `Union` is that `Set`.
 
 ```aton
-"&" :: <S> & ⊆ PowerSet[S] ; ⋃[&] IS S ; ∀A, B ∈ &: A IS B ∨ A ∩ B IS Z
+"Cluster" :: <S> Cluster ⊆ PowerSet[S] ; ⋃[Cluster] IS S ; ∀A, B ∈ Cluster: A IS B ∨ A ∩ B IS Z
 ```
 
 ---
@@ -61,7 +61,7 @@ Taxon
 : a `Cluster` that splits `Domain` of an `Aton` by same `Sponds`.
 
 ```aton
-"%" := <A> COD[{ y ➔ DOM[@[y].A] }]
+"Taxon" := <A> COD[{ y ➔ DOM[@[y].A] }]
 ```
 
-*HINT*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `%[A] ∈ Cluster[DOM[A]]`.
+*HINT*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `Taxon[A] ∈ Cluster[DOM[A]]`.
