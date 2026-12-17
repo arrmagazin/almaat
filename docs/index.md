@@ -59,7 +59,6 @@ A `Language` grows from binary `Letters` into `Words`, a `Grammar` derives a `Th
 
 - [Formal Language](05-language/010-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, and the Theory derivable from an Axiom.
 - [Classification of Grammars](05-language/020-grammars.md) — The four nested classes of Grammar, Unrestricted, Context-sensitive, Context-free and Regular, each with the automaton that recognizes it.
-- [Knowledge](05-language/050-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept.
 
 ## 06 — Chance · Uncertainty
 
@@ -89,6 +88,7 @@ How static primitives become living systems that act: Frame → Process → Syst
 
 How a `Thesis` is carried forward: Form → Mechanism → Process.
 
+- [Knowledge](08-intellect/050-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept.
 - [Proof](08-intellect/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, the three bounds every logic runs into, and type theory, where a proof is a program.
 - [Computation](08-intellect/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
 - [Reasoning](08-intellect/080-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.

@@ -1,7 +1,7 @@
 ---
 title: "Knowledge"
 description: "The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept."
-keywords: [language, knowledge]
+keywords: [intellect, knowledge]
 ---
 
 ## Units of Belief
