@@ -5,7 +5,9 @@ import type { Def, Expr, Match, Pattern } from "./types";
 
 type Token = { kind: "name" | "op" | "punct" | "string"; text: string; at: number };
 
-const NAME = /^(?:[@⊤⊥]|[\p{L}\p{N}][\p{L}\p{N}\p{M}'⁻¹₋₊]*(?:-[\p{L}][\p{L}\p{N}]*)*)/u;
+const NAME = /^(?:[@⊤⊥]|[\p{L}\p{N}][\p{L}\p{N}\p{M}'₋₊]*(?:-[\p{L}][\p{L}\p{N}]*)*)/u;
+/** An operator head, the operator with its operand: `A⁻¹`. */
+const OPERATOR_HEAD = /^([\p{L}][\p{L}\p{N}]*)(⁻¹)$/u;
 const MULTI = ["===", "==", ":=", "::", "->", "⁻¹"];
 const PUNCT = "()[]{}<>|,*";
 
@@ -51,7 +53,8 @@ export class Parser {
   static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
   static readonly BINDERS: ReadonlySet<string> = BINDERS;
 
-  /** A formula line: `"Name" := Formula`, `"Name" :: <arg…> Expr`, `Name { Match }`, or a statement. */
+  /** A formula line: `"Name" := Formula`, `"Name" :: <arg…> Expr`, `Name { Match }`, or a statement. An operator head
+   * (`"A⁻¹"`) names the operator and takes its operand as the first arg. */
   static def(src: string): Def {
     const p = new Parser(tokenize(src));
     const def = p.def();
@@ -100,9 +103,19 @@ export class Parser {
     this.next();
     const sign = this.next().text;
     if (sign !== ":=" && sign !== "::") throw new ParseError(`expected ':=' or '::' after "${head.text}"`);
-    const args = this.args();
-    if (sign === ":=") return { kind: "define", name: head.text, formula: { args, body: this.body() } };
-    return { kind: "law", name: head.text, args, law: this.body() };
+    const [, operand, operator] = OPERATOR_HEAD.exec(head.text) ?? [];
+    const name = operator ?? head.text;
+    const args = [...(operand ? [operand] : []), ...this.args()];
+    if (sign === ":=") return { kind: "define", name, formula: { args, body: this.body() } };
+    if (operand) this.bindOperand(operand, operator);
+    return { kind: "law", name, args, law: this.body() };
+  }
+
+  /** In the law of an operator head, the operator on its operand is the bound name: `"A⁻¹" :: law` is
+   * `"⁻¹" :: <A> law`, where `A⁻¹` reads as the bare `⁻¹`. */
+  private bindOperand(operand: string, operator: string): void {
+    for (let k = this.i; k < this.tokens.length - 1; k++)
+      if (this.tokens[k].text === operand && this.tokens[k + 1].text === operator) this.tokens.splice(k, 1);
   }
 
   /** A formula body: top-level commas join their parts as `;` does (`Reflexive[O][S], Symmetric[O][S]`). */

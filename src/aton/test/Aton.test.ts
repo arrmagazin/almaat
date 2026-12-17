@@ -141,6 +141,15 @@ describe("parser", () => {
     expect(print(law)).toBe("{ x -> ::[{ y -> y.x == x }] }");
   });
 
+  test('an operator head names its operand: `"A⁻¹" :: law` is `"⁻¹" :: <A> law`, and `A⁻¹` is its bound name', () => {
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    const law = Parser.def('"A⁻¹" :: A⁻¹.A == DOM[A] ; A.A⁻¹ == COD[A]') as NamedDef;
+    expect(law.name).toBe("⁻¹");
+    expect(print(defTerm(law, new Set(["⁻¹"])))).toBe("{ x -> ::[{ y -> y.x == DOM[x] ; x.y == COD[x] }] }");
+    expect(k("Plus⁻¹.n")).toBe(k("⁻¹[Plus].n"));
+    expect(book.defs.has("⁻¹")).toBe(true);
+  });
+
   test('a law binds its name in infix use too: `A^U` under `"^" ::` applies the bound name', () => {
     const law = defTerm(Parser.def('"^" :: A^U IS U') as NamedDef, new Set(["^"]));
     expect(print(law)).toBe("::[{ x -> x[A][U] IS U }]");
