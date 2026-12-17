@@ -24,7 +24,7 @@ Next
 ---
 
 Induction
-: any `Set` that holds `Proston` and, with each of its `Elements`, that `Element` composed with `A`.
+: any `Set` that holds `Proston` and is closed under `Composition` with `A`.
 
 ```aton
 "Induction" :: <A> U ∈ Induction ; ∀x ∈ Induction: A.x ∈ Induction
