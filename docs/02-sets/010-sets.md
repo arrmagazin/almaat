@@ -8,10 +8,10 @@ Set *(Sito)*
 : any `Aton` whose `Sponds` are `straight` or `empty`.
 
 ```aton
-"Set" :: { x ➔ #Set[x][x] } == Set
+"Set" :: ::[Set] == Set
 ```
 
-*HINT*: `#Set[x]` is `U` where `Set` holds at `x`, and `U[x]` is `x`, so `#Set[x][x]` is `x` there and `Z` elsewhere. The law asks `Set` to be this at every `x`: a `Set` answers each `Arg` with itself or with `Z`.
+*HINT*: `::[Set]` is the `Class` whose law is `Set` itself: it answers `x` where `Set` holds at `x`, and `Z` elsewhere. The law asks `Set` to be that `Class`: a `Set` answers each `Arg` with itself or with `Z`.
 
 *NOTE*: Russell's `R { x ➔ (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
