@@ -6,6 +6,15 @@ keywords: [reality, system, participant, communication]
 
 ## Thing and Trajectory
 
+Thing<Entity> *(Shtuka)*
+: a `Queue` of `Attributions` of a single `Entity` across a `Flow`.
+
+```aton
+"Thing" := <F, E> { t ➔ Attribution[F[t]][E] }
+```
+
+---
+
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 

@@ -1,10 +1,10 @@
 ---
 title: "Frame"
-description: "Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it."
-keywords: [reality, frame, attribute, schema]
+description: "Frame as a static Tuple of Attributes over a common Basis, and the Field, Attribution, Entity, Form, Content, Quality and Sigma built on it."
+keywords: [reality, frame, attribute, form]
 ---
 
-## Definitions
+## Attribute and Frame
 
 Attribute *(Ulastivost)*
 : any `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
@@ -61,7 +61,7 @@ Entity *(Asobnik)*
 
 *REF*: (relational model) row.
 
----
+## Form and Content
 
 Form *(Forma)*
 : any `Sub` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
@@ -80,39 +80,6 @@ Content *(Zmest)*
 ```
 
 *NOTE*: a `Form` *covers* its `Content`.
-
-## Keys, Relations, Schema
-
-KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
-: any `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
-
-```aton
-"KeyAttribute" :: <Basis, Palette> KeyAttribute ∈ Attribute[Basis][Palette] ; KeyAttribute ∈ Injective
-```
-
----
-
-Reference (foreign key) *(Spasylka\*)*
-: `Attribute` who are `KeyAttribute` of other `Frames`.
-
-```aton
-"Reference" :: <Basis, Palette, K> Reference ∈ Attribute[Basis][Palette] ; COD[Reference] ⊆ COD[K]
-```
-
-*NOTE*: `K` is the `KeyAttribute` of the other `Frame`: each value of a `Reference` is one of its keys.
-
----
-
-Schema *(Skema)*
-: `Graph` of `References` between `Frames`.
-
-```aton
-"Schema" := <T, R> (T, R)
-```
-
-*NOTE*: `T` is the `Set` of `Frames`, `R` the `Set` of `References` between them.
-
-*REF*: (relational model) database schema.
 
 ---
 

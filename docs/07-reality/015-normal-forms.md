@@ -1,8 +1,43 @@
 ---
-title: "Normal Forms"
-description: "The relational normal forms 1NF, 2NF, 3NF and BCNF of a Frame, stated over its Attributes, KeyMask and Reference."
-keywords: [reality, frame, normal forms]
+title: "Keys and Normal Forms"
+description: "The keys and References that link Frames into a Schema, then the relational normal forms 1NF, 2NF, 3NF and BCNF stated over them."
+keywords: [reality, frame, schema, normal forms]
 ---
+
+## Keys and Schema
+
+KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
+: any `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
+
+```aton
+"KeyAttribute" :: <Basis, Palette> KeyAttribute ∈ Attribute[Basis][Palette] ; KeyAttribute ∈ Injective
+```
+
+---
+
+Reference (foreign key) *(Spasylka\*)*
+: `Attribute` who are `KeyAttribute` of other `Frames`.
+
+```aton
+"Reference" :: <Basis, Palette, K> Reference ∈ Attribute[Basis][Palette] ; COD[Reference] ⊆ COD[K]
+```
+
+*NOTE*: `K` is the `KeyAttribute` of the other `Frame`: each value of a `Reference` is one of its keys.
+
+---
+
+Schema *(Skema)*
+: `Graph` of `References` between `Frames`.
+
+```aton
+"Schema" := <T, R> (T, R)
+```
+
+*NOTE*: `T` is the `Set` of `Frames`, `R` the `Set` of `References` between them.
+
+*REF*: (relational model) database schema.
+
+## Normal Forms
 
 The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyMask` and `Reference`.
 

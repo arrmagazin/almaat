@@ -1,8 +1,41 @@
 ---
 title: "Long-Run Behavior"
-description: "What a Flow settles into over many Steps: Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it."
+description: "Where a Flow can go and what it settles into over many Steps: the Future of a State, Halt and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it."
 keywords: [reality, process, flow, ergodic]
 ---
+
+## Landmarks of a Flow
+
+Future<State> *(Majbutnee)*
+: `Set` of `State` accessible from a given `State`.
+
+```aton
+"Future" := <s> { x ➔ (∃k ∈ Time: T^k[s][x] > 0)[x] }
+```
+
+---
+
+Halt / Absorbing State *(Krant)*
+: any `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
+
+```aton
+"Halt" :: Circuit[Halt] = δ[Halt] ; Pc[Halt][Halt] = 1 ; TransitionMatrix[Halt][Halt] = 1
+```
+
+*NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.
+
+---
+
+Bifurcation *(Razvoda\*)*
+: any `State` whose `Circuit` distribution has more than one `State` in its `Support`.
+
+```aton
+"Bifurcation" :: |support[Circuit[Bifurcation]]| > 1
+```
+
+*NOTE*: a weighted branch — the `Circuit` assigns each next `State` its transition probability. The realized choice samples from that distribution; `Communication` from outside the `State` biases the weights. `Crisis` is a `State` at a `Bifurcation`.
+
+## Long Run
 
 Recurrent *(Zvarotny\*)*
 : any `State` returned to with probability 1.

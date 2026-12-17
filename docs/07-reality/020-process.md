@@ -1,6 +1,6 @@
 ---
 title: "Dynamic Processes"
-description: "Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its Circuit, the kinds of Circuit, and the landmarks of a Flow."
+description: "Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its State, its Generator and Circuit, and the kinds of Circuit."
 keywords: [reality, process, time, flow, circuit]
 ---
 
@@ -20,15 +20,6 @@ Flow *(Rux)*
 
 ```aton
 "Flow" :: <n, Basis, Palette> Flow: Time ⇒ Frame[n][Basis][Palette]
-```
-
----
-
-Thing<Entity> *(Shtuka)*
-: a `Queue` of `Attributions` of a single `Entity` across a `Flow`.
-
-```aton
-"Thing" := <F, E> { t ➔ Attribution[F[t]][E] }
 ```
 
 ---
@@ -67,7 +58,7 @@ Ingress *(Uvod\*)*
 "Ingress" :: <Q, t, Schema> Ingress IS Q[t] ; Ingress ∈ Schema[0]
 ```
 
-## Kinds of Circuit
+---
 
 Generator
 : any `Aton` that responds to a `Ingress` with a next `Frame`.
@@ -76,7 +67,7 @@ Generator
 "Generator" :: Generator: Ingress ⇒ Frame
 ```
 
----
+## Kinds of Circuit
 
 Circuit *(Dvigun)*
 : any `Set` of `CompleteGroup` with same-sized `Contexts` under `Normalization`.
@@ -86,6 +77,8 @@ Circuit *(Dvigun)*
 ```
 
 *NOTE*: a `Conditional Distribution` whose conditions are the `Contexts` of one length `n` — the `Circuit` responds to the last `n` `Words` with a `PD` over the next. The `Chain Rule` turns it into a `Probability Measure` over whole `Flows`.
+
+---
 
 memoryless
 : any `Circuit` whose distribution depends only on the present `State`, not on prior history.
@@ -137,56 +130,3 @@ periodic
 ```
 
 *NOTE*: `periodic[i]` is the `State` at `Step` `i`, as in `memoryless`.
-
-## Landmarks of a Flow
-
-Circumstances *(Varunki)*
-: the `State` bearing on a `Plan`'s evaluation that the `Plan` does not determine.
-
-```aton
-"Circumstances" :: <Plan> Circumstances ∈ State ; Circumstances ∈ DOM[Potency[Plan]]
-```
-
-*NOTE*: what an actor does not set — outcome, timing, and other participants' responses. `Circumstances` is what a `Paradigm` must track: see [Evolution](150-evolution.md).
-
----
-
-Potency *(Magna)*
-: an evaluation of a `Plan`, under given `Circumstances`.
-
-```aton
-"Potency" :: Potency: Plan ⇒ Circumstances ⇒ Number
-```
-
-*NOTE*: written `Potency[Plan][Circumstances]` for one `Plan`, `Potency[Paradigm][Circumstances]` for the `Paradigm` as a whole, and `PotencyIn[Plan][Paradigm][Circumstances]` where a `Plan` is evaluated within a specific `Paradigm`.
-
----
-
-Future<State> *(Majbutnee)*
-: `Set` of `State` accessible from a given `State`.
-
-```aton
-"Future" := <s> { x ➔ (∃k ∈ Time: T^k[s][x] > 0)[x] }
-```
-
----
-
-Halt / Absorbing State *(Krant)*
-: any `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
-
-```aton
-"Halt" :: Circuit[Halt] = δ[Halt] ; Pc[Halt][Halt] = 1 ; TransitionMatrix[Halt][Halt] = 1
-```
-
-*NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.
-
----
-
-Bifurcation *(Razvoda\*)*
-: any `State` whose `Circuit` distribution has more than one `State` in its `Support`.
-
-```aton
-"Bifurcation" :: |support[Circuit[Bifurcation]]| > 1
-```
-
-*NOTE*: a weighted branch — the `Circuit` assigns each next `State` its transition probability. The realized choice samples from that distribution; `Communication` from outside the `State` biases the weights. `Crisis` is a `State` at a `Bifurcation`.
