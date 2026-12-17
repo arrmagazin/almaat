@@ -57,7 +57,7 @@ Cluster *(Kryga)*
 
 ---
 
-Taxon
+Taxon *(Gatunak)*
 : a `Cluster` that splits `Domain` of an `Aton` by same `Sponds`.
 
 ```aton
