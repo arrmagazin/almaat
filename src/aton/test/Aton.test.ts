@@ -300,8 +300,8 @@ describe("IS: the same text, now or after conversion", () => {
       '"Z" := { * ➔ Z }',
       '"⊤" := { * ➔ U }',
       '"IS" := <A> { A ➔ U | * ➔ Z }',
-      '"==" := <A,B> { x ➔ A[x] IS B[x] } IS ⊤',
-      '"===" := <A,B> { x ➔ x[A] IS x[B] } IS ⊤',
+      '"==" := <A, B> { x ➔ A[x] IS B[x] } IS ⊤',
+      '"===" := <A, B> { x ➔ x[A] IS x[B] } IS ⊤',
       '"W" := { x ➔ W[x] }',
     ])
       b.define(line);
