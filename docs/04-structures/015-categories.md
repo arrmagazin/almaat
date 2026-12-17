@@ -17,6 +17,8 @@ Category
 
 *NOTE*: `Obj[C]` holds the *objects* of category theory: each a `Set`, hence an `Aton`, never a separate kind of entity. A `Category` is itself a `Set` of `Atons`, so nothing leaves the framework.
 
+*NOTE*: `Obj[Category] ⊆ Category` says the `Category` is `Closed` under `DOM` and under `COD`: `Closed[DOM][Category] ; Closed[COD][Category]`.
+
 *NOTE*: each member `A` is a `Morphism` from `DOM[A]` into `COD[A]`, and `A.DOM[A] == A == COD[A].A`. The categorical axioms (left and right unit, associativity, chain-composability) are the properties of [Composition](../01-aton/020-compose.md#composition), renamed, not re-asserted.
 
 *NOTE*: a `Category` whose members all go from one `X` into `X` (`DOM[A] == COD[A] == X`) is the classical view of a `Monoid`.
