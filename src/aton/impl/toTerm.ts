@@ -32,11 +32,11 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
       const op: Term = { t: "ref", name: e.op };
       return e.over ? app(op, go(e.over), lit) : app(op, lit);
     }
-    case "infix":
+    case "infix": {
       if (e.op === ":") return go({ ...e, op: "∈" });
-      return Parser.ARG_LEFT.has(e.op)
-        ? app({ t: "ref", name: e.op }, go(e.right), go(e.left))
-        : app({ t: "ref", name: e.op }, go(e.left), go(e.right));
+      const op = go({ kind: "name", name: e.op });
+      return Parser.ARG_LEFT.has(e.op) ? app(op, go(e.right), go(e.left)) : app(op, go(e.left), go(e.right));
+    }
     case "prefix":
       return app({ t: "ref", name: "." }, { t: "ref", name: e.op }, go(e.operand));
     case "match": {

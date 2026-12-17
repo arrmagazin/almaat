@@ -141,6 +141,11 @@ describe("parser", () => {
     expect(print(law)).toBe("{ x -> ::[{ y -> y.x == x }] }");
   });
 
+  test('a law binds its name in infix use too: `A^U` under `"^" ::` applies the bound name', () => {
+    const law = defTerm(Parser.def('"^" :: A^U IS U') as NamedDef, new Set(["^"]));
+    expect(print(law)).toBe("::[{ x -> x[A][U] IS U }]");
+  });
+
   test("an arg is a bare name: a typed arg `<a: T>` is refused", () => {
     expect(() => Parser.def('"F" := <a: T, b> b')).toThrow();
     expect(() => Parser.def('"M" :: <O> ')).toThrow();
