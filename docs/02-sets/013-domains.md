@@ -8,10 +8,10 @@ Domain *(Pryjom)*
 : `Set` of the `Args` that get a `valent` `Spond` from an `Aton`.
 
 ```aton
-"DOM" := <A> { x ➔ #A[x][x] }
+"DOM" := <A> ::[A]
 ```
 
-*NOTE*: `#A` is `A`'s own test: `Proston` where `A` gives a `valent` `Spond`, `Puston` elsewhere. Applied to the `Arg` once more, it passes the `Arg` on or absorbs it.
+*NOTE*: `::[A]` is the `Class` whose law is `A` itself: it passes each `Arg` where `A` gives a `valent` `Spond`, and absorbs the rest.
 
 ---
 
