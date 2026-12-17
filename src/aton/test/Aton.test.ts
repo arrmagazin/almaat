@@ -9,7 +9,7 @@ import { Parser } from "../Parser";
 import type { NamedDef } from "../types";
 
 const DOCS = `${import.meta.dir}/../../../docs`;
-const CORE = ["01-aton/010-aton", "01-aton/015-compare", "01-aton/020-compose", "01-aton/030-predicates", "01-aton/040-logicals", "02-sets/010-sets", "02-sets/012-subsets", "02-sets/013-domains", "02-sets/016-presence"].map((p) => `${DOCS}/${p}.md`);
+const CORE = ["01-aton/010-aton", "01-aton/015-compare", "01-aton/020-compose", "01-aton/030-predicates", "02-sets/010-sets", "02-sets/012-subsets", "02-sets/013-domains", "02-sets/016-presence"].map((p) => `${DOCS}/${p}.md`);
 const ALL = [DOCS, `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
   readdirSync(d, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${d}/${f}`] : []))
 );
@@ -156,8 +156,15 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("{ (a, b) | * -> b[a] | Z }[(p, q)]")).toBe("q[p]");
     expect(nf("{ (a, b) | * -> a | Z }[(p, q, r)]")).toBe("Z");
   });
-  test("the Logitron tables of 040-logicals.md", () => {
+  test("the Logitron tables of 030-predicates.md, read point by point through Hold", () => {
     expect(nf("(⊤ ∧ ⊤)[Z]")).toBe("U");
+    expect(nf("(U ∧ U)[v]")).toBe("U");
+    expect(nf("(U ∧ Z)[v]")).toBe("Z");
+    expect(nf("(U ∈ @[U] ∧ U IS U)[t]")).toBe("U");
+    expect(nf("(U ∨ Z)[t]")).toBe("U");
+    expect(nf("(U ⟹ Z)[t]")).toBe("Z");
+    expect(is("U ∧ U", "⊤")).toBe(true);
+    expect(nf("(U ∈ @[U] ; U IS U)[t]")).toBe("t");
     expect(nf("(⊤ ∧ !)[U]")).toBe("Z");
     expect(nf("(! ∨ ⊤)[U]")).toBe("U");
     expect(nf("(⊤ ⟹ !)[U]")).toBe("Z");

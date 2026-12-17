@@ -1,6 +1,6 @@
 ---
 title: "Equality"
-description: "Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality, and the Class of a law."
+description: "Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality, Class, and Conditional."
 keywords: [aton, equality, class]
 ---
 
@@ -88,3 +88,12 @@ Class
 *NOTE*: a literal inside a law ends with `| * -> U`, as in `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
 
 *REF*: class `{ x | φ(x) }` (set theory), with the law as `φ`.
+
+## Conditional
+
+Ternary Conditional
+: `Aton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
+
+> `"?:" := <C, A, B> { x -> { Z | * -> B | A }[#C[x]][x] }`
+
+*HINT*: it reads *if `C` then `A` else `B`*.

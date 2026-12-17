@@ -46,12 +46,11 @@
     "predeploy": "npm run build",
     "deploy": "firebase deploy --only hosting -P parlang",
     "check:deps": "arrmatura-support check-deps",
-    "gates": "npm run check:deps && npm run check:links && npm run check:index && npm run check:terms && npm run check:formula && npm run check:laws && npm run check:logitrons && npm run check:model && npm run check:diagrams",
+    "gates": "npm run check:deps && npm run check:links && npm run check:index && npm run check:terms && npm run check:formula && npm run check:laws && npm run check:model && npm run check:diagrams",
     "check:links": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-links.ts",
     "check:index": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-index.ts",
     "check:terms": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-terms.ts --also ../gumanitarium/docs",
     "check:formula": "bun scripts/check-formula.ts docs/01-aton docs/02-sets docs/03-numbers docs/04-structures docs/05-language docs/06-chance docs/07-reality docs/08-intellect",
-    "check:logitrons": "bun scripts/check-logitrons.ts docs/01-aton/040-logicals.md",
     "check:model": "bun test src/aton",
     "check:laws": "git ls-files 'docs/*.md' | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",
     "check:diagrams": "git ls-files -z 'docs/*.md' | xargs -0 bun ../../libs/arrmatura-markdown/scripts/check-diagrams.ts"
