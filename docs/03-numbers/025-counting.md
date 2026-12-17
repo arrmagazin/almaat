@@ -41,7 +41,7 @@ Combination
 
 > `"C" := <n, k> A[n][k] / A[k][k]`
 >
-> `{ (n, k) | * -> C[n][k] = |{ S -> (S ⊆ Interval[n] ∧ |S| IS k)[S] }| | U }`
+> `{ (n, k) | * -> C[n][k] = |{ S -> (S ⊆ Interval[n] ; |S| IS k)[S] }| | U }`
 >
 > `{ S -> |2^S| = 2 ↑ |S| = Σk ∈ Interval[|S| + 1]: C[|S|][k] }`
 

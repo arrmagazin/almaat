@@ -32,7 +32,7 @@ System *(Svarga)*
 Participant *(Udelnik)*
 : any `Thing` that produces `Communication` toward another `Thing`.
 
-> `"Participant" :: |{ (F, E) | * -> (Participant IS Thing[F][E])[(F, E)] | Z }| > 0 ; |{ Q -> (![Q IS Participant] ∧ ![Communication[Participant][Q] IS Z])[Q] }| > 0`
+> `"Participant" :: |{ (F, E) | * -> (Participant IS Thing[F][E])[(F, E)] | Z }| > 0 ; |{ Q -> (![Q IS Participant] ; ![Communication[Participant][Q] IS Z])[Q] }| > 0`
 
 *NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
 
@@ -77,7 +77,7 @@ Attention *(Uvaga)*
 Environment *(Aserodde)*
 : the part of the `System` that has mutual `Communication` with a `Participant`.
 
-> `"Environment" := <P, S> { Q -> (Q ∈ S ∧ ![Communication[P][Q] IS Z] ∧ ![Communication[Q][P] IS Z])[Q] }`
+> `"Environment" := <P, S> { Q -> (Q ∈ S ; ![Communication[P][Q] IS Z] ; ![Communication[Q][P] IS Z])[Q] }`
 
 *NOTE*: the `Participant`'s local neighborhood — the subset of the `System` it actually exchanges `Behavior`/`Attention` with.
 
@@ -95,7 +95,7 @@ Interface *(Oblik)*
 Coupling *(Spluq)*
 : the persistence of mutual `Communication` between two `Participants` across multiple `Step`s.
 
-> `"Coupling" := <A, B> |{ i -> (![Communication[A][B][i] IS Z] ∧ ![Communication[B][A][i] IS Z])[i] }|`
+> `"Coupling" := <A, B> |{ i -> (![Communication[A][B][i] IS Z] ; ![Communication[B][A][i] IS Z])[i] }|`
 
 *NOTE*: `Communication[A][B][i]` is that `Communication` at `Step` `i`.
 
@@ -104,6 +104,6 @@ Coupling *(Spluq)*
 Feedback *(Vodguk)*
 : a `Composition` in which a `Participant`'s `Behavior` flows, through other `Participant`s, back into its own `Attention`.
 
-> `"Feedback" := <A, G> |{ C -> (C ∈ Cycle[G] ∧ Vertex[A][C])[C] }| > 0`
+> `"Feedback" := <A, G> |{ C -> (C ∈ Cycle[G] ; A ∈ Vertex[C])[C] }| > 0`
 
 *NOTE*: `G` is the `Graph` of `Couplings` between `Participants`. Positive `Feedback` amplifies divergence from a `State`; negative `Feedback` restores it.

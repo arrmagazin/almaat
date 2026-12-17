@@ -96,7 +96,7 @@ Slice *(Zrez)*
 Tuple Space
 : `Set` of `Tuples` shared between participants and read by `Mask` rather than by `Key`.
 
-> `"read" := <S,Mask,pattern> { t -> (t ∈ S ∧ Slice[Mask][t] IS pattern)[t] }`
+> `"read" := <S,Mask,pattern> { t -> (t ∈ S ; Slice[Mask][t] IS pattern)[t] }`
 
 *NOTE*: the `Mask` leaves positions free, so one read matches a whole `Cluster` of `Tuples` — addressing by shape, not by identity. This lets participants coordinate without naming each other, the basis of distributed coordination.
 
