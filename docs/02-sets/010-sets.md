@@ -17,13 +17,13 @@ Set *(Sito)*
 
 *NOTE*: every `Spond` of a `Set` is `constructive`, while a `Class` may have a `divergent` one where its law never halts, as Russell's does at `R`. A `Class` is a `Set` only when its law halts at every `Arg`.
 
-*NOTE*: in set theory, a proper class is too large to be a set. Here a `Class` fails to be a `Set` by a `divergent` `Spond`, not by size. Russell's fails both ways.
-
 *NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a ➔ a | b ➔ b | * ➔ Z }`.
 
 *DEF*: a `valent` `Spond` of a `Set` *called* **`Element`** *(Druska)*.
 
 *REF*: (set theory) set; (set theory) proper class: a `Class` that is no `Set`, as Russell's.
+
+*REF*: (set theory) a proper class is too large to be a set. Here a `Class` fails to be a `Set` by a `divergent` `Spond`, not by size. Russell's fails both ways.
 
 ---
 
