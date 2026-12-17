@@ -19,10 +19,10 @@ Codomain *(Vydaqa)*
 : `Set` of the `valent` `Sponds` of an `Aton`.
 
 ```aton
-"COD" := <A> { y ➔ #[DOM[@[y].A]][y] }
+"COD" := <A> ::[{ y ➔ @[y].A }]
 ```
 
-*NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
+*NOTE*: `@[y].A` keeps the `Sponds` of `A` that are `y`, and absorbs the rest: it is `Puston` unless some `Arg` reaches `y`, so its `Class` passes `y` on where one does.
 
 ---
 
