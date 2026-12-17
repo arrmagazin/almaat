@@ -32,9 +32,9 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 
 The `Numbers` are the chains of `Next`, the `Tuples` run over them, and the `Integers` and `Rationals` are built from both.
 
-- [Numerals](03-numbers/010-numerals.md) — Numbers built from Next, the Scoring Atons that respond with them, their Iterates and order, and Add, Times, Subtraction and Divisibility.
+- [Numerals](03-numbers/010-numerals.md) — Numbers built from Next, their Iterates and order, and Add, Times, Subtraction and Divisibility.
 - [Sequences](03-numbers/020-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
-- [Counting](03-numbers/025-counting.md) — Combinatorics as counting over finite Sets and Tuples: Permutation, Factorial, Arrangement, Combination, and the compositions and partitions of a Number.
+- [Counting](03-numbers/025-counting.md) — Combinatorics as counting over finite Sets and Tuples: Scoring and Multiset, Permutation, Factorial, Arrangement, Combination, and the compositions and partitions of a Number.
 - [Integers](03-numbers/030-integers.md) — Integers as Tuples of Numbers, their Negation, and Integer Arithmetic.
 - [Rational Numbers](03-numbers/040-rationals.md) — Ratios of Integers, their Proportion, the Rationals, and Rational Arithmetic.
 - [Complex Numbers](03-numbers/050-complex.md) — Complexes as Tuples of two Rationals, the Imaginary Unit, the Conjugate, and Complex Arithmetic.

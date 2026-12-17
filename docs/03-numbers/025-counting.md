@@ -1,6 +1,6 @@
 ---
 title: "Counting"
-description: "Combinatorics as counting over finite Sets and Tuples: Permutation, Factorial, Arrangement, Combination, and the compositions and partitions of a Number."
+description: "Combinatorics as counting over finite Sets and Tuples: Scoring and Multiset, Permutation, Factorial, Arrangement, Combination, and the compositions and partitions of a Number."
 keywords: [numbers, counting, combinatorics]
 ---
 
@@ -17,6 +17,21 @@ Permutation
 ```aton
 "π" :: <n> π: Interval[n] ⇒ Interval[n] ; π ∈ Injective ; π ∈ Surjective[Interval[n]]
 ```
+
+---
+
+Scoring
+: any `Aton` whose `Sponds` are `Numbers`.
+
+```aton
+"Scoring" :: COD[Scoring] ⊆ Numerals
+
+"Multiset" :: <S> Multiset: S ⇒ Number
+```
+
+*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`, allowing multiplicity.
+
+*REF*: (combinatorics) **`Multiset`**.
 
 ---
 

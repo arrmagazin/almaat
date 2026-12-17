@@ -1,6 +1,6 @@
 ---
 title: "Numerals"
-description: "Numbers built from Next, the Scoring Atons that respond with them, their Iterates and order, and Add, Times, Subtraction and Divisibility."
+description: "Numbers built from Next, their Iterates and order, and Add, Times, Subtraction and Divisibility."
 keywords: [numbers, numerals]
 ---
 
@@ -55,21 +55,6 @@ Number *(Lik)*
 ```aton
 "Number" :: Number ∈ Numerals
 ```
-
----
-
-Scoring
-: any `Aton` whose `Sponds` are `Numbers`.
-
-```aton
-"Scoring" :: COD[Scoring] ⊆ Numerals
-
-"Multiset" :: <S> Multiset: S ⇒ Number
-```
-
-*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`, allowing multiplicity.
-
-*REF*: (combinatorics) **`Multiset`**.
 
 ## Numeric arithmetic
 
