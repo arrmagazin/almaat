@@ -5,10 +5,7 @@ keywords: [structures]
 ---
 
 Dependency *(Zavisimost)*
-: any `Aton` that responds:
-
-- to the `Slice` of a `Point` under (one `Mask` =: **`SourceMask`**)
-- with the `Slice` of the *same* `Point` under (another `Mask` =: **`TargetMask`**), for *every* `Point` of the `Origin`.
+: any `Aton` that responds to the `Slice` of each `Point` of the `Origin` under (one `Mask` =: **`SourceMask`**) with the `Slice` of the same `Point` under (another `Mask` =: **`TargetMask`**).
 
 ```aton
 "Dependency" :: <Origin, SourceMask, TargetMask> ∀p ∈ Origin: Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p]
