@@ -138,6 +138,7 @@ export class Parser {
   private args(): { names: string[]; laws: Expr[] } {
     const names: string[] = [];
     const laws: Expr[] = [];
+    const later: [string[], number][] = [];
     if (!this.is("<")) return { names, laws };
     this.next();
     while (!this.is(">")) {
@@ -147,7 +148,7 @@ export class Parser {
       if (ARG_LAWS.has(this.peek()?.text ?? "")) {
         const op = this.next().text;
         const arg: Expr = { kind: "name", name: t.text };
-        const other = this.argLaw();
+        const other = this.argLaw(later, names.length);
         // `S ∋ x` gives `S`, not `U`: as a guard it reads `x ∈ S`; `a :: P` is `a` passing `P` (030-predicates.md, Hold)
         const hold: Expr = { kind: "apply", fn: { kind: "name", name: "Hold" }, arg: other };
         laws.push(
@@ -161,11 +162,15 @@ export class Parser {
       if (!this.is(">")) this.expect(",");
     }
     this.next();
+    for (const [used, after] of later)
+      for (const name of names.slice(after))
+        if (used.includes(name)) throw new ParseError(`an arg's law names '${name}', an arg after it`);
     return { names, laws };
   }
 
-  /** The Expr of an arg's law: the tokens up to the next `,` or `>` outside brackets, so a `>` in it takes brackets. */
-  private argLaw(): Expr {
+  /** The Expr of an arg's law: the tokens up to the next `,` or `>` outside brackets, so a `>` in it takes brackets.
+   * Its names go to `later`, with the count of args before them: a law names no arg after its own. */
+  private argLaw(later: [string[], number][], after: number): Expr {
     let depth = 0;
     let j = this.i;
     for (; j < this.tokens.length; j++) {
@@ -174,7 +179,9 @@ export class Parser {
       if ("([{".includes(text)) depth++;
       else if (")]}".includes(text)) depth--;
     }
-    const p = new Parser(this.tokens.slice(this.i, j));
+    const tokens = this.tokens.slice(this.i, j);
+    later.push([tokens.flatMap((tk) => (tk.kind === "name" ? [tk.text] : [])), after]);
+    const p = new Parser(tokens);
     const e = p.expr();
     p.end();
     this.i = j;

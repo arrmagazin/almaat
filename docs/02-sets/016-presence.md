@@ -7,7 +7,7 @@ keywords: [sets, universe]
 Presence
 : `Set` of all `Aton` whose `Domain` or `Codomain` contains the reference `Aton`.
 
-> `"APPEAR" := <a ∈ DOM[x] ∪ COD[x], x> x`
+> `"APPEAR" := <a, x> (a ∈ DOM[x] ∪ COD[x])[x]`
 
 *NOTE*: the existential scope of an entity — every context in which it participates.
 

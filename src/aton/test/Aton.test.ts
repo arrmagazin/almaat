@@ -159,10 +159,10 @@ describe("parser", () => {
     expect(k('"F" := <a ∈ T, b ⊆ a> b')).toBe(k('"F" := <a, b> (a ∈ T ; b ⊆ a)[b]'));
     expect(k('"F" := <a ∈ T, b> b')).not.toBe(k('"F" := <a, b ∈ T> b'));
     expect(k('"M" :: <S ⊆ U> M ∈ S')).toBe(k('"M" :: <S> S ⊆ U ; M ∈ S'));
-    expect(k('"F" := <a ∋ b, b ∉ T> a')).toBe(k('"F" := <a, b> (b ∈ a ; b ∉ T)[a]'));
+    expect(k('"F" := <b ∉ T, a ∋ b> a')).toBe(k('"F" := <b, a> (b ∉ T ; b ∈ a)[a]'));
     expect(k('"M" :: <O :: Associative> M ∈ O')).toBe(k('"M" :: <O> Hold[Associative][O] ; M ∈ O'));
-    expect(k('"F" := <a ∈ T[b] ∪ (V > W), b> a')).toBe(k('"F" := <a, b> (a ∈ T[b] ∪ (V > W))[a]'));
-    for (const line of ['"F" := <a: T, b> b', '"F" := <a ∈ > a', '"F" := <a ⊄ T> a', '"M" :: <O> '])
+    expect(k('"F" := <b, a ∈ T[b] ∪ (V > W)> a')).toBe(k('"F" := <b, a> (a ∈ T[b] ∪ (V > W))[a]'));
+    for (const line of ['"F" := <a: T, b> b', '"F" := <a ∈ > a', '"F" := <a ∈ T[b], b> a', '"F" := <a ⊄ T> a', '"M" :: <O> '])
       expect(() => Parser.def(line)).toThrow();
     const call = (line: string, arg: string) => nf(`(${print(defTerm(Parser.def(line), new Set(book.defs.keys())))})[${arg}]`);
     expect(call('"F" := <a ∈ U> a', "U")).toBe("U");
