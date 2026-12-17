@@ -8,18 +8,18 @@ Set *(Sito)*
 : any `Aton` whose `Sponds` are `straight` or `empty`.
 
 ```aton
-"Set" :: { x -> #Set[x][x] } == Set
+"Set" :: { x ➔ #Set[x][x] } == Set
 ```
 
 *HINT*: `#Set[x]` is `U` where `Set` holds at `x`, and `U[x]` is `x`, so `#Set[x][x]` is `x` there and `Z` elsewhere. The law asks `Set` to be this at every `x`: a `Set` answers each `Arg` with itself or with `Z`.
 
-*NOTE*: Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
+*NOTE*: Russell's `R { x ➔ (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
 *NOTE*: every `Spond` of a `Set` is `constructive`, while a `Class` may have a `divergent` one where its law never halts, as Russell's does at `R`. A `Class` is a `Set` only when its law halts at every `Arg`.
 
 *NOTE*: in set theory, a proper class is too large to be a set. Here a `Class` fails to be a `Set` by a `divergent` `Spond`, not by size. Russell's fails both ways.
 
-*NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
+*NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a ➔ a | b ➔ b | * ➔ Z }`.
 
 *DEF*: a `valent` `Spond` of a `Set` *called* **`Element`** *(Druska)*.
 
@@ -51,7 +51,7 @@ Contains
 : the converse, said of the `Set` toward the `Element`.
 
 ```aton
-"∋" := <x> { S -> (x ∈ S)[S] }
+"∋" := <x> { S ➔ (x ∈ S)[S] }
 ```
 
 *NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `straight` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.

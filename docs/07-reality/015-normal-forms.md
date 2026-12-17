@@ -13,7 +13,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 "1NF" :: <n, Basis, Palette> 1NF ∈ Frame[n][Basis][Palette]
 ```
 
-*NOTE*: an `Attribution` `{ i -> M[i][E] }` gives each `Attribute` one `Spond` from its `Codomain`, atomic by construction.
+*NOTE*: an `Attribution` `{ i ➔ M[i][E] }` gives each `Attribute` one `Spond` from its `Codomain`, atomic by construction.
 
 ---
 

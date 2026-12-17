@@ -46,7 +46,7 @@ Freedom *(Svaboda)*
 : a `Participant`'s independence from `Communication` that would coerce a change of its `Paradigm`.
 
 ```aton
-"Freedom" := <A> { c -> (Accessible[A][Z] ⊆ Accessible[A][c])[c] }
+"Freedom" := <A> { c ➔ (Accessible[A][Z] ⊆ Accessible[A][c])[c] }
 ```
 
 *NOTE*: always relative to specified `Communication` — never absolute.
@@ -57,7 +57,7 @@ Constraint *(Skuta)*
 : the set of `Communication` that limit the range of accessible `Plan` for a `Participant` `A`.
 
 ```aton
-"Constraint" := <A> { c -> (Accessible[A][Z] ⊄ Accessible[A][c])[c] }
+"Constraint" := <A> { c ➔ (Accessible[A][Z] ⊄ Accessible[A][c])[c] }
 ```
 
 *NOTE*: `Accessible[A][c]` is the `Set` of `Plan`s open to `A` under the `Communication` `c`, and `Accessible[A][Z]` the ones open with none: `c` limits `A` when some `Plan` open without it is closed under it. Dual to `Freedom`: growth comes from navigating constraints, not from removing them, and a useful `Constraint` becomes the scaffold of `Mastery`.
@@ -101,7 +101,7 @@ Crisis *(Zlam\*)*
 : a `State` at a `Bifurcation`: the existing `Paradigm` `P` is inadequate to current `Circumstances` `C` — its `Potency` is at most a tolerance `ε` — AND no replacement `Paradigm` in the `Set` `A` of attainable ones does better.
 
 ```aton
-"Crisis" := <P,C,A,ε> Potency[P][C] ≤ ε ∧ |A ∩ { x -> (Potency[x][C] > Potency[P][C])[x] }| < 1
+"Crisis" := <P,C,A,ε> Potency[P][C] ≤ ε ∧ |A ∩ { x ➔ (Potency[x][C] > Potency[P][C])[x] }| < 1
 ```
 
 *NOTE*: the branching point: `Improvement` is no longer sufficient, so either `Breakthrough` yields a new `Paradigm`, or the `Agent`'s capacity to participate in the `System` collapses.

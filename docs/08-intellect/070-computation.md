@@ -134,5 +134,5 @@ Correctness *(Slushnasc\*)*
 : satisfaction of an algorithm's actual computation with respect to a priori defined specification.
 
 ```aton
-"Correctness" :: <S> { x -> S[(x, Correctness[x])] IS U }
+"Correctness" :: <S> { x ➔ S[(x, Correctness[x])] IS U }
 ```

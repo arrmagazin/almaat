@@ -28,7 +28,7 @@ Thing<Entity> *(Shtuka)*
 : a `Queue` of `Attributions` of a single `Entity` across a `Flow`.
 
 ```aton
-"Thing" := <F, E> { t -> Attribution[F[t]][E] }
+"Thing" := <F, E> { t ➔ Attribution[F[t]][E] }
 ```
 
 ---
@@ -46,7 +46,7 @@ Process *(Praces\*)*
 : any `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
 ```aton
-"Process" :: <G, n> DOM[Process] == Time ; ∀i ∈ Time: Process[i + n + 1] IS G[{ j -> (j ≤ n)[Process[i + j]] }]
+"Process" :: <G, n> DOM[Process] == Time ; ∀i ∈ Time: Process[i + n + 1] IS G[{ j ➔ (j ≤ n)[Process[i + j]] }]
 ```
 
 ---
@@ -124,7 +124,7 @@ deterministic
 : any `Circuit` whose distribution is a `Point Mass` — one `State` carries all the probability.
 
 ```aton
-"deterministic" :: { i -> |support[deterministic[i]]| IS 1 }
+"deterministic" :: { i ➔ |support[deterministic[i]]| IS 1 }
 ```
 
 ---
@@ -166,7 +166,7 @@ Future<State> *(Majbutnee)*
 : `Set` of `State` accessible from a given `State`.
 
 ```aton
-"Future" := <s> { x -> (∃k ∈ Time: T^k[s][x] > 0)[x] }
+"Future" := <s> { x ➔ (∃k ∈ Time: T^k[s][x] > 0)[x] }
 ```
 
 ---

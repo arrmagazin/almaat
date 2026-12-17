@@ -8,7 +8,10 @@ Integer *(Cely Lik)*
 : `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
 
 ```aton
-"Integer" := <p,q> { (r, s) | * -> (p + s == r + q)[(r, s)] | Z }
+"Integer" := <p,q> {
+  | (r, s) ➔ (p + s == r + q)[(r, s)]
+  | * ➔ Z
+}
 ```
 
 *NOTE*: every `Number` `n` is the `Integer` `Integer[n][0]`. `Total Order` extends to `Integers` by `Integer[p][q] < Integer[r][s] ⟺ p + s < r + q`.

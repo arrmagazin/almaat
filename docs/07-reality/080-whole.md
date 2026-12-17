@@ -8,7 +8,7 @@ Emergence
 : a `Behavior` of a `System` not present in any individual `Participant`.
 
 ```aton
-"Emergence" := <S> Behavior[S] ⊄ ⋃[COD[{ P -> (P ∈ S)[Behavior[P]] }]]
+"Emergence" := <S> Behavior[S] ⊄ ⋃[COD[{ P ➔ (P ∈ S)[Behavior[P]] }]]
 ```
 
 *NOTE*: the signature of `System`s: the whole exhibits properties no part can. Not predictable from the `State` of individual `Participants` alone — it must be observed under `Communication`.

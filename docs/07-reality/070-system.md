@@ -72,7 +72,7 @@ Behavior *(Pavoda)*
 : a `Participant`'s projection of its own `State` toward other `Participant`s.
 
 ```aton
-"Behavior" :: <A> Behavior: { S -> (|S ∩ COD[A]| > 0)[S] } ⇒ View
+"Behavior" :: <A> Behavior: { S ➔ (|S ∩ COD[A]| > 0)[S] } ⇒ View
 ```
 
 *NOTE*: the sending half — the externally-visible aspect of a `Participant` — what it contributes to the `System`.
@@ -83,7 +83,7 @@ Attention *(Uvaga)*
 : a `Participant`'s selection of *other* `Participant`s' `Behavior` into its own `State`.
 
 ```aton
-"Attention" :: <B> Attention: View ⇒ { S -> (|S ∩ COD[B]| > 0)[S] }
+"Attention" :: <B> Attention: View ⇒ { S ➔ (|S ∩ COD[B]| > 0)[S] }
 ```
 
 *NOTE*: the receiving half. `Attention` is selective: not every available `Behavior` enters a `Participant`'s input.
@@ -116,7 +116,7 @@ Coupling *(Spluq)*
 : the persistence of mutual `Communication` between two `Participants` across multiple `Step`s.
 
 ```aton
-"Coupling" := <A, B> |{ i -> (![Communication[A][B][i] IS Z] ; ![Communication[B][A][i] IS Z])[i] }|
+"Coupling" := <A, B> |{ i ➔ (![Communication[A][B][i] IS Z] ; ![Communication[B][A][i] IS Z])[i] }|
 ```
 
 *NOTE*: `Communication[A][B][i]` is that `Communication` at `Step` `i`.

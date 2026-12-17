@@ -34,7 +34,7 @@ Field
 : `Volume` of the `Signature` whose `Axes` are the `Codomains` of the `Attributes` of the `Frame`.
 
 ```aton
-"Field" := <M> Volume[{ i -> COD[M[i]] }]
+"Field" := <M> Volume[{ i ➔ COD[M[i]] }]
 ```
 
 ---
@@ -44,8 +44,8 @@ Attribution
 
 ```aton
 "Attribution" := <M> {
-  E -> {
-    i -> M[i][E]
+  E ➔ {
+    i ➔ M[i][E]
   }
 }
 ```
@@ -76,7 +76,7 @@ Content *(Zmest)*
 : `Set` of every `Entity` whose `Attribution` `Spond` falls within the `Form`.
 
 ```aton
-"Content" := <M, Form> { E -> (Attribution[M][E] ∈ Form)[E] }
+"Content" := <M, Form> { E ➔ (Attribution[M][E] ∈ Form)[E] }
 ```
 
 *NOTE*: a `Form` *covers* its `Content`.
@@ -129,7 +129,7 @@ Sigma<n> *(Jadro<n>\*)*
 : smallest `Form` containing an `(n − 1) / n` proportion of the `Basis`.
 
 ```aton
-"Sigma" := <n, M, Basis> argmin F ∈ { Q -> (|Content[M][Q]| ≥ ((n − 1) / n) × |Basis|)[Q] }: |F|
+"Sigma" := <n, M, Basis> argmin F ∈ { Q ➔ (|Content[M][Q]| ≥ ((n − 1) / n) × |Basis|)[Q] }: |F|
 ```
 
 *NOTE*: `|X|` is the count of `Elements` in `X`; `argmin F ∈ S: e` selects the `Element` of `S` that minimizes `e`.

@@ -8,7 +8,7 @@ export type Def =
 /** `Formula ::= <arg…> Expr`: `<…>` is omitted when there are no args; `{ Match }` is one form of `Expr`. */
 export type Formula = { args: string[]; body: Expr };
 
-/** `Match ::= Pattern… | * -> Expr… | Expr`: paired by position, tried left to right. */
+/** `Match ::= Pattern ➔ Expr | …`: one response per pattern, tried left to right. */
 export type Match = { patterns: Pattern[]; responses: Expr[] };
 
 export type Pattern =

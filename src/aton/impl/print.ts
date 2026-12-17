@@ -64,16 +64,13 @@ export function print(t: Term, names: Names = [], outer = -1): string {
     }
     case "lit": {
       const letter = letterAt(names.length);
-      const pats: string[] = [];
-      const bodies: string[] = [];
-      for (const c of t.clauses) {
+      const arms = t.clauses.map((c) => {
         const parts = c.pat.p === "parts" ? Array.from({ length: c.pat.n }, (_, i) => letter + SUB[i]) : [];
         const whole = c.pat.p === "parts" ? `(${parts.join(", ")})` : uses(c.body) ? letter : "*";
-        const is = c.pat.p === "is" && c.pat.term;
-        pats.push(!is ? whole : print(is, names));
-        bodies.push(print(c.body, [...names, { whole, part: letter }]));
-      }
-      return `{ ${pats.join(" | ")} -> ${bodies.join(" | ")} }`;
+        const pat = c.pat.p === "is" ? print(c.pat.term, names) : whole;
+        return `${pat} ➔ ${print(c.body, [...names, { whole, part: letter }])}`;
+      });
+      return `{ ${arms.join(" | ")} }`;
     }
   }
 }

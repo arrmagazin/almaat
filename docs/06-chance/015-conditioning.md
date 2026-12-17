@@ -30,7 +30,7 @@ CompleteGroup *(Pownaja Grupa Zjaw\*)*
 : `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
 
 ```aton
-"CompleteGroup" := <c, K> (K: Cluster[SampleSpace])[COD[{ A -> (c, A) }.K]]
+"CompleteGroup" := <c, K> (K: Cluster[SampleSpace])[COD[{ A ➔ (c, A) }.K]]
 ```
 
 *NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.
@@ -41,7 +41,7 @@ Conditional Probability *(Umownaja Veragodnasc\*)*
 : the `Probability` of an `Event` A given that an `Event` B of non-zero `Probability` occurred.
 
 ```aton
-"Pc" := <B> (P[B] > 0)[{ A -> P[A ∩ B] / P[B] }] // classically P(A | B)
+"Pc" := <B> (P[B] > 0)[{ A ➔ P[A ∩ B] / P[B] }] // classically P(A | B)
 ```
 
 *NOTE*: `Pc[B]` is itself a `Probability Measure`, with B as the new certain event. A `Conditional Event` `(c, A)` carries `Pc[c][A]`.

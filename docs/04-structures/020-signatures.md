@@ -21,7 +21,7 @@ EndoSignature
 : `Signature` whose `Axes` are all one `Set`.
 
 ```aton
-"EndoSignature" := <A,n> { i -> (i < n)[A] }
+"EndoSignature" := <A,n> { i ➔ (i < n)[A] }
 ```
 
 ---

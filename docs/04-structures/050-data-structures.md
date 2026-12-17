@@ -60,7 +60,7 @@ Bloom Filter
 ```aton
 "add" :: <B, hash, x> (∀j ∈ DOM[B]: B[j] IS U ⟹ add[j] IS U) ; ∀i ∈ DOM[hash]: add[hash[i][x]] IS U
 
-"test" := <B> { x -> ∀i ∈ Interval[n]: B[hash[i][x]] IS U }
+"test" := <B> { x ➔ ∀i ∈ Interval[n]: B[hash[i][x]] IS U }
 ```
 
 *NOTE*: every stored `Element` tests positive, and so may some others — a negative answer is certain, a positive one is not. It trades exactness for a size independent of the `Elements` stored: spell checkers, router tables, deduplication.

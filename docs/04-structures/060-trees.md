@@ -74,7 +74,7 @@ Fenwick Tree
 : `Array` whose cell `i` holds the `Add`-fold of the `Range` ending at `i` whose length is the lowest set bit of `i`.
 
 ```aton
-"Fenwick" := <S> { i -> Σj ∈ Range[i − lowbit[i]][i]: S[j] }
+"Fenwick" := <S> { i ➔ Σj ∈ Range[i − lowbit[i]][i]: S[j] }
 ```
 
 *NOTE*: the `Tree` is implied by the binary digits of the index and stores no `Pairs` at all — descent is bit arithmetic on `i`. Half the space of a `Segment Tree`, at the cost of supporting only invertible `Operations`: prefix sums, running counts.
@@ -107,7 +107,7 @@ Suffix Tree
 : any `Trie` holding every suffix of one `Word`.
 
 ```aton
-"SuffixTree" :: <w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P -> label.P }.Branch[SuffixTree]] = COD[Suffix[w].Interval[|w|]]
+"SuffixTree" :: <w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P ➔ label.P }.Branch[SuffixTree]] = COD[Suffix[w].Interval[|w|]]
 ```
 
 *NOTE*: every substring of `w` is a prefix of some suffix, hence a `Path` from the `Root` — so substring search reduces to one descent. Longest repeated substring, occurrence counting.

@@ -23,7 +23,7 @@ Hold
 : `Aton` responding `upper` at `x` where `P` is `U`, or `P[x]` is not `Puston`, otherwise `empty`.
 
 ```aton
-"Hold" := <P, x> { U | * -> U | #[P[x]] }[P]
+"Hold" := <P, x> { U ➔ U | * ➔ #[P[x]] }[P]
 ```
 
 *NOTE*: `Hold[P][x]` is `U` where `P` `holds` at `x`, otherwise `Z`. A bare `#U[x]` is `#[x]`, which an open `x` leaves undecided.
@@ -34,7 +34,7 @@ Logitron
 : it builds a binary `Predicate` from `P` and `Q`, applying `TT`.
 
 ```aton
-"Logitron" := <TT, P, Q> { x -> TT[Hold[P][x]][Hold[Q][x]] }
+"Logitron" := <TT, P, Q> { x ➔ TT[Hold[P][x]][Hold[Q][x]] }
 ```
 
 *NOTE*: it reads `P` and `Q` point by point, so it gives a `Predicate`, even from `U` and `Z`: `U ∧ U` is `⊤`, and `(U ∧ U)[x]` is `U`. A guard that passes its `Arg` joins its conditions with `;`: `(a ; b)[x]` is `x` where both hold.
@@ -53,7 +53,7 @@ Contradiction
 : `Logitron` that `holds` nowhere.
 
 ```aton
-"Contradiction" := Logitron[{ * -> Z }]
+"Contradiction" := Logitron[{ * ➔ Z }]
 ```
 
 ---
@@ -62,7 +62,7 @@ Joint Denial
 : `Logitron` that `holds` where neither `P` nor `Q` `holds`.
 
 ```aton
-"JointDenial" := Logitron[{ Z | * -> ! | Z }]
+"JointDenial" := Logitron[{ Z ➔ ! | * ➔ Z }]
 ```
 
 ---
@@ -71,7 +71,7 @@ Converse Nonimplication
 : `Logitron` that `holds` where `Q` `holds` and `P` does not.
 
 ```aton
-"ConverseNonimplication" := Logitron[{ Z | * -> U | Z }]
+"ConverseNonimplication" := Logitron[{ Z ➔ U | * ➔ Z }]
 ```
 
 ---
@@ -80,7 +80,7 @@ NotFirst
 : `Logitron` that `holds` where `P` does not.
 
 ```aton
-"NotFirst" := Logitron[{ Z | * -> ⊤ | Z }]
+"NotFirst" := Logitron[{ Z ➔ ⊤ | * ➔ Z }]
 ```
 
 ---
@@ -89,7 +89,7 @@ Nonimplication
 : `Logitron` that `holds` where `P` `holds` and `Q` does not.
 
 ```aton
-"Nonimplication" := Logitron[{ Z | * -> Z | ! }]
+"Nonimplication" := Logitron[{ Z ➔ Z | * ➔ ! }]
 ```
 
 ---
@@ -98,7 +98,7 @@ NotSecond
 : `Logitron` that `holds` where `Q` does not.
 
 ```aton
-"NotSecond" := Logitron[{ * -> ! }]
+"NotSecond" := Logitron[{ * ➔ ! }]
 ```
 
 ---
@@ -107,7 +107,7 @@ Exclusive Disjunction
 : `Logitron` that `holds` where exactly one of `P` and `Q` `holds`.
 
 ```aton
-"ExclusiveDisjunction" := Logitron[{ Z | * -> U | ! }]
+"ExclusiveDisjunction" := Logitron[{ Z ➔ U | * ➔ ! }]
 ```
 
 ---
@@ -116,7 +116,7 @@ Alternative Denial
 : `Logitron` that `holds` where `P` and `Q` do not both `hold`.
 
 ```aton
-"AlternativeDenial" := Logitron[{ Z | * -> ⊤ | ! }]
+"AlternativeDenial" := Logitron[{ Z ➔ ⊤ | * ➔ ! }]
 ```
 
 ---
@@ -125,7 +125,7 @@ Conjunction
 : `Logitron` that `holds` where both `P` and `Q` `hold`.
 
 ```aton
-"∧" := Logitron[{ Z | * -> Z | U }]
+"∧" := Logitron[{ Z ➔ Z | * ➔ U }]
 ```
 
 ---
@@ -134,7 +134,7 @@ Biconditional
 : `Logitron` that `holds` where `P` and `Q` both `hold` or both do not.
 
 ```aton
-"Biconditional" := Logitron[{ Z | * -> ! | U }]
+"Biconditional" := Logitron[{ Z ➔ ! | * ➔ U }]
 ```
 
 ---
@@ -143,7 +143,7 @@ SecondOnly
 : `Logitron` that `holds` where `Q` `holds`.
 
 ```aton
-"SecondOnly" := Logitron[{ * -> U }]
+"SecondOnly" := Logitron[{ * ➔ U }]
 ```
 
 ---
@@ -152,7 +152,7 @@ Implication
 : `Logitron` that `holds` where `Q` `holds` or `P` does not.
 
 ```aton
-"⟹" := Logitron[{ Z | * -> ⊤ | U }]
+"⟹" := Logitron[{ Z ➔ ⊤ | * ➔ U }]
 ```
 
 ---
@@ -161,7 +161,7 @@ FirstOnly
 : `Logitron` that `holds` where `P` `holds`.
 
 ```aton
-"FirstOnly" := Logitron[{ Z | * -> Z | ⊤ }]
+"FirstOnly" := Logitron[{ Z ➔ Z | * ➔ ⊤ }]
 ```
 
 ---
@@ -170,7 +170,7 @@ Converse Implication
 : `Logitron` that `holds` where `P` `holds` or `Q` does not.
 
 ```aton
-"ConverseImplication" := Logitron[{ Z | * -> ! | ⊤ }]
+"ConverseImplication" := Logitron[{ Z ➔ ! | * ➔ ⊤ }]
 ```
 
 ---
@@ -179,7 +179,7 @@ Disjunction
 : `Logitron` that `holds` where `P` or `Q` `holds`.
 
 ```aton
-"∨" := Logitron[{ Z | * -> U | ⊤ }]
+"∨" := Logitron[{ Z ➔ U | * ➔ ⊤ }]
 ```
 
 ---
@@ -188,5 +188,5 @@ Tautology
 : `Logitron` that `holds` everywhere.
 
 ```aton
-"Tautology" := Logitron[{ * -> ⊤ }]
+"Tautology" := Logitron[{ * ➔ ⊤ }]
 ```

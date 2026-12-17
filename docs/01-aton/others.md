@@ -8,14 +8,14 @@ keywords: [aton, lambda, calculus]
 
 The untyped λ-calculus is the `Aton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Aton`; the `Aton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
 
-- `{ x -> r }` is the abstraction `λx. r`: a fresh name binds, as a λ binds its variable.
+- `{ x ➔ r }` is the abstraction `λx. r`: a fresh name binds, as a λ binds its variable.
 - `A[x]` is the application `A x`.
 - `<x, y> {…}` is the curried `λx. λy. …`.
 - `"N" := e` is a δ-rule; a name may call itself, as in `letrec`.
 
 The combinators the pages cite, each as a λ-term and, where one fits, as an `Aton`:
 
-- **I** — `λx. x`, the identity: it is the `Proston`, `{ x -> x }`.
+- **I** — `λx. x`, the identity: it is the `Proston`, `{ x ➔ x }`.
 - **K** — `λx. λy. x`, keeps its first arg and drops the second: `<x, y> x`.
 - **K I** - `λx. λy. y`, Church's *false*.
 - **Y** — `λf. (λx. f (x x)) (λx. f (x x))`, the fixed-point combinator: `Y f` reduces to `f (Y f)`. A name that calls itself, `"N" := e`, takes its place, so no `Aton` needs it.
@@ -34,7 +34,7 @@ Three calculi come closest to the `Aton`: each lets a term read the structure of
 
 ### ρ-Calculus
 
-The rewriting calculus of Cirstea and Kirchner (2001) makes a rewrite rule a term of its own. An abstraction `P → M` takes a pattern `P` in place of a variable. Applied to `N`, it matches `N` against `P` and, for each match found, applies its substitution to `M`. It encodes both the λ-calculus, writing `λx. M` as `x → M`, and first-order term rewriting. It is the nearest match to a literal `{ p | q -> r | s }`.
+The rewriting calculus of Cirstea and Kirchner (2001) makes a rewrite rule a term of its own. An abstraction `P → M` takes a pattern `P` in place of a variable. Applied to `N`, it matches `N` against `P` and, for each match found, applies its substitution to `M`. It encodes both the λ-calculus, writing `λx. M` as `x → M`, and first-order term rewriting. It is the nearest match to a literal `{ p ➔ r | q ➔ s }`.
 
 - **Rule as a term** — `P → M` is a value: it can be passed, returned and applied like any other term.
 - **Matching theory** — the calculus is built over a chosen matching, syntactic or modulo laws such as associativity and commutativity.

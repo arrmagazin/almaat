@@ -58,7 +58,7 @@ Consistency
 : not proving both true and false.
 
 ```aton
-"Consistency" :: { f -> ![f ∈ Consistency ∧ ![f] ∈ Consistency] }
+"Consistency" :: { f ➔ ![f ∈ Consistency ∧ ![f] ∈ Consistency] }
 ```
 
 *NOTE*: guaranteeing it limits what the system may assert about itself. Lacking it, a system proves everything, so it distinguishes nothing.
@@ -69,7 +69,7 @@ Decidability
 : proving belonging to a theory.
 
 ```aton
-"Decidability" :: <T> { f -> Decidability[f] IS (f ∈ T) }
+"Decidability" :: <T> { f ➔ Decidability[f] IS (f ∈ T) }
 ```
 
 *NOTE*: having it, a procedure that always terminates restricts what the system can express. Lacking it, no general procedure decides membership, and some questions run forever.
@@ -166,7 +166,10 @@ Sum Type
 : the type `A + B`: its value is either an `A` or a `B`, tagged with which.
 
 ```aton
-"SumType" := <A, B> { (i, x) | * -> ((i IS 0 ∧ x ∈ A) ∨ (i IS 1 ∧ x ∈ B))[(i, x)] | Z }
+"SumType" := <A, B> {
+  | (i, x) ➔ ((i IS 0 ∧ x ∈ A) ∨ (i IS 1 ∧ x ∈ B))[(i, x)]
+  | * ➔ Z
+}
 ```
 
 *NOTE*: under the `Curry–Howard Correspondence`, it reads "`A` or `B`": a proof of one side, tagged with which.

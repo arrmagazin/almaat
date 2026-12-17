@@ -61,7 +61,7 @@ export class Book {
     return new Book(paths.flatMap((p) => formulasOf(readFileSync(p, "utf8")).map((f) => f.text)));
   }
 
-  /** Adds one formula: `"W" := { x -> W[x] }`. */
+  /** Adds one formula: `"W" := { x ➔ W[x] }`. */
   define(line: string): void {
     const def = Parser.def(line);
     this.globals.add(def.name);
@@ -77,7 +77,7 @@ export class Book {
     }
   }
 
-  /** The Aton an expression names: `U[x]`, `{ a -> a }`, `A IS B`. */
+  /** The Aton an expression names: `U[x]`, `{ a ➔ a }`, `A IS B`. */
   aton(src: string): Aton {
     return this.of(toTerm(Parser.expr(src), this.globals));
   }

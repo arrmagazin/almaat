@@ -149,8 +149,8 @@ LatinSquare
 : every `b` has a unique left and a unique right solution under each `a`.
 
 ```aton
-"LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x -> (O[(a, x)] == b)[x] }| == 1
-  ∧ |S ∩ { y -> (O[(y, a)] == b)[y] }| == 1)
+"LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x ➔ (O[(a, x)] == b)[x] }| == 1
+  ∧ |S ∩ { y ➔ (O[(y, a)] == b)[y] }| == 1)
 ```
 
 *NOTE*: it defines a `Quasi-group`.

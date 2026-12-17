@@ -34,7 +34,7 @@ Conjugate
 : `Complex` with its `Image` negated.
 
 ```aton
-"Conjugate" := { (a, b) | * -> (a, −b) | Z }
+"Conjugate" := { (a, b) ➔ (a, −b) | * ➔ Z }
 ```
 
 *NOTE*: `(a, b) × Conjugate[(a, b)] == (a × a + b × b, 0)`: a `Rational` not below `0`, and `0` only for `(0, 0)`.

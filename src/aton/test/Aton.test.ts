@@ -40,22 +40,22 @@ describe("parser", () => {
     expect(k("S ∋ x")).toBe(k("∋[x][S]"));
   });
 
-  test("`|S|` is `Cardinality[S]`, `Σi ∈ S: e` is `Σ[S][{ i -> e }]`, `{i < N}` is `{ i -> (i < N)[i] }`", () => {
+  test("`|S|` is `Cardinality[S]`, `Σi ∈ S: e` is `Σ[S][{ i ➔ e }]`, `{i < N}` is `{ i ➔ (i < N)[i] }`", () => {
     const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
     expect(k("|S ∩ T| > 0")).toBe(k(">[Cardinality[∩[S][T]]][0]"));
-    expect(k("Σi ∈ S: f[i] × g[i]")).toBe(k("Σ[S][{ i -> f[i] × g[i] }]"));
-    expect(k("max j: e[j]")).toBe(k("max[{ j -> e[j] }]"));
-    expect(k("{i < N} ⇒ K")).toBe(k("⇒[{ i -> (i < N)[i] }][K]"));
+    expect(k("Σi ∈ S: f[i] × g[i]")).toBe(k("Σ[S][{ i ➔ f[i] × g[i] }]"));
+    expect(k("max j: e[j]")).toBe(k("max[{ j ➔ e[j] }]"));
+    expect(k("{i < N} ⇒ K")).toBe(k("⇒[{ i ➔ (i < N)[i] }][K]"));
     expect(k("{a, b}")).toBe("{a, b}");
     expect(print(toTerm(Parser.expr("(Σi ∈ S: |f[i]|) > max j: g[j]"), new Set()))).toBe(
       "(Σx ∈ S: |f[x]|) > (max x: g[x])"
     );
-    expect(k("{ U | * -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ U | * -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
+    expect(k("{ U ➔ a[i] | * ➔ b[i − |DOM[a]|] }")).toBe(k("{ U ➔ a[i] | * ➔ b[−[i][Cardinality[DOM[a]]]] }"));
     expect(k("∀a, b ∈ S: f[a][b]")).toBe(k("∀a ∈ S: ∀b ∈ S: f[a][b]"));
     expect(k("∃a, b: f[a][b]")).toBe(k("∃a: ∃b: f[a][b]"));
     const p = (s: string) => print(toTerm(Parser.expr(s), new Set()));
     expect(p("∀a ∈ S: ∀b ∈ S: f[a][b]")).toBe("∀x, y ∈ S: f[x][y]");
-    expect(p("∀a ∈ {i < n}: ∀b ∈ {i < n}: f[a][b]")).toBe("∀x, y ∈ { x -> (x < n)[x] }: f[x][y]");
+    expect(p("∀a ∈ {i < n}: ∀b ∈ {i < n}: f[a][b]")).toBe("∀x, y ∈ { x ➔ (x < n)[x] }: f[x][y]");
     expect(p("∀c ∈ T: ∀a ∈ f[c]: ∀b ∈ f[a]: g[a][b]")).toBe("∀x ∈ T: ∀y ∈ f[x]: ∀z ∈ f[y]: g[y][z]");
     expect(p("∀a ∈ S: ∃b ∈ S: g[a][b]")).toBe("∀x ∈ S: ∃y ∈ S: g[x][y]");
   });
@@ -98,7 +98,7 @@ describe("parser", () => {
       expect(() => Parser.def(line)).toThrow("no head");
     expect(new Book(["U[x]"]).failed).toEqual([{ line: "U[x]", error: expect.stringContaining("no head") }]);
     expect(Parser.def('"Unary" :: <S> Unary: S ⇒ S').kind).toBe("law");
-    expect(Parser.def("E { X -> X }")).toMatchObject({ kind: "define", name: "E" });
+    expect(Parser.def("E { X ➔ X }")).toMatchObject({ kind: "define", name: "E" });
   });
 
   test("top-level commas join as `;`; `−b`, `√x`, `x²` and `x⁻¹`", () => {
@@ -114,23 +114,26 @@ describe("parser", () => {
     expect(k("Aₙ₋₁")).toBe("Aₙ₋₁");
   });
 
-  test("a match pairs patterns and responses by position", () => {
-    expect(() => Parser.expr("{ Z | * -> Z }")).toThrow("2 patterns, 1 responses");
+  test("a match pairs each pattern with its response by `➔`; a split one leads its first arm with `|` too", () => {
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    expect(k("{\n  | Z ➔ U\n  | x ➔ x\n}")).toBe(k("{ Z ➔ U | x ➔ x }"));
+    expect(() => Parser.expr("{ Z ➔ U | * }")).toThrow("expected '➔'");
+    expect(() => Parser.expr("{ x -> x }")).toThrow();
   });
 
   test("a match ends with `*` or a new name, so every Arg gets a response", () => {
-    expect(() => book.aton("{ Z | U -> U | Z }")).toThrow("a Match ends with `*`");
-    expect(() => book.aton("{ (a, b) -> a }")).toThrow("a Match ends with `*`");
-    expect(String(book.aton("{ (a, b) | * -> a | Z }[U]").normal())).toBe("Z");
+    expect(() => book.aton("{ Z ➔ U | U ➔ Z }")).toThrow("a Match ends with `*`");
+    expect(() => book.aton("{ (a, b) ➔ a }")).toThrow("a Match ends with `*`");
+    expect(String(book.aton("{ (a, b) ➔ a | * ➔ Z }[U]").normal())).toBe("Z");
   });
 
   test("a pattern name binds the Arg; a defined one matches its Aton, unless it is the one pattern", () => {
-    const b = new Book(['"U" := { x -> x }', '"Z" := { x -> Z }', '"i" := (0, 1)']);
-    expect(String(b.aton("{ i -> i }[Z]").normal())).toBe("Z");
-    expect(String(b.aton("{ i | * -> U | Z }[i]").normal())).toBe("U");
-    expect(String(b.aton("{ Z | * -> U | Z }[U]").normal())).toBe("Z");
-    expect(String(b.aton("{ Z -> { Z | * -> U | Z } }[i][i]").normal())).toBe("U");
-    expect(String(b.aton("{i < N}"))).toBe(String(b.aton("{ i -> (i < N)[i] }")));
+    const b = new Book(['"U" := { x ➔ x }', '"Z" := { x ➔ Z }', '"i" := (0, 1)']);
+    expect(String(b.aton("{ i ➔ i }[Z]").normal())).toBe("Z");
+    expect(String(b.aton("{ i ➔ U | * ➔ Z }[i]").normal())).toBe("U");
+    expect(String(b.aton("{ Z ➔ U | * ➔ Z }[U]").normal())).toBe("Z");
+    expect(String(b.aton("{ Z ➔ { Z ➔ U | * ➔ Z } }[i][i]").normal())).toBe("U");
+    expect(String(b.aton("{i < N}"))).toBe(String(b.aton("{ i ➔ (i < N)[i] }")));
   });
 
   test("print parses back to the same term, for every definition", () => {
@@ -143,21 +146,21 @@ describe("parser", () => {
 
   test("a law is `:=` of `::` over a literal that binds its name", () => {
     const law = defTerm(Parser.def('"LeftId" :: <A> LeftId.A == A'), new Set(["LeftId"]));
-    expect(print(law)).toBe("{ x -> ::[{ y -> y.x == x }] }");
+    expect(print(law)).toBe("{ x ➔ ::[{ y ➔ y.x == x }] }");
   });
 
   test('an operator head names its operand: `"A⁻¹" :: law` is `"⁻¹" :: <A> law`, and `A⁻¹` is its bound name', () => {
     const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
     const law = Parser.def('"A⁻¹" :: A⁻¹.A == DOM[A] ; A.A⁻¹ == COD[A]');
     expect(law.name).toBe("⁻¹");
-    expect(print(defTerm(law, new Set(["⁻¹"])))).toBe("{ x -> ::[{ y -> y.x == DOM[x] ; x.y == COD[x] }] }");
+    expect(print(defTerm(law, new Set(["⁻¹"])))).toBe("{ x ➔ ::[{ y ➔ y.x == DOM[x] ; x.y == COD[x] }] }");
     expect(k("Plus⁻¹.n")).toBe(k("⁻¹[Plus].n"));
     expect(book.defs.has("⁻¹")).toBe(true);
   });
 
   test('a law binds its name in infix use too: `A^U` under `"^" ::` applies the bound name', () => {
     const law = defTerm(Parser.def('"^" :: A^U IS U'), new Set(["^"]));
-    expect(print(law)).toBe("::[{ x -> x[A][U] IS U }]");
+    expect(print(law)).toBe("::[{ x ➔ x[A][U] IS U }]");
   });
 
   test("an arg with a law `<a ∈ T>` guards a `:=` and joins a `::`; any other form is refused", () => {
@@ -182,21 +185,21 @@ describe("parser", () => {
 });
 
 describe("α: bound names do not count", () => {
-  test("`{ a -> a }` and `{ b -> b }` are one Aton", () => {
-    expect(book.aton("{ a -> a }")).toBe(book.aton("{ b -> b }"));
+  test("`{ a ➔ a }` and `{ b ➔ b }` are one Aton", () => {
+    expect(book.aton("{ a ➔ a }")).toBe(book.aton("{ b ➔ b }"));
   });
   test("`*` names no Arg: a response that uses it is refused", () => {
-    expect(() => book.aton("{ * -> * }")).toThrow("`*` in a response");
+    expect(() => book.aton("{ * ➔ * }")).toThrow("`*` in a response");
   });
   test("a free name counts", () => {
-    expect(book.aton("{ a -> b }")).not.toBe(book.aton("{ a -> c }"));
+    expect(book.aton("{ a ➔ b }")).not.toBe(book.aton("{ a ➔ c }"));
   });
 });
 
 describe("β: the first matching pattern gives its response", () => {
-  test("Sameness: `{ a -> {a} }[s]` is `{s}`", () => expect(nf("{ a -> {a} }[s]")).toBe("{s}"));
+  test("Sameness: `{ a ➔ {a} }[s]` is `{s}`", () => expect(nf("{ a ➔ {a} }[s]")).toBe("{s}"));
   test("a bound name put under a literal is not captured", () =>
-    expect(nf("{ y -> { a -> { b -> a } }[y] }")).toBe("{ x -> { * -> x } }"));
+    expect(nf("{ y ➔ { a ➔ { b ➔ a } }[y] }")).toBe("{ x ➔ { * ➔ x } }"));
   test("HINT: `U[x]` is `x`, `Z[x]` is `Z`", () => {
     expect(nf("U[x]")).toBe("x");
     expect(nf("Z[x]")).toBe("Z");
@@ -204,15 +207,15 @@ describe("β: the first matching pattern gives its response", () => {
   test("HINT: `#[Z]` is `Z`, `#[x]` for any other `x` is `U`", () => {
     expect(nf("#[Z]")).toBe("Z");
     expect(nf("#[U]")).toBe("U");
-    expect(nf("#[{ * -> ⊤ }]")).toBe("U");
+    expect(nf("#[{ * ➔ ⊤ }]")).toBe("U");
   });
   test("an open Arg leaves the pattern undecided, so the formula stays folded", () => {
     expect(nf("#[x]")).toBe("#[x]");
     expect(nf("x IS Z")).toBe("x IS Z");
   });
   test("a tuple pattern names the parts", () => {
-    expect(nf("{ (a, b) | * -> b[a] | Z }[(p, q)]")).toBe("q[p]");
-    expect(nf("{ (a, b) | * -> a | Z }[(p, q, r)]")).toBe("Z");
+    expect(nf("{ (a, b) ➔ b[a] | * ➔ Z }[(p, q)]")).toBe("q[p]");
+    expect(nf("{ (a, b) ➔ a | * ➔ Z }[(p, q, r)]")).toBe("Z");
   });
   test("the Logitron tables of 030-predicates.md, read point by point through Hold", () => {
     expect(nf("(⊤ ∧ ⊤)[Z]")).toBe("U");
@@ -234,10 +237,10 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("⊤ ∉ @[U]")).toBe("U");
     expect(nf("U ∉ @[U]")).toBe("Z");
   });
-  test("`∀x ∈ S: φ` is `∀[S][{ x -> φ }]`, `∃` alike: `∀` fails on one miss, `∃` holds on one hit", () => {
+  test("`∀x ∈ S: φ` is `∀[S][{ x ➔ φ }]`, `∃` alike: `∀` fails on one miss, `∃` holds on one hit", () => {
     const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
-    expect(k("∀x ∈ S: f[x] ; g[x]")).toBe(k("∀[S][{ x -> f[x] ; g[x] }]"));
-    expect(k("(∃x ∈ S: f[x]) ; a")).toBe(k("∃[S][{ x -> f[x] }] ; a"));
+    expect(k("∀x ∈ S: f[x] ; g[x]")).toBe(k("∀[S][{ x ➔ f[x] ; g[x] }]"));
+    expect(k("(∃x ∈ S: f[x]) ; a")).toBe(k("∃[S][{ x ➔ f[x] }] ; a"));
     expect(nf("∀x ∈ @[U]: x IS ⊤")).toBe("Z");
     expect(nf("∀x ∈ Z: x IS ⊤")).toBe("U");
     expect(nf("∃x ∈ @[U]: x IS U")).toBe("U");
@@ -259,47 +262,47 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("!: U ⇒ Z")).toBe("Z");
   });
   test("Composition is associative: `(A.B).C == A.(B.C)`", () => {
-    expect(nf("(A.B).C")).toBe("{ x -> A[B[C[x]]] }");
+    expect(nf("(A.B).C")).toBe("{ x ➔ A[B[C[x]]] }");
     expect(book.aton("(A.B).C").is(book.aton("A.(B.C)"))).toBe(true);
   });
 });
 
-describe("η: `{ x -> f[x] }` is `f`", () => {
+describe("η: `{ x ➔ f[x] }` is `f`", () => {
   test("when `x` is not free in `f`", () => {
-    expect(nf("{ x -> f[x] }")).toBe("f");
-    expect(nf("{ x -> { y -> g[y] } }")).toBe("{ * -> g }");
+    expect(nf("{ x ➔ f[x] }")).toBe("f");
+    expect(nf("{ x ➔ { y ➔ g[y] } }")).toBe("{ * ➔ g }");
   });
-  test("not when it is", () => expect(nf("{ x -> x[x] }")).toBe("{ x -> x[x] }"));
+  test("not when it is", () => expect(nf("{ x ➔ x[x] }")).toBe("{ x ➔ x[x] }"));
 });
 
 describe("IS: the same text, now or after conversion", () => {
   test("decided", () => {
     expect(is("U", "U")).toBe(true);
-    expect(is("U", "{ a -> a }")).toBe(true);
+    expect(is("U", "{ a ➔ a }")).toBe(true);
     expect(is("U", "Z")).toBe(false);
     expect(is("x", "x")).toBe(true);
     expect(is("#[U]", "U")).toBe(true);
-    expect(is("⊤", "{ * -> U }")).toBe(true);
+    expect(is("⊤", "{ * ➔ U }")).toBe(true);
   });
   test("undecided on an open name", () => expect(is("x", "Z")).toBeUndefined());
   test("a pattern test on the Arg of two literals splits it: it is the pattern, or it is not", () => {
     expect(is("@[U].@[U] == @[U]", "U")).toBe(true);
     expect(is("@[U] ⊆ @[U]", "U")).toBe(true);
     expect(is("#.# == #", "U")).toBe(true);
-    expect(is("{ x -> @[U][x] }", "{ x -> x }")).toBe(false);
+    expect(is("{ x ➔ @[U][x] }", "{ x ➔ x }")).toBe(false);
     expect(is("!.! == U", "U")).toBe(false);
   });
 
   test("A30: reflexive on a `divergent` Aton", () => {
     const b = new Book([]);
     for (const line of [
-      '"U" := { x -> x }',
-      '"Z" := { * -> Z }',
-      '"⊤" := { * -> U }',
-      '"IS" := <A> { A | * -> U | Z }',
-      '"==" := <A,B> { x -> A[x] IS B[x] } IS ⊤',
-      '"===" := <A,B> { x -> x[A] IS x[B] } IS ⊤',
-      '"W" := { x -> W[x] }',
+      '"U" := { x ➔ x }',
+      '"Z" := { * ➔ Z }',
+      '"⊤" := { * ➔ U }',
+      '"IS" := <A> { A ➔ U | * ➔ Z }',
+      '"==" := <A,B> { x ➔ A[x] IS B[x] } IS ⊤',
+      '"===" := <A,B> { x ➔ x[A] IS x[B] } IS ⊤',
+      '"W" := { x ➔ W[x] }',
     ])
       b.define(line);
     expect(b.aton("W[x]").normal(500)).toBeUndefined();

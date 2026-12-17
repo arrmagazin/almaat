@@ -57,7 +57,7 @@ Countable Additivity Axiom
 : the same sum over the `Events` of any countable `Cluster`.
 
 ```aton
-"CountableAdditivityAxiom" := <P> { K -> K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] == ΣA ∈ K: P[A] }
+"CountableAdditivityAxiom" := <P> { K ➔ K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] == ΣA ∈ K: P[A] }
 ```
 
 *NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Named Distributions](025-distributions.md) need it.
@@ -173,7 +173,7 @@ Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 "StochasticMatrix" := <n> {i < n} ⇒ StochasticVector[n]
 ```
 
-*NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j -> Σi ∈ Interval[n]: π[i] × M[i][j] }`.
+*NOTE*: one `PD` per row, the row index being the condition — a `Conditional Distribution` in `Matrix` form. A `Stochastic Vector` `π` times a `Stochastic Matrix` `M` is again a `Stochastic Vector`: `{ j ➔ Σi ∈ Interval[n]: π[i] × M[i][j] }`.
 
 ---
 
@@ -190,7 +190,7 @@ Point Mass / δ *(Kropkavaja Masa\*)*
 : `PD` whose `Support` is a `Ton`.
 
 ```aton
-"δ" := <a, A ⊆ SampleSpace> { U | * -> 1 | 0 }[a ∈ A]
+"δ" := <a, A ⊆ SampleSpace> { U ➔ 1 | * ➔ 0 }[a ∈ A]
 ```
 
 *NOTE*: the *degenerate* distribution — certainty about one `Outcome` `a`. Every `Random Variable` under it has `Expected Value` `X[a]` and `Variance` 0.

@@ -2,7 +2,7 @@
 // - α: free, since `key` ignores bound names.
 // - β: a literal applied to an Arg gives the response of its first matching pattern; a named Aton
 //   unfolds to its formula when applied, and stays folded when that leads nowhere.
-// - η: `{ x -> f[x] }` is `f` when `x` is not free in `f`.
+// - η: `{ x ➔ f[x] }` is `f` when `x` is not free in `f`.
 // - `same` is `IS`: `true` once both become the same text, `false` once both are reached and still
 //   differ, `undefined` otherwise (an open name, or no normal form within the fuel).
 // - Case split: two literals are compared on a fresh name for their Arg; a pattern test on that name

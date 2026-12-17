@@ -10,7 +10,7 @@ Interval *(Dlina)*
 : `Set` of all `Numbers` less than `N`.
 
 ```aton
-"Interval" := <N> { i -> (i < N)[i] } // short {i < N}
+"Interval" := <N> { i ➔ (i < N)[i] } // short {i < N}
 ```
 
 ---
@@ -19,7 +19,7 @@ Ray *(Promenj)*
 : `Set` of all `Numbers` not less than `N`.
 
 ```aton
-"Ray" := <N> { i -> (i ≥ N)[i] } // short {i ≥ N}
+"Ray" := <N> { i ➔ (i ≥ N)[i] } // short {i ≥ N}
 ```
 
 ---
@@ -28,7 +28,7 @@ Range *(Adrezok)*
 : `Set` of all `Numbers` strictly greater than `N` and at most `M`, with `N < M`.
 
 ```aton
-"Range" := <N, M> { i -> (N < i ≤ M)[i] } // short {N < i ≤ M}
+"Range" := <N, M> { i ➔ (N < i ≤ M)[i] } // short {N < i ≤ M}
 ```
 
 ## Tuple and Queue
@@ -70,7 +70,7 @@ Cardinality
 : the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
 
 ```aton
-"Cardinality" := <S> ι[{ N -> (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
+"Cardinality" := <S> ι[{ N ➔ (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
 ```
 
 *NOTE*: written `|S|`. Every such `Tuple` has the same length, so `ι` finds one `Number`; no `Tuple` lists an infinite `Set`.
@@ -130,7 +130,7 @@ Concatenation *(Zluqenne)*
 : `Tuple` that runs through one `Tuple`, then through another.
 
 ```aton
-"⧺" := <a,b> Interval[|DOM[a]|] ? a : { i -> b[i − |DOM[a]|] } // short a ⧺ b
+"⧺" := <a,b> Interval[|DOM[a]|] ? a : { i ➔ b[i − |DOM[a]|] } // short a ⧺ b
 ```
 
 *NOTE*: `⧺` is associative, and `Puston`, the `Tuple` of length `0`, is its `Identity`.
@@ -141,7 +141,7 @@ Suffix
 : `Tuple` that runs through a `Tuple` from a given place to its end.
 
 ```aton
-"Suffix" := <a, i> { k -> a[i + k] }
+"Suffix" := <a, i> { k ➔ a[i + k] }
 ```
 
 *NOTE*: `a.Interval[i] ⧺ Suffix[a][i]` is `a`; a place past the end gives `Puston`, the empty `Tuple`.
@@ -161,7 +161,10 @@ Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
 ```aton
-"⊕" := { Z | m -> Z | ⊕[m.Interval[|DOM[m]| − 1]] ⧺ m[|DOM[m]| − 1] }
+"⊕" := {
+  | Z ➔ Z
+  | m ➔ ⊕[m.Interval[|DOM[m]| − 1]] ⧺ m[|DOM[m]| − 1]
+}
 ```
 
 *NOTE*: the rows before the last are flattened first, so `⊕[M]` is `M[0] ⧺ M[1] ⧺ … ⧺ M[|DOM[M]| − 1]`; the empty `Matrix` `Puston` gives the empty `Tuple`.
@@ -173,8 +176,8 @@ Currying
 
 ```aton
 "curry" := <A> {
-  x -> {
-    y -> A[(x, y)]
+  x ➔ {
+    y ➔ A[(x, y)]
   }
 }
 ```

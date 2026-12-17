@@ -10,7 +10,7 @@ Composition *(Tvor)*
 : the `Aton` that feeds the `Sponds` of one `Aton` to another as its `Args`.
 
 ```aton
-"." := <A, B> { x -> A[B[x]] } // infix A.B
+"." := <A, B> { x ➔ A[B[x]] } // infix A.B
 ```
 
 *NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C == A.(B.C)`.

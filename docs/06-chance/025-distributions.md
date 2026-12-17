@@ -36,7 +36,7 @@ Binomial Distribution
 : `Distribution` of the count of successes in a `Sample` of `n` Bernoulli trials.
 
 ```aton
-"Binomial" := <n, p> { k -> (k ≤ n)[C[n][k] × p ↑ k × (1 − p) ↑ (n − k)] }
+"Binomial" := <n, p> { k ➔ (k ≤ n)[C[n][k] × p ↑ k × (1 − p) ↑ (n − k)] }
 ```
 
 - **Expected Value** — `n × p`.

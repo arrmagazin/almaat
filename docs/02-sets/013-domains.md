@@ -8,7 +8,7 @@ Domain *(Pryjom)*
 : `Set` of the `Args` that get a `valent` `Spond` from an `Aton`.
 
 ```aton
-"DOM" := <A> { x -> #A[x][x] }
+"DOM" := <A> { x ➔ #A[x][x] }
 ```
 
 *NOTE*: `#A` is `A`'s own test: `Proston` where `A` gives a `valent` `Spond`, `Puston` elsewhere. Applied to the `Arg` once more, it passes the `Arg` on or absorbs it.
@@ -19,7 +19,7 @@ Codomain *(Vydaqa)*
 : `Set` of the `valent` `Sponds` of an `Aton`.
 
 ```aton
-"COD" := <A> { y -> #[DOM[@[y].A]][y] }
+"COD" := <A> { y ➔ #[DOM[@[y].A]][y] }
 ```
 
 *NOTE*: `DOM[@[y].A]` is the `Set` of `Args` that `A` sends to `y`; `#` passes `y` on where that `Set` is not `Puston`.
@@ -114,7 +114,7 @@ Universal Quantifier (`∀`)
 "∀" := <S, P> S ⊆ DOM[P]
 ```
 
-*NOTE*: the short form binds a name, to the end of its group: `∀x ∈ S: φ` is `∀[S][{ x -> φ }]`, and `∀a, b ∈ S: φ` is `∀a ∈ S: ∀b ∈ S: φ`. It stands in place of `{ x -> x ∈ S ⟹ φ }`.
+*NOTE*: the short form binds a name, to the end of its group: `∀x ∈ S: φ` is `∀[S][{ x ➔ φ }]`, and `∀a, b ∈ S: φ` is `∀a ∈ S: ∀b ∈ S: φ`. It stands in place of `{ x ➔ x ∈ S ⟹ φ }`.
 
 *REF*: (predicate logic) bounded universal quantification.
 

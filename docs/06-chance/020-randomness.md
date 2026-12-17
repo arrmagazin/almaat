@@ -21,7 +21,7 @@ Indicator Variable *(Indykatarnaja Veliqynia\*)*
 : `Random Variable` responding with 1 on an `Event` and 0 outside it.
 
 ```aton
-"𝟙" := <A, ω ∈ SampleSpace> { U | * -> 1 | 0 }[ω ∈ A]
+"𝟙" := <A, ω ∈ SampleSpace> { U ➔ 1 | * ➔ 0 }[ω ∈ A]
 ```
 
 *NOTE*: the bridge from `Events` to `Random Variables`: `E[𝟙[A]] == P[A]`.
@@ -32,7 +32,7 @@ Distribution *(Razmerkavanne\*)*
 : the `Probability Distribution` a `Random Variable` induces over its `Taxon`.
 
 ```aton
-"Dist" := <X> { x -> P[DOM[@[x].X]] }
+"Dist" := <X> { x ➔ P[DOM[@[x].X]] }
 ```
 
 *NOTE*: the *law* of X — the pushforward of `P` along X. Two `Random Variables` on different `SampleSpaces` may share a `Distribution`; everything below depends on the `Distribution` alone.
@@ -43,7 +43,10 @@ Joint Distribution *(Sumesnae Razmerkavanne\*)*
 : the `Distribution` of a `Tuple` of `Random Variables`, over the pairwise `Intersections` of their `Taxons`.
 
 ```aton
-"JointDist" := <X,Y> { (x, y) | * -> P[DOM[@[x].X] ∩ DOM[@[y].Y]] | Z }
+"JointDist" := <X,Y> {
+  | (x, y) ➔ P[DOM[@[x].X] ∩ DOM[@[y].Y]]
+  | * ➔ Z
+}
 ```
 
 *NOTE*: the `Distribution` of each one — its *marginal* — is recovered by summing the other out: `P[{X = x}] == Σy ∈ COD[Y]: P[{X = x} ∩ {Y = y}]`. `Random Variables` are `Independent` when every pair of cells `{X = x}`, `{Y = y}` is — the `Joint Distribution` is the product of the marginals.

@@ -41,7 +41,7 @@ Ergodic *(Ergadyqny\*)*
 : any `Flow` that converges to a unique `Stationary Distribution` regardless of the starting `State`.
 
 ```aton
-"Ergodic" :: <π> ∀i ∈ DOM[Ergodic]: Lim[{ k -> Ergodic^k[i] }] IS π
+"Ergodic" :: <π> ∀i ∈ DOM[Ergodic]: Lim[{ k ➔ Ergodic^k[i] }] IS π
 ```
 
 *NOTE*: `Lim[Q]` is the value a `Queue` `Q` converges to; `i` ranges over every initial `State`.

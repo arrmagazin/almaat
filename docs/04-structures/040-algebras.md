@@ -42,7 +42,7 @@ Semi-group
 "Semi-group" :: <O> Semi-group ∈ Magma[O] ; Associative[O][Semi-group]
 ```
 
-*NOTE*: `Composition` is one: `combine { (a, b) | * -> a.b | Z }`.
+*NOTE*: `Composition` is one: `combine { (a, b) ➔ a.b | * ➔ Z }`.
 
 ---
 

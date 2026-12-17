@@ -30,8 +30,8 @@ Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Pairs` of `Mesh`.
 
 ```aton
-"Vertex" := <G> COD[{ a -> a[0] }.G]
-  ∪ COD[{ a -> a[1] }.G]
+"Vertex" := <G> COD[{ a ➔ a[0] }.G]
+  ∪ COD[{ a ➔ a[1] }.G]
 ```
 
 *NOTE*: a `Category` `C` read as the `Mesh` of its members' `(DOM[A], COD[A])` has `Obj[C]` for its `Vertex`.
@@ -44,7 +44,7 @@ Ingoing
 : the `Pairs` of a `Graph` whose `Object` is a given `Vertex`.
 
 ```aton
-"Ingoing" := <G,v> G ∩ { a -> (v == a[1])[a] }
+"Ingoing" := <G,v> G ∩ { a ➔ (v == a[1])[a] }
 ```
 
 ---
@@ -53,7 +53,7 @@ Outgoing
 : the `Pairs` of a `Graph` whose `Subject` is a given `Vertex`.
 
 ```aton
-"Outgoing" := <G,v> G ∩ { a -> (v == a[0])[a] }
+"Outgoing" := <G,v> G ∩ { a ➔ (v == a[0])[a] }
 ```
 
 ---

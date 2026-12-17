@@ -56,7 +56,7 @@ Constant
 "Constant" :: <S> Constant ∈ Operation[S][0]
 ```
 
-*NOTE*: `unit { Z | * -> 1 | Z }` and `zero { Z | * -> 0 | Z }` are two.
+*NOTE*: `unit { Z ➔ 1 | * ➔ Z }` and `zero { Z ➔ 0 | * ➔ Z }` are two.
 
 ---
 
@@ -67,7 +67,7 @@ Unary
 "Unary" :: <S> Unary: S ⇒ S
 ```
 
-*NOTE*: `inc { a -> (a ∈ S)[a + 1] }`, `neg { a -> (a ∈ S)[0 − a] }`, `inv { a -> (a ∈ S)[1 / a] }` and `⊥ { a -> ![a] }` are four.
+*NOTE*: `inc { a ➔ (a ∈ S)[a + 1] }`, `neg { a ➔ (a ∈ S)[0 − a] }`, `inv { a ➔ (a ∈ S)[1 / a] }` and `⊥ { a ➔ ![a] }` are four.
 
 *REF*: (universal algebra) pointed unary system: a `Structure` with `Constants` and one `Unary` `Operation`.
 
@@ -80,7 +80,7 @@ Binary
 "Binary" :: <S> Binary: S ⨉ S ⇒ S
 ```
 
-*NOTE*: `add { (a, b) | * -> ({a, b} ⊆ S)[a + b] | Z }`, `mul { (a, b) | * -> ({a, b} ⊆ S)[a × b] | Z }`, `∧` and `∨` are four.
+*NOTE*: `add { (a, b) ➔ ({a, b} ⊆ S)[a + b] | * ➔ Z }`, `mul { (a, b) ➔ ({a, b} ⊆ S)[a × b] | * ➔ Z }`, `∧` and `∨` are four.
 
 ---
 
@@ -91,7 +91,7 @@ n-ary
 "n-ary" := Operation
 ```
 
-*NOTE*: `Constant`, `Unary` and `Binary` are its cases `0`, `1` and `2`. The sum `{ t -> Σi ∈ DOM[t]: t[i] }` on `Numerals` is one for every `n`.
+*NOTE*: `Constant`, `Unary` and `Binary` are its cases `0`, `1` and `2`. The sum `{ t ➔ Σi ∈ DOM[t]: t[i] }` on `Numerals` is one for every `n`.
 
 ---
 

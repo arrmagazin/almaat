@@ -21,7 +21,7 @@ Proston
 : `Aton` responding *always* with `Arg`.
 
 ```aton
-"U" := { x -> x }
+"U" := { x ➔ x }
 ```
 
 *DEF*: response with the `Arg` itself *called* **`straight`**.
@@ -36,7 +36,7 @@ Puston
 : `Aton` responding *always* with itself.
 
 ```aton
-"Z" := { * -> Z }
+"Z" := { * ➔ Z }
 ```
 
 *DEF*: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
@@ -51,7 +51,7 @@ Indicator
 : `Aton` responding `empty` only to `Puston`, otherwise `upper`.
 
 ```aton
-"#" := { Z | * -> Z | U }
+"#" := { Z ➔ Z | * ➔ U }
 ```
 
 ---
@@ -60,7 +60,7 @@ Invertor
 : `Aton` responding `upper` only to `Puston`, otherwise `empty`.
 
 ```aton
-"!" := { Z | * -> U | Z }
+"!" := { Z ➔ U | * ➔ Z }
 ```
 
 ---
@@ -69,7 +69,7 @@ Veron (`⊤`)
 : `Aton` responding *always* `upper`.
 
 ```aton
-"⊤" := { * -> U }
+"⊤" := { * ➔ U }
 ```
 
 *REF*: (λ-calculus) `K I`, that is `λx. λy. y`, Church's *false*, while the `Aton` tells truth by `U` and `Z`.
@@ -80,7 +80,7 @@ Also
 : `Aton` responding with its second `Arg` where the first one is `upper` or `Veron`, otherwise `empty`.
 
 ```aton
-";" := <L, M> { U | ⊤ | * -> M | M | Z }[L]
+";" := <L, M> { U ➔ M | ⊤ ➔ M | * ➔ Z }[L]
 ```
 
 *NOTE*: written infix: `L ; M`, and `L ; M ; N` for three.

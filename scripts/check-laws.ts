@@ -8,7 +8,7 @@
 // A variable is bound when the law names it:
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`,
 //   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`); an arg with a law binds its name, and its law is checked (`<A ⊆ S>`);
-// - the pattern of an enclosing literal (`{ (x, y) -> … }`);
+// - the pattern of an arm of an enclosing Match (`{ (x, y) ➔ … | * ➔ U }`);
 // - an index (`Σk ∈ K: …`, `∀x ∈ S: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
 // - the name of a dependent domain (`x` in `A: (x ∈ X) ⇒ Y[x]`), to the end of its group;
@@ -46,7 +46,8 @@ function topLevel(text: string): string[] {
   return [...parts, text.slice(start)];
 }
 
-/** The index of the `->` at the top level of the group that opens at `start`, or -1. */
+/** The index of the `➔` that ends the pattern of the arm opening at `start` (a `{`, or a `|` between arms), or -1: a
+ * close bracket or another `|` comes first at the top level. A split Match leads its first arm with `|` too. */
 function arrowOf(text: string, start: number): number {
   let depth = 0;
   for (let i = start + 1; i < text.length; i++) {
@@ -54,7 +55,8 @@ function arrowOf(text: string, start: number): number {
     else if (CLOSE.includes(text[i])) {
       if (depth === 0) return -1;
       depth--;
-    } else if (depth === 0 && text.startsWith("->", i)) return i;
+    } else if (depth === 0 && text[i] === "|" && text.slice(start + 1, i).trim()) return -1;
+    else if (depth === 0 && text[i] === "➔") return i;
   }
   return -1;
 }
@@ -110,7 +112,13 @@ function freeIn(law: string, bound: Set<string>): string[] {
       const arrow = ch === "{" ? arrowOf(law, i) : -1;
       for (const name of dependentName(law, i)) scopes[scopes.length - 1].add(name);
       scopes.push(new Set(arrow < 0 ? domainName(law, i) : namesIn(law.slice(i + 1, arrow))));
-      i = arrow < 0 ? i + 1 : arrow + 2;
+      i = arrow < 0 ? i + 1 : arrow + 1;
+      continue;
+    }
+    const arm = ch === "|" ? arrowOf(law, i) : -1;
+    if (arm >= 0) {
+      for (const name of namesIn(law.slice(i + 1, arm))) scopes[scopes.length - 1].add(name);
+      i = arm + 1;
       continue;
     }
     if (CLOSE.includes(ch)) {

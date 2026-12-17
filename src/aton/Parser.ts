@@ -7,7 +7,7 @@ type Token = { kind: "name" | "op" | "punct" | "string"; text: string; at: numbe
 const NAME = /^(?:[@⊤⊥]|[\p{L}\p{N}][\p{L}\p{N}\p{M}'₋₊]*(?:-[\p{L}][\p{L}\p{N}]*)*)/u;
 /** An operator head, the operator with its operand: `A⁻¹`. */
 const OPERATOR_HEAD = /^([\p{L}][\p{L}\p{N}]*)(⁻¹)$/u;
-const MULTI = ["===", "==", ":=", "::", "->", "⁻¹"];
+const MULTI = ["===", "==", ":=", "::", "➔", "⁻¹"];
 const PUNCT = "()[]{}<>|,*";
 
 /** Infix levels, loosest first: `;`, the signature `X: T`, the Ternary Conditional
@@ -62,7 +62,7 @@ export class Parser {
     return def;
   }
 
-  /** A bare expression: `U[x]`, `{ a -> a }`, `A IS B`. */
+  /** A bare expression: `U[x]`, `{ a ➔ a }`, `A IS B`. */
   static expr(src: string): Expr {
     const p = new Parser(tokenize(src));
     const e = p.expr();
@@ -280,7 +280,7 @@ export class Parser {
       const body = this.expr();
       return names.reduceRight<Expr>((inner, name) => ({ kind: "bind", op: t.text, name, over, body: inner }), body);
     }
-    if (t.kind === "name" || t.text === "<" || t.text === ">" || (t.kind === "op" && t.text !== "->"))
+    if (t.kind === "name" || t.text === "<" || t.text === ">" || (t.kind === "op" && t.text !== "➔"))
       return { kind: "name", name: t.text };
     throw new ParseError(`unexpected '${t.text}' at ${t.at}`);
   }
@@ -302,33 +302,31 @@ export class Parser {
     return items;
   }
 
-  /** Whether the group opened just before `from` holds a `->` at its own depth. */
+  /** Whether the group opened just before `from` holds a `➔` at its own depth. */
   private hasArrow(from = 0): boolean {
     let depth = 0;
     for (let k = this.i + from; k < this.tokens.length; k++) {
       const text = this.tokens[k].text;
       if ("([{".includes(text)) depth++;
       else if (")]}".includes(text) && depth-- === 0) return false;
-      else if (depth === 0 && text === "->") return true;
+      else if (depth === 0 && text === "➔") return true;
     }
     return false;
   }
 
+  /** Arms `Pattern ➔ Expr` joined by `|`; a split Match leads its first arm with `|` too. */
   private match(): Match {
-    const patterns: Pattern[] = [this.pattern()];
-    while (this.is("|")) {
-      this.next();
+    const patterns: Pattern[] = [];
+    const responses: Expr[] = [];
+    if (this.is("|")) this.next();
+    for (;;) {
       patterns.push(this.pattern());
-    }
-    this.expect("->");
-    const responses: Expr[] = [this.expr()];
-    while (this.is("|")) {
-      this.next();
+      this.expect("➔");
       responses.push(this.expr());
+      if (!this.is("|")) break;
+      this.next();
     }
     this.expect("}");
-    if (patterns.length !== responses.length)
-      throw new ParseError(`${patterns.length} patterns, ${responses.length} responses`);
     return { patterns, responses };
   }
 

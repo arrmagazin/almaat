@@ -10,9 +10,9 @@ keywords: [aton, equality, class]
 
 This equality can be *inferred* by sequence of following *conversions*:
 
-- α-renaming a name of a bound parameter: `{ a -> a }` <=> `{ b -> b }`
-- β-application: `{ a -> {a} }[s]` <=> `{s}`
-- η-conversion: `{ x -> f[x] }` <=> `f`
+- α-renaming a name of a bound parameter: `{ a ➔ a }` <=> `{ b ➔ b }`
+- β-application: `{ a ➔ {a} }[s]` <=> `{s}`
+- η-conversion: `{ x ➔ f[x] }` <=> `f`
 - case split: a pattern test on the `Arg` of two literals that stays undecided splits that `Arg`: once it *is* the pattern, once it *is not*; the literals are the same when every case agrees: `@[U].@[U]` <=> `@[U]`, both `U` on `U` and `Z` elsewhere.
 
 *NOTE*: whether two `Atons` can become the same text is undecidable in general (Church, 1936). So `IS` responds `U` once its `Args` become the same text, in every case of a split, and `Z` only once both are reached in finitely many steps and still differ; otherwise its `Spond` is `divergent`. The SF-calculus likewise decides equality on normal forms only (Jay & Given-Wilson, 2011).
@@ -23,7 +23,7 @@ Ton
 : `Aton` responding `straight` on `identical` `Args`, otherwise `empty`.
 
 ```aton
-"@" := <A> { A | * -> A | Z }
+"@" := <A> { A ➔ A | * ➔ Z }
 ```
 
 ---
@@ -32,12 +32,12 @@ IsSame
 : `Aton` responding `upper` on `identical` `Args`, otherwise `empty`.
 
 ```aton
-"IS" := <A> { A | * -> U | Z } // infix A IS B
+"IS" := <A> { A ➔ U | * ➔ Z } // infix A IS B
 ```
 
 *NOTE*: a rule that compares two subterms is not left-linear, and such a rule can cost λ its confluence: adding surjective pairing does (Klop, 1980). `IS` and every constant pattern are tests of this kind, so the Church–Rosser theorem does not carry over from λ for free.
 
-*NOTE*: two names defined alike never become the same text: resolving `Z' := { * -> Z' }` always leaves `Z'` where `Puston` leaves `Z`, and renaming reaches bound names only. As every equality here comes down to `IS`, `Z'` and `Puston` stay apart under all three, while λ gives both the same Böhm tree.
+*NOTE*: two names defined alike never become the same text: resolving `Z' := { * ➔ Z' }` always leaves `Z'` where `Puston` leaves `Z`, and renaming reaches bound names only. As every equality here comes down to `IS`, `Z'` and `Puston` stay apart under all three, while λ gives both the same Böhm tree.
 
 *REF*: (λ-calculus) α-, β- and δ-conversion: renaming bound names, applying, resolving names.
 
@@ -47,7 +47,7 @@ Intensional Equality *(Sutnaja Rownost)*
 : every `Aton`-probe responds to `A` and `B` with coinciding responses.
 
 ```aton
-"===" := <A,B> { x -> x[A] IS x[B] } IS ⊤
+"===" := <A,B> { x ➔ x[A] IS x[B] } IS ⊤
 ```
 
 *NOTE*: the quantifier of Leibniz equality here ranges over `Aton` probes, not over a separate universe of predicates.
@@ -64,7 +64,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
 ```aton
-"==" := <A,B> { x -> A[x] IS B[x] } IS ⊤
+"==" := <A,B> { x ➔ A[x] IS B[x] } IS ⊤
 ```
 
 *NOTE*: the axiom of extensionality and function extensionality coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
@@ -90,14 +90,14 @@ Class
 : any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
 
 ```aton
-"::" := <L> { X -> L[X] ; X }
+"::" := <L> { X ➔ L[X] ; X }
 ```
 
-*NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
+*NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N ➔ law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
 
-*NOTE*: a comparison such as `x ∈ S` or `X.A == A` gives `U`. A literal law over every `Arg`, such as `{ x -> x ∈ X ⟹ x ∈ S }`, gives `⊤`: it responds `U` to each.
+*NOTE*: a comparison such as `x ∈ S` or `X.A == A` gives `U`. A literal law over every `Arg`, such as `{ x ➔ x ∈ X ⟹ x ∈ S }`, gives `⊤`: it responds `U` to each.
 
-*NOTE*: a literal inside a law ends with `| * -> U`, as in `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
+*NOTE*: a literal inside a law ends with `| * ➔ U`, as in `{ (x, y) ➔ e | * ➔ U }`: an `Arg` its pattern misses does not break the law.
 
 *REF*: (set theory) class `{ x | φ(x) }`, with the law as `φ`.
 
@@ -108,9 +108,7 @@ Ternary Conditional
 
 ```aton
 "?:" := <C, A, B> { // short C ? A : B
-  x -> {
-    Z | * -> B | A
-  }[C[x]][x]
+  x ➔ { Z ➔ B | * ➔ A }[C[x]][x]
 }
 ```
 

@@ -17,7 +17,7 @@ Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Part` of the `Collection`.
 
 ```aton
-"⋂" := <Coll> { x -> (Coll ∖ ∋[x] IS Z)[x] }
+"⋂" := <Coll> { x ➔ (Coll ∖ ∋[x] IS Z)[x] }
 
 "∩" := <A, B> A.B
 ```
@@ -32,7 +32,7 @@ Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
 ```aton
-"⋃" := <Coll> { x -> #[Coll ∩ ∋[x]][x] }
+"⋃" := <Coll> { x ➔ #[Coll ∩ ∋[x]][x] }
 
 "∪" := <A, B> ⋃[{A, B}]
 ```
@@ -61,7 +61,7 @@ Taxon
 : a `Cluster` that splits `Domain` of an `Aton` by same `Sponds`.
 
 ```aton
-"%" := <A> COD[{ y -> DOM[@[y].A] }]
+"%" := <A> COD[{ y ➔ DOM[@[y].A] }]
 ```
 
 *HINT*: `DOM[@[y].A]` is the `Fragment` of the `Args` that `A` sends to `y`; a `y` that `A` never gives makes it `Puston`, which `COD` drops. The `Fragments` share no `Arg` and cover `DOM[A]`, so `%[A] ∈ Cluster[DOM[A]]`.

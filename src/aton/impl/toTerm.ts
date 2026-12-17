@@ -2,14 +2,14 @@ import { Parser } from "../Parser";
 import type { Expr, Frame, Pat, Pattern, Term } from "../types";
 import { app } from "./app";
 
-/** Resolves the names of an expression: bound ones become `var`, the rest `ref`. `{i < N}` becomes `{ i -> (i < N)[i] }`, `A: T` becomes `A ∈ T`. */
+/** Resolves the names of an expression: bound ones become `var`, the rest `ref`. `{i < N}` becomes `{ i ➔ (i < N)[i] }`, `A: T` becomes `A ∈ T`. */
 export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term {
   const go = (x: Expr) => toTerm(x, globals, scope);
   switch (e.kind) {
     case "name":
       return lookup(scope, e.name) ?? { t: "ref", name: e.name };
     case "star":
-      throw new Error("`*` in a response: name the Arg with a pattern, `{ x -> … }`");
+      throw new Error("`*` in a response: name the Arg with a pattern, `{ x ➔ … }`");
     case "apply":
       return app(go(e.fn), go(e.arg));
     case "tuple":
