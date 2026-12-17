@@ -79,7 +79,7 @@ Iterate
 : `Composition` of an `Aton` with itself as many times as a `Number` counts.
 
 ```aton
-"^" :: ∀A ∈ U: A^U IS U ; ∀n ∈ Numerals: A^(Next.n) IS A.A^n // infix A^n
+"Iterate" :: ∀A ∈ U: A^U IS U ; ∀n ∈ Numerals: A^(Next.n) IS A.A^n // short A^n
 ```
 
 *NOTE*: so `Next^n IS n`: the `Number` `n` is `Next` composed `n` times, `0` is `U` and `1` is `Next`.

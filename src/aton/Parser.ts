@@ -32,6 +32,8 @@ const INFIX = new Set(LEVELS.flat());
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
 /** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (010-sets.md, OneOf). */
 const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆", "⊄"]);
+/** Operators that are the short form of a named Aton: `A^n` is `Iterate[A][n]` (010-numerals.md, Iterate). */
+const NAMED = new Map([["^", "Iterate"]]);
 /** The laws an arg may carry: `<a ∈ T>` (000-notation.md, arg). */
 const ARG_LAWS = new Set(["::", "∈", "∉", "∋", "⊆"]);
 /** Index binders: `Σi ∈ S: body`, `max j: body`; the body runs to the end of its group. `∀a, b ∈ S: body` is
@@ -49,6 +51,8 @@ export class Parser {
   static readonly levelOf = levelOf;
   /** `L op R` is `op[R][L]` for these, `op[L][R]` for the rest. */
   static readonly ARG_LEFT: ReadonlySet<string> = ARG_LEFT;
+  /** The name each of these operators calls: `A^n` is `Iterate[A][n]`; the rest call themselves. */
+  static readonly NAMED: ReadonlyMap<string, string> = NAMED;
   /** The relations: a chain of them reads as `;`, and `{i < N}` is the Set of the `i` they hold for. */
   static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
   static readonly BINDERS: ReadonlySet<string> = BINDERS;

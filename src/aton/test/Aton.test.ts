@@ -169,9 +169,11 @@ describe("parser", () => {
     expect(book.defs.has("⁻¹")).toBe(true);
   });
 
-  test('a law binds its name in infix use too: `A^U` under `"^" ::` applies the bound name', () => {
-    const law = defTerm(Parser.def('"^" :: A^U IS U'), new Set(["^"]));
+  test('a law binds its name in short use too: `A^U` under `"Iterate" ::` applies the bound name', () => {
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    const law = defTerm(Parser.def('"Iterate" :: A^U IS U'), new Set(["Iterate"]));
     expect(print(law)).toBe("::[{ x ➔ x[A][U] IS U }]");
+    expect(k("A^n")).toBe(k("Iterate[A][n]"));
   });
 
   test("an arg with a law `<a ∈ T>` guards a `:=` and joins a `::`; any other form is refused", () => {

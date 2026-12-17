@@ -34,7 +34,7 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
     }
     case "infix": {
       if (e.op === ":") return go({ ...e, op: "∈" });
-      const op = go({ kind: "name", name: e.op });
+      const op = go({ kind: "name", name: Parser.NAMED.get(e.op) ?? e.op });
       return Parser.ARG_LEFT.has(e.op) ? app(op, go(e.right), go(e.left)) : app(op, go(e.left), go(e.right));
     }
     case "prefix":
