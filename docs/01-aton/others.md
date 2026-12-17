@@ -1,5 +1,5 @@
 ---
-title: "Compare to others"
+title: "Compare To Others"
 description: "The untyped λ-calculus as the Aton core, what the Aton adds to it, and the closest calculi with patterns."
 keywords: [aton, lambda, calculus]
 ---
