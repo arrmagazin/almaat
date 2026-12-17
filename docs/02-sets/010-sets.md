@@ -1,6 +1,6 @@
 ---
 title: "Sets"
-description: "Set and its Elements, OneOf and Contains, and the Sole Set."
+description: "Set and its Elements, OneOf and Contains."
 keywords: [sets]
 ---
 
@@ -61,14 +61,3 @@ Contains
 *NOTE*: `Ton` is a `Set` containing exactly one `Element`.
 
 *NOTE*: `Puston` is an empty `Set` containing no `Elements`.
-
----
-
-Sole
-: the one `Element` of a `Set` that has exactly one.
-
-```aton
-"ι" :: ∀S, a ∈ U: S == @[a] ⟹ ι[S] IS a
-```
-
-*NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. The law holds up to `==`: any `Set` `== @[a]` gives `a`. It turns a `Class` that a law narrows to one `Aton` into that `Aton`, as `Slice` does with `Rank`.

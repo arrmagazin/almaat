@@ -27,7 +27,7 @@ const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
 describe("parser", () => {
   test("every formula of the core pages parses", () => {
     expect(book.failed).toEqual([]);
-    expect(book.defs.size).toBe(62);
+    expect(book.defs.size).toBe(61);
   });
 
   test("infix is `op[L][R]`, but `∈`, `∉`, `∋`, `⊆` put the Arg on the left; prefix `#P` is `#.P`; a chain reads as `;`", () => {

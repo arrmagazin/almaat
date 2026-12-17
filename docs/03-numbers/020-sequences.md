@@ -96,10 +96,10 @@ Mask
 ---
 
 Rank
-: any `Tuple` that lists a `Set` of `Numbers` in ascending order.
+: the `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
 ```aton
-"Rank" :: <D> Rank: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[i] < Rank[j]
+"Rank" :: ∀D ∈ U: Rank[D]: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[D][i] < Rank[D][j]
 ```
 
 ---
@@ -108,7 +108,7 @@ Slice *(Zrez)*
 : `Tuple` of the entries of a `Tuple` at the places a `Mask` picks, in order.
 
 ```aton
-"Slice" := <M,T> T.ι[Rank[DOM[M]]]
+"Slice" := <M, T> T.Rank[DOM[M]]
 ```
 
 *NOTE*: the `Slice` closes the gaps: its places run from `0` up to the count of picked places, so it is a `Tuple` again.
