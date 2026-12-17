@@ -23,7 +23,7 @@ Balanced Tree<k>
 ---
 
 B-tree<m>
-: any `Balanced 0 ∈ Tree` whose `Fan-Out` lies between `m/2` and `m`.
+: any `Balanced Tree` with `k` 0 whose `Fan-Out` lies between `m/2` and `m`.
 
 > `"BTree" :: <m> BTree ∈ BalancedTree[0] ; ∀V ∈ Vertex[BTree] ∖ Root[BTree]: m/2 ≤ |out[V]| ≤ m`
 
@@ -32,7 +32,7 @@ B-tree<m>
 ---
 
 AVL Tree
-: any `Balanced 1 ∈ Tree` with binary `Fan-Out`, measured on subtree height.
+: any `Balanced Tree` with `k` 1 and binary `Fan-Out`, measured on subtree height.
 
 > `"AVL" :: AVL ∈ Tree ; ∀V ∈ Vertex[AVL]: |out[V]| ≤ 2 ; height[left[V]] ≤ height[right[V]] + 1 ; height[right[V]] ≤ height[left[V]] + 1`
 

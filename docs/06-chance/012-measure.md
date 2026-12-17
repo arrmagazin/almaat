@@ -25,7 +25,7 @@ Probability Measure / P *(Mera Veragodnasci\*)*
 Non-negativity Axiom
 : `P` responds to no `Event` with a negative value.
 
-> `"Non-negativityAxiom" := <P> { A -> P[A] ≥ 0 }`
+> `"Non-negativityAxiom" := <P> ∀A ∈ Event: P[A] ≥ 0`
 
 ---
 
@@ -64,7 +64,7 @@ Impossible Event Rule
 Complement Rule
 : the `Complementary Event` takes the rest of the `Probability`.
 
-> `"ComplementRule" := { A -> P[∁[SampleSpace][A]] == 1 − P[A] }`
+> `"ComplementRule" := ∀A ∈ Event: P[∁[SampleSpace][A]] == 1 − P[A]`
 
 ---
 
@@ -85,7 +85,7 @@ Inclusion–Exclusion Rule
 Outcome Sum Rule
 : the `Probability` of an `Event` is the sum over its `Elementary Events`.
 
-> `"OutcomeSumRule" := { A -> P[A] == Σω ∈ A: P[{ω}] }`
+> `"OutcomeSumRule" := ∀A ∈ Event: P[A] == Σω ∈ A: P[{ω}]`
 
 ---
 
