@@ -24,7 +24,7 @@ Next
 ---
 
 Induction
-: any `Set` that holds `Proston` and is closed under `Composition` with `A`.
+: any `Set` that contains `Proston` and is closed under `Composition` with `A`.
 
 ```aton
 "Induction" :: <A> U ∈ Induction ; Closed[.[A]][Induction]
