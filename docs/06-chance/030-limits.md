@@ -25,7 +25,7 @@ Sample Mean *(Serednjae Vybarki\*)*
 Law of Large Numbers / LLN *(Zakon Vialikix Likaw\*)*
 : the `Sample Mean` approaches the `Expected Value` as the `Sample` grows.
 
-> `X̄ₙ → E[X]` as `n → ∞`
+> `"LLN" := <X> X̄ₙ → E[X]` as `n → ∞`
 
 *NOTE*: the bridge from `Probability` to frequency: the fraction of trials in which an `Event` A occurs is the `Sample Mean` of its `Indicator Variable`, and converges to `P[A]`. Weak form: `P[{ |X̄ₙ − E[X]| > ε }] → 0` for every `ε > 0`; strong form: convergence with `Probability` 1.
 
@@ -34,6 +34,6 @@ Law of Large Numbers / LLN *(Zakon Vialikix Likaw\*)*
 Central Limit Theorem / CLT *(Centralnaja Graniqnaja Tearema\*)*
 : for a `Sample` of finite `Variance`, the standardized `Sample Mean` approaches the standard normal distribution as the `Sample` grows.
 
-> `√n × (X̄ₙ − E[X]) / SD[X] → Normal[0][1]` as `n → ∞`
+> `"CLT" := <X> √n × (X̄ₙ − E[X]) / SD[X] → Normal[0][1]` as `n → ∞`
 
 *NOTE*: the conditions carry the theorem. Without independence, or without finite `Variance`, the limit need not be normal. The error of the `Sample Mean` shrinks as `1/√n` whatever the shape of the `Distribution` — which is why the normal appears wherever many small `Independent` effects add up.

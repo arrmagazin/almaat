@@ -16,7 +16,7 @@ Probability *(Veragodnasc\*)*
 Probability Measure / P *(Mera Veragodnasci\*)*
 : `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](012-measure.md#kolmogorov-axioms).
 
-> `P: PowerSet[SampleSpace] ⇒ Probability`
+> `"P" :: P: PowerSet[SampleSpace] ⇒ Probability ; Non-negativityAxiom[P] ; NormalizationAxiom[P] ; AdditivityAxiom[P] ; CountableAdditivityAxiom[P]`
 
 *NOTE*: on a discrete `SampleSpace` every `Sub` is measurable, so the `PowerSet` plays the σ-algebra.
 
@@ -25,28 +25,28 @@ Probability Measure / P *(Mera Veragodnasci\*)*
 Non-negativity Axiom
 : `P` responds to no `Event` with a negative value.
 
-> `{ A -> P[A] ≥ 0 }`
+> `"Non-negativityAxiom" := <P> { A -> P[A] ≥ 0 }`
 
 ---
 
 Normalization Axiom
 : the `Certain Event` has `Probability` 1.
 
-> `P[SampleSpace] == 1`
+> `"NormalizationAxiom" := <P> P[SampleSpace] == 1`
 
 ---
 
 Additivity Axiom
 : the `Probability` of the `Event Union` of two `Mutually Exclusive` `Events` is the sum of theirs.
 
-> `∀A, B ∈ Event: A ∩ B == Z ⟹ P[A ∪ B] == P[A] + P[B]`
+> `"AdditivityAxiom" := <P> ∀A, B ∈ Event: A ∩ B == Z ⟹ P[A ∪ B] == P[A] + P[B]`
 
 ---
 
 Countable Additivity Axiom
 : the same sum over the `Events` of any countable `Cluster`.
 
-> `{ K -> K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] == ΣA ∈ K: P[A] }`
+> `"CountableAdditivityAxiom" := <P> { K -> K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] == ΣA ∈ K: P[A] }`
 
 *NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Named Distributions](025-distributions.md) need it.
 
@@ -57,42 +57,42 @@ These follow from the axioms.
 Impossible Event Rule
 : the `Impossible Event` has `Probability` 0.
 
-> `P[Z] == 0`
+> `"ImpossibleEventRule" := P[Z] == 0`
 
 ---
 
 Complement Rule
 : the `Complementary Event` takes the rest of the `Probability`.
 
-> `{ A -> P[∁[SampleSpace][A]] == 1 − P[A] }`
+> `"ComplementRule" := { A -> P[∁[SampleSpace][A]] == 1 − P[A] }`
 
 ---
 
 Monotonicity Rule
 : a `Subevent` is no more probable than its `Event`.
 
-> `∀A, B ∈ Event: A ⊆ B ⟹ P[A] ≤ P[B]`
+> `"MonotonicityRule" := ∀A, B ∈ Event: A ⊆ B ⟹ P[A] ≤ P[B]`
 
 ---
 
 Inclusion–Exclusion Rule
 : the `Probability` of an `Event Union` is the sum of the two, less that of their `Event Intersection`.
 
-> `∀A, B ∈ Event: P[A ∪ B] == P[A] + P[B] − P[A ∩ B]`
+> `"InclusionExclusionRule" := ∀A, B ∈ Event: P[A ∪ B] == P[A] + P[B] − P[A ∩ B]`
 
 ---
 
 Outcome Sum Rule
 : the `Probability` of an `Event` is the sum over its `Elementary Events`.
 
-> `{ A -> P[A] == Σω ∈ A: P[{ω}] }`
+> `"OutcomeSumRule" := { A -> P[A] == Σω ∈ A: P[{ω}] }`
 
 ---
 
 Laplace Rule
 : where every `Outcome` is equally likely, the `Probability` of an `Event` is its share of the `SampleSpace`.
 
-> `∀A ∈ Event: |COD[{ ω -> P[{ω}] }.SampleSpace]| == 1 ⟹ P[A] == |A| / |SampleSpace|`
+> `"LaplaceRule" := ∀A ∈ Event: |COD[{ ω -> P[{ω}] }.SampleSpace]| == 1 ⟹ P[A] == |A| / |SampleSpace|`
 
 *NOTE*: the condition reads *every `Elementary Event` has the same `Probability`*: one value over all `Outcomes`.
 
@@ -110,7 +110,7 @@ Probability Space *(Shyr Veragodnasci\*)*
 Normalization *(Narmavanne\*)*
 : the `Probability` values over a `Cluster` of the `SampleSpace` sum to 1.
 
-> `∀K ∈ Cluster[SampleSpace]: (ΣA ∈ K: P[A]) == 1`
+> `"Normalization" := ∀K ∈ Cluster[SampleSpace]: (ΣA ∈ K: P[A]) == 1`
 
 *NOTE*: the `Additivity Axiom` applied to the `Certain Event`. Holds for every `CompleteGroup`. Not the `Law of Total Probability`, which is a statement about conditioning.
 

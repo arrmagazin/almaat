@@ -7,9 +7,9 @@ keywords: [chance, probability, events]
 SampleSpace *(Prastor Vynikaw\*)*
 : `Dictionary` whose `Words` are the mutually exclusive outcomes of one trial.
 
-> `SampleSpace ∈ Dictionary[Alphabet[N]]`
+> `"SampleSpace" :: ∃N ∈ Number: SampleSpace ∈ Dictionary[Alphabet[N]]`
 
-*NOTE*: the classical Ω. Discrete here, since a `Dictionary` is a `Set` of `Words`; the continuous case sits outside `01-math`. Like `P` below, it is given, not built: the statement fixes one `Dictionary`, and every term below reads that one.
+*NOTE*: the classical Ω. Discrete here, since a `Dictionary` is a `Set` of `Words`; the continuous case sits outside `01-math`. Like `P` below, it is given, not built: the law fixes one `Dictionary`, and every term below reads that one.
 
 ---
 

@@ -43,7 +43,7 @@ Conditional Probability *(Umownaja Veragodnasc\*)*
 Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 : the `Probability` of an `Intersection` is the product of successive `Conditional Probabilities`.
 
-> `P[A₁ ∩ A₂ ∩ … ∩ Aₙ] == P[A₁] × Pc[A₁][A₂] × … × Pc[A₁ ∩ … ∩ Aₙ₋₁][Aₙ]`
+> `"ChainRule" := P[A₁ ∩ A₂ ∩ … ∩ Aₙ] == P[A₁] × Pc[A₁][A₂] × … × Pc[A₁ ∩ … ∩ Aₙ₋₁][Aₙ]`
 
 *NOTE*: the `Probability` of a `Text` is the product of the `Probabilities` of its `Words`, each given its `Context`. This is how a `Conditional Distribution` over single `Outcomes` assigns `Probability` to whole `Texts`.
 
@@ -52,7 +52,7 @@ Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 : the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over the `Events` of a `Cluster` with non-zero `Probability`, each weighted by the `Probability` of the condition.
 
-> `∀K ∈ Cluster[SampleSpace]: ∀A ∈ Event: P[A] == ΣB ∈ Support[P][K]: Pc[B][A] × P[B]`
+> `"LTP" := ∀K ∈ Cluster[SampleSpace]: ∀A ∈ Event: P[A] == ΣB ∈ Support[P][K]: Pc[B][A] × P[B]`
 
 *NOTE*: the `Cluster` splits A into `Mutually Exclusive` pieces `A ∩ B`; the `Additivity Axiom` sums them, the `Chain Rule` factors each. With `A = SampleSpace` it reduces to `Normalization`.
 
@@ -61,7 +61,7 @@ Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 Bayes' Theorem *(Tearema Bajesa\*)*
 : reverses a `Conditional Probability`: the `Probability` of a hypothesis A given evidence B, from the `Probability` of B given A.
 
-> `Pc[B][A] == Pc[A][B] × P[A] / P[B]`, with `P[B] == ΣH ∈ Support[P][K]: Pc[H][B] × P[H]` over a `Cluster` `K` of hypotheses
+> `"BayesTheorem" := <A, B> Pc[B][A] == Pc[A][B] × P[A] / P[B]`, with `P[B] == ΣH ∈ Support[P][K]: Pc[H][B] × P[H]` over a `Cluster` `K` of hypotheses
 
 *NOTE*: the roles — `P[A]` the *prior*, `Pc[A][B]` the *likelihood*, `P[B]` the *evidence* (by the `Law of Total Probability`), `Pc[B][A]` the *posterior*. Applied step after step, the posterior of one observation is the prior of the next: this is how a `Probability Distribution` is updated by a `Text` of evidence.
 
