@@ -15,15 +15,6 @@ Opinion *(Merkovanne)*
 
 ---
 
-Doubt *(Sumlev\*)*
-: a suspended `Opinion` — the recognition that current `Knowledge` is insufficient to evaluate membership of a `View` in a `Place`.
-
-```aton
-"Doubt" :: Doubt ∈ Opinion ; Doubt[View][Place] IS Z
-```
-
----
-
 Thesis *(Domysl)*
 : any `Set` of `Opinion` in Logic.
 
@@ -32,10 +23,6 @@ Thesis *(Domysl)*
 ```
 
 *NOTE*: `Knowledge` derived from pure reason alone — a heuristic conjecture awaiting `Validation`.
-
----
-
-`Theory` is the `Dictionary` of `Expressions` derivable within a `Grammar`. A `Mind` holds one interpreted: its `Names` and `Concepts` are `Expressions` of that `Language`, which is a `Logic`, and they range over a `Frame` — the `Reality` the `Theory` is about. That pairing is what lets `Opinion` combine into `Thesis`.
 
 ## Naming
 
