@@ -18,7 +18,9 @@ Proportion
 
 ```aton
 "≃" := { // short (p, q) ≃ (r, s)
-  (p, q) | * -> { (r, s) | * -> p × s == r × q | Z } | Z
+  (p, q) | * -> {
+    (r, s) | * -> p × s == r × q | Z
+  } | Z
 }
 ```
 

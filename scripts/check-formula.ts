@@ -1,6 +1,6 @@
 /// <reference types="node" />
 // Fails on a definition with no formula, on a formula the model cannot read, one with no head among them, and on a
-// formula line that holds a `{…}` inside another (the outer one opens at the end of its line instead). Run in this repo, as its
+// formula line that holds a `{…}` inside another (the outer one opens at the end of its line instead) or two `->`. Run in this repo, as its
 // `npm run check:formula`:
 //
 //   bun scripts/check-formula.ts docs/01-aton docs/02-sets … docs/08-intellect
@@ -49,6 +49,7 @@ for (const file of files) {
       formulas.push({ at: `${file}:${n + 1}`, text });
       text.split("\n").forEach((l, k) => {
         if (nestsBraces(l)) errors.push(`${file}:${n + 1 + k}: nested braces on one line in \`${l.trim()}\``);
+        if ((l.match(/->/g) ?? []).length > 1) errors.push(`${file}:${n + 1 + k}: two \`->\` on one line in \`${l.trim()}\``);
       });
       if (term) term.formula = true;
     }

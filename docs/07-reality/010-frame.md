@@ -44,7 +44,9 @@ Attribution
 
 ```aton
 "Attribution" := <M> {
-  E -> { i -> M[i][E] }
+  E -> {
+    i -> M[i][E]
+  }
 }
 ```
 

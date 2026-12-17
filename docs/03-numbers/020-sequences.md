@@ -173,7 +173,9 @@ Currying
 
 ```aton
 "curry" := <A> {
-  x -> { y -> A[(x, y)] }
+  x -> {
+    y -> A[(x, y)]
+  }
 }
 ```
 

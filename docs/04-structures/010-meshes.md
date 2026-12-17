@@ -30,7 +30,8 @@ Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Pairs` of `Mesh`.
 
 ```aton
-"Vertex" := <G> COD[{ a -> a[0] }.G] ∪ COD[{ a -> a[1] }.G]
+"Vertex" := <G> COD[{ a -> a[0] }.G]
+  ∪ COD[{ a -> a[1] }.G]
 ```
 
 *NOTE*: a `Category` `C` read as the `Mesh` of its members' `(DOM[A], COD[A])` has `Obj[C]` for its `Vertex`.

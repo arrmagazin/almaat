@@ -108,7 +108,9 @@ Ternary Conditional
 
 ```aton
 "?:" := <C, A, B> { // short C ? A : B
-  x -> { Z | * -> B | A }[C[x]][x]
+  x -> {
+    Z | * -> B | A
+  }[C[x]][x]
 }
 ```
 
