@@ -34,7 +34,7 @@ Each `Event` below is a `Set` form of [Collections](../02-sets/020-collections.m
 Elementary Event
 : `Ton` of one `Outcome`.
 
-> `"ElementaryEvent" := <ω> (ω: SampleSpace)[{ω}]`
+> `"ElementaryEvent" := <ω> {ω}`
 
 ---
 

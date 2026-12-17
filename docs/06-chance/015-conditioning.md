@@ -16,7 +16,7 @@ Context *(Ataqenne\*)*
 Conditional Event *(Umownaja Zjava\*)*
 : pair of `Context`, `Event`.
 
-> `"ConditionalEvent" := <c, A> (c: Context ; A: Event)[(c, A)]`
+> `"ConditionalEvent" := <c, A> (c, A)`
 
 *NOTE*: read as *the `Event` given the `Context`* — written `A | Context`. It lives on the space of `Texts` one `Word` longer than the `Context`; with `Context = Puston` it is the plain `Event`.
 
