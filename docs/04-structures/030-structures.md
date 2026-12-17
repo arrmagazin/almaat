@@ -13,6 +13,8 @@ Dependency *(Zavisimost)*
 
 *NOTE*: the `Origin` (see [Signatures](020-signatures.md#partials)) holds the `Dependency` only if the response is single-valued — `Points` sharing a `Slice` under `SourceMask` share it under `TargetMask` too.
 
+*REF*: (relational databases) functional dependency X → Y.
+
 ---
 
 KeyMask *(Zrez Kliuchow\*)*
