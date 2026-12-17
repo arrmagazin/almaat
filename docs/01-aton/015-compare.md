@@ -35,7 +35,7 @@ IsSame
 
 *NOTE*: two names defined alike never become the same text: resolving `Z' := { * -> Z' }` always leaves `Z'` where `Puston` leaves `Z`, and renaming reaches bound names only. As every equality here comes down to `IS`, `Z'` and `Puston` stay apart under all three, while λ gives both the same Böhm tree.
 
-*REF*: α-, β- and δ-conversion: renaming bound names, applying, resolving names (λ-calculus).
+*REF*: (λ-calculus) α-, β- and δ-conversion: renaming bound names, applying, resolving names.
 
 ## Equality
 
@@ -50,7 +50,7 @@ Intensional Equality *(Sutnaja Rownost)*
 
 *NOTE*: `A === B` holds exactly when `A IS B` does: the probe `U` gives `U[A] IS U[B]`, that is `A IS B`, and *textually identical* `Atons` give *textually identical* responses to every probe.
 
-*REF*: identity of indiscernibles (Leibniz), `∀F: F(a) ⟺ F(b) ⟹ a = b`; Leibniz equality, the definition of equality (second-order logic); conversion itself (λ-calculus), since `===` coincides with `IS`.
+*REF*: (Leibniz) identity of indiscernibles, `∀F: F(a) ⟺ F(b) ⟹ a = b`; (second-order logic) Leibniz equality, the definition of equality; (λ-calculus) conversion itself, since `===` coincides with `IS`.
 
 ---
 
@@ -61,7 +61,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 
 *NOTE*: the axiom of extensionality and function extensionality coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
 
-*REF*: axiom of extensionality (ZFC), `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`; function extensionality (type theory), `(∀x: f(x) = g(x)) ⟹ f = g`; conversion plus the ω-rule: equal responses to every closed argument make two terms equal (λ-calculus).
+*REF*: (ZFC) axiom of extensionality, `∀z: z ∈ A ⟺ z ∈ B ⟹ A = B`; (type theory) function extensionality, `(∀x: f(x) = g(x)) ⟹ f = g`; (λ-calculus) conversion plus the ω-rule: equal responses to every closed argument make two terms equal.
 
 ---
 
@@ -72,7 +72,7 @@ Equality *(Pownaja Rownost)*
 
 *HINT*: `Also` gives `A == B` only where `A === B` is `U`, and `Z` elsewhere: both must give `U`.
 
-*REF*: equality (classical set theory), where an object *is* its extension and the two halves collapse into one.
+*REF*: (classical set theory) equality, where an object *is* its extension and the two halves collapse into one.
 
 ## Class
 
@@ -87,7 +87,7 @@ Class
 
 *NOTE*: a literal inside a law ends with `| * -> U`, as in `{ (x, y) | * -> e | U }`: an `Arg` its pattern misses does not break the law.
 
-*REF*: class `{ x | φ(x) }` (set theory), with the law as `φ`.
+*REF*: (set theory) class `{ x | φ(x) }`, with the law as `φ`.
 
 ## Conditional
 

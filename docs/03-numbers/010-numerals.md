@@ -17,7 +17,7 @@ Plus
 
 *DEF*: `Plus.n` *called* the **`Successor`** of `n`; the `Inverse` of `Plus`, which takes every `Number` but `0` one step back, *called* the **`Predecessor`**.
 
-*REF*: successor function (Peano arithmetic).
+*REF*: (Peano arithmetic) successor function.
 
 ---
 
@@ -55,7 +55,7 @@ Scoring
 
 *NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`, allowing multiplicity.
 
-*REF*: **`Multiset`** (combinatorics).
+*REF*: (combinatorics) **`Multiset`**.
 
 ## Numeric arithmetic
 

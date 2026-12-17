@@ -57,7 +57,7 @@ Unary
 
 *NOTE*: `inc { a -> (a ∈ S)[a + 1] }`, `neg { a -> (a ∈ S)[0 − a] }`, `inv { a -> (a ∈ S)[1 / a] }` and `⊥ { a -> ![a] }` are four.
 
-*REF*: pointed unary system (universal algebra): a `Structure` with `Constants` and one `Unary` `Operation`.
+*REF*: (universal algebra) pointed unary system: a `Structure` with `Constants` and one `Unary` `Operation`.
 
 ---
 

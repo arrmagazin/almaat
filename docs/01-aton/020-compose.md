@@ -15,7 +15,7 @@ Composition *(Tvor)*
 
 *NOTE*: the `.` may be dropped in infix form after a one-character punctuation symbol (`#` and `!`): `#P` is `#.P`.
 
-*REF*: composition of morphisms (category theory); function composition (mathematics).
+*REF*: (category theory) composition of morphisms; (mathematics) function composition.
 
 ## Identities
 
@@ -40,7 +40,7 @@ Identity
 
 *NOTE*: `Proston` is the *universal* `Identity`. `Proston` narrowed to a `Set` `X` is `X` itself.
 
-*REF*: **`Identity Morphism`** (category theory), which is `X` on `X`.
+*REF*: (category theory) **`Identity Morphism`**, which is `X` on `X`.
 
 ## Nil
 

@@ -51,7 +51,7 @@ Combination
 
 *NOTE*: equalities between counts (`C[n][k] = C[n][n − k]`, the binomial theorem) are best shown by a bijective `Tuple` between the two `Sets` counted, inside the framework rather than by algebra.
 
-*REF*: binomial coefficient (combinatorics).
+*REF*: (combinatorics) binomial coefficient.
 
 ---
 

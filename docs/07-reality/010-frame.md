@@ -11,7 +11,7 @@ Attribute *(Ulastivost)*
 
 > `"Attribute" :: <Basis, Palette> DOM[Attribute] == Basis ; COD[Attribute] ∈ Palette`
 
-*REF*: column (relational model).
+*REF*: (relational model) column.
 
 ---
 
@@ -22,7 +22,7 @@ Frame *(Kadr)*
 
 *NOTE*: as in a data frame, the `Attributes` are its columns and the `Basis` its index. It holds no `Time`: a changing picture is a `Flow` of `Frames`.
 
-*REF*: table (relational model).
+*REF*: (relational model) table.
 
 ---
 
@@ -45,7 +45,7 @@ Entity *(Asobnik)*
 
 > `"Entity" :: <Basis> Entity ∈ Basis`
 
-*REF*: row (relational model).
+*REF*: (relational model) row.
 
 ---
 
@@ -88,7 +88,7 @@ Schema *(Skema)*
 
 *NOTE*: `T` is the `Set` of `Frames`, `R` the `Set` of `References` between them.
 
-*REF*: database schema (relational model).
+*REF*: (relational model) database schema.
 
 ---
 

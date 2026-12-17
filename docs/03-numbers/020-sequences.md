@@ -32,7 +32,7 @@ Tuple *(Radok)*
 
 > `"Tuple" :: <N, S> DOM[Tuple] == Interval[N] ; COD[Tuple] ⊆ S` — short `{i < N} ⇒ S`
 
-*REF*: Church pair `λf. f a b` (λ-calculus): an index pattern picks the part, where λ passes a selector.
+*REF*: (λ-calculus) Church pair `λf. f a b`: an index pattern picks the part, where λ passes a selector.
 
 ---
 
@@ -43,7 +43,7 @@ List
 
 *NOTE*: a `Tuple` is already indexed access, and `X` adds only homogeneity of the `Codomain`. As the `Domain` is an `Interval`, an index locates its `Element` without traversal: the carrier of sorting and searching.
 
-*REF*: **`Array`** (computing), a `List` over a `Set` `X`.
+*REF*: (computing) **`Array`**, a `List` over a `Set` `X`.
 
 ---
 

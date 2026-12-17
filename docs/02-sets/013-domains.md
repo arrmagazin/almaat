@@ -31,7 +31,7 @@ Function Space (`⇒`)
 
 *NOTE*: an `Aton` `K ⇒ V` as a `Map` goes from `Keys` into `Values`: `K` carries a `KeyMask`, so no two entries share a `Key`. An `Array` is the `Map` whose `K` is an `Interval`; a dictionary is the `Map` whose `K` is a `Set` of `Words`.
 
-*REF*: **`Morphism`** (category theory), with no extra structure; **`Map`** (computing).
+*REF*: (category theory) **`Morphism`**, with no extra structure; (computing) **`Map`**.
 
 *NOTE*: with a bound name on the left, the `Codomain` may depend on it, position by position: `A: (x ∈ X) ⇒ Y[x]` says `DOM[A] == X` and `A[x] ∈ Y[x]` for each `x ∈ X`.
 
@@ -85,4 +85,4 @@ Bijective
 
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 
-*REF*: isomorphism (category theory).
+*REF*: (category theory) isomorphism.

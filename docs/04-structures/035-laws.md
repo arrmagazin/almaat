@@ -72,7 +72,7 @@ Equivalence
 
 *NOTE*: it partitions `S` into classes of interchangeable elements.
 
-*REF*: setoid (abstract algebra), a `Set` under an `Equivalence`.
+*REF*: (abstract algebra) setoid, a `Set` under an `Equivalence`.
 
 ---
 
@@ -85,7 +85,7 @@ PartialOrder
 
 *NOTE*: it differs from `Equivalence` by one law: `Antisymmetric` in place of `Symmetric`.
 
-*REF*: poset (order theory), a `Set` under a `PartialOrder`.
+*REF*: (order theory) poset, a `Set` under a `PartialOrder`.
 
 ---
 
@@ -126,7 +126,7 @@ LatinSquare
 
 *NOTE*: it defines a `Quasi-group`.
 
-*REF*: Latin square (combinatorics): the `Operation` table of a finite `Quasi-group`.
+*REF*: (combinatorics) Latin square: the `Operation` table of a finite `Quasi-group`.
 
 ---
 

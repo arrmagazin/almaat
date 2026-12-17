@@ -13,7 +13,7 @@ Aton
 
 *DEF*: a `Spond` reached in finitely many steps, taken in some order, *called* **`constructive`**, *otherwise* **`divergent`**.
 
-*REF*: λ-term (λ-calculus), whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`.
+*REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`.
 
 ## Puston and Proston
 
@@ -26,7 +26,7 @@ Proston
 
 *DEF*: response with the `Proston` *called* **`upper`**.
 
-*REF*: `I`, that is `λx. x` (λ-calculus).
+*REF*: (λ-calculus) `I`, that is `λx. x`.
 
 ---
 
@@ -39,7 +39,7 @@ Puston
 
 *HINT*: `U[x]` is `x` and `Z[x]` is `Z`. So a condition that gives `U` or `Z` works as a guard: `(cond)[x]` passes `x` where the condition holds, and gives `Z` elsewhere.
 
-*REF*: `Y K`, which eats every argument: `Y K x = Y K` (λ-calculus).
+*REF*: (λ-calculus) `Y K`, which eats every argument: `Y K x = Y K`.
 
 ## Indicator, Invertor, Veron, Also
 
@@ -64,7 +64,7 @@ Veron (`⊤`)
 
 > `"⊤" := { * -> U }`
 
-*REF*: `K I`, that is `λx. λy. y`, Church's *false* (λ-calculus), while the `Aton` tells truth by `U` and `Z`.
+*REF*: (λ-calculus) `K I`, that is `λx. λy. y`, Church's *false*, while the `Aton` tells truth by `U` and `Z`.
 
 ---
 
