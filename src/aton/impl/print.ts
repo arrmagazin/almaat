@@ -1,5 +1,6 @@
 import { Parser } from "../Parser";
 import type { Term } from "../types";
+import { key } from "./key";
 
 const LETTERS = "xyzuvw";
 const SUB = "₀₁₂₃₄₅₆₇₈₉";
@@ -27,10 +28,20 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       if (binder?.t === "ref" && Parser.BINDERS.has(binder.name) && lit.t === "lit" && lit.clauses.length === 1) {
         const [only] = lit.clauses;
         if (only.pat.p === "any") {
-          const name = letterAt(names.length);
-          const head = /^\p{L}{2}/u.test(binder.name) ? `${binder.name} ${name}` : `${binder.name}${name}`;
+          const bind = (depth: number) => ({ whole: letterAt(depth), part: letterAt(depth) });
+          let scope = [...names, bind(names.length)];
+          let body = only.body;
+          for (let next = rebind(body, binder.name, over); next; next = rebind(body, binder.name, over)) {
+            scope = [...scope, bind(scope.length)];
+            body = next;
+          }
+          const row = scope
+            .slice(names.length)
+            .map((n) => n.whole)
+            .join(", ");
+          const head = /^\p{L}{2}/u.test(binder.name) ? `${binder.name} ${row}` : `${binder.name}${row}`;
           const range = over ? ` ∈ ${go(over)}` : "";
-          const text = `${head}${range}: ${print(only.body, [...names, { whole: name, part: name }])}`;
+          const text = `${head}${range}: ${print(body, scope)}`;
           return outer === -1 ? text : `(${text})`;
         }
       }
@@ -64,6 +75,34 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       }
       return `{ ${pats.join(" | ")} -> ${bodies.join(" | ")} }`;
     }
+  }
+}
+
+/** The body of `t` when it binds one more name with the same binder over the same Set, so `Q x ∈ S: Q y ∈ S: e`
+ * prints as `Q x, y ∈ S: e`; a Set that names an outer bound name differs one level down, and stays apart. */
+function rebind(t: Term, op: string, over: Term | undefined): Term | undefined {
+  if (t.t !== "app" || t.arg.t !== "lit" || t.arg.clauses.length !== 1 || t.arg.clauses[0].pat.p !== "any")
+    return undefined;
+  const [binder, range] = t.fn.t === "ref" ? [t.fn, undefined] : t.fn.t === "app" ? [t.fn.fn, t.fn.arg] : [];
+  if (binder?.t !== "ref" || binder.name !== op) return undefined;
+  const same = over && range ? closed(over) && key(over) === key(range) : over === range;
+  return same ? t.arg.clauses[0].body : undefined;
+}
+
+/** Whether `t` names no bound name from outside itself. */
+function closed(t: Term, depth = 0): boolean {
+  switch (t.t) {
+    case "var":
+      return t.up < depth;
+    case "ref":
+      return true;
+    case "app":
+      return closed(t.fn, depth) && closed(t.arg, depth);
+    case "tuple":
+    case "set":
+      return t.items.every((x) => closed(x, depth));
+    case "lit":
+      return t.clauses.every((c) => (c.pat.p !== "is" || closed(c.pat.term, depth)) && closed(c.body, depth + 1));
   }
 }
 

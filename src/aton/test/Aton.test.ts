@@ -55,6 +55,11 @@ describe("parser", () => {
     expect(k("{ U | * -> a[i] | b[i − |DOM[a]|] }")).toBe(k("{ U | * -> a[i] | b[−[i][Cardinality[DOM[a]]]] }"));
     expect(k("∀a, b ∈ S: f[a][b]")).toBe(k("∀a ∈ S: ∀b ∈ S: f[a][b]"));
     expect(k("∃a, b: f[a][b]")).toBe(k("∃a: ∃b: f[a][b]"));
+    const p = (s: string) => print(toTerm(Parser.expr(s), new Set()));
+    expect(p("∀a ∈ S: ∀b ∈ S: f[a][b]")).toBe("∀x, y ∈ S: f[x][y]");
+    expect(p("∀a ∈ {i < n}: ∀b ∈ {i < n}: f[a][b]")).toBe("∀x, y ∈ { x -> (x < n)[x] }: f[x][y]");
+    expect(p("∀c ∈ T: ∀a ∈ f[c]: ∀b ∈ f[a]: g[a][b]")).toBe("∀x ∈ T: ∀y ∈ f[x]: ∀z ∈ f[y]: g[y][z]");
+    expect(p("∀a ∈ S: ∃b ∈ S: g[a][b]")).toBe("∀x ∈ S: ∃y ∈ S: g[x][y]");
   });
 
   test("`C ? A : B` is `?:[C][A][B]`: looser than a relation, tighter than `X: T`, and it prints back", () => {
