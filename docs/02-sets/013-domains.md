@@ -1,6 +1,6 @@
 ---
 title: "Domain and Codomain"
-description: "Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective, and the Universal and Existential Quantifiers over a Set."
+description: "Domain and Codomain of an Aton, the Function Space between two Sets, and the properties they define: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective, the Sole Element of a Set, and the Universal and Existential Quantifiers over a Set."
 keywords: [sets, functions]
 ---
 
@@ -86,6 +86,15 @@ Bijective
 *NOTE*: a `Codomain` holds only the `Sponds` actually given, so every `Injective` `Aton` is `Bijective` onto it: `Bijective[A] ⟺ A ∈ Injective`. Being `Bijective` onto a given `Set` `S` adds `A ∈ Surjective[S]`, which `Fitted` states for a `Composition`.
 
 *REF*: (category theory) isomorphism.
+
+---
+
+Sole
+: the one `Element` of a `Set` that has exactly one.
+
+> `"ι" := @⁻¹`
+
+*NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. `Ton` is `Injective`, so it has an `Inverse`: `ι[@[a]] IS a` for every `a`. The equation holds up to `==`: any `Set` `== @[a]` gives `a`. It turns a `Class` that a law narrows to one `Aton` into that `Aton`, as `Slice` does with `Rank`.
 
 ## Quantifiers
 
