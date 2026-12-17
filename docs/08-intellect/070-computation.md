@@ -11,25 +11,7 @@ Computation *(Liqenne\*)*
 "Computation" :: Computation: Runtime ⨉ Dataflow ⨉ Data ⇒ Data
 ```
 
-## Data and Transformers
-
-Data *(Danyja\*)*
-: a `Text` that contains some `Information`.
-
-```aton
-"Data" :: <Alphabet> Data ∈ Text[Alphabet]
-```
-
----
-
-Information *(Infa)*
-: a `Message` encoded in `Data` that has precise influence on a receiver.
-
-```aton
-"Information" :: Information: Data ⇒ Message
-```
-
----
+## Transformers
 
 Transformation *(Perawtvarenne\*)*
 : replacing input data with output data in some deterministic way.

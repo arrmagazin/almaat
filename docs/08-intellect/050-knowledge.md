@@ -1,8 +1,26 @@
 ---
 title: "Knowledge"
-description: "The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept."
+description: "The atomic units of knowing — Data and Information, Opinion and Thesis, Name and Concept."
 keywords: [intellect, knowledge]
 ---
+
+## Data and Information
+
+Data *(Danyja\*)*
+: a `Text` that contains some `Information`.
+
+```aton
+"Data" :: <Alphabet> Data ∈ Text[Alphabet]
+```
+
+---
+
+Information *(Infa)*
+: a `Message` encoded in `Data` that has precise influence on a receiver.
+
+```aton
+"Information" :: Information: Data ⇒ Message
+```
 
 ## Units of Belief
 
