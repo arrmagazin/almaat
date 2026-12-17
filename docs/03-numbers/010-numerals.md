@@ -1,6 +1,6 @@
 ---
 title: "Numerals"
-description: "Numbers built from Next, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility."
+description: "Numbers built from Next, the Scoring Atons that respond with them, their Iterates and order, and Add, Times, Subtraction and Divisibility."
 keywords: [numbers, numerals]
 ---
 
@@ -73,9 +73,9 @@ Scoring
 
 ## Numeric arithmetic
 
-Arithmetic is not a new primitive: it is recovered from `Next`, `Power` and `Composition`.
+Arithmetic is not a new primitive: it is recovered from `Next`, `Iterate` and `Composition`.
 
-Power
+Iterate
 : `Composition` of an `Aton` with itself as many times as a `Number` counts.
 
 ```aton
@@ -84,27 +84,29 @@ Power
 
 *NOTE*: so `Next^n IS n`: the `Number` `n` is `Next` composed `n` times, `0` is `U` and `1` is `Next`.
 
+*REF*: (mathematics) iterated function: the n-th iterate of f.
+
 ---
 
 Add
-: `Composition` of two `Numbers`, as `Powers` of `Next`.
+: `Composition` of two `Numbers`, as `Iterates` of `Next`.
 
 ```aton
 "+" := <n,m> Next^n.Next^m // infix n + m
 ```
 
-*NOTE*: `Add` is associative, as `Composition` is, and commutative: `Powers` of one `Aton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`.
+*NOTE*: `Add` is associative, as `Composition` is, and commutative: `Iterates` of one `Aton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`.
 
 ---
 
 Times
-: `Power` of a `Number` by another.
+: `Iterate` of a `Number` by another.
 
 ```aton
 "×" := <n,m> (Next^n)^m // infix n × m
 ```
 
-*NOTE*: `Times` is associative, as a `Power` of a `Power` is one `Power`, and commutative, as `(Next^n)^m` and `(Next^m)^n` read one grid of `Next` by rows and by columns. It distributes over `Add`, as a `Power` by a sum splits into a `Composition`: `A^(m + k) == A^m.A^k`, with `A` as `Next^n`.
+*NOTE*: `Times` is associative, as an `Iterate` of an `Iterate` is one `Iterate`, and commutative, as `(Next^n)^m` and `(Next^m)^n` read one grid of `Next` by rows and by columns. It distributes over `Add`, as an `Iterate` by a sum splits into a `Composition`: `A^(m + k) == A^m.A^k`, with `A` as `Next^n`.
 
 ---
 
@@ -130,7 +132,7 @@ LessThan
 
 *DEF*: property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds, *called* **`Total Order`** *(Powny Lad)*.
 
-*NOTE*: the order is no extra relation: `Composition` alone states it, and it is total because no two `Powers` of `Next` are the same.
+*NOTE*: the order is no extra relation: `Composition` alone states it, and it is total because no two `Iterates` of `Next` are the same.
 
 ---
 

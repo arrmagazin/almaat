@@ -6,7 +6,7 @@ keywords: [numbers]
 
 The `Numbers` are the chains of `Next`, the `Tuples` run over them, and the `Integers` and `Rationals` are built from both.
 
-- [Numerals](010-numerals.md) — Numbers built from Next, the Scoring Atons that respond with them, their Power and order, and Add, Times, Subtraction and Divisibility.
+- [Numerals](010-numerals.md) — Numbers built from Next, the Scoring Atons that respond with them, their Iterates and order, and Add, Times, Subtraction and Divisibility.
 - [Sequences](020-sequences.md) — Ranges of Numbers, the Tuples over them, their Slices, and Matrices.
 - [Counting](025-counting.md) — Combinatorics as counting over finite Sets and Tuples: Permutation, Factorial, Arrangement, Combination, and the compositions and partitions of a Number.
 - [Integers](030-integers.md) — Integers as Tuples of Numbers, their Negation, and Integer Arithmetic.
