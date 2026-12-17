@@ -47,7 +47,7 @@ Intensional Equality *(Sutnaja Rownost)*
 : every `Aton`-probe responds to `A` and `B` with coinciding responses.
 
 ```aton
-"===" := <A,B> { x ➔ x[A] IS x[B] } IS ⊤
+"===" := <A, B> { x ➔ x[A] IS x[B] } IS ⊤
 ```
 
 *NOTE*: the quantifier of Leibniz equality here ranges over `Aton` probes, not over a separate universe of predicates.
@@ -64,7 +64,7 @@ Extensional Equality *(Zmestavaja Rownost)*
 : every `Aton` receives coinciding responses from `A` and `B`.
 
 ```aton
-"==" := <A,B> { x ➔ A[x] IS B[x] } IS ⊤
+"==" := <A, B> { x ➔ A[x] IS B[x] } IS ⊤
 ```
 
 *NOTE*: the axiom of extensionality and function extensionality coincide for `Atons` that answer each `Arg` with itself or with `Z`: there, membership *is* the response, `A[z] IS z`.
