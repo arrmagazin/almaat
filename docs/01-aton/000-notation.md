@@ -1,10 +1,10 @@
 ---
-title: "Aton Grammar"
-description: "The grammar of the Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form."
+title: "Aton Notation"
+description: "The Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form."
 keywords: [aton, grammar, notation]
 ---
 
-The Aton notation writes every formula of the book. Its grammar gives one `::=` line per form:
+The Aton notation writes every formula of the book.
 
 ```sh
 # *NOTE*: `X…` is a row of `X`, any length, joined by the mark around it: `|` in a Match, `,` in `<…>` and `(…)`.

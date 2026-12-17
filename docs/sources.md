@@ -6,7 +6,7 @@ keywords: [sources]
 
 The sources behind each page, under the page's title: the main pages in reading order, then the appendices.
 
-## Aton Grammar
+## Aton Notation
 
 - [Abstract syntax tree (Wikipedia)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) — what the types of the grammar block describe.
 - [Pattern matching (Wikipedia)](https://en.wikipedia.org/wiki/Pattern_matching) — first-match clauses with a catch-all, the reading of a literal.

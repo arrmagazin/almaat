@@ -14,7 +14,7 @@ Sections `09-human` … `13-vitality` continue in `../gumanitarium`. Its pages u
 
 | Part | Rule |
 | --- | --- |
-| Formula | Every definition carries one, `Aton` aside: a `> formula` line in the notation of [000-grammar.md](../docs/01-aton/000-grammar.md). `check:formula` reads each with the model. |
+| Formula | Every definition carries one, `Aton` aside: a `> formula` line in the notation of [000-notation.md](../docs/01-aton/000-notation.md). `check:formula` reads each with the model. |
 | Definition | It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. |
 | Sources | A page has no `Sources` section: its sources go under its title in [sources.md](../docs/sources.md). A `[^n]` footnote stays on its page. |
 | Model | `src/aton/` parses the formula lines and converts them (α, β, η, `IS`); `check:model` runs its tests: cases from the core pages (`CORE` in `src/aton/test/Aton.test.ts`: `01-aton` and the `02-sets` pages before `020-collections.md`), and every parsed formula of both books printed and parsed back. A line with no head is a statement (`P: 2^S ⇒ Probability`, `L := R`). |
