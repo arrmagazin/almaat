@@ -55,6 +55,6 @@ Contains
 Sole
 : the one `Element` of a `Set` that has exactly one.
 
-> `ι[@[a]] := a`
+> `"ι" :: ι.@ == U`
 
-*NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. The equation holds up to `==`: any `Set` `== @[a]` gives `a`. It turns a `Class` that a law narrows to one `Aton` into that `Aton`, as `Slice` does with `Rank`.
+*NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. The law says `ι[@[a]] IS a` for every `a`, up to `==`: any `Set` `== @[a]` gives `a`. It turns a `Class` that a law narrows to one `Aton` into that `Aton`, as `Slice` does with `Rank`.
