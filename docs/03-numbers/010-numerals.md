@@ -113,7 +113,9 @@ LessThan
 Subtraction
 : the `Number` that `Add` to `a` turns into `b`, defined only when `a ≤ b`.
 
-> `"−" := <b, a> ι[{ c -> (a + c == b)[c] }]` — infix `b − a`
+> `"−" := <b, a> +[a]⁻¹[b]` — infix `b − a`
+
+*HINT*: `+[a]` adds to `a`, and its `Inverse` takes `b` back to the `Number` added.
 
 *NOTE*: on `Integers` it is always defined, as `Add` of a `Negation` (see [Integers](030-integers.md)).
 
