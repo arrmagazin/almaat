@@ -78,7 +78,7 @@ How static primitives become living systems that act: Frame → Process → Syst
 
 - [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Field, Attribution, Entity, Form, Content, Quality and Sigma built on it.
 - [Keys and Normal Forms](07-reality/015-normal-forms.md) — The keys and References that link Frames into a Schema, then the relational normal forms 1NF, 2NF, 3NF and BCNF stated over them.
-- [Dynamic Processes](07-reality/020-process.md) — Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its State, its Generator and Circuit, and the kinds of Circuit.
+- [Dynamic Processes](07-reality/020-process.md) — Time, the Flow of Frames over it and the finite Plan, then the Process as a controlled Queue of Words: its State, its Generator and Circuit, and the kinds of Circuit.
 - [Long-Run Behavior](07-reality/025-long-run.md) — Where a Flow can go and what it settles into over many Steps: the Future of a State, Halt and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it.
 - [Systems](07-reality/070-system.md) — Things as queues of presentations over a flow: the participants, and the communication that couples them.
 - [The Whole](07-reality/080-whole.md) — What a System as a whole exhibits that no Participant does: Emergence, Equilibrium, Entropy and Order, Dissipation, and Self-Organization.

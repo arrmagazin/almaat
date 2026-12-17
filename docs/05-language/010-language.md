@@ -44,14 +44,12 @@ Dictionary *(Slogvar)*
 
 ---
 
-Text<Dictionary> / Plan
+Text<Dictionary>
 : `Tuple` of `Words` from the same `Dictionary`.
 
 ```aton
 "Text" := <Dictionary> Word[Dictionary]
 ```
-
-*NOTE*: read as `Plan` where the `Text` is intended rather than observed.
 
 ## Rules and Grammar
 

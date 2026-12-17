@@ -1,6 +1,6 @@
 ---
 title: "Dynamic Processes"
-description: "Time and the Flow of Frames over it, then the Process as a controlled Queue of Words: its State, its Generator and Circuit, and the kinds of Circuit."
+description: "Time, the Flow of Frames over it and the finite Plan, then the Process as a controlled Queue of Words: its State, its Generator and Circuit, and the kinds of Circuit."
 keywords: [reality, process, time, flow, circuit]
 ---
 
@@ -21,6 +21,17 @@ Flow *(Rux)*
 ```aton
 "Flow" :: <n, Basis, Palette> Flow: Time ⇒ Frame[n][Basis][Palette]
 ```
+
+---
+
+Plan
+: any finite `Tuple` of `Frames`, all with the same `Basis` and `Palette`, intended rather than observed.
+
+```aton
+"Plan" :: <n, k, Basis, Palette> Plan: {i < k} ⇒ Frame[n][Basis][Palette]
+```
+
+*NOTE*: a `periodic` `Flow` repeats one `Plan` without end.
 
 ---
 
