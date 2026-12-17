@@ -1,6 +1,6 @@
 ---
 title: "Equality"
-description: "Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality, Class, and Conditional."
+description: "Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality."
 keywords: [aton, equality, class]
 ---
 
@@ -83,33 +83,3 @@ Equality *(Pownaja Rownost)*
 *HINT*: `Also` gives `A == B` only where `A === B` is `U`, and `Z` elsewhere: both must give `U`.
 
 *REF*: (classical set theory) equality, where an object *is* its extension and the two halves collapse into one.
-
-## Class
-
-Class
-: any `Aton` that passes each `Aton` making a law hold in place of its bound name, and absorbs the rest: the law gives `U`, or `⊤`.
-
-```aton
-"::" := <L> { X ➔ L[X] ; X }
-```
-
-*NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N ➔ law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
-
-*NOTE*: a comparison such as `x ∈ S` or `X.A == A` gives `U`. A literal law over every `Arg`, such as `{ x ➔ x ∈ X ⟹ x ∈ S }`, gives `⊤`: it responds `U` to each.
-
-*NOTE*: a literal inside a law ends with `| * ➔ U`, as in `{ (x, y) ➔ e | * ➔ U }`: an `Arg` its pattern misses does not break the law.
-
-*REF*: (set theory) class `{ x | φ(x) }`, with the law as `φ`.
-
-## Conditional
-
-Ternary Conditional
-: `Aton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
-
-```aton
-"?:" := <C, A, B> { // short C ? A : B
-  x ➔ { Z ➔ B | * ➔ A }[C[x]][x]
-}
-```
-
-*HINT*: it reads *if `C` then `A` else `B`*.

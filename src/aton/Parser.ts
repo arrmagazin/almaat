@@ -10,7 +10,7 @@ const OPERATOR_HEAD = /^([\p{L}][\p{L}\p{N}]*)(⁻¹)$/u;
 const MULTI = ["===", "==", ":=", "::", "➔", "⁻¹"];
 const PUNCT = "()[]{}<>|,*";
 
-/** Infix levels, loosest first: `;`, the signature `X: T`, the Ternary Conditional
+/** Infix levels, loosest first: `;`, the signature `X: T`, the Conditional
  * `C ? A : B`, then the rest. `⟹`, `⇒` and `⟺` group to the right; a chain of relations reads as `;`. */
 const RELATIONS = new Set(["IS", "==", "===", "=", "∈", "∉", "∋", "⊆", "⊄", "<", "≤", ">", "≥", "→", "∣"]);
 const LEVELS: string[][] = [
