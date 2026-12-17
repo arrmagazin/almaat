@@ -59,7 +59,7 @@ Communication *(Uplyv)*
 Behavior *(Pavoda)*
 : a `Participant`'s projection of its own `State` toward other `Participant`s.
 
-> `Behavior[A]: { S -> (|S ∩ COD[A]| > 0)[S] } ⇒ View`
+> `"Behavior" :: <A> Behavior: { S -> (|S ∩ COD[A]| > 0)[S] } ⇒ View`
 
 *NOTE*: the sending half — the externally-visible aspect of a `Participant` — what it contributes to the `System`.
 
@@ -68,7 +68,7 @@ Behavior *(Pavoda)*
 Attention *(Uvaga)*
 : a `Participant`'s selection of *other* `Participant`s' `Behavior` into its own `State`.
 
-> `Attention[B]: View ⇒ { S -> (|S ∩ COD[B]| > 0)[S] }`
+> `"Attention" :: <B> Attention: View ⇒ { S -> (|S ∩ COD[B]| > 0)[S] }`
 
 *NOTE*: the receiving half. `Attention` is selective: not every available `Behavior` enters a `Participant`'s input.
 
