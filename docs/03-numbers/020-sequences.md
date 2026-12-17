@@ -58,7 +58,7 @@ List
 ---
 
 Vector
-: `Scoring` `Tuple`.
+: `Tuple` of `Numbers`.
 
 ```aton
 "Vector" := <N> {i < N} ⇒ Numerals
