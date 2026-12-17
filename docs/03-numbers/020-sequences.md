@@ -70,10 +70,10 @@ Cardinality
 : the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
 
 ```aton
-"Cardinality" := <S> ι[{ N ➔ (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
+"Cardinality" :: ∀N ∈ Numerals: ∀T ∈ Tuple[N][U] ∩ Injective: |COD[T]| IS N
 ```
 
-*NOTE*: written `|S|`. Every such `Tuple` has the same length, so `ι` finds one `Number`; no `Tuple` lists an infinite `Set`.
+*NOTE*: written `|S|`. An `Injective` `Tuple` lists each `Element` of its `Codomain` once, and every such `Tuple` of one `Set` has the same length, so the law gives one `Number`. It says nothing of an infinite `Set`: no `Tuple` lists one.
 
 ---
 
