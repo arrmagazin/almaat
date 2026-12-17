@@ -43,9 +43,9 @@ Conditional Probability *(Umownaja Veragodnasc\*)*
 Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 : the `Probability` of an `Intersection` is the product of successive `Conditional Probabilities`.
 
-> `"ChainRule" := P[A₁ ∩ A₂ ∩ … ∩ Aₙ] == P[A₁] × Pc[A₁][A₂] × … × Pc[A₁ ∩ … ∩ Aₙ₋₁][Aₙ]`
+> `"ChainRule" := ∀n ∈ Numerals: ∀A ∈ Tuple[n][Event]: P[SampleSpace ∩ ⋂[COD[A]]] == Πi ∈ Interval[n]: Pc[SampleSpace ∩ ⋂[COD[A.Interval[i]]]][A[i]]`
 
-*NOTE*: the `Probability` of a `Text` is the product of the `Probabilities` of its `Words`, each given its `Context`. This is how a `Conditional Distribution` over single `Outcomes` assigns `Probability` to whole `Texts`.
+*NOTE*: the `Probability` of a `Text` is the product of the `Probabilities` of its `Words`, each given its `Context`. This is how a `Conditional Distribution` over single `Outcomes` assigns `Probability` to whole `Texts`. `A.Interval[i]` is the first `i` `Events` of `A`; with none, their `Intersection` is the `SampleSpace`. Each such `Intersection` needs `Probability` above 0, as `Conditional Probability` asks.
 
 ---
 
