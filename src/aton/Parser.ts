@@ -1,5 +1,4 @@
-// Parser for the Aton notation: a formula line (`"Name" := …`, `"Name" :: …`, a statement with no head) or a bare
-// expression.
+// Parser for the Aton notation: a formula line (`"Name" := …` or `"Name" :: …`) or a bare expression.
 
 import type { Def, Expr, Match, Pattern } from "./types";
 
@@ -11,11 +10,10 @@ const OPERATOR_HEAD = /^([\p{L}][\p{L}\p{N}]*)(⁻¹)$/u;
 const MULTI = ["===", "==", ":=", "::", "->", "⁻¹"];
 const PUNCT = "()[]{}<>|,*";
 
-/** Infix levels, loosest first: `L := R` in a statement, `;`, the signature `X: T`, the Ternary Conditional
+/** Infix levels, loosest first: `;`, the signature `X: T`, the Ternary Conditional
  * `C ? A : B`, then the rest. `⟹`, `⇒` and `⟺` group to the right; a chain of relations reads as `;`. */
 const RELATIONS = new Set(["IS", "==", "===", "=", "∈", "∉", "∋", "⊆", "⊄", "<", "≤", ">", "≥", "→", "∣"]);
 const LEVELS: string[][] = [
-  [":="],
   [";"],
   [":"],
   ["?"],
@@ -53,7 +51,7 @@ export class Parser {
   static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
   static readonly BINDERS: ReadonlySet<string> = BINDERS;
 
-  /** A formula line: `"Name" := Formula`, `"Name" :: <arg…> Expr`, `Name { Match }`, or a statement. An operator head
+  /** A formula line: `"Name" := Formula`, `"Name" :: <arg…> Expr` or `Name { Match }`; a line with no head is refused. An operator head
    * (`"A⁻¹"`) names the operator and takes its operand as the first arg. */
   static def(src: string): Def {
     const p = new Parser(tokenize(src));
@@ -99,7 +97,7 @@ export class Parser {
       this.next();
       return { kind: "define", name: head.text, formula: { args: [], body: this.body() } };
     }
-    if (head?.kind !== "string") return { kind: "statement", expr: this.body() };
+    if (head?.kind !== "string") throw new ParseError('no head: a formula starts with "Name" := or "Name" ::');
     this.next();
     const sign = this.next().text;
     if (sign !== ":=" && sign !== "::") throw new ParseError(`expected ':=' or '::' after "${head.text}"`);

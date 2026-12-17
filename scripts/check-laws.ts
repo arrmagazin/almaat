@@ -12,7 +12,7 @@
 // - an index (`Σk ∈ K: …`, `∀x ∈ S: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
 // - the name of a dependent domain (`x` in `A: (x ∈ X) ⇒ Y[x]`), to the end of its group;
-// - a single-letter head of another formula on the same page (`P: PowerSet[SampleSpace] ⇒ Probability`);
+// - a single-letter head of another formula on the same page (`"P" :: P: PowerSet[SampleSpace] ⇒ Probability`);
 // - a single-letter term of either book (`Point Mass / δ`); `--also <dir>` reads a dir's pages for these.
 
 import { readdirSync, readFileSync } from "node:fs";

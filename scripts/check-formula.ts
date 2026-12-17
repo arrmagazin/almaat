@@ -1,5 +1,5 @@
 /// <reference types="node" />
-// Fails on a definition with no formula, and on a formula the model cannot read. Run in this repo, as its
+// Fails on a definition with no formula, and on a formula the model cannot read, one with no head among them. Run in this repo, as its
 // `npm run check:formula`:
 //
 //   bun scripts/check-formula.ts docs/01-aton docs/02-sets … docs/08-intellect

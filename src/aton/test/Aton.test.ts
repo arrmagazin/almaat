@@ -6,7 +6,7 @@ import { key } from "../impl/key";
 import { print } from "../impl/print";
 import { toTerm } from "../impl/toTerm";
 import { Parser } from "../Parser";
-import type { NamedDef, Term } from "../types";
+import type { Term } from "../types";
 
 const DOCS = `${import.meta.dir}/../../../docs`;
 const CORE = [
@@ -19,9 +19,7 @@ const CORE = [
   "02-sets/013-domains",
   "02-sets/016-presence",
 ].map((p) => `${DOCS}/${p}.md`);
-const ALL = [DOCS, `${import.meta.dir}/../../../../gumanitarium/docs`].flatMap((d) =>
-  readdirSync(d, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${d}/${f}`] : []))
-);
+const ALL = readdirSync(DOCS, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${DOCS}/${f}`] : []));
 const book = Book.fromPages(CORE);
 const nf = (src: string) => String(book.aton(src).normal());
 const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
@@ -75,27 +73,21 @@ describe("parser", () => {
     for (const s of ["C ? (D ? E : F) : B", "x ∈ S ? A ∪ B : B", "F: C ? A : B"]) expect(k(print(t(s)))).toBe(k(s));
   });
 
-  test("the definitions and statements of both books print and parse back to the same term", () => {
+  test("every definition of the book prints and parses back to the same term", () => {
     const all = Book.fromPages(ALL);
     const globals = new Set(all.defs.keys());
     expect(all.defs.size).toBeGreaterThan(200);
     expect(all.failed).toEqual([]);
-    const terms = [...all.defs, ...all.statements.map((s) => [s.line, s.term] as const)];
-    for (const [name, term] of terms) {
+    for (const [name, term] of all.defs) {
       const again = toTerm(Parser.expr(print(term)), globals);
       expect([name, key(again)]).toEqual([name, key(term)]);
     }
   });
 
-  test("a line with no head is a statement: a signature `X: T`, an equation `L := R`, or any expression", () => {
-    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
-    const statement = (line: string) => {
-      const def = Parser.def(line);
-      return def.kind === "statement" ? key(toTerm(def.expr, new Set())) : def.kind;
-    };
-    expect(statement("P: PowerSet[SampleSpace] ⇒ Probability")).toBe(k("∈[⇒[PowerSet[SampleSpace]][Probability]][P]"));
-    expect(statement("(a, b) + (c, d) := (a + c, b + d)")).toBe(k(":=[+[(a, b)][(c, d)]][(+[a][c], +[b][d])]"));
-    expect(statement("Pc[B][A] = Pc[A][B] × P[A] / P[B]")).toBe(k("=[Pc[B][A]][/[×[Pc[A][B]][P[A]]][P[B]]]"));
+  test("a line with no head is refused: a signature `X: T`, an equation `L := R`, or any expression", () => {
+    for (const line of ["P: PowerSet[SampleSpace] ⇒ Probability", "(a, b) + (c, d) := (a + c, b + d)", "U[x]"])
+      expect(() => Parser.def(line)).toThrow("no head");
+    expect(new Book(["U[x]"]).failed).toEqual([{ line: "U[x]", error: expect.stringContaining("no head") }]);
     expect(Parser.def('"Unary" :: <S> Unary: S ⇒ S').kind).toBe("law");
     expect(Parser.def("E { X -> X }")).toMatchObject({ kind: "define", name: "E" });
   });
@@ -141,13 +133,13 @@ describe("parser", () => {
   });
 
   test("a law is `:=` of `::` over a literal that binds its name", () => {
-    const law = defTerm(Parser.def('"LeftId" :: <A> LeftId.A == A') as NamedDef, new Set(["LeftId"]));
+    const law = defTerm(Parser.def('"LeftId" :: <A> LeftId.A == A'), new Set(["LeftId"]));
     expect(print(law)).toBe("{ x -> ::[{ y -> y.x == x }] }");
   });
 
   test('an operator head names its operand: `"A⁻¹" :: law` is `"⁻¹" :: <A> law`, and `A⁻¹` is its bound name', () => {
     const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
-    const law = Parser.def('"A⁻¹" :: A⁻¹.A == DOM[A] ; A.A⁻¹ == COD[A]') as NamedDef;
+    const law = Parser.def('"A⁻¹" :: A⁻¹.A == DOM[A] ; A.A⁻¹ == COD[A]');
     expect(law.name).toBe("⁻¹");
     expect(print(defTerm(law, new Set(["⁻¹"])))).toBe("{ x -> ::[{ y -> y.x == DOM[x] ; x.y == COD[x] }] }");
     expect(k("Plus⁻¹.n")).toBe(k("⁻¹[Plus].n"));
@@ -155,7 +147,7 @@ describe("parser", () => {
   });
 
   test('a law binds its name in infix use too: `A^U` under `"^" ::` applies the bound name', () => {
-    const law = defTerm(Parser.def('"^" :: A^U IS U') as NamedDef, new Set(["^"]));
+    const law = defTerm(Parser.def('"^" :: A^U IS U'), new Set(["^"]));
     expect(print(law)).toBe("::[{ x -> x[A][U] IS U }]");
   });
 

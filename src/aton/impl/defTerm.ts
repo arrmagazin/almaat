@@ -1,9 +1,9 @@
-import type { Frame, NamedDef, Term } from "../types";
+import type { Def, Frame, Term } from "../types";
 import { app } from "./app";
 import { toTerm } from "./toTerm";
 
 /** `<a, b> body` is `{ a -> { b -> body } }`; `"N" :: <p> law` is `"N" := <p> ::[{ N -> law }]` (015-compare.md, Class). */
-export function defTerm(def: NamedDef, globals: Set<string>): Term {
+export function defTerm(def: Def, globals: Set<string>): Term {
   const args = def.kind === "define" ? def.formula.args : def.args;
   const scope: Frame[] = args.map((a) => new Map([[a, undefined]]));
   let body: Term;
