@@ -7,9 +7,9 @@ keywords: [sets]
 Set *(Sito)*
 : any `Aton` whose `Sponds` are `straight` or `empty`: each passes unchanged through the `Ton` of its `Arg`.
 
-> `"Set" :: { x -> @[x][Set[x]] } == Set`
+> `"Set" :: { x -> #Set[x][x] } == Set`
 
-*HINT*: `@[x]` passes only `x` and `Z`, so `@[x][Set[x]]` is `Set[x]` exactly when `Set[x]` is `x` or `Z`. The law asks this at every `x`: a `Set` answers each `Arg` with itself or with `Z`.
+*HINT*: `#Set[x]` is `U` where `Set` holds at `x`, and `U[x]` is `x`, so `#Set[x][x]` is `x` there and `Z` elsewhere. The law asks `Set` to be this at every `x`: a `Set` answers each `Arg` with itself or with `Z`.
 
 *NOTE*: Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
