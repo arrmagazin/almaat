@@ -19,6 +19,8 @@ Set *(Sito)*
 
 *DEF*: a `valent` `Spond` of a `Set` *called* **`Element`** *(Druska)*.
 
+*REF*: (set theory) set; (set theory) proper class: a `Class` that is no `Set`, as Russell's.
+
 ---
 
 OneOf ("belongs to")
