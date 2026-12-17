@@ -4,7 +4,7 @@ description: "Master index of the ALMAAT framework."
 keywords: [almaat]
 ---
 
-The book builds one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and mind.
+The book builds one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and intellect.
 
 ## 01 — Aton · The Primitive
 
@@ -51,15 +51,15 @@ A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a 
 - [Laws](04-structures/035-laws.md) — The laws an Operation or a relation obeys on its Set, from Neutral to Jacobi, and the Equivalence and PartialOrder they make.
 - [Algebras](04-structures/040-algebras.md) — The standard algebras built on Structure: magmas and their descendants, ringoids, and lattices.
 - [Data Structures](04-structures/050-data-structures.md) — The data structures of computing as Atons narrowed by one constraint: indexed and keyed.
-- [Tree-Shaped Structures](04-structures/060-trees.md) — Data structures shaped as a Tree: the Heap, the balanced B-tree, AVL and Red-Black Trees, the Segment and Fenwick Trees, and the K-Tree.
+- [Tree-Shaped Structures](04-structures/060-trees.md) — Data structures shaped as a Tree: the Heap, the balanced B-tree, AVL and Red-Black Trees, the Segment and Fenwick Trees, the K-Tree, and the Trie and Suffix Tree that store Words.
 
 ## 05 — Language · Expressing
 
-A `Language` grows from binary `Letters` into `Words`, and a `Grammar` derives a `Theory`.
+A `Language` grows from binary `Letters` into `Words`, a `Grammar` derives a `Theory`, and an `Opinion` states a belief in it.
 
 - [Formal Language](05-language/010-language.md) — How a Language is built from binary Letters up through Alphabet, Word and Dictionary, the Rules and Grammar that transform them, and the Theory derivable from an Axiom.
 - [Classification of Grammars](05-language/020-grammars.md) — The four nested classes of Grammar, Unrestricted, Context-sensitive, Context-free and Regular, each with the automaton that recognizes it.
-- [Tries](05-language/030-tries.md) — The Trie, a Tree labeled by Letters that stores Words, and the Suffix Tree that holds every suffix of one Word.
+- [Knowledge](05-language/050-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept.
 
 ## 06 — Chance · Uncertainty
 
@@ -74,7 +74,7 @@ A `Probability` measures the `Events` of a `SampleSpace`, and a `Random Variable
 
 ## 07 — Reality · Dynamics
 
-How static primitives become living systems that act: Frame → Process → System → Entropy → Evolution.
+How static primitives become living systems that act: Frame → Process → System → Entropy → Agency → Evolution.
 
 - [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Attribution, Entity, Form, Content, Keys, Schema, and Quality built on it.
 - [Normal Forms](07-reality/015-normal-forms.md) — The relational normal forms 1NF, 2NF, 3NF and BCNF of a Frame, stated over its Attributes, KeyMask and Reference.
@@ -82,28 +82,16 @@ How static primitives become living systems that act: Frame → Process → Syst
 - [Long-Run Behavior](07-reality/025-long-run.md) — What a Flow settles into over many Steps: Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it.
 - [Systems](07-reality/070-system.md) — Things as queues of presentations over a flow: the participants, and the communication that couples them.
 - [The Whole](07-reality/080-whole.md) — What a System as a whole exhibits that no Participant does: Emergence, Equilibrium, Entropy and Order, Dissipation, and Self-Organization.
+- [Agency & Teleology](07-reality/090-teleos.md) — The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged.
 - [Evolution](07-reality/150-evolution.md) — Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes.
 
-## 08 — Mind · Knowing
+## 08 — Intellect · Knowing
 
-The framework's cognitive core: Content → Form → Mechanism → Process → Purpose → Capacity → Substrate.
+How a `Thesis` is carried forward: Form → Mechanism → Process.
 
-- [Knowledge](08-info/050-knowledge.md) — The atomic units of belief — Opinion, Doubt, Thesis, Theory, Name, Concept.
-- [Proof](08-info/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, the three bounds every logic runs into, and type theory, where a proof is a program.
-- [Computation](08-info/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
-- [Reasoning](08-info/080-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
-- [Agency & Teleology](08-info/090-teleos.md) — The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged.
-- [Intellect](08-info/110-intellect.md) — The capacity to form, validate, and apply one's own Reality — cognition, validation, learning, skill, bias, and judgment under uncertainty.
-- [Mind](08-info/120-mind.md) — Mind as a System of Neuron and Sensor — thought as state and memory as disposition.
-- [Knowledge Organization](08-info/910-organization.md) — Knowledge as a Set of Opinions, its four properties, and the five forms it is organized into: Taxonomy, Ontology, Knowledge Base, Data Model and Domain-Specific Language.
-
-## 09 — Paradigm · Worldview
-
-How the whole is read and how knowledge of it is earned: Metaphysics → Scientific Method → Branches.
-
-- [Metaphysics](09-paradigm/220-metaphysics.md) — Being as three sides — perceptive Sensation, creative Consciousness, and representative Reality — seen as one Consciousness from many points of view; the perceived world is small and the universe is inferred, so the governing question is what matters.
-- [The Scientific Method](09-paradigm/900-scientific.md) — The empirical route to Scientific Knowledge: the nine criteria a claim must meet, and the five phases that produce it.
-- [Branches of Intellectual Work](09-paradigm/950-science-branches.md) — A map of the scientific, applied, and humanistic disciplines, each given by what it studies.
+- [Proof](08-intellect/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, the three bounds every logic runs into, and type theory, where a proof is a program.
+- [Computation](08-intellect/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
+- [Reasoning](08-intellect/080-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
 
 ## Sources
 

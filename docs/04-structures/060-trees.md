@@ -1,7 +1,7 @@
 ---
 title: "Tree-Shaped Structures"
-description: "Data structures shaped as a Tree: the Heap, the balanced B-tree, AVL and Red-Black Trees, the Segment and Fenwick Trees, and the K-Tree."
-keywords: [structures, data-structures, trees]
+description: "Data structures shaped as a Tree: the Heap, the balanced B-tree, AVL and Red-Black Trees, the Segment and Fenwick Trees, the K-Tree, and the Trie and Suffix Tree that store Words."
+keywords: [structures, data-structures, trees, tries]
 ---
 
 Heap
@@ -73,3 +73,21 @@ K-Tree<Signature>
 > `"KTree" :: <Signature> { d -> KTree ∈ Tree ; d ∈ DOM[Signature] ⟹ split[level[d]] IS Axis[d] ; d ∈ Numerals ⟹ split[level[d + |DOM[Signature]|]] IS split[level[d]] }`
 
 *NOTE*: each `Vertex` owns a region of the `Signature`, so a search prunes whole subtrees whose region lies farther than the best candidate found. Nearest-neighbor and range search in image processing and computer graphics.
+
+---
+
+Trie
+: any `Tree` whose `Pairs` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
+
+> `"Trie" :: <Alphabet> { P -> Trie ∈ Tree ; label: Trie ⇒ Alphabet ; P ∈ Path[Trie][{Root}][Vertex[Trie]] ⟹ label.P ∈ Word[Alphabet] }`
+
+*NOTE*: lookup cost follows `Word` length, not the count of stored `Words`, and a shared prefix is a shared `Path`. String matching, spell checkers, IP routing tables.
+
+---
+
+Suffix Tree
+: any `Trie` holding every suffix of one `Word`.
+
+> `"SuffixTree" :: <w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P -> label.P }.Path[SuffixTree][{Root}][Leaf]] = COD[suffix[w].Interval[|w|]]`
+
+*NOTE*: every substring of `w` is a prefix of some suffix, hence a `Path` from the `Root` — so substring search reduces to one descent. Longest repeated substring, occurrence counting.

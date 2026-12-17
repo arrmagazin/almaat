@@ -1,7 +1,7 @@
 ---
 title: "Reasoning"
 description: "Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in."
-keywords: [mind, reasoning]
+keywords: [intellect, reasoning]
 ---
 
 Reasoning *(Razvazhanne\*)*

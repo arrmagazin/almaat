@@ -17,7 +17,7 @@
     "author": "Almaat",
     "language": "en-US",
     "rights": "© 2026 Almaat. All rights reserved.",
-    "description": "One ontology built from a single primitive, up through the formal layer, dynamics, and mind.",
+    "description": "One ontology built from a single primitive, up through the formal layer, dynamics, and intellect.",
     "subject": [
       "Cognitive modeling",
       "Ontology",
@@ -50,7 +50,7 @@
     "check:links": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-links.ts",
     "check:index": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-index.ts",
     "check:terms": "git ls-files 'docs/*.md' | xargs bun ../../libs/arrmatura-books/scripts/check-terms.ts --also ../gumanitarium/docs",
-    "check:formula": "bun scripts/check-formula.ts docs/01-aton docs/02-sets docs/03-numbers docs/04-structures docs/05-language docs/06-chance docs/07-reality docs/08-info docs/09-paradigm",
+    "check:formula": "bun scripts/check-formula.ts docs/01-aton docs/02-sets docs/03-numbers docs/04-structures docs/05-language docs/06-chance docs/07-reality docs/08-intellect",
     "check:logitrons": "bun scripts/check-logitrons.ts docs/01-aton/040-logicals.md",
     "check:model": "bun test src/aton",
     "check:laws": "git ls-files 'docs/*.md' | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",

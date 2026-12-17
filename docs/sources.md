@@ -84,11 +84,3 @@ The sources behind each page, under the page's title: the main pages in reading 
 ## Algebras
 
 - [Algebraic structure (Wikipedia)](https://en.wikipedia.org/wiki/Algebraic_structure) — the classical algebras the page restates.
-
-## Metaphysics
-
-- Augustine, "Confessions" — the three times exist only in the soul: memory, attention, expectation. (c. 400)
-- George Berkeley, "A Treatise Concerning the Principles of Human Knowledge" — *esse est percipi*: to be is to be perceived. (1710)
-- David Hume, "A Treatise of Human Nature" — causal connection is supplied by the mind, not found in the phenomena. (1739)
-- Arthur Schopenhauer, "The World as Will and Representation" — only the present is actually existent. (1818)
-- Edmund Husserl, "Ideas I" — *epoché*, the deliberate suspension of inherited cosmology and "common sense" so the given can be seen plainly. (1913)
