@@ -50,32 +50,32 @@ Outgoing
 Root
 : `Vertex` that no `Pair` enters.
 
-> `"Root" := <G> { v -> (v ∈ Vertex[G] ; Ingoing[G][v] == Z)[v] }`
+> `"Root" := <G, v ∈ Vertex[G]> (Ingoing[G][v] == Z)[v]`
 
 ---
 
 Leaf
 : `Vertex` that no `Pair` leaves.
 
-> `"Leaf" := <G> { v -> (v ∈ Vertex[G] ; Outgoing[G][v] == Z)[v] }`
+> `"Leaf" := <G, v ∈ Vertex[G]> (Outgoing[G][v] == Z)[v]`
 
 ---
 
 Relay
 : `Vertex` with one `Pair` in and one out.
 
-> `"Relay" := <G> { v -> (v ∈ Vertex[G] ; |Ingoing[G][v]| == 1 ; |Outgoing[G][v]| == 1)[v] }`
+> `"Relay" := <G, v ∈ Vertex[G]> (|Ingoing[G][v]| == 1 ; |Outgoing[G][v]| == 1)[v]`
 
 ---
 
 Fan-Out
 : `Vertex` with one `Pair` in and many out.
 
-> `"Fan-Out" := <G> { v -> (v ∈ Vertex[G] ; |Ingoing[G][v]| == 1 ; |Outgoing[G][v]| > 1)[v] }`
+> `"Fan-Out" := <G, v ∈ Vertex[G]> (|Ingoing[G][v]| == 1 ; |Outgoing[G][v]| > 1)[v]`
 
 ---
 
 Fan-In
 : `Vertex` with many `Pairs` in and one out.
 
-> `"Fan-In" := <G> { v -> (v ∈ Vertex[G] ; |Ingoing[G][v]| > 1 ; |Outgoing[G][v]| == 1)[v] }`
+> `"Fan-In" := <G, v ∈ Vertex[G]> (|Ingoing[G][v]| > 1 ; |Outgoing[G][v]| == 1)[v]`

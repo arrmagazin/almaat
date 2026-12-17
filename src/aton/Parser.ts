@@ -134,7 +134,7 @@ export class Parser {
     return e;
   }
 
-  /** `<a, b ∈ T>`: the arg names, and the law `b ∈ T` of each arg that carries one (`::`, `∈`, `∉`, `∋` or `⊆`, then a name). */
+  /** `<a, b ∈ T>`: the arg names, and the law `b ∈ T` of each arg that carries one (`::`, `∈`, `∉`, `∋` or `⊆`, then an Expr). */
   private args(): { names: string[]; laws: Expr[] } {
     const names: string[] = [];
     const laws: Expr[] = [];
@@ -146,23 +146,39 @@ export class Parser {
       names.push(t.text);
       if (ARG_LAWS.has(this.peek()?.text ?? "")) {
         const op = this.next().text;
-        const other = this.next();
-        if (other.kind !== "name") throw new ParseError(`expected a name after '${op}' at ${other.at}`);
-        const [arg, name]: Expr[] = [{ kind: "name", name: t.text }, { kind: "name", name: other.text }];
+        const arg: Expr = { kind: "name", name: t.text };
+        const other = this.argLaw();
         // `S ∋ x` gives `S`, not `U`: as a guard it reads `x ∈ S`; `a :: P` is `a` passing `P` (030-predicates.md, Hold)
-        const hold: Expr = { kind: "apply", fn: { kind: "name", name: "Hold" }, arg: name };
+        const hold: Expr = { kind: "apply", fn: { kind: "name", name: "Hold" }, arg: other };
         laws.push(
           op === "::"
             ? { kind: "apply", fn: hold, arg }
             : op === "∋"
-              ? { kind: "infix", op: "∈", left: name, right: arg }
-              : { kind: "infix", op, left: arg, right: name }
+              ? { kind: "infix", op: "∈", left: other, right: arg }
+              : { kind: "infix", op, left: arg, right: other }
         );
       }
       if (!this.is(">")) this.expect(",");
     }
     this.next();
     return { names, laws };
+  }
+
+  /** The Expr of an arg's law: the tokens up to the next `,` or `>` outside brackets, so a `>` in it takes brackets. */
+  private argLaw(): Expr {
+    let depth = 0;
+    let j = this.i;
+    for (; j < this.tokens.length; j++) {
+      const text = this.tokens[j].text;
+      if (depth === 0 && (text === "," || text === ">")) break;
+      if ("([{".includes(text)) depth++;
+      else if (")]}".includes(text)) depth--;
+    }
+    const p = new Parser(this.tokens.slice(this.i, j));
+    const e = p.expr();
+    p.end();
+    this.i = j;
+    return e;
   }
 
   private expr(level = 0): Expr {

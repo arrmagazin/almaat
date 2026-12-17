@@ -7,7 +7,7 @@ keywords: [chance, probability, distributions]
 Uniform Distribution
 : `Distribution` of `n` equally likely values, from 1 to `n`.
 
-> `"Uniform" := <n> { k -> (k ∈ Range[0][n])[1 / n] }`
+> `"Uniform" := <n, k ∈ Range[0][n]> 1 / n`
 
 *NOTE*: a fair die; the equally likely `Outcomes` of the `Laplace Rule`.
 
@@ -19,7 +19,7 @@ Uniform Distribution
 Bernoulli Distribution
 : `Distribution` of one trial with two `Outcomes`: 1 with `Probability` `p`, else 0.
 
-> `"Bernoulli" := <p> { k -> (k ∈ Interval[2])[p ↑ k × (1 − p) ↑ (1 − k)] }`
+> `"Bernoulli" := <p, k ∈ Interval[2]> p ↑ k × (1 − p) ↑ (1 − k)`
 
 *NOTE*: the `Distribution` of the `Indicator Variable` of an `Event` with `P[A] == p`.
 
@@ -41,7 +41,7 @@ Binomial Distribution
 Geometric Distribution
 : `Distribution` of the count of trials until the first success.
 
-> `"Geometric" := <p> { k -> (k ∈ Ray[1])[(1 − p) ↑ (k − 1) × p] }`
+> `"Geometric" := <p, k ∈ Ray[1]> (1 − p) ↑ (k − 1) × p`
 
 *NOTE*: memoryless.
 
