@@ -13,7 +13,7 @@ Set *(Sito)*
 
 *NOTE*: Russell's `R { x -> (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
-*NOTE*: a `Class` is a `Set`.
+*NOTE*: every `Spond` of a `Set` is `constructive`, while a `Class` may have a `divergent` one where its law never halts, as Russell's does at `R`. A `Class` is a `Set` only when its law halts at every `Arg`.
 
 *NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a | b | * -> a | b | Z }`.
 
