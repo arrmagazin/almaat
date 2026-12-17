@@ -27,7 +27,7 @@ const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
 describe("parser", () => {
   test("every formula of the core pages parses", () => {
     expect(book.failed).toEqual([]);
-    expect(book.defs.size).toBe(61);
+    expect(book.defs.size).toBe(62);
   });
 
   test("infix is `op[L][R]`, but `∈`, `∉`, `∋`, `⊆` put the Arg on the left; prefix `#P` is `#.P`; a chain reads as `;`", () => {
@@ -85,7 +85,18 @@ describe("parser", () => {
   });
 
   test("an aton fence holds formulas split by blank lines, each line continuing one, with `//` comments dropped", () => {
-    const page = ["```sh", '"X" := U', "```", "```aton", '"A" := <x> // gloss', "  x", "// note", "", '"B" := Z', "```"];
+    const page = [
+      "```sh",
+      '"X" := U',
+      "```",
+      "```aton",
+      '"A" := <x> // gloss',
+      "  x",
+      "// note",
+      "",
+      '"B" := Z',
+      "```",
+    ];
     expect(formulasOf(page.join("\n"))).toEqual([
       { line: 5, text: '"A" := <x>\n  x' },
       { line: 9, text: '"B" := Z' },
@@ -174,9 +185,16 @@ describe("parser", () => {
     expect(k('"F" := <b ∉ T, a ∋ b> a')).toBe(k('"F" := <b, a> (b ∉ T ; b ∈ a)[a]'));
     expect(k('"M" :: <O :: Associative> M ∈ O')).toBe(k('"M" :: <O> Hold[Associative][O] ; M ∈ O'));
     expect(k('"F" := <b, a ∈ T[b] ∪ (V > W)> a')).toBe(k('"F" := <b, a> (a ∈ T[b] ∪ (V > W))[a]'));
-    for (const line of ['"F" := <a: T, b> b', '"F" := <a ∈ > a', '"F" := <a ∈ T[b], b> a', '"F" := <a ⊄ T> a', '"M" :: <O> '])
+    for (const line of [
+      '"F" := <a: T, b> b',
+      '"F" := <a ∈ > a',
+      '"F" := <a ∈ T[b], b> a',
+      '"F" := <a ⊄ T> a',
+      '"M" :: <O> ',
+    ])
       expect(() => Parser.def(line)).toThrow();
-    const call = (line: string, arg: string) => nf(`(${print(defTerm(Parser.def(line), new Set(book.defs.keys())))})[${arg}]`);
+    const call = (line: string, arg: string) =>
+      nf(`(${print(defTerm(Parser.def(line), new Set(book.defs.keys())))})[${arg}]`);
     expect(call('"F" := <a ∈ U> a', "U")).toBe("U");
     expect(call('"F" := <a ⊆ Z> a', "U")).toBe("Z");
     expect(call('"F" := <a :: U> a', "(Z, U)")).toBe("(Z, U)");
@@ -216,6 +234,18 @@ describe("β: the first matching pattern gives its response", () => {
   test("a tuple pattern names the parts", () => {
     expect(nf("{ (a, b) ➔ b[a] | * ➔ Z }[(p, q)]")).toBe("q[p]");
     expect(nf("{ (a, b) ➔ a | * ➔ Z }[(p, q, r)]")).toBe("Z");
+  });
+  test("a Ton pattern `@[a]` names the Element of a Ton, and misses a Tuple, a larger Set and Puston", () => {
+    const iota = "{ @[a] ➔ a | * ➔ Z }";
+    expect(nf(`${iota}[@[t]]`)).toBe("t");
+    expect(nf("ι[@[⊤]]")).toBe("⊤");
+    expect(nf(`${iota}[{t}]`)).toBe("t");
+    expect(nf(`${iota}[@[@[t]]]`)).toBe(nf("@[t]"));
+    expect(nf(`{ x ➔ ${iota}[@[x]] }`)).toBe("{ x ➔ x }");
+    expect(nf(`${iota}[(p, q)]`)).toBe("Z");
+    expect(nf(`${iota}[{p, q}]`)).toBe("Z");
+    expect(nf(`${iota}[Z]`)).toBe("Z");
+    expect(is(`${iota}[x]`, "Z")).toBeUndefined();
   });
   test("the Logitron tables of 030-predicates.md, read point by point through Hold", () => {
     expect(nf("(⊤ ∧ ⊤)[Z]")).toBe("U");

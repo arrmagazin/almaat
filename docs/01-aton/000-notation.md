@@ -26,6 +26,7 @@ Match ::= `Match | Pattern ➔ Expr` # arms joined by `|`; the last pattern is `
 Pattern ::= `name` # a name that is not an arg matches any `Arg` and names it in the response; a defined name does so only as the one pattern of its Match: `{ i ➔ … }`.
 Pattern ::= `Expr` # matches the `Arg` identical to the 'Expr': an arg, `A` in `@`, or a defined name in a Match of several patterns, `Z` in `#`.
 Pattern ::= `(name…)` # matches a `Tuple` and names its parts.
+Pattern ::= `@[name]` # matches a `Ton` and names its `Element`: `"ι" := { @[a] ➔ a | * ➔ Z }`.
 Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names none: a response that uses the `Arg` takes a `name` pattern instead.
 
 Expr ::= `name` # an arg, a name a Pattern or a binder bound, or a name defined before.

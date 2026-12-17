@@ -19,5 +19,5 @@ export function key(t: Term): string {
 }
 
 function patKey(p: Pat): string {
-  return p.p === "any" ? "_" : p.p === "parts" ? `(${p.n})` : key(p.term);
+  return p.p === "any" ? "_" : p.p === "parts" ? `(${p.n})` : p.p === "ton" ? "@" : key(p.term);
 }

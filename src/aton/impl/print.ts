@@ -66,8 +66,8 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       const letter = letterAt(names.length);
       const arms = t.clauses.map((c) => {
         const parts = c.pat.p === "parts" ? Array.from({ length: c.pat.n }, (_, i) => letter + SUB[i]) : [];
-        const whole = c.pat.p === "parts" ? `(${parts.join(", ")})` : uses(c.body) ? letter : "*";
-        const pat = c.pat.p === "is" ? print(c.pat.term, names) : whole;
+        const whole = c.pat.p === "parts" ? `(${parts.join(", ")})` : uses(c.body) || c.pat.p === "ton" ? letter : "*";
+        const pat = c.pat.p === "is" ? print(c.pat.term, names) : c.pat.p === "ton" ? `@[${letter}]` : whole;
         return `${pat} ➔ ${print(c.body, [...names, { whole, part: letter }])}`;
       });
       return `{ ${arms.join(" | ")} }`;

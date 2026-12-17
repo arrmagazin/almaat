@@ -64,6 +64,12 @@ export class Converter {
         if (a.t === "tuple" || a.t === "lit" || a.t === "set") continue;
         return undefined;
       }
+      if (c.pat.p === "ton") {
+        const element = this.element(arg, fuel);
+        if (element === null) continue;
+        if (element === undefined) return undefined;
+        return subst(c.body, element);
+      }
       const m = this.isNot(c.pat.term, arg) ? false : this.same(c.pat.term, arg, fuel);
       if (m === undefined) {
         this.block(c.pat.term, arg);
@@ -72,6 +78,25 @@ export class Converter {
       if (m) return subst(c.body, arg);
     }
     return undefined;
+  }
+
+  /** The `Element` of a `Ton` (`@[a]`, `{a}`, or the literal `{ a ➔ a | * ➔ Z }` that `@[a]` becomes); `null` for an Arg
+   * that is surely no `Ton` (a `Tuple`, a `Set` of another size, `Puston`), `undefined` when that cannot be decided. */
+  private element(arg: Term, fuel: Fuel): Term | null | undefined {
+    let a = this.whnf(arg, fuel);
+    for (let def = a.t === "ref" && this.defs.get(a.name); def; def = a.t === "ref" && this.defs.get(a.name)) {
+      fuel.tick();
+      a = this.whnf(def, fuel);
+    }
+    if (a.t === "tuple") return null;
+    if (a.t === "set") return a.items.length === 1 ? a.items[0] : null;
+    if (a.t !== "lit") return undefined;
+    const [first, rest] = a.clauses;
+    const puston = (c: Clause) => c.pat.p === "any" && c.body.t === "ref" && c.body.name === "Z";
+    if (a.clauses.length === 1 && puston(first)) return null;
+    if (a.clauses.length !== 2 || first.pat.p !== "is" || !puston(rest)) return undefined;
+    const own = key(first.body);
+    return own === key(shift(first.pat.term, 1)) || own === key({ t: "var", up: 0 }) ? first.pat.term : undefined;
   }
 
   /** The normal form: every redex reduced, inside literals too, then η. */

@@ -15,6 +15,7 @@ export type Pattern =
   | { kind: "name"; name: string } // binds the Arg; an arg, or a defined name in a Match of several patterns, matches it
   | { kind: "expr"; expr: Expr } // matches the Arg identical to the Expr
   | { kind: "tuple"; names: string[] } // matches a Tuple and names its parts
+  | { kind: "ton"; name: string } // `@[a]`: matches a Ton and names its Element
   | { kind: "star" }; // matches any Arg the patterns before it missed
 
 export type Expr =
@@ -40,7 +41,7 @@ export type Term =
   | { t: "tuple"; items: Term[] }
   | { t: "set"; items: Term[] };
 
-export type Pat = { p: "any" } | { p: "is"; term: Term } | { p: "parts"; n: number };
+export type Pat = { p: "any" } | { p: "is"; term: Term } | { p: "parts"; n: number } | { p: "ton" };
 export type Clause = { pat: Pat; body: Term };
 
 /** One literal's names: a bound name is the whole Arg; a tuple name is a part. */

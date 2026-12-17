@@ -67,6 +67,9 @@ function toPat(pattern: Pattern, frame: Frame, globals: Set<string>, scope: Fram
     case "tuple":
       for (const [i, name] of pattern.names.entries()) frame.set(name, i);
       return { p: "parts", n: pattern.names.length };
+    case "ton":
+      frame.set(pattern.name, undefined);
+      return { p: "ton" };
     case "expr":
       return { p: "is", term: toTerm(pattern.expr, globals, scope) };
   }

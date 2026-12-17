@@ -70,10 +70,10 @@ Cardinality
 : the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
 
 ```aton
-"Cardinality" :: ∀S ∈ U: ∀N ∈ Numerals: !(Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z) ⟹ |S| IS N
+"Cardinality" := <S> ι[{ N ➔ (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
 ```
 
-*NOTE*: written `|S|`. Every `Tuple` that lists each `Element` of `S` once has the same length, so the law gives one `Number`. It says nothing of an infinite `Set`: no `Tuple` lists one.
+*NOTE*: written `|S|`. Every such `Tuple` has the same length, so `ι` finds one `Number`; no `Tuple` lists an infinite `Set`.
 
 ---
 
@@ -96,10 +96,10 @@ Mask
 ---
 
 Rank
-: the `Tuple` that lists a `Set` of `Numbers` in ascending order.
+: any `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
 ```aton
-"Rank" :: ∀D ∈ U: Rank[D]: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[D][i] < Rank[D][j]
+"Rank" :: <D> Rank: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[i] < Rank[j]
 ```
 
 ---
@@ -108,7 +108,7 @@ Slice *(Zrez)*
 : `Tuple` of the entries of a `Tuple` at the places a `Mask` picks, in order.
 
 ```aton
-"Slice" := <M, T> T.Rank[DOM[M]]
+"Slice" := <M, T> T.ι[Rank[DOM[M]]]
 ```
 
 *NOTE*: the `Slice` closes the gaps: its places run from `0` up to the count of picked places, so it is a `Tuple` again.

@@ -107,7 +107,10 @@ export class Parser {
     const name = operator ?? head.text;
     const { names, laws } = this.args();
     const args = [...(operand ? [operand] : []), ...names];
-    const law = laws.reduce<Expr | undefined>((a, b) => (a ? { kind: "infix", op: ";", left: a, right: b } : b), undefined);
+    const law = laws.reduce<Expr | undefined>(
+      (a, b) => (a ? { kind: "infix", op: ";", left: a, right: b } : b),
+      undefined
+    );
     if (sign === ":=") {
       const body = this.body();
       return { kind: "define", name, formula: { args, body: law ? { kind: "apply", fn: law, arg: body } : body } };
@@ -330,13 +333,15 @@ export class Parser {
     return { patterns, responses };
   }
 
-  /** A name, a `Tuple` of names, `*`, or an `Expr` the Arg must be. */
+  /** A name, a `Tuple` of names, a `Ton` of a name `@[a]`, `*`, or an `Expr` the Arg must be. */
   private pattern(): Pattern {
     const e = this.expr();
     if (e.kind === "star") return { kind: "star" };
     if (e.kind === "name") return { kind: "name", name: e.name };
     if (e.kind === "tuple" && e.items.every((x) => x.kind === "name"))
       return { kind: "tuple", names: e.items.map((x) => (x as { name: string }).name) };
+    if (e.kind === "apply" && e.fn.kind === "name" && e.fn.name === "@" && e.arg.kind === "name")
+      return { kind: "ton", name: e.arg.name };
     return { kind: "expr", expr: e };
   }
 }
