@@ -60,7 +60,7 @@ The sources behind each page, under the page's title: the main pages in reading 
 
 ## Numerals
 
-- [Dedekind-infinite set (Wikipedia)](https://en.wikipedia.org/wiki/Dedekind-infinite_set) — the property that defines `Plus`.
+- [Dedekind-infinite set (Wikipedia)](https://en.wikipedia.org/wiki/Dedekind-infinite_set) — the property that defines `Next`.
 - [Peano axioms (Wikipedia)](https://en.wikipedia.org/wiki/Peano_axioms) — recursive definition of `Number` via `Successor`.
 - [Set-theoretic definition of natural numbers (Wikipedia)](https://en.wikipedia.org/wiki/Set-theoretic_definition_of_natural_numbers) — two classical models of `Successor`: Zermelo's `n ↦ {n}` and Von Neumann's `n ↦ n ∪ {n}`.
 - [Natural-number arithmetic (Wikipedia)](https://en.wikipedia.org/wiki/Natural_number#Algebraic_properties_satisfied_by_the_natural_numbers) — the algebraic laws `Add` and `Times` recover.

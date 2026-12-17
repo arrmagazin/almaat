@@ -165,7 +165,7 @@ describe("parser", () => {
     const law = Parser.def('"A⁻¹" :: A⁻¹.A == DOM[A] ; A.A⁻¹ == COD[A]');
     expect(law.name).toBe("⁻¹");
     expect(print(defTerm(law, new Set(["⁻¹"])))).toBe("{ x ➔ ::[{ y ➔ y.x == DOM[x] ; x.y == COD[x] }] }");
-    expect(k("Plus⁻¹.n")).toBe(k("⁻¹[Plus].n"));
+    expect(k("Next⁻¹.n")).toBe(k("⁻¹[Next].n"));
     expect(book.defs.has("⁻¹")).toBe(true);
   });
 
