@@ -16,13 +16,13 @@ Emergence
 ---
 
 Equilibrium *(Roynja\*)*
-: any `State` of the `System` at which all `Communication` among `Participants` balance, yielding a `Halt` for the whole.
+: any `State` of the `System` at which all `Communication` among `Participants` balance, yielding an `Absorbing State` for the whole.
 
 ```aton
 "Equilibrium" :: Circuit[Equilibrium] = δ[Equilibrium]
 ```
 
-*NOTE*: the system-level `Halt`. Disturbance by external `Communication` yields either return to the same `Equilibrium` (stable), drift to a different one (metastable), or unbounded divergence (unstable).
+*NOTE*: the system-level `Absorbing State`. Disturbance by external `Communication` yields either return to the same `Equilibrium` (stable), drift to a different one (metastable), or unbounded divergence (unstable).
 
 ---
 

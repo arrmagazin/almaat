@@ -1,6 +1,6 @@
 ---
 title: "Long-Run Behavior"
-description: "Where a Flow can go and what it settles into over many Steps: the Future of a State, Halt and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it."
+description: "Where a Flow can go and what it settles into over many Steps: the Future of a State, Absorbing State and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it."
 keywords: [reality, process, flow, ergodic]
 ---
 
@@ -15,11 +15,11 @@ Future<State> *(Majbutnee)*
 
 ---
 
-Halt / Absorbing State *(Krant)*
+Absorbing State *(Krant)*
 : any `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
 
 ```aton
-"Halt" :: Circuit[Halt] = δ[Halt] ; Pc[Halt][Halt] = 1 ; TransitionMatrix[Halt][Halt] = 1
+"AbsorbingState" :: Circuit[AbsorbingState] = δ[AbsorbingState] ; Pc[AbsorbingState][AbsorbingState] = 1 ; TransitionMatrix[AbsorbingState][AbsorbingState] = 1
 ```
 
 *NOTE*: a fixed point at the `Flow` level. A `Flow` may contain several; which one absorbs is itself random.

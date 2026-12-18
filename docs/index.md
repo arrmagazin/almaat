@@ -11,7 +11,7 @@ The book builds a theory of human thinking: one ontology from a single primitive
 The primitive and its first steps: the `Aton`, `Composition`, and the truth values a `Predicate` gives.
 
 - [Aton Notation](01-aton/000-notation.md) — The Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form.
-- [Aton](01-aton/010-aton.md) — Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Nyamon; Indicator and Invertor; Also, Conditional; Class.
+- [Aton](01-aton/010-aton.md) — Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Halt; Indicator and Invertor; Also, Conditional; Class.
 - [Equality](01-aton/015-compare.md) — Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality.
 - [Composition](01-aton/020-compose.md) — Composition of Atons, the Identities and the Nils.
 - [Binary Predicates](01-aton/030-predicates.md) — The Predicate, Hold, Logitron and the sixteen Logical Connectives.
@@ -79,7 +79,7 @@ How static primitives become living systems that act: Frame → Process → Syst
 - [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Field, Attribution, Entity, Form, Content, Quality and Sigma built on it.
 - [Keys and Normal Forms](07-reality/015-normal-forms.md) — The keys and References that link Frames into a Schema, then the relational normal forms 1NF, 2NF, 3NF and BCNF stated over them.
 - [Dynamic Processes](07-reality/020-process.md) — Time, the Flow of Frames over it and the finite Plan, then the Process as a controlled Queue of Words: its State, its Generator and Circuit, and the kinds of Circuit.
-- [Long-Run Behavior](07-reality/025-long-run.md) — Where a Flow can go and what it settles into over many Steps: the Future of a State, Halt and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it.
+- [Long-Run Behavior](07-reality/025-long-run.md) — Where a Flow can go and what it settles into over many Steps: the Future of a State, Absorbing State and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it.
 - [Systems](07-reality/070-system.md) — Things as queues of presentations over a flow: the participants, and the communication that couples them.
 - [The Whole](07-reality/080-whole.md) — What a System as a whole exhibits that no Participant does: Emergence, Equilibrium, Entropy and Order, Dissipation, and Self-Organization.
 - [Agency & Teleology](07-reality/090-teleos.md) — The anatomy of intentional action: who the Agent is, what drives motion toward a Future, what means are deployed, and how the outcome is judged.
