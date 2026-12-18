@@ -8,14 +8,14 @@ Set *(Sito)*
 : any `Aton` whose `Sponds` are `straight` or `empty`.
 
 ```aton
-"Set" :: Set == ::[Set] // a Set is its own Class, and halts at every Arg
+"Set" :: Set == ::[Set] ; (Set ? ⊤ : ⊤) == ⊤ // a Set is its own Class, and halts at every Arg
 ```
 
 *HINT*: `::[Set]` is the `Class` whose law is `Set` itself: it answers `x` where `Set` holds at `x`, and `Z` elsewhere. The law asks `Set` to be that `Class`: a `Set` answers each `Arg` with itself or with `Z`.
 
 *NOTE*: Russell's `R { x ➔ (x ∉ x)[x] }` is no `Set`: `R[R]` needs `R[R]` first and never halts.
 
-*NOTE*: every `Spond` of a `Set` is `constructive`, while a `Class` may have a `divergent` one where its law never halts, as Russell's does at `R`. A `Class` is a `Set` only when its law halts at every `Arg`.
+*NOTE*: every `Spond` of a `Set` is `constructive`, while a `Class` may have a `divergent` one where its law never halts, as Russell's does at `R`. A `Class` is a `Set` only when its law halts at every `Arg`. The law's second part states it: `Set ? ⊤ : ⊤` reads `Set[x]` and gives `U` on any answer, so it is `⊤` only where every `Spond` is reached.
 
 *NOTE*: Tons can join as FiniteSet: `{a, b}` is `{ a ➔ a | b ➔ b | * ➔ Z }`.
 
