@@ -81,7 +81,7 @@ Rewriting *(Perapis\*)*
 }.Volume[(G, List[U], Numerals)]]
 ```
 
-*NOTE*: where `w` holds `r[0]` from place `i` on, the `Pair` keeps the `Letters` of `w` before `i` (`w.Interval[i]`) and after `r[0]`, and puts `r[1]` between them with `⧺`, `Concatenation`. A side with no `Letters` is `Puston`, the empty `Tuple`, which `⧺` drops: it is computed, never listed, since no `Set` holds `Puston`.
+*NOTE*: where `w` holds `r[0]` from place `i` on, the `Pair` keeps the `Letters` of `w` before `i` (`w.Interval[i]`) and after `r[0]`, and puts `r[1]` between them with `⧺`, `Concatenation`. A side with no `Letters` is `Puston`, the empty `Tuple`, which `⧺` drops. It is computed from the place `i`, never listed: a `Set` answers `Z` both to `Z` and to what it lacks, so no `List` holds the empty side, and the textbook `(u ⧺ l ⧺ v, u ⧺ r ⧺ v)` over `u, v ∈ List[U]` would miss a `Rule` at either end of `w`.
 
 ---
 
