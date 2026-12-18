@@ -366,3 +366,41 @@ describe("IS: the same text, now or after conversion", () => {
     expect(b.aton("W[x]").is(b.aton("Z"))).toBeUndefined();
   });
 });
+
+describe("Numbers: `Next` composed `n` times (03-numbers), which the model computes itself", () => {
+  const all = Book.fromPages(ALL);
+  const n = (s: string) => String(all.aton(s).normal());
+  const same = (a: string, b: string) => all.aton(a).is(all.aton(b));
+  test("a digit is a chain of `Next`; `+`, `×`, `−` and `<` follow", () => {
+    expect(same("1 + 1", "2")).toBe(true);
+    expect(same("2 × 3", "6")).toBe(true);
+    expect(same("2 × 3", "5")).toBe(false);
+    expect(same("3 − 1", "2")).toBe(true);
+    expect(n("1 − 3")).toBe("Z");
+    expect(n("1 < 2")).toBe("U");
+    expect(n("2 < 1")).toBe("Z");
+    expect(n("⊤ < 2")).toBe("Z");
+  });
+  test("a `Tuple` at a place, the size of its domain, and `Suffix`", () => {
+    expect(n("(⊤, #, !)[1]")).toBe("#");
+    expect(n("(⊤, #, !)[3]")).toBe("Z");
+    expect(n("(⊤, #, !)[⊤]")).toBe("Z");
+    expect(same("|DOM[(#, !)]|", "2")).toBe(true);
+    expect(n("Suffix[(⊤, #, !)][1][0]")).toBe("#");
+    expect(n("Suffix[(⊤, #, !)][1][2]")).toBe("Z");
+  });
+  test("an open `Number` keeps the call folded", () => expect(n("Iterate[Next][x]")).toBe("Iterate[Next][x]"));
+  test("Rewriting's guard: `.DOM[r[0]]` and `.Interval[|DOM[r[0]]|]` agree at each place", () => {
+    const guard = (r: string, i: string, cut: string) => n(`${r} == Suffix[(⊤, #, !)][${i}].${cut}`);
+    for (const [r, i, holds] of [
+      ["(#, !)", "1", "U"],
+      ["(#, !)", "0", "Z"],
+      ["(⊤, #)", "0", "U"],
+      ["(⊤, #)", "1", "Z"],
+    ]) {
+      expect(guard(r, i, `DOM[${r}]`)).toBe(holds);
+      expect(guard(r, i, `Interval[|DOM[${r}]|]`)).toBe(holds);
+    }
+    expect(same("Suffix[(⊤, #, !)][1].DOM[(#, !)]", "Suffix[(⊤, #, !)][1].Interval[|DOM[(#, !)]|]")).toBe(true);
+  });
+});

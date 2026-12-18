@@ -7,15 +7,24 @@
 //   differ, `undefined` otherwise (an open name, or no normal form within the fuel).
 // - Case split: two literals are compared on a fresh name for their Arg; a pattern test on that name
 //   that cannot be decided splits it, once the name *is* the pattern and once it *is not*.
+// - Numbers: `docs/03-numbers` states `Next` and `Iterate` as laws, so the model computes them itself. `Next`
+//   stays folded, a constructor; a digit `k` is `Next` composed `k` times (`0` is `U`); `Iterate`, `<`, `−`,
+//   the size of a `Tuple`'s or an `Interval`'s domain and a `Tuple` at a place follow (`rule`). A place on a
+//   fresh name splits it on each place the `Tuple` has.
 
 import { Divergent } from "./Divergent";
 import { Fuel } from "./Fuel";
 import { app } from "./impl/app";
+import { countOf } from "./impl/countOf";
 import { key } from "./impl/key";
+import { numeral } from "./impl/numeral";
 import type { Clause, Defs, Pat, Same, Term } from "./types";
 
 /** How many case splits one comparison of two literals may take. */
 const SPLITS = 6;
+const DIGITS = /^\d+$/;
+const U: Term = { t: "ref", name: "U" };
+const Z: Term = { t: "ref", name: "Z" };
 
 export class Converter {
   /** Fresh names that stand for the Arg of two literals under comparison. */
@@ -30,6 +39,14 @@ export class Converter {
     readonly limit = 20_000
   ) {}
 
+  /** The formula a name unfolds to: a digit is its `Number`; `Next` has none, so it stays folded. */
+  private formula(name: string): Term | undefined {
+    return name === "Next" ? undefined : DIGITS.test(name) ? numeral(Number(name)) : this.defs.get(name);
+  }
+
+  /** Whether a name is defined: a digit is. */
+  private readonly known = (name: string): boolean => this.defs.has(name) || DIGITS.test(name);
+
   /** Reduces the head until no rule applies: β on a literal, or unfolding a named Aton. */
   whnf(t: Term, fuel: Fuel): Term {
     let [h, args] = spine(t);
@@ -41,7 +58,14 @@ export class Converter {
         [h, args] = spine(app(next, ...args.slice(1)));
         continue;
       }
-      const formula = h.t === "ref" ? this.defs.get(h.name) : undefined;
+      const ruled = this.rule(h, args, fuel);
+      if (ruled === null) break;
+      if (ruled) {
+        fuel.tick();
+        [h, args] = spine(ruled);
+        continue;
+      }
+      const formula = h.t === "ref" ? this.formula(h.name) : undefined;
       if (!formula) break;
       fuel.tick();
       const next = this.whnf(app(formula, ...args), fuel);
@@ -56,7 +80,7 @@ export class Converter {
       if (c.pat.p === "any") return subst(c.body, arg);
       if (c.pat.p === "parts") {
         let a = this.whnf(arg, fuel);
-        for (let def = a.t === "ref" && this.defs.get(a.name); def; def = a.t === "ref" && this.defs.get(a.name)) {
+        for (let def = a.t === "ref" && this.formula(a.name); def; def = a.t === "ref" && this.formula(a.name)) {
           fuel.tick();
           a = this.whnf(def, fuel);
         }
@@ -89,7 +113,7 @@ export class Converter {
    * that is surely no `Ton` (a `Tuple`, a `Set` of another size, `Puston`), `undefined` when that cannot be decided. */
   private element(arg: Term, fuel: Fuel): Term | null | undefined {
     let a = this.whnf(arg, fuel);
-    for (let def = a.t === "ref" && this.defs.get(a.name); def; def = a.t === "ref" && this.defs.get(a.name)) {
+    for (let def = a.t === "ref" && this.formula(a.name); def; def = a.t === "ref" && this.formula(a.name)) {
       fuel.tick();
       a = this.whnf(def, fuel);
     }
@@ -156,6 +180,55 @@ export class Converter {
     }
   }
 
+  /** Arithmetic on `Numbers` (see the header): the step it takes; `null` while a `Number` it needs is open, so the
+   * call stays folded (its own formula, a law, never computes); `undefined` where no rule applies. */
+  private rule(h: Term, args: Term[], fuel: Fuel): Term | null | undefined {
+    const [a, b] = args;
+    const step = (x: number | null | undefined, yes: (k: number) => Term, used: number) =>
+      x === undefined ? null : app(x === null ? Z : yes(x), ...args.slice(used));
+    if (h.t === "tuple") return step(this.below(a, h.items.length, fuel), (k) => h.items[k], 1);
+    if (h.t !== "ref") return undefined;
+    if (args.length > 1 && h.name === "Iterate") return step(this.numberOf(b, fuel), (k) => iterate(a, k), 2);
+    if (args.length > 1 && h.name === "<") {
+      const n = this.numberOf(b, fuel);
+      return n === null || n === undefined ? step(n, () => U, 2) : step(this.below(a, n, fuel), () => U, 2);
+    }
+    if (args.length > 1 && h.name === "−") {
+      const [m, n] = [this.numberOf(a, fuel), this.numberOf(b, fuel)];
+      const d = m === null || n === null ? null : m === undefined || n === undefined ? undefined : m - n;
+      return step(d === undefined || d === null ? d : d < 0 ? null : d, numeral, 2);
+    }
+    if (args.length > 0 && h.name === "Cardinality") {
+      const [f, xs] = spine(a);
+      if (f.t !== "ref" || xs.length !== 1) return undefined;
+      if (f.name === "Interval") return step(this.numberOf(xs[0], fuel), numeral, 1);
+      const t = f.name === "DOM" ? this.bounded(fuel, (sub) => this.whnf(xs[0], sub), xs[0]) : undefined;
+      return t?.t === "tuple" ? app(numeral(t.items.length), ...args.slice(1)) : undefined;
+    }
+    return undefined;
+  }
+
+  /** The `Number` `t` reaches: its count, `null` when it is reached and is none, `undefined` when that is open. */
+  private numberOf(t: Term, fuel: Fuel): number | null | undefined {
+    const n = this.bounded<Term | undefined>(fuel, (sub) => this.nf(t, sub), undefined);
+    if (n === undefined) return undefined;
+    return countOf(n) ?? (n.t === "app" || open(n, this.known, new Set()) ? undefined : null);
+  }
+
+  /** The `Number` below `n` that `t` is, `null` when it is none of them; on a fresh name that is open, marks a split
+   * on each `Number` below `n` it is not known not to be, and gives `undefined`. */
+  private below(t: Term, n: number, fuel: Fuel): number | null | undefined {
+    const k = this.numberOf(t, fuel);
+    if (k !== undefined) return k !== null && k < n ? k : null;
+    const r = this.bounded(fuel, (sub) => this.whnf(t, sub), t);
+    if (r.t !== "ref" || !this.rigid.has(r.name)) return undefined;
+    const not = this.unlike.get(r.name);
+    const open = Array.from({ length: n }, (_, i) => numeral(i)).filter((m) => !not?.has(key(m)));
+    if (open.length === 0) return null;
+    for (const m of open) this.blocked.push({ name: r.name, term: m });
+    return undefined;
+  }
+
   /** Whether a fresh name is known not to be the other side: the `*is not*` case of a split. */
   private isNot(a: Term, b: Term): boolean {
     const not = (n: Term, other: Term) => n.t === "ref" && this.unlike.get(n.name)?.has(key(other)) === true;
@@ -199,19 +272,21 @@ export class Converter {
       [a, b],
       [b, a],
     ] as const) {
-      const formula = x.t === "ref" ? this.defs.get(x.name) : undefined;
+      const formula = x.t === "ref" ? this.formula(x.name) : undefined;
       if (formula) {
         fuel.tick();
         return this.eq(this.nf(formula, fuel), y, fuel, depth, bound);
       }
     }
     const differ = (): Same =>
-      open(a, this.defs, bound, depth) || open(b, this.defs, bound, depth) ? undefined : false;
+      open(a, this.known, bound, depth) || open(b, this.known, bound, depth) ? undefined : false;
     if (a.t !== b.t) return differ();
     switch (a.t) {
       case "app": {
         const y = b as typeof a;
-        return all([this.eq(a.fn, y.fn, fuel, depth, bound), this.eq(a.arg, y.arg, fuel, depth, bound)]);
+        // A folded call on an open Arg may still reduce, so a mismatch there is not decided.
+        const parts = all([this.eq(a.fn, y.fn, fuel, depth, bound), this.eq(a.arg, y.arg, fuel, depth, bound)]);
+        return parts === false ? differ() : parts;
       }
       case "tuple":
       case "set": {
@@ -319,21 +394,30 @@ function uses(t: Term, level: number): boolean {
   }
 }
 
-/** Whether `t` holds a name with no formula and not `bound`, or a var bound outside `t` (`depth` literals in). */
-function open(t: Term, defs: Defs, bound: Set<string>, depth = 0): boolean {
+/** `A` composed `k` times: `U` for 0. */
+function iterate(a: Term, k: number): Term {
+  if (k === 0) return U;
+  const f = shift(a, 1);
+  let body: Term = { t: "var", up: 0 };
+  for (let n = 0; n < k; n++) body = app(f, body);
+  return { t: "lit", clauses: [{ pat: { p: "any" }, body }] };
+}
+
+/** Whether `t` holds a name that is not `known` and not `bound`, or a var bound outside `t` (`depth` literals in). */
+function open(t: Term, known: (name: string) => boolean, bound: Set<string>, depth = 0): boolean {
   switch (t.t) {
     case "var":
       return t.up >= depth;
     case "ref":
-      return !defs.has(t.name) && !bound.has(t.name);
+      return !known(t.name) && !bound.has(t.name);
     case "app":
-      return open(t.fn, defs, bound, depth) || open(t.arg, defs, bound, depth);
+      return open(t.fn, known, bound, depth) || open(t.arg, known, bound, depth);
     case "tuple":
     case "set":
-      return t.items.some((x) => open(x, defs, bound, depth));
+      return t.items.some((x) => open(x, known, bound, depth));
     case "lit":
       return t.clauses.some(
-        (c) => (c.pat.p === "is" && open(c.pat.term, defs, bound, depth)) || open(c.body, defs, bound, depth + 1)
+        (c) => (c.pat.p === "is" && open(c.pat.term, known, bound, depth)) || open(c.body, known, bound, depth + 1)
       );
   }
 }
