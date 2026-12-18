@@ -8,7 +8,7 @@ Set *(Sito)*
 : any `Aton` whose `Sponds` are `straight` or `empty`.
 
 ```aton
-"Set" :: Set == ::[Set] // a Set is its own Class
+"Set" :: Set == ::[Set] // a Set is its own Class, and halts at every Arg
 ```
 
 *HINT*: `::[Set]` is the `Class` whose law is `Set` itself: it answers `x` where `Set` holds at `x`, and `Z` elsewhere. The law asks `Set` to be that `Class`: a `Set` answers each `Arg` with itself or with `Z`.
