@@ -26,7 +26,7 @@ Constraint *(Skuta)*
 "Constraint" := <A> { c ➔ (Accessible[A][Z] ⊄ Accessible[A][c])[c] }
 ```
 
-*NOTE*: `Accessible[A][c]` is the `Set` of `Plan`s open to `A` under the `Communication` `c`, and `Accessible[A][Z]` the ones open with none: `c` limits `A` when some `Plan` open without it is closed under it. Dual to `Freedom`: growth comes from navigating constraints, not from removing them, and a useful `Constraint` becomes the scaffold of `Mastery`.
+*NOTE*: `Accessible[A][c]` is the `Set` of `Plan`s open to `A` under the `Communication` `c`, and `Accessible[A][Z]` the ones open with none: `c` limits `A` when some `Plan` open without it is closed under it. Dual to `Freedom`: growth comes from navigating constraints, not from removing them, and a useful `Constraint` becomes the scaffold of mastery.
 
 ---
 
@@ -70,7 +70,7 @@ Authorship-Illusion *(Maroka Dzejstva\*)*
 "Authorship-Illusion" := Solution ⇒ Opinion
 ```
 
-*NOTE*: most `Cognition` runs below awareness. The conscious `Agent` is shown a finished result and reads it as its own command.
+*NOTE*: most cognition runs below awareness. The conscious `Agent` is shown a finished result and reads it as its own command.
 
 - Choosing between options (tea or coffee) is a contest between competing `Neuron` ensembles with **no internal judge** that surveys and decides — which is exactly how a `Solution` is chosen: a trade-off over `Plans`, an optimization with no homunculus. Subjectively this contest is felt as "agonizing over the choice"; mechanically nothing was chosen, the stronger pull won.
 
@@ -115,7 +115,7 @@ To bind a constantly-renewing process to its own future, one part must hold a un
 
 This makes the illusion functionally real. Believing one is the author strengthens the control and motivation that produce better `Solution` — the same point as `Self-Efficacy` being itself causal.
 
-So even if `Free-Will` is not metaphysically given, it earns its keep: an illusion that reliably shapes `Behavior` is, on the plane where the `Agent` lives, real. Compare the idealist framing in [Metaphysics](https://gumanitarium.web.app/15-meta/220-metaphysics.md), where the choice is yours because it follows from what you are.
+So even if `Free-Will` is not metaphysically given, it earns its keep: an illusion that reliably shapes `Behavior` is, on the plane where the `Agent` lives, real. Compare the idealist framing, where the choice is yours because it follows from what you are.
 
 ## Compassion as Corollary
 

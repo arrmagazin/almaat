@@ -57,7 +57,7 @@ Thesis *(Domysl)*
 "Thesis" :: Thesis ⊆ Knowledge
 ```
 
-*NOTE*: `Knowledge` derived from pure reason alone — a heuristic conjecture awaiting `Validation`.
+*NOTE*: `Knowledge` derived from pure reason alone — a heuristic conjecture awaiting validation.
 
 ## Naming
 

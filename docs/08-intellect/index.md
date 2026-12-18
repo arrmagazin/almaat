@@ -1,11 +1,12 @@
 ---
 title: "Intellect"
-description: "The formal side of knowing: Knowledge, Reasoning, Proof, Computation, and Type Theory."
+description: "The formal side of knowing: Mind, Knowledge, Reasoning, Proof, Computation, and Type Theory."
 keywords: [intellect]
 ---
 
-How a `Thesis` is formed and carried forward: units of `Knowledge`, `Reasoning` over them, its formal side in `Proof`, its mechanized side in `Computation`, and type theory, where the two meet.
+How a `Thesis` is formed and carried forward: the `Mind` that holds it, units of `Knowledge`, `Reasoning` over them, its formal side in `Proof`, its mechanized side in `Computation`, and type theory, where the two meet.
 
+- [Mind](040-mind.md) — Mind as a System of Neuron and Sensor — thought as state and memory as disposition.
 - [Knowledge](050-knowledge.md) — The atomic units of knowing — Interpretation and Information, Opinion, Knowledge and Thesis, Name and Concept.
 - [Reasoning](055-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, Formalism and Proof, the nine modes a Mind reasons in, and the three bounds every logic runs into.
 - [Computation](070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.

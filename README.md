@@ -18,10 +18,9 @@ A book in markdown under [docs/](docs/index.md). It builds every term from the `
 | **04 Structures** | Graphs, categories, signatures, laws, algebras, data structures |
 | **05 Language** | Letters, words, grammars, theories |
 | **06 Chance** | Events, probability, random variables, limit laws |
-| **07 Reality** | Frames, processes, systems, agency, free will, evolution |
-| **08 Intellect** | Knowledge, reasoning, proof, computation, types |
-
-[Gumanitarium](../gumanitarium) continues it with sections 09–15, on the human, society and meta topics. It uses ALMAAT's terms and never redefines them.
+| **07 Reality** | Frames, processes, circuits, systems, the whole |
+| **08 Intellect** | Knowledge, reasoning, computation, types |
+| **09 Teleos** | Evolution, value, agency, the agent, free will |
 
 ## How It Works
 

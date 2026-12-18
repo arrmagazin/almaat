@@ -1,7 +1,16 @@
 ---
 title: "Evolution"
 description: "Evolution is the dynamics of a Paradigm: the Circumstances and Potency its Plans are judged by, how it improves, adapts, stagnates, or regresses as Circumstances shift, and the ceiling that Improvement approaches and Breakthrough escapes."
-keywords: [teleos, evolution, adaptation, excellence, breakthrough, crisis]
+keywords: [teleos, evolution, paradigm, adaptation, excellence, breakthrough, crisis]
+---
+
+Paradigm *(Vega)*
+: any method that generates `Plans` for a `System`.
+
+```aton
+"Paradigm" := System ⇒ Plan
+```
+
 ---
 
 Circumstances *(Varunki)*
