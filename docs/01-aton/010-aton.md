@@ -11,10 +11,6 @@ Aton
 
 *DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
 
-*DEF*: a `Spond` reached in finitely many steps, taken in some order, *called* **`constructive`**, *otherwise* **`divergent`**.
-
-*REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`: `⊤[Ω[x]]` is `U`, since `⊤` drops its `Arg` unread.
-
 ## Proston, Veron, Puston and Nyamon
 
 Proston
@@ -66,6 +62,10 @@ Nyamon (`Ω`)
 ```aton
 "Ω" := { x ➔ Ω[x] }
 ```
+
+*DEF*: a `Spond` reached in finitely many steps, taken in some order, *called* **`constructive`**, *otherwise* **`divergent`**.
+
+*REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`: `⊤[Ω[x]]` is `U`, since `⊤` drops its `Arg` unread.
 
 *NOTE*: `Puston` is no `Nyamon`: `Z[x]` is reached in one step, so `![Z[x]]` is `U`, while `![Ω[x]]` is `divergent`. No `Aton` tells a `divergent` `Spond` from a late one (Turing, 1936).
 
