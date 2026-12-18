@@ -1,6 +1,6 @@
 # Almaat
 
-A book in markdown under `docs/`: eight numbered sections (`01-aton` … `08-intellect`), one page per file. The markdown is the source of truth for the site and for the EPUB and PDF.
+A book in markdown under `docs/`: nine numbered sections (`01-aton` … `09-teleos`), one page per file. The markdown is the source of truth for the site and for the EPUB and PDF.
 
 Sections `09-human` … `15-meta` continue in `../gumanitarium`. Its pages use the terms defined here, so a term renamed here is renamed there in the same turn.
 
