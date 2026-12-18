@@ -230,7 +230,7 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("⊤[x][y]")).toBe("y");
     expect(is("Z", "⊤")).toBe(false);
   });
-  test("NOTE: `Halt` never responds: `⊤` and `Z` drop `⊥[x]` unread, `!`, `#` and `IS` wait for it", () => {
+  test("NOTE: `Bottom` never responds: `⊤` and `Z` drop `⊥[x]` unread, `!`, `#` and `IS` wait for it", () => {
     const spond = (src: string) => book.aton(src).normal(500);
     expect(spond("⊥[x]")).toBeUndefined();
     expect(spond("![⊥[x]]")).toBeUndefined();

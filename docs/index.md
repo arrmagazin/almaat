@@ -11,7 +11,7 @@ The book builds a theory of human thinking: one ontology from a single primitive
 The primitive and its first steps: the `Aton`, `Composition`, and the truth values a `Predicate` gives.
 
 - [Aton Notation](01-aton/000-notation.md) — The Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form.
-- [Aton](01-aton/010-aton.md) — Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Halt; Indicator and Invertor; Also, Conditional; Class.
+- [Aton](01-aton/010-aton.md) — Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Bottom; Indicator and Invertor; Also, Conditional; Class.
 - [Equality](01-aton/015-compare.md) — Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality.
 - [Composition](01-aton/020-compose.md) — Composition of Atons, the Identities and the Nils.
 - [Binary Predicates](01-aton/030-predicates.md) — The Predicate, Hold, Logitron and the sixteen Logical Connectives.

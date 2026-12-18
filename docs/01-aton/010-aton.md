@@ -1,6 +1,6 @@
 ---
 title: "Aton"
-description: "Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Halt; Indicator and Invertor; Also, Conditional; Class."
+description: "Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Bottom; Indicator and Invertor; Also, Conditional; Class."
 keywords: [aton]
 ---
 
@@ -11,7 +11,7 @@ Aton
 
 *DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
 
-## Proston, Veron, Puston and Halt
+## Proston, Veron, Puston and Bottom
 
 Proston
 : `Aton` responding *always* with `Arg`.
@@ -56,7 +56,7 @@ Puston
 
 ---
 
-Halt (`⊥`)
+Bottom (`⊥`)
 : `Aton` responding *never*: each of its `Sponds`.
 
 ```aton
@@ -67,7 +67,7 @@ Halt (`⊥`)
 
 *REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`: `⊤[⊥[x]]` is `U`, since `⊤` drops its `Arg` unread.
 
-*NOTE*: `Puston` is no `Halt`: `Z[x]` is reached in one step, so `![Z[x]]` is `U`, while `![⊥[x]]` is `divergent`. No `Aton` tells a `divergent` `Spond` from a late one (Turing, 1936).
+*NOTE*: `Puston` is no `Bottom`: `Z[x]` is reached in one step, so `![Z[x]]` is `U`, while `![⊥[x]]` is `divergent`. No `Aton` tells a `divergent` `Spond` from a late one (Turing, 1936).
 
 *REF*: (λ-calculus) `Ω`, that is `(λx. x x) (λx. x x)`; (domain theory) bottom `⊥`: the value of a computation that never ends.
 
