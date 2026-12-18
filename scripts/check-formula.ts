@@ -1,12 +1,13 @@
 /// <reference types="node" />
 // Fails on a definition with no formula, on a formula the model cannot read, one with no head among them, on a
 // formula line that holds a `{…}` inside another (the outer one opens at the end of its line instead) or opens two
-// Matches, on a Match of several arms on one line over 60 characters, and on a split one whose arm does not lead its
-// line with `|`. Run in this repo, as its `npm run check:formula`:
+// Matches, on a Match of several arms on one line over 60 characters, on a split one whose arm does not lead its
+// line with `|`, and on a formula that names a definition placed later in reading order. Run in this repo, as its
+// `npm run check:formula`:
 //
 //   bun scripts/check-formula.ts docs/01-aton docs/02-sets … docs/08-intellect
 //
-// It reads the pages right inside each given folder. A definition is a term line followed by a `: ` line; its
+// It reads the pages right inside each given folder, in the order given and then by file name: the reading order. A definition is a term line followed by a `: ` line; its
 // formula is one in an ```aton fence (`formulasOf`) before the next `---`, heading or definition. A formula is valid when `Book`
 // (src/aton) parses it by the grammar of `01-aton/000-notation.md` and converts it to a term. `Aton` needs no formula: it is
 // the primitive, and the grammar page defines it.
@@ -15,6 +16,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Book } from "../src/aton/Book";
 import { formulasOf } from "../src/aton/formulasOf";
+import { Parser } from "../src/aton/Parser";
+import type { Term } from "../src/aton/types";
 
 const PRIMITIVE = "Aton";
 
@@ -78,6 +81,7 @@ const dirs = process.argv.slice(2);
 const files = dirs.flatMap((dir) =>
   readdirSync(dir)
     .filter((f) => f.endsWith(".md"))
+    .sort()
     .map((f) => join(dir, f))
 );
 
@@ -114,11 +118,34 @@ for (const file of files) {
   close();
 }
 
-for (const { line, error } of new Book(formulas.map((f) => f.text)).failed)
+const book = new Book(formulas.map((f) => f.text));
+for (const { line, error } of book.failed)
   for (const { at } of formulas.filter((f) => f.text === line)) errors.push(`${at}: ${error} in \`${line}\``);
+
+/** The named Atons a term calls. */
+function namesOf(t: Term, names = new Set<string>()): Set<string> {
+  if (t.t === "ref") names.add(t.name);
+  else if (t.t === "app") namesOf(t.arg, namesOf(t.fn, names));
+  else if (t.t === "tuple" || t.t === "set") for (const item of t.items) namesOf(item, names);
+  else if (t.t === "lit")
+    for (const { pat, body } of t.clauses) namesOf(body, pat.p === "is" ? namesOf(pat.term, names) : names);
+  return names;
+}
+
+const placed = new Map<string, string>();
+for (const { at, text } of formulas)
+  try {
+    const { name } = Parser.def(text);
+    if (!placed.has(name)) placed.set(name, at);
+  } catch {}
+const order = new Map([...book.defs.keys()].map((name, i) => [name, i]));
+for (const [name, term] of book.defs)
+  for (const used of namesOf(term))
+    if (used !== name && (order.get(used) ?? -1) > (order.get(name) ?? -1))
+      errors.push(`${placed.get(name)}: ${name} uses ${used}, defined later at ${placed.get(used)}`);
 
 for (const error of errors) console.error(`❌ ${error}`);
 if (errors.length) process.exit(1);
 console.log(
-  `✅ check-formula: ${definitions} definition(s) and ${formulas.length} formula(s) in ${dirs.join(", ")}, all valid`
+  `✅ check-formula: ${definitions} definition(s) and ${formulas.length} formula(s) in ${dirs.join(", ")}, all valid and in reading order`
 );
