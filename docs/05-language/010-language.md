@@ -76,7 +76,7 @@ Rewriting *(Perapis\*)*
 
 ```aton
 "Rewriting" := <G> COD[{
-  | (r, w, i) ➔ (r[0] == Suffix[w][i].Interval[|DOM[r[0]]|])[(w, w.Interval[i] ⧺ r[1] ⧺ Suffix[w][i + |DOM[r[0]]|])]
+  | (r, w, i) ➔ (r[0] == Suffix[w][i].DOM[r[0]])[(w, w.Interval[i] ⧺ r[1] ⧺ Suffix[w][i + |DOM[r[0]]|])]
   | * ➔ Z
 }.Volume[(G, List[U], Numerals)]]
 ```
