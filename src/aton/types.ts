@@ -2,8 +2,7 @@
 
 /** `Aton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is refused. */
 export type Def =
-  | { kind: "define"; name: string; formula: Formula }
-  | { kind: "law"; name: string; args: string[]; law: Expr };
+  { kind: "define"; name: string; formula: Formula } | { kind: "law"; name: string; args: string[]; law: Expr };
 
 /** `Formula ::= <arg…> Expr`: `<…>` is omitted when there are no args; `{ Match }` is one form of `Expr`. */
 export type Formula = { args: string[]; body: Expr };
