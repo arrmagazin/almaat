@@ -50,3 +50,9 @@ timestamp: 2026-12-11
 | Id | Trigger | Rule | Why | Hits | LastHit |
 | --- | --- | --- | --- | --- | --- |
 | A62 | Restyling the site or mocking up a new look (a theme in `index.css`, a design canvas) | keep the Aton fence colours: they come from theme roles (`SCOPE_CLASSES` in arrmatura-markdown `src/utils/highlight.ts`: text and punctuation `secondary`, heads `error`, brackets `warning`, symbols `accent`, comments `base-content/60`), so a new theme recolours them; give each role its old hue at a lightness that reads on the new ground, and show the fences coloured in any mockup | my Treatise mockups set formulas in plain ink with blue names, and the user stopped the restyle with "preserve aton fence coloring"; on paper, cyan, rose, ochre and pink at 47–52% lightness kept the fences as before | 0 | 2026-12-17 |
+
+## Checks
+
+| Id | Trigger | Rule | Why | Hits | LastHit |
+| --- | --- | --- | --- | --- | --- |
+| A69 | Running `npm run gates` in a fresh HEAD worktree of almaat (L197) | run `npm run glossary` there first | `www/glossary.json` is generated and gitignored, so `check:imports` fails `index.ts:5 ./www/glossary.json (names no file)` before any real check runs: the Knowledge and Wisdom commit lost one gates run to it | 0 | 2026-12-18 |
