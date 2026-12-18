@@ -15,6 +15,17 @@ Thing<Entity> *(Shtuka)*
 
 ---
 
+State of a Participant *(Stan Udelnika\*)*
+: any `State` of a `Participant` at a given `Step`.
+
+```aton
+"ParticipantState" :: <U, i> U[i] ∈ ParticipantState
+```
+
+*NOTE*: read over the `Views` of `U` at that `Step`; what `Behavior` projects outward and what `Attention` of others receives.
+
+---
+
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
@@ -33,49 +44,7 @@ Trajectory<Thing> *(Trajektoria)*
 
 *NOTE*: the realized `Trajectory` is one sample path of the `Flow`; the space of possible `Trajectories` is the `Circuit`'s support unrolled. A `Trajectory` is a function of `Thing` only where every `Step` is a point mass.
 
-## System and Participant
-
-System *(Svarga)*
-: any `Set` of `Participants` coupled by mutual `Communication`.
-
-```aton
-"System" :: ∀P ∈ System: P ∈ Participant ; |Environment[P][System]| > 0
-```
-
----
-
-Participant *(Udelnik)*
-: any `Thing` that produces `Communication` toward another `Thing`.
-
-```aton
-"Participant" :: (∃F, E ∈ U: Participant IS Thing[F][E]) ; ∃Q ∈ U: ![Q IS Participant] ; ![Communication[Participant][Q] IS Z]
-```
-
-*NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
-
----
-
-State of a Participant *(Stan Udelnika\*)*
-: any `State` of a `Participant` at a given `Step`.
-
-```aton
-"ParticipantState" :: <U, i> U[i] ∈ ParticipantState
-```
-
-*NOTE*: read over the `Views` of `U` at that `Step`; what `Behavior` projects outward and what `Attention` of others receives.
-
 ## Communication
-
-Communication *(Uplyv)*
-: projection of one `Participant`'s `Behavior` into another's `Attention`.
-
-```aton
-"Communication" := <A, B> Attention[B].Behavior[A]
-```
-
-*NOTE*: asymmetric: `![Communication[A][B] IS Communication[B][A]]`. Operates across a single `Step` — A's output at `Step` `i` becomes B's input at `Step` `i + 1`.
-
----
 
 Behavior *(Pavoda)*
 : a `Participant`'s projection of its own `State` toward other `Participant`s.
@@ -97,7 +66,29 @@ Attention *(Uvaga)*
 
 *NOTE*: the receiving half. `Attention` is selective: not every available `Behavior` enters a `Participant`'s input.
 
-## Coupling
+---
+
+Communication *(Uplyv)*
+: projection of one `Participant`'s `Behavior` into another's `Attention`.
+
+```aton
+"Communication" := <A, B> Attention[B].Behavior[A]
+```
+
+*NOTE*: asymmetric: `![Communication[A][B] IS Communication[B][A]]`. Operates across a single `Step` — A's output at `Step` `i` becomes B's input at `Step` `i + 1`.
+
+## System and Participant
+
+Participant *(Udelnik)*
+: any `Thing` that produces `Communication` toward another `Thing`.
+
+```aton
+"Participant" :: (∃F, E ∈ U: Participant IS Thing[F][E]) ; ∃Q ∈ U: ![Q IS Participant] ; ![Communication[Participant][Q] IS Z]
+```
+
+*NOTE*: the atomic unit of a `System` — defined by its role in the network of `Communication`, not by its internal structure. Every `Participant` is a source: it must produce output in order to communicate.
+
+---
 
 Environment *(Aserodde)*
 : the part of the `System` that has mutual `Communication` with a `Participant`.
@@ -109,6 +100,15 @@ Environment *(Aserodde)*
 *NOTE*: the `Participant`'s local neighborhood — the subset of the `System` it actually exchanges `Behavior`/`Attention` with.
 
 ---
+
+System *(Svarga)*
+: any `Set` of `Participants` coupled by mutual `Communication`.
+
+```aton
+"System" :: ∀P ∈ System: P ∈ Participant ; |Environment[P][System]| > 0
+```
+
+## Coupling
 
 Interface *(Oblik)*
 : a constraint on the `Behavior` of `Participants` relative to each other.

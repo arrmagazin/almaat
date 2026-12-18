@@ -4,11 +4,31 @@ description: "Reasoning mechanized: Data carried through Transformers by a Runti
 keywords: [intellect, computation]
 ---
 
-Computation *(Liqenne\*)*
-: the process of `Reasoning` by executing `Dataflow` on given input by some real `Runtime` until the outcome is evaluated.
+## Algorithm and Correctness
+
+Algorithm *(Algarytm\*)*
+: a prescription for how to apply certain transformations on data pursuing a specific goal; may halt with terminal output or never halt.
 
 ```aton
-"Computation" := Runtime ⨉ Dataflow ⨉ Data ⇒ Data
+"Algorithm" := Goal ⇒ Data ⇒ Data
+```
+
+---
+
+Specification *(Apisanne\*)*
+: formal properties used to outline expected output of an algorithm in correspondence to its input.
+
+```aton
+"Specification" := Data ⨉ Data ⇒ {U, Z}
+```
+
+---
+
+Correctness *(Slushnasc\*)*
+: satisfaction of an algorithm's actual computation with respect to a priori defined specification.
+
+```aton
+"Correctness" :: <S> { x ➔ S[(x, Correctness[x])] IS U }
 ```
 
 ## Transformers
@@ -49,11 +69,11 @@ Runtime *(Vykananne\*)*
 
 ---
 
-Runtime-Contract *(Damova Vykanannia\*)*
-: conditions and limitations that guarantee predictable `Runtime` behavior; errors reported when violated.
+Computation *(Liqenne\*)*
+: the process of `Reasoning` by executing `Dataflow` on given input by some real `Runtime` until the outcome is evaluated.
 
 ```aton
-"Runtime-Contract" := Runtime ⨉ Program ⇒ {U, Z}
+"Computation" := Runtime ⨉ Dataflow ⨉ Data ⇒ Data
 ```
 
 ## Program
@@ -63,6 +83,15 @@ Program *(Pragrama)*
 
 ```aton
 "Program" := Runtime ⇒ Transformation
+```
+
+---
+
+Runtime-Contract *(Damova Vykanannia\*)*
+: conditions and limitations that guarantee predictable `Runtime` behavior; errors reported when violated.
+
+```aton
+"Runtime-Contract" := Runtime ⨉ Program ⇒ {U, Z}
 ```
 
 ---
@@ -90,31 +119,4 @@ Equational Reasoning *(Rawnannae Razvazhanne\*)*
 
 ```aton
 "EquationalReasoning" := ReferentialTransparency ⇒ Inference
-```
-
-## Algorithm and Correctness
-
-Algorithm *(Algarytm\*)*
-: a prescription for how to apply certain transformations on data pursuing a specific goal; may halt with terminal output or never halt.
-
-```aton
-"Algorithm" := Goal ⇒ Data ⇒ Data
-```
-
----
-
-Specification *(Apisanne\*)*
-: formal properties used to outline expected output of an algorithm in correspondence to its input.
-
-```aton
-"Specification" := Data ⨉ Data ⇒ {U, Z}
-```
-
----
-
-Correctness *(Slushnasc\*)*
-: satisfaction of an algorithm's actual computation with respect to a priori defined specification.
-
-```aton
-"Correctness" :: <S> { x ➔ S[(x, Correctness[x])] IS U }
 ```

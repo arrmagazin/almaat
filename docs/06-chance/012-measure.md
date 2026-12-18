@@ -13,17 +13,6 @@ Probability *(Veragodnasc\*)*
 
 *NOTE*: classical theory takes a real number; `01-math` has only `Rationals`, which suffice for a discrete `SampleSpace`. Irrational values enter only through roots and limits.
 
----
-
-Probability Measure / P *(Mera Veragodnasci\*)*
-: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](012-measure.md#kolmogorov-axioms).
-
-```aton
-"P" :: P: PowerSet[SampleSpace] ⇒ Probability ; Non-negativityAxiom[P] ; NormalizationAxiom[P] ; AdditivityAxiom[P] ; CountableAdditivityAxiom[P]
-```
-
-*NOTE*: on a discrete `SampleSpace` every `Sub` is measurable, so the `PowerSet` plays the σ-algebra.
-
 ## Kolmogorov Axioms
 
 Non-negativity Axiom
@@ -61,6 +50,17 @@ Countable Additivity Axiom
 ```
 
 *NOTE*: it does not follow from the `Additivity Axiom` on an infinite `SampleSpace`: the `Geometric Distribution` and the `Poisson Distribution` of [Named Distributions](025-distributions.md) need it.
+
+---
+
+Probability Measure / P *(Mera Veragodnasci\*)*
+: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](012-measure.md#kolmogorov-axioms).
+
+```aton
+"P" :: P: PowerSet[SampleSpace] ⇒ Probability ; Non-negativityAxiom[P] ; NormalizationAxiom[P] ; AdditivityAxiom[P] ; CountableAdditivityAxiom[P]
+```
+
+*NOTE*: on a discrete `SampleSpace` every `Sub` is measurable, so the `PowerSet` plays the σ-algebra.
 
 ## Derived Rules
 
