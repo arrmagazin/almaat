@@ -15,7 +15,7 @@ Algorithm *(Algarytm\*)*
 
 ---
 
-Specification *(Apisanne\*)*
+Specification *(Speka)*
 : formal properties used to outline expected output of an algorithm in correspondence to its input.
 
 ```aton
@@ -24,7 +24,7 @@ Specification *(Apisanne\*)*
 
 ---
 
-Correctness *(Slushnasc\*)*
+Correctness *(Slushnost)*
 : satisfaction of an algorithm's actual computation with respect to a priori defined specification.
 
 ```aton
@@ -96,7 +96,7 @@ Runtime-Contract *(Damova Vykanannia\*)*
 
 ---
 
-Referential Transparency *(Spasylkavaja Prazrystasc\*)*
+Referential Transparency *(Spasylkavaja Prazrystost)*
 : ensuring an expression can be replaced with its value without changing program behavior.
 
 ```aton
@@ -105,7 +105,7 @@ Referential Transparency *(Spasylkavaja Prazrystasc\*)*
 
 ---
 
-Program Equivalence (≡) *(Rawnaznaqnasc\*)*
+Program Equivalence (≡) *(Rawnaznaqnost)*
 : ensuring two expressions can be safely swapped in program text.
 
 ```aton
