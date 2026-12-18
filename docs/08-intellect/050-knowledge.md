@@ -39,7 +39,7 @@ Thesis *(Domysl)*
 : any `Set` of `Opinion` in Logic.
 
 ```aton
-"Thesis" :: Thesis ⊆ Opinion
+"Thesis" :: Thesis ⊆ Knowledge
 ```
 
 *NOTE*: `Knowledge` derived from pure reason alone — a heuristic conjecture awaiting `Validation`.
