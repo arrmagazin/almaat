@@ -129,7 +129,7 @@ Probability Space *(Shyr Veragodnasci\*)*
 "ProbabilitySpace" := (SampleSpace, P)
 ```
 
-*NOTE*: the classical `(Ω, F, P)` with `F = 2^Ω`.
+*NOTE*: the classical `(Ω, F, P)` with `F = 2^Ω`: Ω there is the `SampleSpace`, not the `Nyamon`.
 
 ---
 

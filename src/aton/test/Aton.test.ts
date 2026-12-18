@@ -27,7 +27,7 @@ const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
 describe("parser", () => {
   test("every formula of the core pages parses", () => {
     expect(book.failed).toEqual([]);
-    expect(book.defs.size).toBe(62);
+    expect(book.defs.size).toBe(63);
   });
 
   test("infix is `op[L][R]`, but `∈`, `∉`, `∋`, `⊆` put the Arg on the left; prefix `#P` is `#.P`; a chain reads as `;`", () => {
@@ -228,6 +228,17 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("Z[x][y]")).toBe("Z");
     expect(nf("⊤[x][y]")).toBe("y");
     expect(is("Z", "⊤")).toBe(false);
+  });
+  test("NOTE: `Nyamon` never responds: `⊤` and `Z` drop `Ω[x]` unread, `!`, `#` and `IS` wait for it", () => {
+    const spond = (src: string) => book.aton(src).normal(500);
+    expect(spond("Ω[x]")).toBeUndefined();
+    expect(spond("![Ω[x]]")).toBeUndefined();
+    expect(spond("#[Ω[x]]")).toBeUndefined();
+    expect(is("Ω[x]", "Z")).toBeUndefined();
+    expect(is("Ω[x]", "Ω[x]")).toBe(true);
+    expect(nf("![Z[x]]")).toBe("U");
+    expect(nf("⊤[Ω[x]]")).toBe("U");
+    expect(nf("Z[Ω[x]]")).toBe("Z");
   });
   test("HINT: `#[Z]` is `Z`, `#[x]` for any other `x` is `U`", () => {
     expect(nf("#[Z]")).toBe("Z");

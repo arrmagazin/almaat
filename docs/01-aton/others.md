@@ -19,7 +19,7 @@ The combinators the pages cite, each as a λ-term and, where one fits, as an `At
 - **K** — `λx. λy. x`, keeps its first arg and drops the second: `<x, y> x`.
 - **K I** - `λx. λy. y`, Church's *false*.
 - **Y** — `λf. (λx. f (x x)) (λx. f (x x))`, the fixed-point combinator: `Y f` reduces to `f (Y f)`. A name that calls itself, `"N" := e`, takes its place, so no `Aton` needs it.
-- **Ω** — `(λx. x x) (λx. x x)`, which reduces only to itself: it has no normal form, so its `Spond` is `divergent`. `K I Ω` still reaches `I`, by dropping `Ω` unread.
+- **Ω** — `(λx. x x) (λx. x x)`, which reduces only to itself: it has no normal form, so its `Spond` is `divergent`, as each `Spond` of the `Nyamon` is. `K I Ω` still reaches `I`, by dropping `Ω` unread.
 - **Y K** — `K (Y K)`, so applied to any `x` it gives `Y K` again: it eats every arg, as the `Puston` does.
 
 ### What Aton Adds

@@ -11,7 +11,7 @@ SampleSpace *(Prastor Vynikaw\*)*
 "SampleSpace" :: ∃N ∈ Number: SampleSpace ∈ Dictionary[Alphabet[N]]
 ```
 
-*NOTE*: the classical Ω. Discrete here, since a `Dictionary` is a `Set` of `Words`; the continuous case sits outside `01-math`. Like `P` below, it is given, not built: the law fixes one `Dictionary`, and every term below reads that one.
+*NOTE*: the classical sample space Ω, not the `Nyamon`. Discrete here, since a `Dictionary` is a `Set` of `Words`; the continuous case sits outside `01-math`. Like `P` below, it is given, not built: the law fixes one `Dictionary`, and every term below reads that one.
 
 ---
 

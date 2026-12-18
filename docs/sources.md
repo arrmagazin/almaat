@@ -21,6 +21,7 @@ The sources behind each page, under the page's title: the main pages in reading 
 ## Aton
 
 - [Currying (Wikipedia)](https://en.wikipedia.org/wiki/Currying) — `A[x][y]`: a response that is itself applied.
+- Alan Turing, "On Computable Numbers, with an Application to the Entscheidungsproblem" — no procedure decides whether a computation ever ends. (1936)
 
 ## Equality
 
