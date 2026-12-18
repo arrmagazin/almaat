@@ -17,6 +17,15 @@ Agent *(Dzejaq)*
 
 ---
 
+Opinion *(Merkovanne)*
+: an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
+
+```aton
+"Opinion" := Expression ⇒ View ⨉ Place ⇒ {U, Z}
+```
+
+---
+
 Self-Efficacy *(Ragna)*
 : `Opinion` about the possibility of an `Agent`'s personal influence on the Future.
 
