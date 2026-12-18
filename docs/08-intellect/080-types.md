@@ -15,7 +15,7 @@ Set Theory
 
 ## Judgments
 
-Four judgments make up the whole system. `Γ` is the context — the assumptions already in force.
+Four judgments make up the whole of type theory. `Γ` is the context — the assumptions already in force.
 
 Type Formation
 : the judgment `Γ ⊢ A type`: `A` is a type.
