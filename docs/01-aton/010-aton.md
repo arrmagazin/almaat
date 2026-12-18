@@ -52,7 +52,7 @@ Puston
 
 *NOTE*: `Puston` is *falsity in depth*: it *absorbs* `Args` at every depth, while `Veron` *absorbs* one `Arg` only.
 
-*DEF*: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
+*DEF*: response with `Puston` *called* **`empty`**, any other `constructive` response **`valent`**.
 
 *HINT*: `U[x]` is `x` and `Z[x]` is `Z`. So a condition that gives `U` or `Z` works as a guard: `(cond)[x]` passes `x` where the condition holds, and gives `Z` elsewhere.
 
