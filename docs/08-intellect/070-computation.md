@@ -8,7 +8,7 @@ Computation *(Liqenne\*)*
 : the process of `Reasoning` by executing `Dataflow` on given input by some real `Runtime` until the outcome is evaluated.
 
 ```aton
-"Computation" :: Computation: Runtime ⨉ Dataflow ⨉ Data ⇒ Data
+"Computation" := Runtime ⨉ Dataflow ⨉ Data ⇒ Data
 ```
 
 ## Transformers
@@ -17,7 +17,7 @@ Transformation *(Perawtvarenne\*)*
 : replacing input data with output data in some deterministic way.
 
 ```aton
-"Transformation" :: Transformation: Data ⇒ Data
+"Transformation" := Data ⇒ Data
 ```
 
 ---
@@ -35,7 +35,7 @@ Dataflow *(Rux Danyx\*)*
 : interdependent exchange of computed data between `Transformers` over time.
 
 ```aton
-"Dataflow" :: Dataflow: Time ⇒ Transformer ⨉ Transformer ⇒ Data
+"Dataflow" := Time ⇒ Transformer ⨉ Transformer ⇒ Data
 ```
 
 ---
@@ -53,7 +53,7 @@ Runtime-Contract *(Damova Vykanannia\*)*
 : conditions and limitations that guarantee predictable `Runtime` behavior; errors reported when violated.
 
 ```aton
-"Runtime-Contract" :: Runtime-Contract: Runtime ⨉ Program ⇒ {U, Z}
+"Runtime-Contract" := Runtime ⨉ Program ⇒ {U, Z}
 ```
 
 ## Program
@@ -62,7 +62,7 @@ Program *(Pragrama)*
 : Text in some formal language interpreted by a `Runtime` as instructions for `Data` transformations.
 
 ```aton
-"Program" :: Program: Runtime ⇒ Transformation
+"Program" := Runtime ⇒ Transformation
 ```
 
 ---
@@ -89,7 +89,7 @@ Equational Reasoning *(Rawnannae Razvazhanne\*)*
 : ability to infer truths about a system from its parts; possible when composed of expressions devoid of side effects.
 
 ```aton
-"EquationalReasoning" :: EquationalReasoning: ReferentialTransparency ⇒ Inference
+"EquationalReasoning" := ReferentialTransparency ⇒ Inference
 ```
 
 ## Algorithm and Correctness
@@ -98,7 +98,7 @@ Algorithm *(Algarytm\*)*
 : a prescription for how to apply certain transformations on data pursuing a specific goal; may halt with terminal output or never halt.
 
 ```aton
-"Algorithm" :: Algorithm: Goal ⇒ Data ⇒ Data
+"Algorithm" := Goal ⇒ Data ⇒ Data
 ```
 
 ---
@@ -107,7 +107,7 @@ Specification *(Apisanne\*)*
 : formal properties used to outline expected output of an algorithm in correspondence to its input.
 
 ```aton
-"Specification" :: Specification: Data ⨉ Data ⇒ {U, Z}
+"Specification" := Data ⨉ Data ⇒ {U, Z}
 ```
 
 ---

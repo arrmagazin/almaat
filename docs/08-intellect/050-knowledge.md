@@ -19,7 +19,7 @@ Information *(Infa)*
 : a `Message` encoded in `Data` that has precise influence on a receiver.
 
 ```aton
-"Information" :: Information: Data ⇒ Message
+"Information" := Data ⇒ Message
 ```
 
 ## Units of Belief
@@ -28,7 +28,7 @@ Opinion *(Merkovanne)*
 : an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
 
 ```aton
-"Opinion" :: Opinion: Expression ⇒ View ⨉ Place ⇒ {U, Z}
+"Opinion" := Expression ⇒ View ⨉ Place ⇒ {U, Z}
 ```
 
 ---
@@ -48,7 +48,7 @@ Name *(Jmia)*
 : any `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
 
 ```aton
-"Name" :: Name: Expression ⇒ View
+"Name" := Expression ⇒ View
 ```
 
 *NOTE*: picks out particular instances. Complement: `Concept`.
@@ -59,7 +59,7 @@ Concept *(Paniatte)*
 : any `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
 
 ```aton
-"Concept" :: Concept: Expression ⇒ Place
+"Concept" := Expression ⇒ Place
 ```
 
 *NOTE*: denotes categories rather than instances.

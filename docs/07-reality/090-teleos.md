@@ -21,7 +21,7 @@ Self-Efficacy *(Ragna)*
 : `Opinion` about the possibility of an `Agent`'s personal influence on the Future.
 
 ```aton
-"Self-Efficacy" :: Self-Efficacy: Agent ⨉ Future ⇒ Opinion
+"Self-Efficacy" := Agent ⨉ Future ⇒ Opinion
 ```
 
 *NOTE*: the `Agent`'s belief about its own causal capacity. Distinct from `Potency`: `Self-Efficacy` is opinion about *self* as cause; `Potency` is opinion about *`Plan`* (or `Paradigm`, `Goal`) feasibility. `Self-Efficacy` is itself causal — believed efficacy shapes actual efficacy through `Will`.
@@ -32,7 +32,7 @@ Will *(Volia)*
 : the sustained commitment of an `Agent` to a `Goal` across shifting `Circumstances`.
 
 ```aton
-"Will" :: Will: Agent ⨉ Goal ⇒ Circumstances ⇒ Solution
+"Will" := Agent ⨉ Goal ⇒ Circumstances ⇒ Solution
 ```
 
 *NOTE*: the `Agent`'s resistance to `Communication` from the `Environment` that would re-evaluate `Drive` toward competing `Core-Need`.
@@ -43,7 +43,7 @@ Core-Value *(Skarb)*
 : any criterion for ranking `Future` such that, if a `Future` violates it, continued participation in the `System` is rated worse than ceasing.
 
 ```aton
-"Core-Value" :: Core-Value: Future ⨉ Future ⇒ {U, Z}
+"Core-Value" := Future ⨉ Future ⇒ {U, Z}
 ```
 
 *NOTE*: the non-negotiable ranker over `Future` — not a `Future` state itself, but the rule by which `Futures` are compared. Identity is constituted by `Core-Value`: what an `Agent` ranks above survival defines who that `Agent` is.
@@ -54,7 +54,7 @@ Core-Need *(Patreba)*
 : what is deemed necessary for satisfying `Core-Value`.
 
 ```aton
-"Core-Need" :: Core-Need: Core-Value ⇒ {State}
+"Core-Need" := Core-Value ⇒ {State}
 ```
 
 *NOTE*: the derived non-negotiables — concrete conditions that make a `Core-Value`-aligned `Future` attainable.
@@ -65,7 +65,7 @@ Drive *(Prugna)*
 : a tension between evaluations of Being (actual) and Needed (required).
 
 ```aton
-"Drive" :: Drive: State ⨉ Core-Need ⇒ Number
+"Drive" := State ⨉ Core-Need ⇒ Number
 ```
 
 *NOTE*: the gap between current `State` and required `State` — the fundamental deficit that drives action.
@@ -87,7 +87,7 @@ Potency *(Magna)*
 : an evaluation of a `Plan`, under given `Circumstances`.
 
 ```aton
-"Potency" :: Potency: Plan ⇒ Circumstances ⇒ Number
+"Potency" := Plan ⇒ Circumstances ⇒ Number
 ```
 
 *NOTE*: written `Potency[Plan][Circumstances]` for one `Plan`, `Potency[Paradigm][Circumstances]` for the `Paradigm` as a whole, and `PotencyIn[Plan][Paradigm][Circumstances]` where a `Plan` is evaluated within a specific `Paradigm`.
@@ -98,7 +98,7 @@ Goal *(Ajmeta)*
 : an image of a `Future` selected for achievement, given `Drive` and `Potency` across alternative `Plan`.
 
 ```aton
-"Goal" :: Goal: Drive ⨉ Potency ⇒ Future
+"Goal" := Drive ⨉ Potency ⇒ Future
 ```
 
 *NOTE*: a top-level declaration of conditions to satisfy in a given Context.
@@ -109,7 +109,7 @@ Purpose *(Pryznaqenne)*
 : any method of using a given Entity to achieve a `Goal`.
 
 ```aton
-"Purpose" :: Purpose: Entity ⇒ Goal
+"Purpose" := Entity ⇒ Goal
 ```
 
 *NOTE*: the role assigned to an Entity within a `Plan`. The same Entity may have many `Purposes` across different `Plan`s.
@@ -120,7 +120,7 @@ Quality-Attribute *(Jakost)*
 : any evaluation of an Entity's suitability for a given `Purpose`.
 
 ```aton
-"Quality-Attribute" :: Quality-Attribute: Entity ⨉ Purpose ⇒ Number
+"Quality-Attribute" := Entity ⨉ Purpose ⇒ Number
 ```
 
 *NOTE*: always relative to a `Purpose` — there is no "quality" in the abstract, only fit-for-use.
@@ -131,7 +131,7 @@ Resources *(Majno)*
 : a series of Entities available for use according to their `Purpose`.
 
 ```aton
-"Resources" :: Resources: Time ⇒ {Entity}
+"Resources" := Time ⇒ {Entity}
 ```
 
 *NOTE*: Matter of any sort in possession, *consumed* along a `Plan`. `Resources` are a flow concept (drained across `Step`), not a static possession.
@@ -153,7 +153,7 @@ Solution *(Rashenne)*
 : a commitment to a specific `Plan`, chosen by trading expected `Core-Value`-satisfaction across `Potency`-weighted `Futures` against anticipated `Resources` `Cost` and accepted risk under `Circumstances`.
 
 ```aton
-"Solution" :: Solution: Decision-Context ⨉ Circumstances ⇒ Plan
+"Solution" := Decision-Context ⨉ Circumstances ⇒ Plan
 ```
 
 *NOTE*: the concrete commitment — `Solution` converts `Potency` (possibility) into action.
@@ -164,7 +164,7 @@ Result
 : what executing a `Solution` produces.
 
 ```aton
-"Result" :: Result: Solution ⇒ State
+"Result" := Solution ⇒ State
 ```
 
 ---
@@ -173,7 +173,7 @@ Cost *(Cana\*)*
 : the `Resources` consumed in executing a `Solution`.
 
 ```aton
-"Cost" :: Cost: Solution ⇒ Resources
+"Cost" := Solution ⇒ Resources
 ```
 
 *NOTE*: deducted when evaluating whether a `Result` is `Success`. `Cost` is the bridge between `Resources` (a stock) and `Result` (a flow).
@@ -184,7 +184,7 @@ Success *(Pospex)*
 : achievement of a `Goal` without worsening overall `Potency`.
 
 ```aton
-"Success" :: Success: Agent ⨉ Solution ⇒ {U, Z}
+"Success" := Agent ⨉ Solution ⇒ {U, Z}
 ```
 
 *NOTE*: the baseline criterion for a sound `Solution` — a "success" that depletes future capability is not `Success`.

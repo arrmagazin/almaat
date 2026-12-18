@@ -75,7 +75,7 @@ Generator
 : any `Aton` that responds to a `Ingress` with a next `Frame`.
 
 ```aton
-"Generator" :: Generator: Ingress ⇒ Frame
+"Generator" := Ingress ⇒ Frame
 ```
 
 ## Kinds of Circuit

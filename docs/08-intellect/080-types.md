@@ -115,7 +115,7 @@ Curry–Howard Correspondence
 : the formal equivalence, not an analogy, that reads a proposition as a type and a proof of it as a `Program` of that type.
 
 ```aton
-"Curry-Howard" :: Curry-Howard: Thesis ⇒ Set
+"Curry-Howard" := Thesis ⇒ Set
 ```
 
 *NOTE*: a proposition `A` is the type `A`, and a proof of `A` is a term `t : A`; implication, conjunction and disjunction are the `Function Type`, `Product Type` and `Sum Type`. To prove a theorem is to write a program that type-checks; to check the proof is to type-check the program.

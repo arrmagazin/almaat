@@ -32,7 +32,7 @@ Authorship-Illusion *(Maroka Dzejstva\*)*
 : the conscious sense of being the source of a `Solution` that was in fact produced unconsciously.
 
 ```aton
-"Authorship-Illusion" :: Authorship-Illusion: Solution ⇒ Opinion
+"Authorship-Illusion" := Solution ⇒ Opinion
 ```
 
 *NOTE*: most `Cognition` runs below awareness. The conscious `Agent` is shown a finished result and reads it as its own command.
@@ -45,7 +45,7 @@ Veto *(Zaborona\*)*
 : the proposed capacity to cancel an impulse after it surfaces — "free won't" rather than free will.
 
 ```aton
-"Veto" :: Veto: Thought ⇒ {U, Z}
+"Veto" := Thought ⇒ {U, Z}
 ```
 
 *NOTE*: offered as a fallback once initiation was shown to be unconscious. But the cancellation, too, is initiated unconsciously before the `Agent` is aware of vetoing. Across initiation and veto alike, awareness reads as a live report of work already done, not the order that started it.
@@ -56,7 +56,7 @@ Forward-Responsibility *(Napieradnaja Adkaznasc\*)*
 : responsibility treated as a lever to change future `Behavior`, not as retributive blame for a freely chosen past act.
 
 ```aton
-"Forward-Responsibility" :: Forward-Responsibility: Result ⇒ Behavior
+"Forward-Responsibility" := Result ⇒ Behavior
 ```
 
 *NOTE*: dropping `Free-Will` does not abolish responsibility; it changes its purpose. If the aim is to assign ultimate blame, the only true culprit recedes to the first cause. If the aim is practical — to prevent recurrence — the `Agent` is still responsible in the way failed brakes are responsible for a crash: we isolate and repair what is dangerous without hating it. Reward and punishment remain valid as programming, shaping the `System` toward useful `Behavior`. This reframes punishment from suffering inflicted for its own sake toward rehabilitation.
@@ -67,7 +67,7 @@ Computational-Irreducibility *(Nieskaratnasc Liku\*)*
 : the only way to learn what a `System` will do is to let it run; no shortcut predicts it.
 
 ```aton
-"Computational-Irreducibility" :: Computational-Irreducibility: System ⨉ Time ⇒ State
+"Computational-Irreducibility" := System ⨉ Time ⇒ State
 ```
 
 *NOTE*: why `Determinism` need not feel like a sealed fate. A perfect predictor of every particle — a Laplace's demon — is not buildable: the brain's `Neuron` count and its links give a state space beyond enumeration, coupled to an environment that feeds back each instant. A determined future therefore stays practically unknowable. Moreover the universe may not be deterministic at all: at the smallest scale events appear genuinely random, and randomness can propagate upward (e.g. mutation). But randomness does not restore `Free-Will` — a `Solution` driven partly by chance is still not authored by the `Agent`; it is merely unpredetermined.

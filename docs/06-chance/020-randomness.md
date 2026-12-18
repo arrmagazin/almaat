@@ -10,7 +10,7 @@ Random Variable / RV *(Vypadkovaja Veliqynia\*)*
 : any `Aton` *from* the `SampleSpace` *into* the `Rationals`.
 
 ```aton
-"RandomVariable" :: RandomVariable: SampleSpace ⇒ ℚ
+"RandomVariable" := SampleSpace ⇒ ℚ
 ```
 
 *NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Aton` is not. For `X ∈ RandomVariable`, its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `CompleteGroup` of the `Events` `DOM[@[x].X]`, short `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Aton` is measurable.
