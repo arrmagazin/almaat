@@ -56,3 +56,4 @@ timestamp: 2026-12-11
 | Id | Trigger | Rule | Why | Hits | LastHit |
 | --- | --- | --- | --- | --- | --- |
 | A69 | Running `npm run gates` in a fresh HEAD worktree of almaat (L197) | run `npm run glossary` there first | `www/glossary.json` is generated and gitignored, so `check:imports` fails `index.ts:5 ./www/glossary.json (names no file)` before any real check runs: the Knowledge and Wisdom commit lost one gates run to it | 1 | 2026-12-18 |
+| A70 | About to offer moving a term to an earlier page to fix a "defined later" failure of `check:formula` | before the offer, follow its formula's terms down: each one defined later moves too; name the whole set in the offer | I offered "move `Potency` and `Goal` into `07-reality`"; on the user's go, `Circumstances`, `Drive`, `Core-Need` and `Core-Value` had to come along, and a question round followed | 0 | 2026-12-18 |
