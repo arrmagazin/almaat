@@ -25,7 +25,7 @@ Neuron *(Nejron)*
 : a source that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
 ```aton
-"Neuron" := ((Neuron ∪ Sensor) ⇒ Number) ⇒ Number
+"Neuron" :: <C, w> C ⊆ Neuron ∪ Sensor ; w: C ⇒ Number ; ∀v ∈ (C ⇒ Number): Neuron[v] = Σc ∈ C: w[c] × v[c]
 ```
 
 *NOTE*: each `Neuron` is a tiny weighted `Composition` over its Context.
@@ -71,7 +71,7 @@ Codebook *(Kodavik\*)*
 : any mapping a `Mind` holds between `Signal` and `Thought`.
 
 ```aton
-"Codebook" := Signal ⇒ Thought
+"Codebook" := Signal ⇒ Thought ⇒ {U, Z}
 ```
 
 *NOTE*: what encodes a `Thought` for transmission and decodes an arriving `Signal`. Two `Minds` communicate reliably only where their `Codebooks` agree.
@@ -82,7 +82,7 @@ Message *(Vestka)*
 : a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
 
 ```aton
-"Message" :: Message ∈ Signal
+"Message" :: <C> C: Codebook ; Message ∈ Signal ; ∃t ∈ Thought: C[Message][t]
 ```
 
 *NOTE*: the unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.
@@ -93,7 +93,7 @@ Memory *(Pamiac)*
 : a persistent modification of `Neuron` weights such that prior `Thought` can be re-evoked by partial `Signal`.
 
 ```aton
-"Memory" := Neuron ⇒ Neuron
+"Memory" := Signal ⇒ Thought
 ```
 
 *NOTE*: Compression of past `Signals` into the structure of the `Mind` itself. `Memory` is not storage of past `Thought` — it is the *disposition to reproduce them*. Re-evocation is reconstruction, not retrieval.
