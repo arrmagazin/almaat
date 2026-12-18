@@ -1,10 +1,10 @@
 ---
 title: "Language"
-description: "Formal Language from binary Letters up through Word, Grammar, and the Theory an Axiom derives, and the units of belief stated in it."
+description: "Formal Language from binary Letters up through Word and Text, the Rules of a Grammar, and the Theory an Axiom derives."
 keywords: [language]
 ---
 
-A `Language` grows from binary `Letters` into `Words`, a `Grammar` derives a `Theory`, and an `Opinion` states a belief in it.
+A `Language` grows from binary `Letters` into `Words` and `Texts`, `Rules` form a `Grammar`, and the `Grammar` derives a `Theory`.
 
 - [Texts](005-texts.md) — How binary Letters build up an Alphabet, Words, a Dictionary and Texts.
 - [Rules and Grammar](010-rules.md) — How Rules on a Dictionary form a Grammar, whose Rewriting of Words yields Conclusions.
