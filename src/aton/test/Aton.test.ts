@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
-import { Book, formulasOf } from "../Book";
+import { Book } from "../Book";
+import { formulasOf } from "../formulasOf";
 import { defTerm } from "../impl/defTerm";
 import { key } from "../impl/key";
 import { print } from "../impl/print";

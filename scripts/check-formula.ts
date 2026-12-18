@@ -13,7 +13,8 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Book, formulasOf } from "../src/aton/Book";
+import { Book } from "../src/aton/Book";
+import { formulasOf } from "../src/aton/formulasOf";
 
 const PRIMITIVE = "Aton";
 
@@ -56,11 +57,17 @@ function layoutOf(text: string): { line: number; error: string }[] {
   for (const { open, close, arrows } of matches.filter((m) => m.arrows.length > 1)) {
     const k = lineAt(open);
     if (lineAt(close) === k && [...lines[k]].length > LONG)
-      errors.push({ line: k, error: `a Match of ${arrows.length} arms over ${LONG} characters: one arm per line in \`${lines[k].trim()}\`` });
+      errors.push({
+        line: k,
+        error: `a Match of ${arrows.length} arms over ${LONG} characters: one arm per line in \`${lines[k].trim()}\``,
+      });
     if (lineAt(close) === k) continue;
     for (const arm of new Set(arrows.map(lineAt)))
       if (!lines[arm].trimStart().startsWith("| "))
-        errors.push({ line: arm, error: `an arm of a split Match leads its line with \`|\` in \`${lines[arm].trim()}\`` });
+        errors.push({
+          line: arm,
+          error: `an arm of a split Match leads its line with \`|\` in \`${lines[arm].trim()}\``,
+        });
     if (new Set(arrows.map(lineAt)).size < arrows.length)
       errors.push({ line: k, error: `a split Match puts each arm on a line of its own` });
   }

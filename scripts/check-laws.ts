@@ -17,7 +17,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { formulasOf } from "../src/aton/Book";
+import { formulasOf } from "../src/aton/formulasOf";
 
 const AFTER_RE = /^<((?:[^<>]|<[^<>]*>)*)>\s*/;
 const HEAD_RE = /^"?([\p{L}][₀-₉']*)"?\s*(?:[:<{]|:=)/u;
