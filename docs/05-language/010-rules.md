@@ -1,10 +1,8 @@
 ---
-title: "Formal Language"
+title: "Rules and Grammar"
 description: "How Rules on a Dictionary form a Grammar, whose Rewriting of Words yields Conclusions."
 keywords: [language]
 ---
-
-## Rules and Grammar
 
 Rule *(Pravilo)*
 : `Pair` between `Words` from same `Dictionary`.
