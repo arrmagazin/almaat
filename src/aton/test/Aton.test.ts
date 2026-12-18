@@ -18,6 +18,7 @@ const CORE = [
   "02-sets/010-sets",
   "02-sets/012-subsets",
   "02-sets/013-domains",
+  "02-sets/014-properties",
   "02-sets/016-presence",
 ].map((p) => `${DOCS}/${p}.md`);
 const ALL = readdirSync(DOCS, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${DOCS}/${f}`] : []));
