@@ -32,5 +32,5 @@ Diff
 : `Sub` of all `Elements` from `A` that are not in `B`.
 
 ```aton
-"∖" := <A,B> DOM[!B].A
+"∖" := <A,B> ::[!B].A
 ```

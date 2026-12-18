@@ -107,7 +107,7 @@ Suffix Tree
 : any `Trie` holding every suffix of one `Word`.
 
 ```aton
-"SuffixTree" :: <w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P ➔ label.P }.Branch[SuffixTree]] = COD[Suffix[w].Interval[|w|]]
+"SuffixTree" :: <Alphabet, w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P ➔ label.P }.Branch[SuffixTree]] = COD[Suffix[w].Interval[|w|]]
 ```
 
 *NOTE*: every substring of `w` is a prefix of some suffix, hence a `Path` from the `Root` — so substring search reduces to one descent. Longest repeated substring, occurrence counting.

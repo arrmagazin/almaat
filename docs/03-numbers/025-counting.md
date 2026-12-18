@@ -61,7 +61,7 @@ Combination
 : a `Mask` over `Interval[n]` that picks `k` places: an `Arrangement` with its order dropped.
 
 ```aton
-"C" := <n, k> A[n][k] / A[k][k]
+"C" := <n, k> ×[A[k][k]]⁻¹[A[n][k]]
 
 "BinomialCoefficient" := ∀n, k ∈ Numerals: C[n][k] = |{ S ➔ (S ⊆ Interval[n] ; |S| IS k)[S] }|
 
