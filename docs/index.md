@@ -90,7 +90,7 @@ How static primitives become living systems that act: Frame → Process → Circ
 
 How a `Thesis` is formed and carried forward: the `Mind` that holds it, units of `Knowledge`, `Reasoning` over them, its formal side in `Proof`, its mechanized side in `Computation`, and type theory, where the two meet.
 
-- [Mind](08-intellect/040-mind.md) — Mind as a System of Neuron and Sensor — thought as state and memory as disposition.
+- [Mind](08-intellect/045-mind.md) — Mind as a System of Neuron and Sensor — thought as state and memory as disposition.
 - [Knowledge](08-intellect/050-knowledge.md) — The atomic units of knowing — Interpretation and Information, Opinion, Knowledge and Thesis, Name and Concept.
 - [Reasoning](08-intellect/055-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, Formalism and Proof, the nine modes a Mind reasons in, and the three bounds every logic runs into.
 - [Computation](08-intellect/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
@@ -104,7 +104,7 @@ How an `Agent` acts toward a `Goal`: the means it deploys, the `Solution` it com
 - [Value and Goal](09-teleos/040-value.md) — What moves an Agent toward a Future: Core-Value, Core-Need and Drive, and the Goal they select.
 - [Agency & Teleology](09-teleos/090-teleos.md) — The anatomy of intentional action: the Purpose an Entity serves toward a Goal, its quality for that Purpose, and the Resources a Plan consumes.
 - [The Agent](09-teleos/093-agent.md) — Who acts toward a Goal: Self-Efficacy, the Decision-Context and the Solution it yields, Wisdom, and the Agent.
-- [Commitment and Result](09-teleos/095-commitment-and-result.md) — How the outcome of a Solution is judged: its Result and Cost, Success that keeps Potency, and Victory against Synergy.
+- [Commitment and Result](09-teleos/095-commitment.md) — How the outcome of a Solution is judged: its Result and Cost, Success that keeps Potency, and Victory against Synergy.
 - [Free Will](09-teleos/100-free-will.md) — Whether an Agent authors its Solutions: Freedom and Constraint, Will, Free-Will against Determinism, the Authorship-Illusion and the Veto, Forward-Responsibility and Computational-Irreducibility, and why the illusion of authorship is useful.
 
 ## Sources
