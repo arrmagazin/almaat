@@ -64,7 +64,7 @@ Contains
 
 ---
 
-Sole
+Sole (Yota)
 : the one `Element` of a `Set` that has exactly one.
 
 ```aton
