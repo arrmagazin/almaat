@@ -28,7 +28,7 @@ Proston
 
 ---
 
-Veron (`⊤`)
+Veron *(Krysha)*
 : `Aton` responding *always* `upper`.
 
 ```aton
@@ -56,7 +56,7 @@ Puston
 
 ---
 
-Bottom (`⊥`)
+Bottom *(Dno)*
 : `Aton` responding *never*: each of its `Sponds`.
 
 ```aton
