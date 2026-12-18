@@ -1,6 +1,6 @@
 ---
 title: "Counting"
-description: "Combinatorics as counting over finite Sets and Tuples: Scoring and Multiset, Permutation, Factorial, Arrangement, Combination, and the compositions and partitions of a Number."
+description: "Combinatorics as counting over finite Sets and Tuples: Cardinality, Scoring and Multiset, Permutation, Factorial, Arrangement, Combination, and the compositions and partitions of a Number."
 keywords: [numbers, counting, combinatorics]
 ---
 
@@ -10,6 +10,17 @@ Combinatorics is the counting over finite `Sets` and `Tuples`: every classical c
 - is it `Surjective`? (every target hit)
 - is the source quotiented by permutation? (order ignored)
 - is the target quotiented by permutation? (labels ignored)
+
+Cardinality
+: the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
+
+```aton
+"Cardinality" := <S> ι[{ N ➔ (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
+```
+
+*NOTE*: written `|S|`. Every such `Tuple` has the same length, so `ι` finds one `Number`; no `Tuple` lists an infinite `Set`.
+
+---
 
 Permutation
 : any bijective `Tuple` from `Interval[n]` onto itself.

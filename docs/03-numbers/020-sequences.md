@@ -66,17 +66,6 @@ Vector
 
 ---
 
-Cardinality
-: the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
-
-```aton
-"Cardinality" := <S> ι[{ N ➔ (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
-```
-
-*NOTE*: written `|S|`. Every such `Tuple` has the same length, so `ι` finds one `Number`; no `Tuple` lists an infinite `Set`.
-
----
-
 Queue *(Qerga)*
 : any `Aton` over `Ray`.
 
