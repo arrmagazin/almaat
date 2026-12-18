@@ -224,6 +224,11 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("U[x]")).toBe("x");
     expect(nf("Z[x]")).toBe("Z");
   });
+  test("NOTE: `Puston` absorbs `Args` at every depth, `Veron` absorbs one `Arg` only", () => {
+    expect(nf("Z[x][y]")).toBe("Z");
+    expect(nf("⊤[x][y]")).toBe("y");
+    expect(is("Z", "⊤")).toBe(false);
+  });
   test("HINT: `#[Z]` is `Z`, `#[x]` for any other `x` is `U`", () => {
     expect(nf("#[Z]")).toBe("Z");
     expect(nf("#[U]")).toBe("U");
