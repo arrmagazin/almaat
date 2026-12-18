@@ -119,7 +119,9 @@ Class
 : `Aton` that passes each `Arg` where a law `L` gives a `valent` response, and absorbs the rest.
 
 ```aton
-"::" := <L> { x ➔ #[L[x]][x] }
+"::" := <L> {
+  x ➔ { Z ➔ Z | * ➔ x }[L[x]]
+}
 ```
 
 *NOTE*: at a head, `"N" :: <p> law` is `"N" := <p> ::[{ N ➔ law }]`: `N` is bound in the law, and the uses fill `<p>` (`LeftId[A]`).
