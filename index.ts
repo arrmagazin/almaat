@@ -1,8 +1,8 @@
 import { launchBook } from "arrmatura-books";
 import { launchVibeDevToolsClientApp } from "vibetron/client";
 import pkg from "./package.json";
-import glossary from "./www/glossary.json";
 import project from "./project.json";
+import glossary from "./www/glossary.json";
 
 const { author, copyright, description, displayName, logo, keywords, name, version } = pkg;
 

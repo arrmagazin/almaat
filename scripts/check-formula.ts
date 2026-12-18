@@ -14,10 +14,10 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Book } from "../src/aton/Book";
-import { formulasOf } from "../src/aton/formulasOf";
-import { Parser } from "../src/aton/Parser";
-import type { Term } from "../src/aton/types";
+import { Book } from "#src/aton/Book.ts";
+import { formulasOf } from "#src/aton/formulasOf.ts";
+import { Parser } from "#src/aton/Parser.ts";
+import type { Term } from "#src/aton/types.ts";
 
 const PRIMITIVE = "Aton";
 
