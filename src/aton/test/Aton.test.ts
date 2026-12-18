@@ -368,6 +368,18 @@ describe("IS: the same text, now or after conversion", () => {
   });
 });
 
+describe("Collections: `∪` passes what either `Part` passes (02-sets/020-collections)", () => {
+  const sets = Book.fromPages([...CORE, `${DOCS}/02-sets/020-collections.md`]);
+  const n = (s: string) => String(sets.aton(s).normal());
+  test("an `Arg` in neither `Part` is absorbed, in either order", () => {
+    expect(n("(@[⊤] ∪ Z)[!]")).toBe("Z");
+    expect(n("(Z ∪ @[⊤])[!]")).toBe("Z");
+    expect(n("(@[⊤] ∪ @[!])[#]")).toBe("Z");
+    expect(n("(@[⊤] ∪ Z)[⊤]")).toBe("⊤");
+    expect(n("(Z ∪ @[!])[!]")).toBe("!");
+  });
+});
+
 describe("Numbers: `Next` composed `n` times (03-numbers), which the model computes itself", () => {
   const all = Book.fromPages(ALL);
   const n = (s: string) => String(all.aton(s).normal());

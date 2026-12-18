@@ -17,7 +17,7 @@ Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Part` of the `Collection`.
 
 ```aton
-"⋂" := <Coll> { x ➔ (Coll ∖ ∋[x] IS Z)[x] }
+"⋂" := <Coll> { x ➔ (∀S ∈ Coll: x ∈ S)[x] }
 
 "∩" := <A, B> A.B
 ```
@@ -32,10 +32,12 @@ Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
 ```aton
-"⋃" := <Coll> { x ➔ #[Coll ∩ ∋[x]][x] }
+"⋃" := <Coll> { x ➔ (∃S ∈ Coll: x ∈ S)[x] }
 
-"∪" := <A, B> ⋃[{A, B}]
+"∪" := <A, B> A ? U : B
 ```
+
+*NOTE*: for two `Parts` `A` and `B`, it is `A ∪ B`: it passes what `A` passes, and asks `B` for the rest.
 
 ---
 
