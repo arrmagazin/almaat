@@ -14,10 +14,10 @@ Sensor *(Datqyk)*
 : any `Participant` that outputs a numerical Weight in response to external `Communication`.
 
 ```aton
-"Sensor" :: <r> Sensor ∈ Participant ; r: Communication ⇒ Number ; ∀i ∈ DOM[Sensor]: ∃A ∈ Participant: Sensor[i + 1] = r[Communication[A][Sensor]]
+"Sensor" :: <M, r> Sensor ∈ Participant ; Sensor ∈ M ; r: Communication ⇒ Number ; ∀i ∈ DOM[Sensor]: ∃A ∈ Participant ∖ M: Sensor[i + 1] = r[Communication[A][Sensor]]
 ```
 
-*NOTE*: within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
+*NOTE*: `M` is the `Mind` the `Sensor` belongs to, so `A` is outside it. Within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
 
 ---
 
