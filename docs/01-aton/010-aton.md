@@ -56,20 +56,20 @@ Puston
 
 ---
 
-Nyamon (`Ω`)
+Nyamon (`⊥`)
 : `Aton` responding *never*: each of its `Sponds` is `divergent`.
 
 ```aton
-"Ω" := { x ➔ Ω[x] }
+"⊥" := { x ➔ ⊥[x] }
 ```
 
 *DEF*: a `Spond` reached in finitely many steps, taken in some order, *called* **`constructive`**, *otherwise* **`divergent`**.
 
-*REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`: `⊤[Ω[x]]` is `U`, since `⊤` drops its `Arg` unread.
+*REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`: `⊤[⊥[x]]` is `U`, since `⊤` drops its `Arg` unread.
 
-*NOTE*: `Puston` is no `Nyamon`: `Z[x]` is reached in one step, so `![Z[x]]` is `U`, while `![Ω[x]]` is `divergent`. No `Aton` tells a `divergent` `Spond` from a late one (Turing, 1936).
+*NOTE*: `Puston` is no `Nyamon`: `Z[x]` is reached in one step, so `![Z[x]]` is `U`, while `![⊥[x]]` is `divergent`. No `Aton` tells a `divergent` `Spond` from a late one (Turing, 1936).
 
-*REF*: (λ-calculus) `Ω`, that is `(λx. x x) (λx. x x)`; (domain theory) bottom: the value of a computation that never ends.
+*REF*: (λ-calculus) `Ω`, that is `(λx. x x) (λx. x x)`; (domain theory) bottom `⊥`: the value of a computation that never ends.
 
 ## Indicator and Invertor
 

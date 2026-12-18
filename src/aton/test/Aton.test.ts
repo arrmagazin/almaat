@@ -230,16 +230,16 @@ describe("β: the first matching pattern gives its response", () => {
     expect(nf("⊤[x][y]")).toBe("y");
     expect(is("Z", "⊤")).toBe(false);
   });
-  test("NOTE: `Nyamon` never responds: `⊤` and `Z` drop `Ω[x]` unread, `!`, `#` and `IS` wait for it", () => {
+  test("NOTE: `Nyamon` never responds: `⊤` and `Z` drop `⊥[x]` unread, `!`, `#` and `IS` wait for it", () => {
     const spond = (src: string) => book.aton(src).normal(500);
-    expect(spond("Ω[x]")).toBeUndefined();
-    expect(spond("![Ω[x]]")).toBeUndefined();
-    expect(spond("#[Ω[x]]")).toBeUndefined();
-    expect(is("Ω[x]", "Z")).toBeUndefined();
-    expect(is("Ω[x]", "Ω[x]")).toBe(true);
+    expect(spond("⊥[x]")).toBeUndefined();
+    expect(spond("![⊥[x]]")).toBeUndefined();
+    expect(spond("#[⊥[x]]")).toBeUndefined();
+    expect(is("⊥[x]", "Z")).toBeUndefined();
+    expect(is("⊥[x]", "⊥[x]")).toBe(true);
     expect(nf("![Z[x]]")).toBe("U");
-    expect(nf("⊤[Ω[x]]")).toBe("U");
-    expect(nf("Z[Ω[x]]")).toBe("Z");
+    expect(nf("⊤[⊥[x]]")).toBe("U");
+    expect(nf("Z[⊥[x]]")).toBe("Z");
   });
   test("HINT: `#[Z]` is `Z`, `#[x]` for any other `x` is `U`", () => {
     expect(nf("#[Z]")).toBe("Z");
