@@ -1,10 +1,30 @@
 ---
 title: "Evolution"
-description: "Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes."
-keywords: [reality, evolution, adaptation, freedom, constraint, excellence, breakthrough, crisis]
+description: "Evolution is the dynamics of a Paradigm: the Circumstances and Potency its Plans are judged by, how it improves, adapts, stagnates, or regresses as Circumstances shift, and the ceiling that Improvement approaches and Breakthrough escapes."
+keywords: [reality, evolution, adaptation, excellence, breakthrough, crisis]
 ---
 
-## Trajectories
+Circumstances *(Varunki)*
+: the `State` bearing on a `Plan`'s evaluation that the `Plan` does not determine.
+
+```aton
+"Circumstances" :: Circumstances ∈ State
+```
+
+*NOTE*: what an actor does not set — outcome, timing, and other participants' responses. `Circumstances` is what a `Paradigm` must track.
+
+---
+
+Potency *(Magna)*
+: an evaluation of a `Plan`, under given `Circumstances`.
+
+```aton
+"Potency" := Plan ⇒ Circumstances ⇒ Number
+```
+
+*NOTE*: written `Potency[Plan][Circumstances]` for one `Plan`, `Potency[Paradigm][Circumstances]` for the `Paradigm` as a whole, and `PotencyIn[Plan][Paradigm][Circumstances]` where a `Plan` is evaluated within a specific `Paradigm`.
+
+---
 
 Evolution *(Razvoj)*
 : a change of `Paradigm` `P` into `Q` toward strictly greater `Potency` across some `Plan`s, with no `Plan` worsened, under given `Circumstances` `C`.
@@ -39,28 +59,6 @@ Regression *(Adkat\*)*
 ```aton
 "Regression" := <P,Q,C> Potency[Q][C] < Potency[P][C]
 ```
-
-## External Bounds
-
-Freedom *(Svaboda)*
-: a `Participant`'s independence from `Communication` that would coerce a change of its `Paradigm`.
-
-```aton
-"Freedom" := <A> { c ➔ (Accessible[A][Z] ⊆ Accessible[A][c])[c] }
-```
-
-*NOTE*: always relative to specified `Communication` — never absolute.
-
----
-
-Constraint *(Skuta)*
-: the set of `Communication` that limit the range of accessible `Plan` for a `Participant` `A`.
-
-```aton
-"Constraint" := <A> { c ➔ (Accessible[A][Z] ⊄ Accessible[A][c])[c] }
-```
-
-*NOTE*: `Accessible[A][c]` is the `Set` of `Plan`s open to `A` under the `Communication` `c`, and `Accessible[A][Z]` the ones open with none: `c` limits `A` when some `Plan` open without it is closed under it. Dual to `Freedom`: growth comes from navigating constraints, not from removing them, and a useful `Constraint` becomes the scaffold of `Mastery`.
 
 ## The Ceiling
 

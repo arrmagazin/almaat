@@ -10,7 +10,7 @@ Algorithm *(Algarytm\*)*
 : a prescription for how to apply certain transformations on data pursuing a specific goal; may halt with terminal output or never halt.
 
 ```aton
-"Algorithm" := Goal ⇒ Data ⇒ Data
+"Algorithm" := Data ⇒ Data
 ```
 
 ---

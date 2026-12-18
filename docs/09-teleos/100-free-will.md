@@ -1,11 +1,34 @@
 ---
 title: "Free Will"
-description: "Whether an Agent authors its Solutions: Free-Will against Determinism, the Authorship-Illusion and the Veto, Forward-Responsibility and Computational-Irreducibility, and why the illusion of authorship is useful."
-keywords: [reality, free will, determinism, responsibility]
+description: "Whether an Agent authors its Solutions: Freedom and Constraint, Free-Will against Determinism, the Authorship-Illusion and the Veto, Forward-Responsibility and Computational-Irreducibility, and why the illusion of authorship is useful."
+keywords: [teleos, freedom, constraint, free will, determinism, responsibility]
 ---
 
 ## Free Will and Determinism
 
+## External Bounds
+
+Freedom *(Svaboda)*
+: a `Participant`'s independence from `Communication` that would coerce a change of its `Paradigm`.
+
+```aton
+"Freedom" := <A> { c ➔ (Accessible[A][Z] ⊆ Accessible[A][c])[c] }
+```
+
+*NOTE*: always relative to specified `Communication` — never absolute.
+
+---
+
+Constraint *(Skuta)*
+: the set of `Communication` that limit the range of accessible `Plan` for a `Participant` `A`.
+
+```aton
+"Constraint" := <A> { c ➔ (Accessible[A][Z] ⊄ Accessible[A][c])[c] }
+```
+
+*NOTE*: `Accessible[A][c]` is the `Set` of `Plan`s open to `A` under the `Communication` `c`, and `Accessible[A][Z]` the ones open with none: `c` limits `A` when some `Plan` open without it is closed under it. Dual to `Freedom`: growth comes from navigating constraints, not from removing them, and a useful `Constraint` becomes the scaffold of `Mastery`.
+
+---
 Free-Will *(Svabodnaja Volia\*)*
 : the claimed capacity of an `Agent` to select a `Solution` independent of its prior `State`.
 

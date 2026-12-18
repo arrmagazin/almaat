@@ -55,7 +55,7 @@
     "check:links": "find docs -name '*.md' | sort | xargs arrmatura-books check-links",
     "check:index": "find docs -name '*.md' | sort | xargs arrmatura-books check-index",
     "check:terms": "find docs -name '*.md' | sort | xargs arrmatura-books check-terms --also ../gumanitarium/docs",
-    "check:formula": "bun scripts/check-formula.ts docs/01-aton docs/02-sets docs/03-numbers docs/04-structures docs/05-language docs/06-chance docs/07-reality docs/08-intellect",
+    "check:formula": "bun scripts/check-formula.ts docs/01-aton docs/02-sets docs/03-numbers docs/04-structures docs/05-language docs/06-chance docs/07-reality docs/08-intellect docs/09-teleos",
     "check:model": "bun test src/aton",
     "check:laws": "find docs -name '*.md' | sort | xargs bun scripts/check-laws.ts --also ../gumanitarium/docs",
     "check:diagrams": "find docs -name '*.md' -print0 | sort -z | xargs -0 arrmatura-markdown check-diagrams"

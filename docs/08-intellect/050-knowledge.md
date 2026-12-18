@@ -1,10 +1,25 @@
 ---
 title: "Knowledge"
-description: "The atomic units of knowing — Data and Information, Knowledge and Thesis, Name and Concept — and Wisdom, which applies Knowledge to Circumstances."
+description: "The atomic units of knowing — Interpretation and Information, Opinion, Knowledge and Thesis, Name and Concept."
 keywords: [intellect, knowledge]
 ---
 
-## Data and Information
+Interpretation *(Tlum)*
+: any predefined mapping from each formula of a given theory into an external structure.
+
+```aton
+"Interpretation" :: <Theory> ∀f ∈ Theory: Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate
+```
+
+A formula maps either to one corresponding entity — *denotation*: extension, referent, example — or to a set of predicates over such entities — *logic*: intension, meaning, sense.
+
+**Formula qualities.** A formula is **satisfied** in a given logic if its corresponding predicate is true. An `Interpretation` that satisfies every formula of a theory is called a **model** of it. A formula is:
+
+- **Logically consistent** if it has at least one satisfied interpretation.
+- **Logically valid (logical truth)** if it is satisfied by every interpretation.
+- **Logical consequence** of ψ if it is satisfied in every interpretation that satisfies ψ.
+
+---
 
 Information *(Infa)*
 : a `Message` encoded in `Data` that has precise influence on a receiver.
@@ -13,7 +28,16 @@ Information *(Infa)*
 "Information" := Data ⇒ Message
 ```
 
-## Units of Belief
+---
+
+Opinion *(Merkovanne)*
+: an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
+
+```aton
+"Opinion" := Expression ⇒ View ⨉ Place ⇒ {U, Z}
+```
+
+---
 
 Knowledge *(Veda)*
 : any `Set` of `Opinions` accepted as valid.
@@ -56,14 +80,3 @@ Concept *(Paniatte)*
 ```
 
 *NOTE*: denotes categories rather than instances.
-
-## Wisdom
-
-Wisdom *(Mudra\*)*
-: any mapping of `Knowledge` and `Circumstances` to a `Solution` that stays reliable across diverse `Circumstances`.
-
-```aton
-"Wisdom" := Knowledge ⨉ Circumstances ⇒ Solution
-```
-
-*NOTE*: `Knowledge` says what holds; `Wisdom` picks which of it applies to the case at hand. It is bound to an `Agent`'s lived path and does not pass on as `Information`: it shows in performance under unfamiliar `Circumstances`, not familiar ones.

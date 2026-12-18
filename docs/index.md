@@ -4,7 +4,7 @@ description: "Master index of the ALMAAT framework."
 keywords: [almaat]
 ---
 
-The book builds a theory of human thinking: one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, and intellect.
+The book builds a theory of human thinking: one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, intellect, and agency.
 
 ## 01 — Aton · The Primitive
 
@@ -76,7 +76,7 @@ A `Probability` measures the `Events` of a `SampleSpace`, and a `Random Variable
 
 ## 07 — Reality · Dynamics
 
-How static primitives become living systems that act: Frame → Process → System → Entropy → Agency → Free Will → Evolution.
+How static primitives become living systems that act: Frame → Process → System → Entropy → Evolution.
 
 - [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Field, Attribution, Entity, Form, Content, Quality and Sigma built on it.
 - [Keys and Normal Forms](07-reality/015-normal-forms.md) — The keys and References that link Frames into a Schema, then the relational normal forms 1NF, 2NF, 3NF and BCNF stated over them.
@@ -84,19 +84,26 @@ How static primitives become living systems that act: Frame → Process → Syst
 - [Long-Run Behavior](07-reality/025-long-run.md) — Where a Flow can go and what it settles into over many Steps: the Future of a State, Absorbing State and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it.
 - [Systems](07-reality/070-system.md) — Things as queues of presentations over a flow: the participants, and the communication that couples them.
 - [The Whole](07-reality/080-whole.md) — What a System as a whole exhibits that no Participant does: Emergence, Equilibrium, Entropy and Order, Dissipation, and Self-Organization.
-- [Agency & Teleology](07-reality/090-teleos.md) — The anatomy of intentional action: what drives motion toward a Future, what means are deployed, who the Agent is, and how the outcome is judged.
-- [Free Will](07-reality/100-free-will.md) — Whether an Agent authors its Solutions: Free-Will against Determinism, the Authorship-Illusion and the Veto, Forward-Responsibility and Computational-Irreducibility, and why the illusion of authorship is useful.
-- [Evolution](07-reality/150-evolution.md) — Evolution is the dynamics of a Paradigm: how it improves, adapts, stagnates, or regresses as Circumstances shift, the Freedom and Constraint that bound it, and the ceiling that Improvement approaches and Breakthrough escapes.
+- [Evolution](07-reality/150-evolution.md) — Evolution is the dynamics of a Paradigm: the Circumstances and Potency its Plans are judged by, how it improves, adapts, stagnates, or regresses as Circumstances shift, and the ceiling that Improvement approaches and Breakthrough escapes.
 
 ## 08 — Intellect · Knowing
 
 How a `Thesis` is formed and carried forward: units of `Knowledge`, `Reasoning` over them, its formal side in `Proof`, its mechanized side in `Computation`, and type theory, where the two meet.
 
-- [Knowledge](08-intellect/050-knowledge.md) — The atomic units of knowing — Data and Information, Knowledge and Thesis, Name and Concept — and Wisdom, which applies Knowledge to Circumstances.
-- [Reasoning](08-intellect/055-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
-- [Proof](08-intellect/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, and the three bounds every logic runs into.
+- [Knowledge](08-intellect/050-knowledge.md) — The atomic units of knowing — Interpretation and Information, Opinion, Knowledge and Thesis, Name and Concept.
+- [Reasoning](08-intellect/055-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, Formalism and Proof, the nine modes a Mind reasons in, and the three bounds every logic runs into.
 - [Computation](08-intellect/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
 - [Type Theory](08-intellect/080-types.md) — A Formalism in which every term carries a type: its four judgments, the type constructors, and the Curry–Howard Correspondence, where a proof is a program.
+
+## 09 — Teleos · Agency
+
+How an `Agent` acts toward a `Goal`: the means it deploys, the `Solution` it commits to, and whether it authors that `Solution`: Value → Agency → The Agent → Commitment and Result → Free Will.
+
+- [Value and Goal](09-teleos/040-value.md) — What moves an Agent toward a Future: Core-Value, Core-Need and Drive, and the Goal they select.
+- [Agency & Teleology](09-teleos/090-teleos.md) — The anatomy of intentional action: the Purpose an Entity serves toward a Goal, its quality for that Purpose, and the Resources a Plan consumes.
+- [The Agent](09-teleos/093-agent.md) — Who acts toward a Goal: Self-Efficacy, the Decision-Context and the Solution it yields, Wisdom, the Agent and its Will.
+- [Commitment and Result](09-teleos/095-commitment-and-result.md) — How the outcome of a Solution is judged: its Result and Cost, Success that keeps Potency, and Victory against Synergy.
+- [Free Will](09-teleos/100-free-will.md) — Whether an Agent authors its Solutions: Freedom and Constraint, Free-Will against Determinism, the Authorship-Illusion and the Veto, Forward-Responsibility and Computational-Irreducibility, and why the illusion of authorship is useful.
 
 ## Sources
 
