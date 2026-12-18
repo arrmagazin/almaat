@@ -57,7 +57,7 @@ Puston
 ---
 
 Halt (`⊥`)
-: `Aton` responding *never*: each of its `Sponds` is `divergent`.
+: `Aton` responding *never*: each of its `Sponds`.
 
 ```aton
 "⊥" := { x ➔ ⊥[x] }
