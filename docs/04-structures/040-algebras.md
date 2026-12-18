@@ -164,10 +164,10 @@ Bounded Lattice
 ---
 
 Complemented Lattice
-: any `Bounded Lattice` with unary `⊥` complementation.
+: any `Bounded Lattice` with a unary complement `compl`.
 
 ```aton
-"ComplementedLattice" :: <meet, join, ⊥> ComplementedLattice ∈ BoundedLattice[meet][join] ; ∀a ∈ ComplementedLattice: join[(a, ⊥[a])] = 1 ; meet[(a, ⊥[a])] = 0
+"ComplementedLattice" :: <meet, join, compl> ComplementedLattice ∈ BoundedLattice[meet][join] ; ∀a ∈ ComplementedLattice: join[(a, compl[a])] = 1 ; meet[(a, compl[a])] = 0
 ```
 
 ---
@@ -185,5 +185,5 @@ Boolean Algebra
 : any `Complemented Lattice` that is also a `Distributive Lattice`.
 
 ```aton
-"BooleanAlgebra" :: <meet, join, ⊥> BooleanAlgebra ∈ ComplementedLattice[meet][join][⊥] ; BooleanAlgebra ∈ DistributiveLattice[meet][join]
+"BooleanAlgebra" :: <meet, join, compl> BooleanAlgebra ∈ ComplementedLattice[meet][join][compl] ; BooleanAlgebra ∈ DistributiveLattice[meet][join]
 ```
