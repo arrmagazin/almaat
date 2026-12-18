@@ -76,7 +76,7 @@ A `Probability` measures the `Events` of a `SampleSpace`, and a `Random Variable
 
 ## 07 — Reality · Dynamics
 
-How static primitives become living systems that act: Frame → Process → Circuit → System → Entropy → Evolution.
+How static primitives become living systems that act: Frame → Process → Circuit → System → Entropy.
 
 - [Frame](07-reality/010-frame.md) — Frame as a static Tuple of Attributes over a common Basis, and the Field, Attribution, Entity, Form, Content, Quality and Sigma built on it.
 - [Keys and Normal Forms](07-reality/015-normal-forms.md) — The keys and References that link Frames into a Schema, then the relational normal forms 1NF, 2NF, 3NF and BCNF stated over them.
@@ -85,7 +85,6 @@ How static primitives become living systems that act: Frame → Process → Circ
 - [Long-Run Behavior](07-reality/025-long-run.md) — Where a Flow can go and what it settles into over many Steps: the Future of a State, Absorbing State and Bifurcation, Recurrent and Transient States, the Stationary Distribution, and the Ergodic Flow that converges to it.
 - [Systems](07-reality/070-system.md) — Things as queues of presentations over a flow: the participants, and the communication that couples them.
 - [The Whole](07-reality/080-whole.md) — What a System as a whole exhibits that no Participant does: Emergence, Equilibrium, Entropy and Order, Dissipation, and Self-Organization.
-- [Evolution](07-reality/150-evolution.md) — Evolution is the dynamics of a Paradigm: the Circumstances and Potency its Plans are judged by, how it improves, adapts, stagnates, or regresses as Circumstances shift, and the ceiling that Improvement approaches and Breakthrough escapes.
 
 ## 08 — Intellect · Knowing
 
@@ -98,8 +97,9 @@ How a `Thesis` is formed and carried forward: units of `Knowledge`, `Reasoning` 
 
 ## 09 — Teleos · Agency
 
-How an `Agent` acts toward a `Goal`: the means it deploys, the `Solution` it commits to, and whether it authors that `Solution`: Value → Agency → The Agent → Commitment and Result → Free Will.
+How an `Agent` acts toward a `Goal`: the means it deploys, the `Solution` it commits to, and whether it authors that `Solution`: Evolution → Value → Agency → The Agent → Commitment and Result → Free Will.
 
+- [Evolution](09-teleos/020-evolution.md) — Evolution is the dynamics of a Paradigm: the Circumstances and Potency its Plans are judged by, how it improves, adapts, stagnates, or regresses as Circumstances shift, and the ceiling that Improvement approaches and Breakthrough escapes.
 - [Value and Goal](09-teleos/040-value.md) — What moves an Agent toward a Future: Core-Value, Core-Need and Drive, and the Goal they select.
 - [Agency & Teleology](09-teleos/090-teleos.md) — The anatomy of intentional action: the Purpose an Entity serves toward a Goal, its quality for that Purpose, and the Resources a Plan consumes.
 - [The Agent](09-teleos/093-agent.md) — Who acts toward a Goal: Self-Efficacy, the Decision-Context and the Solution it yields, Wisdom, the Agent and its Will.
