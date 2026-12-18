@@ -70,10 +70,15 @@ export class Converter {
         if (element === undefined) return undefined;
         return subst(c.body, element);
       }
-      const m = this.isNot(c.pat.term, arg) ? false : this.same(c.pat.term, arg, fuel);
+      let m = this.isNot(c.pat.term, arg) ? false : this.same(c.pat.term, arg, fuel);
       if (m === undefined) {
-        this.block(c.pat.term, arg);
-        return undefined;
+        // Reduced, so a split sees the fresh name inside a call: `?:` tests `U[x]`, not `x`.
+        const a = this.bounded(fuel, (sub) => this.whnf(arg, sub), arg);
+        if (!this.isNot(c.pat.term, a)) {
+          this.block(c.pat.term, a);
+          return undefined;
+        }
+        m = false;
       }
       if (m) return subst(c.body, arg);
     }
@@ -135,11 +140,16 @@ export class Converter {
   /** `IS`: the same text, now or after conversion. */
   same(a: Term, b: Term, fuel: Fuel = new Fuel(this.limit)): Same {
     if (key(a) === key(b)) return true;
+    return this.bounded(fuel, (sub) => this.eq(this.nf(a, sub), this.nf(b, sub), sub), undefined);
+  }
+
+  /** `run` on a budget of at most 2 000 steps taken from `fuel`; `fallback` when it runs out. */
+  private bounded<T>(fuel: Fuel, run: (sub: Fuel) => T, fallback: T): T {
     const sub = new Fuel(Math.min(fuel.left, 2_000));
     try {
-      return this.eq(this.nf(a, sub), this.nf(b, sub), sub);
+      return run(sub);
     } catch (e) {
-      if (e instanceof Divergent) return undefined;
+      if (e instanceof Divergent) return fallback;
       throw e;
     } finally {
       fuel.left -= Math.min(fuel.left, 2_000) - Math.max(sub.left, 0);

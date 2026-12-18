@@ -340,6 +340,11 @@ describe("IS: the same text, now or after conversion", () => {
     expect(is("{ x ➔ @[U][x] }", "{ x ➔ x }")).toBe(false);
     expect(is("!.! == U", "U")).toBe(false);
   });
+  test("a split reaches a fresh name under a call: `?:` tests `C[x]`, not `x`", () => {
+    expect(nf("(U ? ⊤ : ⊤) == ⊤")).toBe("U");
+    expect(nf("(U ? ⊤ : Z) == ⊤")).toBe("Z");
+    expect(nf("(U ? Z : ⊤) == ⊤")).toBe("Z");
+  });
 
   test("A30: reflexive on a `divergent` Aton", () => {
     const b = new Book([]);
