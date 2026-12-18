@@ -5,10 +5,10 @@ keywords: [language]
 ---
 
 Rule *(Pravilo)*
-: `Pair` between `Words` from same `Dictionary`.
+: `Pair` of `Words` from same `Dictionary`.
 
 ```aton
-"Rule" := <D> D ⨉ D
+"Rule" := <Dictionary> Dictionary ⨉ Dictionary
 ```
 
 ---
@@ -17,7 +17,7 @@ Grammar *(Pravapis)*
 : `Graph` of `Rules` on given `Dictionary`.
 
 ```aton
-"Grammar" :: <D> Grammar ⊆ Rule[D]
+"Grammar" :: <Dictionary> Grammar ⊆ Rule[Dictionary]
 ```
 
 ---

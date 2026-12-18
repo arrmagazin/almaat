@@ -6,15 +6,6 @@ keywords: [intellect, knowledge]
 
 ## Data and Information
 
-Data *(Danyja\*)*
-: a `Text` that contains some `Information`.
-
-```aton
-"Data" :: <Alphabet> Data ∈ Text[Alphabet]
-```
-
----
-
 Information *(Infa)*
 : a `Message` encoded in `Data` that has precise influence on a receiver.
 
