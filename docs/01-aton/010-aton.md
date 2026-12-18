@@ -1,6 +1,6 @@
 ---
 title: "Aton"
-description: "Aton, the sole primitive, and the primitive Atons: Proston and Puston; Indicator, Invertor, Veron; Also, Conditional; Class."
+description: "Aton, the sole primitive, and the primitive Atons: Proston, Veron and Puston; Indicator and Invertor; Also, Conditional; Class."
 keywords: [aton]
 ---
 
@@ -15,7 +15,7 @@ Aton
 
 *REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`.
 
-## Puston and Proston
+## Proston, Veron and Puston
 
 Proston
 : `Aton` responding *always* with `Arg`.
@@ -32,6 +32,17 @@ Proston
 
 ---
 
+Veron (`⊤`)
+: `Aton` responding *always* `upper`.
+
+```aton
+"⊤" := { * ➔ U }
+```
+
+*REF*: (λ-calculus) `K I`, that is `λx. λy. y`, Church's *false*, because it *absorbs* its `Arg` (it takes no effect).
+
+---
+
 Puston
 : `Aton` responding *always* with itself.
 
@@ -39,13 +50,15 @@ Puston
 "Z" := { * ➔ Z }
 ```
 
+*NOTE*: `Puston` is *falsity in depth*: it *absorbs* `Args` at every depth, while `Veron` *absorbs* one `Arg` only.
+
 *DEF*: response with `Puston` *called* **`empty`**, *otherwise* **`valent`**.
 
 *HINT*: `U[x]` is `x` and `Z[x]` is `Z`. So a condition that gives `U` or `Z` works as a guard: `(cond)[x]` passes `x` where the condition holds, and gives `Z` elsewhere.
 
 *REF*: (λ-calculus) `Y K`, which eats every argument: `Y K x = Y K`.
 
-## Indicator, Invertor, Veron
+## Indicator and Invertor
 
 Indicator
 : `Aton` responding `empty` only to `Puston`, otherwise `upper`.
@@ -62,17 +75,6 @@ Invertor
 ```aton
 "!" := { Z ➔ U | * ➔ Z }
 ```
-
----
-
-Veron (`⊤`)
-: `Aton` responding *always* `upper`.
-
-```aton
-"⊤" := { * ➔ U }
-```
-
-*REF*: (λ-calculus) `K I`, that is `λx. λy. y`, Church's *false*, while the `Aton` tells truth by `U` and `Z`.
 
 ## Also and Conditional
 
