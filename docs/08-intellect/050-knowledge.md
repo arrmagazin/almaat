@@ -1,6 +1,6 @@
 ---
 title: "Knowledge"
-description: "The atomic units of knowing — Data and Information, Thesis, Name and Concept."
+description: "The atomic units of knowing — Data and Information, Knowledge and Thesis, Name and Concept — and Wisdom, which applies Knowledge to Circumstances."
 keywords: [intellect, knowledge]
 ---
 
@@ -23,6 +23,17 @@ Information *(Infa)*
 ```
 
 ## Units of Belief
+
+Knowledge *(Veda)*
+: any `Set` of `Opinions` accepted as valid.
+
+```aton
+"Knowledge" :: Knowledge ⊆ Opinion
+```
+
+*NOTE*: `Information` becomes `Knowledge` once its `Message` is held as an `Opinion`. `Reasoning` maps `Knowledge` to new `Knowledge`.
+
+---
 
 Thesis *(Domysl)*
 : any `Set` of `Opinion` in Logic.
@@ -54,3 +65,14 @@ Concept *(Paniatte)*
 ```
 
 *NOTE*: denotes categories rather than instances.
+
+## Wisdom
+
+Wisdom *(Mudra\*)*
+: any mapping of `Knowledge` and `Circumstances` to a `Solution` that stays reliable across diverse `Circumstances`.
+
+```aton
+"Wisdom" := Knowledge ⨉ Circumstances ⇒ Solution
+```
+
+*NOTE*: `Knowledge` says what holds; `Wisdom` picks which of it applies to the case at hand. It is bound to an `Agent`'s lived path and does not pass on as `Information`: it shows in performance under unfamiliar `Circumstances`, not familiar ones.

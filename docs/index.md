@@ -92,7 +92,7 @@ How static primitives become living systems that act: Frame → Process → Syst
 
 How a `Thesis` is formed and carried forward: units of `Knowledge`, `Reasoning` over them, its formal side in `Proof`, its mechanized side in `Computation`, and type theory, where the two meet.
 
-- [Knowledge](08-intellect/050-knowledge.md) — The atomic units of knowing — Data and Information, Thesis, Name and Concept.
+- [Knowledge](08-intellect/050-knowledge.md) — The atomic units of knowing — Data and Information, Knowledge and Thesis, Name and Concept — and Wisdom, which applies Knowledge to Circumstances.
 - [Reasoning](08-intellect/055-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path, and the nine modes a Mind reasons in.
 - [Proof](08-intellect/060-proof.md) — The formal apparatus that carries a Thesis to a Proof — formalism, interpretation, satisfaction, and the three bounds every logic runs into.
 - [Computation](08-intellect/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
