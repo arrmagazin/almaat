@@ -11,10 +11,10 @@ In a `System`, a source is any `Aton` characterized primarily by the values it p
 ---
 
 Sensor *(Datqyk)*
-: any source that outputs a numerical Weight in response to external `Communication`.
+: any `Participant` that outputs a numerical Weight in response to external `Communication`.
 
 ```aton
-"Sensor" := Communication ⇒ Number
+"Sensor" :: <r> Sensor ∈ Participant ; r: Communication ⇒ Number ; ∀i ∈ DOM[Sensor]: ∃A ∈ Participant: Sensor[i + 1] = r[Communication[A][Sensor]]
 ```
 
 *NOTE*: within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
@@ -22,10 +22,10 @@ Sensor *(Datqyk)*
 ---
 
 Neuron *(Nejron)*
-: a source that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
+: a `Participant` that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
 ```aton
-"Neuron" :: <C, w> C ⊆ Neuron ∪ Sensor ; w: C ⇒ Number ; ∀v ∈ (C ⇒ Number): Neuron[v] = Σc ∈ C: w[c] × v[c]
+"Neuron" :: <C, w> Neuron ∈ Participant ; C ⊆ Neuron ∪ Sensor ; w: C ⇒ Number ; ∀i ∈ DOM[Neuron]: Neuron[i + 1] = Σc ∈ C: w[c] × c[i]
 ```
 
 *NOTE*: each `Neuron` is a tiny weighted `Composition` over its Context.
