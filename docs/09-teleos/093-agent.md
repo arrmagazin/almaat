@@ -1,6 +1,6 @@
 ---
 title: "The Agent"
-description: "Who acts toward a Goal: Self-Efficacy, the Decision-Context and the Solution it yields, Wisdom, the Agent and its Will."
+description: "Who acts toward a Goal: Self-Efficacy, the Decision-Context and the Solution it yields, Wisdom, and the Agent."
 keywords: [teleos, agent, will]
 ---
 
@@ -56,14 +56,3 @@ Agent *(Dzejaq)*
 ```
 
 *NOTE*: extends `Participant` with **telos**: the `Behavior` of an `Agent` is not solely a function of present `Communication` but is shaped by an internal model of an intended Future.
-
----
-
-Will *(Volia)*
-: the sustained commitment of an `Agent` to a `Goal` across shifting `Circumstances`.
-
-```aton
-"Will" := Agent ⨉ Goal ⇒ Circumstances ⇒ Solution
-```
-
-*NOTE*: the `Agent`'s resistance to `Communication` from the `Environment` that would re-evaluate `Drive` toward competing `Core-Need`.
