@@ -57,7 +57,7 @@ Puston
 ---
 
 Bottom *(Dno)*
-: `Aton` responding *never*: each of its `Sponds`.
+: `Aton` responding *never*: it *halts* each of its `Sponds`.
 
 ```aton
 "⊥" := { x ➔ ⊥[x] }
