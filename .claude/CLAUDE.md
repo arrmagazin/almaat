@@ -70,4 +70,4 @@ Term *(Name)*
 
 ## Gotchas
 
-The lessons from past work on this book are in `~/Projects/.claude/rules/lessons/books/almaat.md` and `books.md`, which load when a file of the book is read.
+The lessons from past work on this book are in `~/Projects/.claude/rules/lessons/books/almaat.md`, which loads when a file of the book is read.
