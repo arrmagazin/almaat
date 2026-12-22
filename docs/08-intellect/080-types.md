@@ -48,7 +48,7 @@ Term Equality
 : the judgment `Γ ⊢ t ≡ u : A`: terms `t` and `u` of type `A` are equal.
 
 ```aton
-"TermEquality" := <t, u, A> (t: A ; u: A)[t == u]
+"TermEquality" := <A, t ∈ A, u ∈ A> t == u
 ```
 
 ---
