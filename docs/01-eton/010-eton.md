@@ -128,4 +128,6 @@ Class
 
 *NOTE*: a literal inside a law ends with `| * ➔ U`, as in `{ (x, y) ➔ e | * ➔ U }`: an `Arg` its pattern misses does not break the law.
 
+*NOTE*: a `Class` plays a type's role, checked by computing: `a :: P` reads *`a` has type `P`*. See [Compare To Others → Compare with Type Systems](others.md#compare-with-type-systems).
+
 *REF*: (set theory) class `{ x | φ(x) }`, with the law as `φ`.
