@@ -14,7 +14,7 @@ Sensor *(Datqyk)*
 : any `Participant` that outputs a numerical Weight in response to external `Communication`.
 
 ```aton
-"Sensor" :: <M, r> Sensor ∈ Participant ; Sensor ∈ M ; r: Communication ⇒ Number ; ∀i ∈ DOM[Sensor]: ∃A ∈ Participant ∖ M: Sensor[i + 1] = r[Communication[A][Sensor]]
+"Sensor" :: <M, r ∈ Communication ⇒ Number> Sensor ∈ Participant ; Sensor ∈ M ; ∀i ∈ DOM[Sensor]: ∃A ∈ Participant ∖ M: Sensor[i + 1] = r[Communication[A][Sensor]]
 ```
 
 *NOTE*: `M` is the `Mind` the `Sensor` belongs to, so `A` is outside it. Within the `Mind`'s internal topology, `Sensor` is a source (origin): it converts `Communication` from outside the `Mind` into an internal `Signal`.
@@ -25,7 +25,7 @@ Neuron *(Nejron)*
 : a `Participant` that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
 ```aton
-"Neuron" :: <C, w> Neuron ∈ Participant ; C ⊆ Neuron ∪ Sensor ; w: C ⇒ Number ; ∀i ∈ DOM[Neuron]: Neuron[i + 1] = Σc ∈ C: w[c] × c[i]
+"Neuron" :: <C ⊆ Neuron ∪ Sensor, w ∈ C ⇒ Number> Neuron ∈ Participant ; ∀i ∈ DOM[Neuron]: Neuron[i + 1] = Σc ∈ C: w[c] × c[i]
 ```
 
 *NOTE*: each `Neuron` is a tiny weighted `Composition` over its Context.
@@ -82,7 +82,7 @@ Message *(Vestka)*
 : a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
 
 ```aton
-"Message" :: <C> C: Codebook ; Message ∈ Signal ; ∃t ∈ Thought: C[Message][t]
+"Message" :: <C ∈ Codebook> Message ∈ Signal ; ∃t ∈ Thought: C[Message][t]
 ```
 
 *NOTE*: the unit `Communication` exchanges. A `Message` is a `Signal` viewed *under* a sender's intent and a receiver's decoding apparatus — not raw sensory pattern but pattern shaped for transmission.

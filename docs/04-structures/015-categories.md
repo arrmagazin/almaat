@@ -29,7 +29,7 @@ Functor
 : any `Aton` that maps one `Category` into another, preserving `Composition` and `Identities`.
 
 ```aton
-"F" :: <C> C: Category ; ∀A, B ∈ C: F[A.B] = F[A].F[B]
+"F" :: <C ∈ Category> ∀A, B ∈ C: F[A.B] = F[A].F[B]
 ```
 
 *NOTE*: `Identities` keep by themselves: an `Identity Morphism` is its own `Set` `X`, so `F` sends it to `F[X]`, the `Identity Morphism` of `F[X]`.

@@ -30,7 +30,7 @@ CompleteGroup *(Pownaja Grupa Zjaw\*)*
 : `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
 
 ```aton
-"CompleteGroup" := <c, K> (K: Cluster[SampleSpace])[COD[{ A ➔ (c, A) }.K]]
+"CompleteGroup" := <c, K ∈ Cluster[SampleSpace]> COD[{ A ➔ (c, A) }.K]
 ```
 
 *NOTE*: the classical *complete group of events*, carried at a `Context` — mutually exclusive *and* exhaustive, so exactly one of its `Events` occurs. The finest one is the `Cluster` of `Tons`, one per `Outcome`.

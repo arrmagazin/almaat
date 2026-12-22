@@ -148,7 +148,7 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 : any `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
 ```aton
-"PD" :: <K> K: Cluster[SampleSpace] ; PD: K ⇒ Probability ; (ΣA ∈ K: PD[A]) == 1
+"PD" :: <K ∈ Cluster[SampleSpace]> PD: K ⇒ Probability ; (ΣA ∈ K: PD[A]) == 1
 ```
 
 *NOTE*: the restriction of `P` to one `Cluster` — a *probability mass function*. Over a `CompleteGroup` it is a conditional one (see `Conditional Distribution`). Conversely, a `PD` over the finest `Cluster` (`Tons` of `Outcomes`) determines `P` by summation.

@@ -77,7 +77,7 @@ Detokenizer
 : an `Aton` that joins the `Words` of a `Text` of given `Dictionary` end to end into `Data`.
 
 ```aton
-"Detokenizer" := <D, t> (t: Text[D])[⊕[t]]
+"Detokenizer" := <D, t ∈ Text[D]> ⊕[t]
 ```
 
 *NOTE*: it undoes every `Tokenizer` of `D`: `Detokenizer[D][Tokenizer[d]]` is `d`. The other way round fails: a `Text` no `Tokenizer` picks still joins into `Data`.

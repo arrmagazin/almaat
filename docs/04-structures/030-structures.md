@@ -50,7 +50,7 @@ Key *(Kluq)*
 : `Slice` of a `Point` under a `KeyMask`.
 
 ```aton
-"Key" := <M, Origin, p> (M: KeyMask[Origin] ; p: Origin)[Slice[M][p]]
+"Key" := <Origin, M ∈ KeyMask[Origin], p ∈ Origin> Slice[M][p]
 ```
 
 *NOTE*: a `Key` identifies its `Point` — no two `Points` of the `Origin` carry the same `Key`, and the `View` under a `KeyMask` is the `Set` of all `Keys` of the `Origin`.

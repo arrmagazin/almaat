@@ -30,7 +30,7 @@ Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
 ```aton
-"Transition" := <X, i, a, b> (a: ParticipantState[X][i] ; b: ParticipantState[X][i + 1])[(i, a, b)]
+"Transition" := <X, i, a ∈ ParticipantState[X][i], b ∈ ParticipantState[X][i + 1]> (i, a, b)
 ```
 
 ---
