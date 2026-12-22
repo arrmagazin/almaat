@@ -13,16 +13,7 @@ Space
 "Space" := <K, N> {i < N} ⇒ K
 ```
 
-*NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSpace` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
-
----
-
-EndoSpace
-: `Space` whose `Axes` are all one `Set`.
-
-```eton
-"EndoSpace" := <A,n> { i ➔ (i < n)[A] }
-```
+*NOTE*: the `Tuple` may name one `Fragment` at several places. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
 
 ---
 
@@ -57,14 +48,23 @@ Place *(Mesto)*
 
 ---
 
+Monospace
+: `Space` whose `Axes` are all one `Set`.
+
+```eton
+"Monospace" := <A,n> { i ➔ (i < n)[A] }
+```
+
+---
+
 EndoVolume
-: `Volume` of an `EndoSpace`.
+: `Volume` of a `Monospace`.
 
 ```eton
 "EndoVolume" := <S, n> {i < n} ⇒ S // short S⨉ⁿ
 ```
 
-*NOTE*: the same `Set` as `Volume[EndoSpace[S][n]]`: a `Point` of `EndoSpace[S][n]` is a `Tuple` of length `n` with every entry in `S`.
+*NOTE*: the same `Set` as `Volume[Monospace[S][n]]`: a `Point` of `Monospace[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 
 ## Refinement
 
