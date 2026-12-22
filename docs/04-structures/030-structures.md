@@ -58,10 +58,10 @@ Key *(Kluq)*
 ---
 
 Operation *(Aperacya)*
-: any `Dependency` *from* an `EndoVolume` of `S` *into* `S`.
+: any `Dependency` *from* an `MonoVolume` of `S` *into* `S`.
 
 ```eton
-"Operation" :: <S, n> Operation: EndoVolume[S][n] ⇒ S
+"Operation" :: <S, n> Operation: MonoVolume[S][n] ⇒ S
 ```
 
 ---

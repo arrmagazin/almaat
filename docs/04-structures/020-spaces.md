@@ -57,11 +57,11 @@ Monospace
 
 ---
 
-EndoVolume
+MonoVolume
 : `Volume` of a `Monospace`.
 
 ```eton
-"EndoVolume" := <S, n> {i < n} ⇒ S // short S⨉ⁿ
+"MonoVolume" := <S, n> {i < n} ⇒ S // short S⨉ⁿ
 ```
 
 *NOTE*: the same `Set` as `Volume[Monospace[S][n]]`: a `Point` of `Monospace[S][n]` is a `Tuple` of length `n` with every entry in `S`.
