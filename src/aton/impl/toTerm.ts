@@ -30,7 +30,7 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
       const body = toTerm(e.body, globals, [...scope, new Map([[e.name, undefined]])]);
       const lit: Term = { t: "lit", clauses: [{ pat: { p: "any" }, body }] };
       const op: Term = { t: "ref", name: e.op };
-      return e.over ? app(op, go(e.over), lit) : app(op, lit);
+      return app(op, go(e.over), lit);
     }
     case "infix": {
       if (e.op === ":") return go({ ...e, op: "∈" });

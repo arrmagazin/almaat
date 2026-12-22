@@ -32,6 +32,5 @@ Pattern ::= `*` # matches any `Arg` the patterns before it missed, and names non
 Expr ::= `name` # an arg, a name a Pattern or a binder bound, or a name defined before.
 Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, into an `Aton`; several args go one at a time: `F[a][b]`.
 Expr ::= `Q name… ∈ Expr: Expr` # a binder 'Q' (`∀`, `∃`, `Σ`, `Π`, `max`, `min`, `argmax`, `argmin`) takes the Set, then `{ name ➔ Expr }`, one name at a time: `∀a, b ∈ S: e` is `∀[S][{ a ➔ ∀[S][{ b ➔ e }] }]`; the last 'Expr' runs to the end of its group.
-Expr ::= `Q name…: Expr` # the same over no Set: `max j: e` is `max[{ j ➔ e }]`.
 Expr ::= `Expr ? Expr : Expr` # the Conditional: `C ? A : B` is `?:[C][A][B]`, `A` where `C` holds and `B` elsewhere.
 ```

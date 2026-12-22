@@ -23,9 +23,15 @@ export function print(t: Term, names: Names = [], outer = -1): string {
       return `{${t.items.map(go).join(", ")}}`;
     case "app": {
       if (t.fn.t === "ref" && t.fn.name === "Cardinality") return `|${go(t.arg)}|`;
-      const [binder, over] = t.fn.t === "ref" ? [t.fn, undefined] : t.fn.t === "app" ? [t.fn.fn, t.fn.arg] : [];
+      const [binder, over] = t.fn.t === "app" ? [t.fn.fn, t.fn.arg] : [];
       const lit = t.arg;
-      if (binder?.t === "ref" && Parser.BINDERS.has(binder.name) && lit.t === "lit" && lit.clauses.length === 1) {
+      if (
+        over &&
+        binder?.t === "ref" &&
+        Parser.BINDERS.has(binder.name) &&
+        lit.t === "lit" &&
+        lit.clauses.length === 1
+      ) {
         const [only] = lit.clauses;
         if (only.pat.p === "any") {
           const bind = (depth: number) => ({ whole: letterAt(depth), part: letterAt(depth) });
@@ -40,8 +46,7 @@ export function print(t: Term, names: Names = [], outer = -1): string {
             .map((n) => n.whole)
             .join(", ");
           const head = /^\p{L}{2}/u.test(binder.name) ? `${binder.name} ${row}` : `${binder.name}${row}`;
-          const range = over ? ` ∈ ${go(over)}` : "";
-          const text = `${head}${range}: ${print(body, scope)}`;
+          const text = `${head} ∈ ${go(over)}: ${print(body, scope)}`;
           return outer === -1 ? text : `(${text})`;
         }
       }
@@ -77,13 +82,11 @@ export function print(t: Term, names: Names = [], outer = -1): string {
 
 /** The body of `t` when it binds one more name with the same binder over the same Set, so `Q x ∈ S: Q y ∈ S: e`
  * prints as `Q x, y ∈ S: e`; a Set that names an outer bound name differs one level down, and stays apart. */
-function rebind(t: Term, op: string, over: Term | undefined): Term | undefined {
+function rebind(t: Term, op: string, over: Term): Term | undefined {
   if (t.t !== "app" || t.arg.t !== "lit" || t.arg.clauses.length !== 1 || t.arg.clauses[0].pat.p !== "any")
     return undefined;
-  const [binder, range] = t.fn.t === "ref" ? [t.fn, undefined] : t.fn.t === "app" ? [t.fn.fn, t.fn.arg] : [];
-  if (binder?.t !== "ref" || binder.name !== op) return undefined;
-  const same = over && range ? closed(over) && key(over) === key(range) : over === range;
-  return same ? t.arg.clauses[0].body : undefined;
+  if (t.fn.t !== "app" || t.fn.fn.t !== "ref" || t.fn.fn.name !== op) return undefined;
+  return closed(over) && key(over) === key(t.fn.arg) ? t.arg.clauses[0].body : undefined;
 }
 
 /** Whether `t` names no bound name from outside itself. */

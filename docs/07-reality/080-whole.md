@@ -41,7 +41,7 @@ Order *(Lad\*)*
 : the complement of `Entropy`, counted from the greatest `Entropy` `S` reaches over its `Step`s — the degree to which a `System`'s macro-`State` constrains the `State` of its `Participant`s.
 
 ```aton
-"Order" := <S,i> (max j: Entropy[S][j]) − Entropy[S][i]
+"Order" := <S,i> (max j ∈ Time: Entropy[S][j]) − Entropy[S][i]
 ```
 
 *NOTE*: structure, pattern, distinguishability — what makes a `System` more than noise. Sometimes called *negentropy*. Sustained only against `Dissipation`.

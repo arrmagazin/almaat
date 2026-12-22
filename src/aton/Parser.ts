@@ -36,7 +36,7 @@ const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆", "⊄"]);
 const NAMED = new Map([["^", "Iterate"]]);
 /** The laws an arg may carry: `<a ∈ T>` (000-notation.md, arg). */
 const ARG_LAWS = new Set(["::", "∈", "∉", "∋", "⊆"]);
-/** Index binders: `Σi ∈ S: body`, `max j: body`; the body runs to the end of its group. `∀a, b ∈ S: body` is
+/** Index binders: `Σi ∈ S: body`, always over a Set; the body runs to the end of its group. `∀a, b ∈ S: body` is
  * `∀a ∈ S: ∀b ∈ S: body`. */
 const BINDERS = new Set(["Σ", "Π", "max", "min", "argmax", "argmin", "∃", "∀"]);
 /** One-character punctuation that composes with what follows: `#P` is `#.P`. */
@@ -278,11 +278,10 @@ export class Parser {
         this.next();
         names.push(this.next().text);
       }
-      let over: Expr | undefined;
-      if (this.is("∈")) {
-        this.next();
-        over = this.expr(levelOf(":") + 1);
-      }
+      if (!this.is("∈"))
+        throw new ParseError(`'${t.text}' at ${t.at} binds over no Set: write '${t.text} name ∈ S: …'`);
+      this.next();
+      const over = this.expr(levelOf(":") + 1);
       this.expect(":");
       const body = this.expr();
       return names.reduceRight<Expr>((inner, name) => ({ kind: "bind", op: t.text, name, over, body: inner }), body);

@@ -46,15 +46,17 @@ describe("parser", () => {
     const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
     expect(k("|S ∩ T| > 0")).toBe(k(">[Cardinality[∩[S][T]]][0]"));
     expect(k("Σi ∈ S: f[i] × g[i]")).toBe(k("Σ[S][{ i ➔ f[i] × g[i] }]"));
-    expect(k("max j: e[j]")).toBe(k("max[{ j ➔ e[j] }]"));
+    expect(k("max j ∈ T: e[j]")).toBe(k("max[T][{ j ➔ e[j] }]"));
+    expect(() => Parser.expr("max j: e[j]")).toThrow("binds over no Set");
+    expect(() => Parser.expr("∃a, b: f[a][b]")).toThrow("binds over no Set");
     expect(k("{i < N} ⇒ K")).toBe(k("⇒[{ i ➔ (i < N)[i] }][K]"));
     expect(k("{a, b}")).toBe("{a, b}");
-    expect(print(toTerm(Parser.expr("(Σi ∈ S: |f[i]|) > max j: g[j]"), new Set()))).toBe(
-      "(Σx ∈ S: |f[x]|) > (max x: g[x])"
+    expect(print(toTerm(Parser.expr("(Σi ∈ S: |f[i]|) > max j ∈ T: g[j]"), new Set()))).toBe(
+      "(Σx ∈ S: |f[x]|) > (max x ∈ T: g[x])"
     );
+    expect(print(toTerm(Parser.expr("max[{ j ➔ g[j] }]"), new Set()))).toBe("max[{ x ➔ g[x] }]");
     expect(k("{ U ➔ a[i] | * ➔ b[i − |DOM[a]|] }")).toBe(k("{ U ➔ a[i] | * ➔ b[−[i][Cardinality[DOM[a]]]] }"));
     expect(k("∀a, b ∈ S: f[a][b]")).toBe(k("∀a ∈ S: ∀b ∈ S: f[a][b]"));
-    expect(k("∃a, b: f[a][b]")).toBe(k("∃a: ∃b: f[a][b]"));
     const p = (s: string) => print(toTerm(Parser.expr(s), new Set()));
     expect(p("∀a ∈ S: ∀b ∈ S: f[a][b]")).toBe("∀x, y ∈ S: f[x][y]");
     expect(p("∀a ∈ {i < n}: ∀b ∈ {i < n}: f[a][b]")).toBe("∀x, y ∈ { x ➔ (x < n)[x] }: f[x][y]");
