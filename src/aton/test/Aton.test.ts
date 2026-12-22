@@ -183,6 +183,7 @@ describe("parser", () => {
       const d = Parser.def(s);
       return key(defTerm(d, new Set([d.name])));
     };
+    expect(k('"F" := <a ∈ T> e')).toBe(k('"F" := <a> (a ∈ T)[e]')); // the example of 000-notation.md
     expect(k('"F" := <a ∈ T, b ⊆ a> b')).toBe(k('"F" := <a, b> (a ∈ T ; b ⊆ a)[b]'));
     expect(k('"F" := <a ∈ T, b> b')).not.toBe(k('"F" := <a, b ∈ T> b'));
     expect(k('"M" :: <S ⊆ U> M ∈ S')).toBe(k('"M" :: <S> S ⊆ U ; M ∈ S'));
