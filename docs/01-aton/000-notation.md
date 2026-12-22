@@ -18,7 +18,7 @@ Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more
 Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
 
 arg ::= `name` # an arg the formula takes.
-arg ::= `name Q Expr` # an arg the formula takes with infix law where Q is one of `::, ∈, ∉, ∋, ⊆`: the law guards a `:=` and joins a `::` law; `a :: P` is `Hold[P][a]`, `a ∋ x` is `x ∈ a`; the 'Expr' names no arg after its own, and a `>` in it takes brackets: `"Root" := <G, v ∈ Vertex[G]> (Ingoing[G][v] == Z)[v]`.
+arg ::= `name Q Expr` # an arg the formula takes with infix law where Q is one of `::, ∈, ∉, ∋, ⊆`: the law guards a `:=`, so `<a ∈ T> e` is `<a> (a ∈ T)[e]` and a failed law gives `Z`, and it joins a `::` law; `a :: P` is `Hold[P][a]`, `a ∋ x` is `x ∈ a`; the 'Expr' names no arg after its own, and a `>` in it takes brackets: `"Root" := <G, v ∈ Vertex[G]> (Ingoing[G][v] == Z)[v]`.
 
 Match ::= `Pattern ➔ Expr` # one arm: the 'Expr' responds to an `Arg` the 'Pattern' matches: `"U" := { x ➔ x }`.
 Match ::= `Match | Pattern ➔ Expr` # arms joined by `|`; the last pattern is `*`, so every `Arg` gets a response. Tried left to right, the first matching pattern gives its response: `"#" := { Z ➔ Z | * ➔ U }`.

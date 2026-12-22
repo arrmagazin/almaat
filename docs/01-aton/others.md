@@ -1,6 +1,6 @@
 ---
 title: "Compare To Others"
-description: "The untyped λ-calculus as the Aton core, what the Aton adds to it, and the closest calculi with patterns."
+description: "The untyped λ-calculus as the Aton core, what the Aton adds to it, the closest calculi with patterns, and the Class beside a type."
 keywords: [aton, lambda, calculus]
 ---
 
@@ -56,3 +56,12 @@ Jay and Given-Wilson (2011) replace the `K` of combinatory logic by a factorizat
 - **Factorable forms** — the arguments `F` may inspect: the operators `S` and `F` and their partial applications. On anything else `F` waits, so it never reads an unfinished computation, and the calculus stays confluent.
 - **Factorization rules** — `F O M N → M` for an operator `O`, and `F (P Q) M N → N P Q` for a compound `P Q`. `K` returns as `F F`: `F F M N → M`, since `F` is an operator.
 - **Structure completeness** — through `F`, a term can compute any function of the inner structure of normal forms, their equality included, which no λ-term or `S K` combination can. It decides the structural equality of normal forms, as `IS` does once both `Args` are reached.
+
+## Compare with Type Systems
+
+The `Aton` has no types: every value is an `Aton`. A `Class` takes a type's role. `::[L]` passes each `Arg` where the law `L` gives a `valent` response, and absorbs the rest into `Z`.
+
+- **Predicate subtypes** — PVS writes `{ x: T | p(x) }`, a base type cut down by a predicate (Owre, Rushby and Shankar, 1998). A `Class` is the same cut with no base type: its law ranges over every `Aton`.
+- **Dependent args** — in `<G, v ∈ Vertex[G]>`, the law of `v` names `G`, as the dependent type `Π G. Vertex G → …` does.
+- **Checked by computing** — a type checker proves membership before a run; `a :: P` computes `Hold[P][a]`, which gives `U` or `Z`. A law may diverge, so membership is undecidable in general. PVS meets the same limit: it hands such obligations to its prover.
+- **Contracts** — a contract checks its law at run time too, and a failure blames a party (Findler and Felleisen, 2002). A failed `Class` or arg law gives `Z` instead, an `empty` response that flows on.
