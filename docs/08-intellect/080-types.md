@@ -126,4 +126,4 @@ In practice the type plays the role of a `Specification`, and type-checking prov
 
 *NOTE*: *Homotopy type theory* reads a type as a space and a proof of `a = b` as a path from `a` to `b`, which gives equality its own structure.
 
-*NOTE*: *Cubical type theory* builds such a path as a function from an abstract interval with two endpoints. A path from `a` to `b` gives `a` at one endpoint and `b` at the other. Paths between paths form squares and cubes, hence the name. In it, equivalent types are equal, a law called *univalence*, and proofs that use it still compute. Cubical Agda checks proofs this way.
+*NOTE*: *Cubical type theory* (Cohen, Coquand, Huber and Mörtberg, 2018) builds such a path as a function from an abstract interval with two endpoints. A path from `a` to `b` gives `a` at one endpoint and `b` at the other. Paths between paths form squares and cubes, hence the name. In it, equivalent types are equal, a law called *univalence*, and proofs that use it still compute. Cubical Agda checks proofs this way.
