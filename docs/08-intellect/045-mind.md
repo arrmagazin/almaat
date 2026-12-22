@@ -6,14 +6,14 @@ keywords: [intellect, mind]
 
 ## The Substrate
 
-In a `System`, a source is any `Aton` characterized primarily by the values it produces for other `Participant`s.
+In a `System`, a source is any `Eton` characterized primarily by the values it produces for other `Participant`s.
 
 ---
 
 Sensor *(Datqyk)*
 : any `Participant` that outputs a numerical Weight in response to external `Communication`.
 
-```aton
+```eton
 "Sensor" :: <M, r ∈ Communication ⇒ Number> Sensor ∈ Participant ; Sensor ∈ M ; ∀i ∈ DOM[Sensor]: ∃A ∈ Participant ∖ M: Sensor[i + 1] = r[Communication[A][Sensor]]
 ```
 
@@ -24,7 +24,7 @@ Sensor *(Datqyk)*
 Neuron *(Nejron)*
 : a `Participant` that outputs a numerical Weight equal to the weighted sum of evaluations of `Neuron`s/`Sensors` in its Context.
 
-```aton
+```eton
 "Neuron" :: <C ⊆ Neuron ∪ Sensor, w ∈ C ⇒ Number> Neuron ∈ Participant ; ∀i ∈ DOM[Neuron]: Neuron[i + 1] = Σc ∈ C: w[c] × c[i]
 ```
 
@@ -37,7 +37,7 @@ Neuron *(Nejron)*
 Mind *(Razvaga)*
 : any `System` of `Neuron` and `Sensor`.
 
-```aton
+```eton
 "Mind" :: Mind ∈ System ; Mind ⊆ Neuron ∪ Sensor
 ```
 
@@ -48,7 +48,7 @@ Mind *(Razvaga)*
 Thought *(Dumka)*
 : any distribution of Weight across `Neuron`s.
 
-```aton
+```eton
 "Thought" := Neuron ⇒ Number
 ```
 
@@ -59,7 +59,7 @@ Thought *(Dumka)*
 Signal *(Zyk\*)*
 : any distribution of Weight across `Sensor`s.
 
-```aton
+```eton
 "Signal" := Sensor ⇒ Number
 ```
 
@@ -70,7 +70,7 @@ Signal *(Zyk\*)*
 Codebook *(Kodavik\*)*
 : any mapping a `Mind` holds between `Signal` and `Thought`.
 
-```aton
+```eton
 "Codebook" := Signal ⇒ Thought ⇒ {U, Z}
 ```
 
@@ -81,7 +81,7 @@ Codebook *(Kodavik\*)*
 Message *(Vestka)*
 : a `Signal` intended by a source to be decoded by a receiver's `Codebook`.
 
-```aton
+```eton
 "Message" :: <C ∈ Codebook> Message ∈ Signal ; ∃t ∈ Thought: C[Message][t]
 ```
 
@@ -92,7 +92,7 @@ Message *(Vestka)*
 Memory *(Pamiac)*
 : a persistent modification of `Neuron` weights such that prior `Thought` can be re-evoked by partial `Signal`.
 
-```aton
+```eton
 "Memory" := Signal ⇒ Thought
 ```
 

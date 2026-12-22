@@ -1,36 +1,36 @@
 ---
 title: "Compare To Others"
-description: "The untyped λ-calculus as the Aton core, what the Aton adds to it, the closest calculi with patterns, and the Class beside a type."
-keywords: [aton, lambda, calculus]
+description: "The untyped λ-calculus as the Eton core, what the Eton adds to it, the closest calculi with patterns, and the Class beside a type."
+keywords: [eton, lambda, calculus]
 ---
 
 ## Compare with λ-calculus
 
-The untyped λ-calculus is the `Aton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Aton`; the `Aton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
+The untyped λ-calculus is the `Eton` core with one kind of literal: a single fresh-name pattern and its response. Every λ-term is an `Eton`; the `Eton` adds patterns that read the text of their `Arg`, and pays for them in decidability and confluence.
 
 - `{ x ➔ r }` is the abstraction `λx. r`: a fresh name binds, as a λ binds its variable.
 - `A[x]` is the application `A x`.
 - `<x, y> {…}` is the curried `λx. λy. …`.
 - `"N" := e` is a δ-rule; a name may call itself, as in `letrec`.
 
-The combinators the pages cite, each as a λ-term and, where one fits, as an `Aton`:
+The combinators the pages cite, each as a λ-term and, where one fits, as an `Eton`:
 
 - **I** — `λx. x`, the identity: it is the `Proston`, `{ x ➔ x }`.
 - **K** — `λx. λy. x`, keeps its first arg and drops the second: `<x, y> x`.
 - **K I** - `λx. λy. y`, Church's *false*.
-- **Y** — `λf. (λx. f (x x)) (λx. f (x x))`, the fixed-point combinator: `Y f` reduces to `f (Y f)`. A name that calls itself, `"N" := e`, takes its place, so no `Aton` needs it.
+- **Y** — `λf. (λx. f (x x)) (λx. f (x x))`, the fixed-point combinator: `Y f` reduces to `f (Y f)`. A name that calls itself, `"N" := e`, takes its place, so no `Eton` needs it.
 - **Ω** — `(λx. x x) (λx. x x)`, which reduces only to itself: it has no normal form, so its `Spond` is `divergent`, as each `Spond` of the `Bottom` is. `K I Ω` still reaches `I`, by dropping `Ω` unread.
 - **Y K** — `K (Y K)`, so applied to any `x` it gives `Y K` again: it eats every arg, as the `Puston` does.
 
-### What Aton Adds
+### What Eton Adds
 
 - **Several patterns** — a λ binder has one body, so a case split needs an encoding, Church's or Scott's; a literal tries its patterns left to right.
-- **Constant patterns** — `X` matches by `IS`, so an `Aton` reads the text of its `Arg`. No λ-term can: `I` and `λx. λy. x y` differ as text, yet no context tells them apart, since λβη is consistent.
-- **Puston as a value** — `Y K` has no head normal form, so the λ-theory `H` counts it as meaningless, equal to `Ω`; the `Aton` makes it the `empty` response, apart from the `Bottom`. The lazy λ-calculus also keeps it apart from `Ω`: it observes weak head normal forms, and `Y K` reaches one (Abramsky, 1990).
+- **Constant patterns** — `X` matches by `IS`, so an `Eton` reads the text of its `Arg`. No λ-term can: `I` and `λx. λy. x y` differ as text, yet no context tells them apart, since λβη is consistent.
+- **Puston as a value** — `Y K` has no head normal form, so the λ-theory `H` counts it as meaningless, equal to `Ω`; the `Eton` makes it the `empty` response, apart from the `Bottom`. The lazy λ-calculus also keeps it apart from `Ω`: it observes weak head normal forms, and `Y K` reaches one (Abramsky, 1990).
 
 ## Closest Calculi
 
-Three calculi come closest to the `Aton`: each lets a term read the structure of its argument, which plain λ cannot.
+Three calculi come closest to the `Eton`: each lets a term read the structure of its argument, which plain λ cannot.
 
 ### ρ-Calculus
 
@@ -38,7 +38,7 @@ The rewriting calculus of Cirstea and Kirchner (2001) makes a rewrite rule a ter
 
 - **Rule as a term** — `P → M` is a value: it can be passed, returned and applied like any other term.
 - **Matching theory** — the calculus is built over a chosen matching, syntactic or modulo laws such as associativity and commutativity.
-- **Result structure** — a match may fail or succeed in several ways, so an application yields a collection of results: empty on failure, several when the matching theory finds several. The `Aton` takes the first matching pattern and gives `Z` on failure, so its response is always one `Aton`.
+- **Result structure** — a match may fail or succeed in several ways, so an application yields a collection of results: empty on failure, several when the matching theory finds several. The `Eton` takes the first matching pattern and gives `Z` on failure, so its response is always one `Eton`.
 - **Confluence by restriction** — with results collected and patterns unrestricted, the calculus is not confluent; it is shown confluent under restrictions on patterns and evaluation.
 
 ### λ-Calculus with Patterns
@@ -59,9 +59,9 @@ Jay and Given-Wilson (2011) replace the `K` of combinatory logic by a factorizat
 
 ## Compare with Type Systems
 
-The `Aton` has no types: every value is an `Aton`. A `Class` takes a type's role. `::[L]` passes each `Arg` where the law `L` gives a `valent` response, and absorbs the rest into `Z`.
+The `Eton` has no types: every value is an `Eton`. A `Class` takes a type's role. `::[L]` passes each `Arg` where the law `L` gives a `valent` response, and absorbs the rest into `Z`.
 
-- **Predicate subtypes** — PVS writes `{ x: T | p(x) }`, a base type cut down by a predicate (Owre, Rushby and Shankar, 1998). A `Class` is the same cut with no base type: its law ranges over every `Aton`.
+- **Predicate subtypes** — PVS writes `{ x: T | p(x) }`, a base type cut down by a predicate (Owre, Rushby and Shankar, 1998). A `Class` is the same cut with no base type: its law ranges over every `Eton`.
 - **Dependent args** — in `<G, v ∈ Vertex[G]>`, the law of `v` names `G`, as the dependent type `Π G. Vertex G → …` does.
 - **Checked by computing** — a type checker proves membership before a run; `a :: P` computes `Hold[P][a]`, which gives `U` or `Z`. A law may diverge, so membership is undecidable in general. PVS meets the same limit: it hands such obligations to its prover.
 - **Contracts** — a contract checks its law at run time too, and a failure blames a party (Findler and Felleisen, 2002). A failed `Class` or arg law gives `Z` instead, an `empty` response that flows on.

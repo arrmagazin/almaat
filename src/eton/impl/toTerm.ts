@@ -52,7 +52,7 @@ export function toTerm(e: Expr, globals: Set<string>, scope: Frame[] = []): Term
   }
 }
 
-/** A name pattern binds the Arg, unless it is an arg (it matches that Arg) or a defined name in a Match of several patterns (it matches that Aton). */
+/** A name pattern binds the Arg, unless it is an arg (it matches that Arg) or a defined name in a Match of several patterns (it matches that Eton). */
 function toPat(pattern: Pattern, frame: Frame, globals: Set<string>, scope: Frame[], arms: number): Pat {
   switch (pattern.kind) {
     case "star":

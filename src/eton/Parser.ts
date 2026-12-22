@@ -1,4 +1,4 @@
-// Parser for the Aton notation: a formula (`"Name" := …` or `"Name" :: …`) or a bare expression.
+// Parser for the Eton notation: a formula (`"Name" := …` or `"Name" :: …`) or a bare expression.
 
 import type { Def, Expr, Match, Pattern } from "./types";
 
@@ -32,7 +32,7 @@ const INFIX = new Set(LEVELS.flat());
 const levelOf = (op: string): number => LEVELS.findIndex((l) => l.includes(op));
 /** Operators whose short form puts the Arg on the left: `x ∈ S` is `∈[S][x]` (010-sets.md, OneOf). */
 const ARG_LEFT = new Set(["∈", "∉", "∋", "⊆", "⊄"]);
-/** Operators that are the short form of a named Aton: `A^n` is `Iterate[A][n]` (010-numerals.md, Iterate). */
+/** Operators that are the short form of a named Eton: `A^n` is `Iterate[A][n]` (010-numerals.md, Iterate). */
 const NAMED = new Map([["^", "Iterate"]]);
 /** The laws an arg may carry: `<a ∈ T>` (000-notation.md, arg). */
 const ARG_LAWS = new Set(["::", "∈", "∉", "∋", "⊆"]);

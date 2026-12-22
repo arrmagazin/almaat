@@ -7,13 +7,13 @@ keywords: [numbers, numerals]
 ## Natural Numbers
 
 Next
-: any `Injective` `Aton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
+: any `Injective` `Eton` whose `Codomain` lies inside its `Domain` and misses some `Arg`.
 
-```aton
+```eton
 "Next" :: Next ∈ Injective ; COD[Next] ⊆ DOM[Next] ; ![DOM[Next] ⊆ COD[Next]]
 ```
 
-*NOTE*: `@` is one such `Aton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
+*NOTE*: `@` is one such `Eton`: `@[a] IS @[b]` only when `a IS b`, and `Proston` is in its `Domain` but is not a `Ton`.
 
 *NOTE*: Dedekind's test of an infinite set: a one-to-one map of the set into itself that is not onto it.
 
@@ -26,7 +26,7 @@ Next
 Induction
 : any `Set` that contains `Proston` and is closed under `Composition` with `A`.
 
-```aton
+```eton
 "Induction" :: <A> U ∈ Induction ; Closed[.[A]][Induction]
 ```
 
@@ -37,7 +37,7 @@ Induction
 Numerals *(Liqby)*
 : the least `Induction` of `Next`: the `Intersection` of them all.
 
-```aton
+```eton
 "Numerals" := Closure[.[Next]][{U}]
 ```
 
@@ -52,7 +52,7 @@ Numerals *(Liqby)*
 Number *(Lik)*
 : any `Element` of `Numerals`.
 
-```aton
+```eton
 "Number" :: Number ∈ Numerals
 ```
 
@@ -61,9 +61,9 @@ Number *(Lik)*
 Arithmetic is not a new primitive: it is recovered from `Next`, `Iterate` and `Composition`.
 
 Iterate
-: `Composition` of an `Aton` with itself as many times as a `Number` counts.
+: `Composition` of an `Eton` with itself as many times as a `Number` counts.
 
-```aton
+```eton
 "Iterate" :: ∀A ∈ U: A^U IS U ; ∀n ∈ Numerals: A^(Next.n) IS A.A^n // short A^n
 ```
 
@@ -76,18 +76,18 @@ Iterate
 Add
 : `Composition` of two `Numbers`, as `Iterates` of `Next`.
 
-```aton
+```eton
 "+" := <n,m> Next^n.Next^m // infix n + m
 ```
 
-*NOTE*: `Add` is associative, as `Composition` is, and commutative: `Iterates` of one `Aton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`.
+*NOTE*: `Add` is associative, as `Composition` is, and commutative: `Iterates` of one `Eton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`.
 
 ---
 
 Times
 : `Iterate` of a `Number` by another.
 
-```aton
+```eton
 "×" := <n,m> (Next^n)^m // infix n × m
 ```
 
@@ -98,7 +98,7 @@ Times
 Exponent
 : `Times` of a `Number` by itself, as many times as another `Number` counts.
 
-```aton
+```eton
 "↑" := <n, k> ((×[n])^k)[1] // infix n ↑ k, and n² is n ↑ 2
 ```
 
@@ -109,7 +109,7 @@ Exponent
 LessThan
 : a `Number` that reaches another by adding a `Number` other than `Proston`.
 
-```aton
+```eton
 "<" := <a, b> b ∈ COD[+[a].(Numerals ∖ @[U])] // infix a < b
 ```
 
@@ -124,7 +124,7 @@ LessThan
 Subtraction
 : the `Number` that `Add` to `a` turns into `b`, defined only when `a ≤ b`.
 
-```aton
+```eton
 "−" := <b, a> +[a]⁻¹[b] // infix b − a
 ```
 
@@ -137,6 +137,6 @@ Subtraction
 Divisibility
 : the relation in which `a` divides `b`: some `Number` `c` makes `b` the `Times` of `a` by `c`.
 
-```aton
+```eton
 "∣" := <a, b> ∃c ∈ Number: b = a × c // infix a ∣ b
 ```

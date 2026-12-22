@@ -1,22 +1,22 @@
 ---
-title: "Aton"
-description: "Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Bottom; Indicator and Invertor; Also, Conditional; Class."
-keywords: [aton]
+title: "Eton"
+description: "Eton, the sole primitive, and the primitive Etons: Proston, Veron, Puston and Bottom; Indicator and Invertor; Also, Conditional; Class."
+keywords: [eton]
 ---
 
-## Aton
+## Eton
 
-Aton
-: *transition* between `Atons` settled by a formula, written in the [Aton Notation](000-notation.md).
+Eton
+: *transition* between `Etons` settled by a formula, written in the [Eton Notation](000-notation.md).
 
-*DEF*: `Atons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
+*DEF*: `Etons` given in query part *called* **`Arg`**, and its corresponding one in the body *called* **`Spond`**.
 
 ## Proston, Veron, Puston and Bottom
 
 Proston
-: `Aton` responding *always* with `Arg`.
+: `Eton` responding *always* with `Arg`.
 
-```aton
+```eton
 "U" := { x ➔ x }
 ```
 
@@ -29,9 +29,9 @@ Proston
 ---
 
 Veron *(Krysha)*
-: `Aton` responding *always* `upper`.
+: `Eton` responding *always* `upper`.
 
-```aton
+```eton
 "⊤" := { * ➔ U }
 ```
 
@@ -40,9 +40,9 @@ Veron *(Krysha)*
 ---
 
 Puston
-: `Aton` responding *always* with itself.
+: `Eton` responding *always* with itself.
 
-```aton
+```eton
 "Z" := { * ➔ Z }
 ```
 
@@ -57,9 +57,9 @@ Puston
 ---
 
 Bottom *(Dno)*
-: `Aton` responding *never*: it *halts* each of its `Sponds`.
+: `Eton` responding *never*: it *halts* each of its `Sponds`.
 
-```aton
+```eton
 "⊥" := { x ➔ ⊥[x] }
 ```
 
@@ -67,34 +67,34 @@ Bottom *(Dno)*
 
 *REF*: (λ-calculus) λ-term, whose `constructive` `Spond` is weakly normalizing: some order of steps ends, as for `K I Ω`: `⊤[⊥[x]]` is `U`, since `⊤` drops its `Arg` unread.
 
-*NOTE*: `Puston` is no `Bottom`: `Z[x]` is reached in one step, so `![Z[x]]` is `U`, while `![⊥[x]]` is `divergent`. No `Aton` tells a `divergent` `Spond` from a late one (Turing, 1936).
+*NOTE*: `Puston` is no `Bottom`: `Z[x]` is reached in one step, so `![Z[x]]` is `U`, while `![⊥[x]]` is `divergent`. No `Eton` tells a `divergent` `Spond` from a late one (Turing, 1936).
 
 *REF*: (λ-calculus) `Ω`, that is `(λx. x x) (λx. x x)`; (domain theory) bottom `⊥`: the value of a computation that never ends.
 
 ## Indicator and Invertor
 
 Indicator
-: `Aton` responding `empty` only to `Puston`, otherwise `upper`.
+: `Eton` responding `empty` only to `Puston`, otherwise `upper`.
 
-```aton
+```eton
 "#" := { Z ➔ Z | * ➔ U }
 ```
 
 ---
 
 Invertor
-: `Aton` responding `upper` only to `Puston`, otherwise `empty`.
+: `Eton` responding `upper` only to `Puston`, otherwise `empty`.
 
-```aton
+```eton
 "!" := { Z ➔ U | * ➔ Z }
 ```
 
 ## Also and Conditional
 
 Also
-: `Aton` responding with its second `Arg` where the first one is `upper` or `Veron`, otherwise `empty`.
+: `Eton` responding with its second `Arg` where the first one is `upper` or `Veron`, otherwise `empty`.
 
-```aton
+```eton
 ";" := <L, M> { U ➔ M | ⊤ ➔ M | * ➔ Z }[L]
 ```
 
@@ -103,9 +103,9 @@ Also
 ---
 
 Conditional
-: `Aton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
+: `Eton` that responds as `A` where `C` `holds`, and as `B` elsewhere.
 
-```aton
+```eton
 "?:" := <C, A, B> {
   x ➔ { Z ➔ B | * ➔ A }[C[x]][x]
 }
@@ -116,9 +116,9 @@ Conditional
 ## Class
 
 Class
-: `Aton` that passes each `Arg` where a law `L` gives a `valent` response, and absorbs the rest.
+: `Eton` that passes each `Arg` where a law `L` gives a `valent` response, and absorbs the rest.
 
-```aton
+```eton
 "::" := <L> {
   x ➔ { Z ➔ Z | * ➔ x }[L[x]]
 }

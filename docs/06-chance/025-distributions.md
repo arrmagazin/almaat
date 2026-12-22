@@ -7,7 +7,7 @@ keywords: [chance, probability, distributions]
 Uniform Distribution
 : `Distribution` of `n` equally likely values, from 1 to `n`.
 
-```aton
+```eton
 "Uniform" := <n, k ∈ Range[0][n]> 1 / n
 ```
 
@@ -21,7 +21,7 @@ Uniform Distribution
 Bernoulli Distribution
 : `Distribution` of one trial with two `Outcomes`: 1 with `Probability` `p`, else 0.
 
-```aton
+```eton
 "Bernoulli" := <p, k ∈ Interval[2]> p ↑ k × (1 − p) ↑ (1 − k)
 ```
 
@@ -35,7 +35,7 @@ Bernoulli Distribution
 Binomial Distribution
 : `Distribution` of the count of successes in a `Sample` of `n` Bernoulli trials.
 
-```aton
+```eton
 "Binomial" := <n, p> { k ➔ (k ≤ n)[C[n][k] × p ↑ k × (1 − p) ↑ (n − k)] }
 ```
 
@@ -47,7 +47,7 @@ Binomial Distribution
 Geometric Distribution
 : `Distribution` of the count of trials until the first success.
 
-```aton
+```eton
 "Geometric" := <p, k ∈ Ray[1]> (1 − p) ↑ (k − 1) × p
 ```
 
@@ -61,7 +61,7 @@ Geometric Distribution
 Poisson Distribution
 : `Distribution` of the count of rare `Independent` occurrences at rate `λ`.
 
-```aton
+```eton
 "Poisson" := <λ, k ∈ Numerals> e ↑ (−λ) × λ ↑ k / (Πi ∈ Interval[k]: i + 1)
 ```
 
@@ -75,7 +75,7 @@ Poisson Distribution
 Normal Distribution
 : `Distribution` that a `Sample Mean` approaches, by the `Central Limit Theorem`.
 
-```aton
+```eton
 "Normal" := <μ, σ, x ∈ ℝ> e ↑ (−(x − μ)² / (2 × σ²)) / √(2 × π × σ²)
 ```
 

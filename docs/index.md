@@ -4,19 +4,19 @@ description: "Master index of the ALMAAT framework."
 keywords: [almaat]
 ---
 
-The book builds a theory of human thinking: one ontology from a single primitive (the `Aton`) up through the formal layer, dynamics, intellect, and agency.
+The book builds a theory of human thinking: one ontology from a single primitive (the `Eton`) up through the formal layer, dynamics, intellect, and agency.
 
-## 01 — Aton · The Primitive
+## 01 — Eton · The Primitive
 
-The primitive and its first steps: the `Aton`, `Composition`, and the truth values a `Predicate` gives.
+The primitive and its first steps: the `Eton`, `Composition`, and the truth values a `Predicate` gives.
 
-- [Aton Notation](01-aton/000-notation.md) — The Aton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form.
-- [Aton](01-aton/010-aton.md) — Aton, the sole primitive, and the primitive Atons: Proston, Veron, Puston and Bottom; Indicator and Invertor; Also, Conditional; Class.
-- [Equality](01-aton/015-compare.md) — Sameness of Atons, the Ton and IsSame, the Intensional, Extensional and full Equality.
-- [Composition](01-aton/020-compose.md) — Composition of Atons, the Identities and the Nils.
-- [Binary Predicates](01-aton/030-predicates.md) — The Predicate, Hold, Logitron and the sixteen Logical Connectives.
+- [Eton Notation](01-eton/000-notation.md) — The Eton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form.
+- [Eton](01-eton/010-eton.md) — Eton, the sole primitive, and the primitive Etons: Proston, Veron, Puston and Bottom; Indicator and Invertor; Also, Conditional; Class.
+- [Equality](01-eton/015-compare.md) — Sameness of Etons, the Ton and IsSame, the Intensional, Extensional and full Equality.
+- [Composition](01-eton/020-compose.md) — Composition of Etons, the Identities and the Nils.
+- [Binary Predicates](01-eton/030-predicates.md) — The Predicate, Hold, Logitron and the sixteen Logical Connectives.
 
-Also [Compare To Others](01-aton/others.md) — The untyped λ-calculus as the Aton core, what the Aton adds to it, and the closest calculi with patterns.
+Also [Compare To Others](01-eton/others.md) — The untyped λ-calculus as the Eton core, what the Eton adds to it, and the closest calculi with patterns.
 
 ## 02 — Sets · Collecting
 
@@ -24,10 +24,10 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 
 - [Sets](02-sets/010-sets.md) — Set and its Elements, OneOf and Contains, and the Sole Set.
 - [Subset and Difference](02-sets/012-subsets.md) — The Sub of a Set, the SubOf relation between two Sets, and the Diff of two Sets.
-- [Domain and Codomain](02-sets/013-domains.md) — Domain and Codomain of an Aton, the Function Space between two Sets, and the Universal and Existential Quantifiers over a Set.
-- [Properties by Domain and Codomain](02-sets/014-properties.md) — The properties of an Aton by its Domain and Codomain: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective.
-- [Presence and Absence](02-sets/016-presence.md) — Presence of an Aton, the Universe closed under it, and the Complement and Absence of a Set.
-- [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Aton.
+- [Domain and Codomain](02-sets/013-domains.md) — Domain and Codomain of an Eton, the Function Space between two Sets, and the Universal and Existential Quantifiers over a Set.
+- [Properties by Domain and Codomain](02-sets/014-properties.md) — The properties of an Eton by its Domain and Codomain: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective.
+- [Presence and Absence](02-sets/016-presence.md) — Presence of an Eton, the Universe closed under it, and the Complement and Absence of a Set.
+- [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Eton.
 
 ## 03 — Numbers · Counting
 
@@ -51,7 +51,7 @@ A `Graph` is a `Set` of `Pairs`, a `Signature` spans a space of `Points`, and a 
 - [Structures](04-structures/030-structures.md) — The Structure: a Set of Dependencies under a law — Subsignature, View, Dependency, KeyMask, Key, and the Operations of each arity.
 - [Laws](04-structures/035-laws.md) — The laws an Operation or a relation obeys on its Set, from Neutral to Jacobi, and the Equivalence and PartialOrder they make.
 - [Algebras](04-structures/040-algebras.md) — The standard algebras built on Structure: magmas and their descendants, ringoids, and lattices.
-- [Data Structures](04-structures/050-data-structures.md) — The data structures of computing as Atons narrowed by one constraint: indexed and keyed.
+- [Data Structures](04-structures/050-data-structures.md) — The data structures of computing as Etons narrowed by one constraint: indexed and keyed.
 - [Tree-Shaped Structures](04-structures/060-trees.md) — Data structures shaped as a Tree: the Heap, the balanced B-tree, AVL and Red-Black Trees, the Segment and Fenwick Trees, the K-Tree, and the Trie and Suffix Tree that store Words.
 
 ## 05 — Language · Expressing

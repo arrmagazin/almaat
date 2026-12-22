@@ -7,7 +7,7 @@ keywords: [chance, probability, limits]
 Sample *(Vybarka\*)*
 : any `Tuple` (or `Queue`) of `Independent` `Random Variables` sharing one `Distribution`.
 
-```aton
+```eton
 "Sample" :: <n, X> Sample: {i < n} ⇒ RandomVariable ; (∀i ∈ Interval[n]: Dist[Sample[i]] == Dist[X]) ; ∀J ∈ PowerSet[Interval[n]]: ∀x ∈ U: |J| > 0 ⟹ P[⋂[COD[{ i ➔ DOM[@[x[i]].Sample[i]] }.J]]] == Πi ∈ J: Dist[Sample[i]][x[i]]
 ```
 
@@ -18,7 +18,7 @@ Sample *(Vybarka\*)*
 Sample Mean *(Serednjae Vybarki\*)*
 : the average of a `Sample`.
 
-```aton
+```eton
 "X̄ₙ" := <n, S> (1 / n) × Σi ∈ Interval[n]: S[i]
 ```
 
@@ -29,7 +29,7 @@ Sample Mean *(Serednjae Vybarki\*)*
 Law of Large Numbers / LLN *(Zakon Vialikix Likaw\*)*
 : the `Sample Mean` approaches the `Expected Value` as the `Sample` grows.
 
-```aton
+```eton
 "LLN" := <X> X̄ₙ → E[X] // as n → ∞
 ```
 
@@ -40,7 +40,7 @@ Law of Large Numbers / LLN *(Zakon Vialikix Likaw\*)*
 Central Limit Theorem / CLT *(Centralnaja Graniqnaja Tearema\*)*
 : for a `Sample` of finite `Variance`, the standardized `Sample Mean` approaches the standard normal distribution as the `Sample` grows.
 
-```aton
+```eton
 "CLT" := <X> √n × (X̄ₙ − E[X]) / SD[X] → Normal[0][1] // as n → ∞
 ```
 

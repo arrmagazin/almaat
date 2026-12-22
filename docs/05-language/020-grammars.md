@@ -7,7 +7,7 @@ keywords: [language, grammars]
 Unrestricted Grammar *(Volny Pravapis)*
 : any `Grammar` that constrains its `Rules` in no way.
 
-```aton
+```eton
 "Unrestricted" := Grammar
 ```
 
@@ -18,7 +18,7 @@ Unrestricted Grammar *(Volny Pravapis)*
 Context-sensitive Grammar *(Kantekstny Pravapis)*
 : any `Grammar` whose every `Rule` has an `Object` no shorter than its `Subject`.
 
-```aton
+```eton
 "Context-sensitive" :: <D> Context-sensitive ∈ Unrestricted[D] ; ∀r ∈ Context-sensitive: |DOM[r[0]]| ≤ |DOM[r[1]]|
 ```
 
@@ -29,7 +29,7 @@ Context-sensitive Grammar *(Kantekstny Pravapis)*
 Context-free Grammar *(Bezkantekstny Pravapis)*
 : any `Grammar` whose every `Rule` takes a single non-`Terminal` `Letter` as its `Subject`.
 
-```aton
+```eton
 "Context-free" :: <D> Context-free ∈ Unrestricted[D] ; ∀r ∈ Context-free: |DOM[r[0]]| == 1
 ```
 
@@ -42,7 +42,7 @@ Context-free Grammar *(Bezkantekstny Pravapis)*
 Regular Grammar *(Regularny Pravapis\*)*
 : any `Context-free Grammar` whose `Object` carries `Terminal` `Letters` and at most one non-`Terminal`, always at the same end.
 
-```aton
+```eton
 "Regular" :: <D> Regular ∈ Context-free[D] ; ∀r ∈ Regular: (r[1][0],) ∈ Terminal[Regular] ; |DOM[r[1]]| == 1 ∨ (|DOM[r[1]]| == 2 ∧ (r[1][1],) ∉ Terminal[Regular])
 ```
 

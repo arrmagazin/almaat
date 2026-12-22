@@ -7,7 +7,7 @@ keywords: [language, letter, word, dictionary, text, tokenizer]
 Letter *(Bukva)*
 : finite `Tuple` of `0` and `1`.
 
-```aton
+```eton
 "Letter" := <N> {i < N} ⇒ {0, 1}
 ```
 
@@ -16,7 +16,7 @@ Letter *(Bukva)*
 Alphabet *(Bukvar)*
 : finite `Set` of all `Letters` of same length.
 
-```aton
+```eton
 "Alphabet" := <N> Letter[N]
 ```
 
@@ -25,7 +25,7 @@ Alphabet *(Bukvar)*
 Data *(Danyja\*)*
 : a `List` of `Letters` of given `Alphabet`.
 
-```aton
+```eton
 "Data" :: List[Alphabet]
 ```
 
@@ -34,7 +34,7 @@ Data *(Danyja\*)*
 Word *(Slogva)*
 : `Tuple` of `Letters` of given `Alphabet`.
 
-```aton
+```eton
 "Word" := <A> List[A]
 ```
 
@@ -45,7 +45,7 @@ Word *(Slogva)*
 Dictionary *(Slogvar)*
 : `Set` of `Words` of the same `Alphabet`.
 
-```aton
+```eton
 "Dictionary" :: <A> Dictionary ⊆ Word[A]
 ```
 
@@ -54,16 +54,16 @@ Dictionary *(Slogvar)*
 Text<Dictionary>
 : `List` of `Words` from the same `Dictionary`.
 
-```aton
+```eton
 "Text" := <Dictionary> List[Dictionary]
 ```
 
 ---
 
 Tokenizer
-: an `Aton` that splits `Data` into a `Text` of given `Dictionary`, whose `Words`, joined end to end, give the `Data` back.
+: an `Eton` that splits `Data` into a `Text` of given `Dictionary`, whose `Words`, joined end to end, give the `Data` back.
 
-```aton
+```eton
 "Tokenizer" :: <D> Tokenizer: Data ⇒ Text[D] ; ∀d ∈ Data: ⊕[Tokenizer[d]] == d
 ```
 
@@ -74,9 +74,9 @@ Tokenizer
 ---
 
 Detokenizer
-: an `Aton` that joins the `Words` of a `Text` of given `Dictionary` end to end into `Data`.
+: an `Eton` that joins the `Words` of a `Text` of given `Dictionary` end to end into `Data`.
 
-```aton
+```eton
 "Detokenizer" := <D, t ∈ Text[D]> ⊕[t]
 ```
 

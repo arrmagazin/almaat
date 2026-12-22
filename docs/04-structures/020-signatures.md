@@ -9,7 +9,7 @@ keywords: [structures, signatures]
 Signature
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
-```aton
+```eton
 "Signature" := <K, N> {i < N} ⇒ K
 ```
 
@@ -20,7 +20,7 @@ Signature
 EndoSignature
 : `Signature` whose `Axes` are all one `Set`.
 
-```aton
+```eton
 "EndoSignature" := <A,n> { i ➔ (i < n)[A] }
 ```
 
@@ -29,7 +29,7 @@ EndoSignature
 Point *(Kropka)*
 : any `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
 
-```aton
+```eton
 "Point" :: <S> Point: (i ∈ DOM[S]) ⇒ S[i]
 ```
 
@@ -38,7 +38,7 @@ Point *(Kropka)*
 Volume (Cartesian product) *(Obshar)*
 : `Set` of *all* `Points` of the `Signature`.
 
-```aton
+```eton
 "Volume" := <S> Point[S]
 
 "⨉" := <A, B> Volume[(A, B)]
@@ -51,7 +51,7 @@ Volume (Cartesian product) *(Obshar)*
 Place *(Mesto)*
 : any `Sub` of `Volume` of one `Signature`.
 
-```aton
+```eton
 "Place" :: <S> Place ⊆ Volume[S]
 ```
 
@@ -60,7 +60,7 @@ Place *(Mesto)*
 EndoVolume
 : `Volume` of an `EndoSignature`.
 
-```aton
+```eton
 "EndoVolume" := <S, n> {i < n} ⇒ S // short S⨉ⁿ
 ```
 
@@ -71,7 +71,7 @@ EndoVolume
 Refinement
 : any `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
 
-```aton
+```eton
 "Refinement" :: <S> Refinement: (i ∈ DOM[S]) ⇒ Sub[S[i]]
 ```
 
@@ -80,7 +80,7 @@ Refinement
 Region *(Ramka)*
 : `Volume` of a `Refinement` of a `Signature`.
 
-```aton
+```eton
 "Region" := <S, Q ∈ Refinement[S]> Volume[Q]
 ```
 

@@ -1,13 +1,13 @@
 ---
 title: "Collections"
-description: "Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Aton."
+description: "Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Eton."
 keywords: [sets, collections]
 ---
 
 Collection *(Kupa)*
 : any `Set` of (`Sets` =: **`Parts`**).
 
-```aton
+```eton
 "Coll" :: Coll ⊆ Set
 ```
 
@@ -16,7 +16,7 @@ Collection *(Kupa)*
 Intersection *(Vseqa)*
 : `Set` of `Elements` which belong to every `Part` of the `Collection`.
 
-```aton
+```eton
 "⋂" := <Coll> { x ➔ (∀S ∈ Coll: x ∈ S)[x] }
 
 "∩" := <A, B> A.B
@@ -31,7 +31,7 @@ Intersection *(Vseqa)*
 Union *(Sojma)*
 : `Set` of `Elements` which belong to at least one `Set` of the `Collection`.
 
-```aton
+```eton
 "⋃" := <Coll> { x ➔ (∃S ∈ Coll: x ∈ S)[x] }
 
 "∪" := <A, B> A ? U : B
@@ -44,7 +44,7 @@ Union *(Sojma)*
 PowerSet *(Gurba)*
 : the `Collection` of all `Sub` of the reference `Set`.
 
-```aton
+```eton
 "PowerSet" := <S> Sub[S]
 ```
 
@@ -53,16 +53,16 @@ PowerSet *(Gurba)*
 Cluster *(Kryga)*
 : a `Collection` that splits a `Set`: no two of its (`Parts` =: **`Fragments`**) share an `Element`, and their `Union` is that `Set`.
 
-```aton
+```eton
 "Cluster" :: <S> Cluster ⊆ PowerSet[S] ; ⋃[Cluster] IS S ; ∀A, B ∈ Cluster: A IS B ∨ A ∩ B IS Z
 ```
 
 ---
 
 Taxon *(Gatunak)*
-: a `Cluster` that splits `Domain` of an `Aton` by same `Sponds`.
+: a `Cluster` that splits `Domain` of an `Eton` by same `Sponds`.
 
-```aton
+```eton
 "Taxon" := <A> COD[{ y ➔ DOM[@[y].A] }]
 ```
 
@@ -71,9 +71,9 @@ Taxon *(Gatunak)*
 ---
 
 Closed
-: the test that an `Aton` `F` sends every `Element` of a `Set` `S` back into `S`.
+: the test that an `Eton` `F` sends every `Element` of a `Set` `S` back into `S`.
 
-```aton
+```eton
 "Closed" := <F, S> ∀x ∈ S: F[x] ∈ S
 ```
 
@@ -82,9 +82,9 @@ Closed
 ---
 
 Closure
-: the least `Set` that holds a `Set` `S` and is `Closed` under an `Aton` `F`: the `Intersection` of all such `Sets`.
+: the least `Set` that holds a `Set` `S` and is `Closed` under an `Eton` `F`: the `Intersection` of all such `Sets`.
 
-```aton
+```eton
 "Closure" := <F, S> ⋂[{ T ➔ (S ⊆ T ; Closed[F][T])[T] }]
 ```
 

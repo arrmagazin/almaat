@@ -3,8 +3,8 @@
 //
 //   git ls-files 'docs/*.md' | xargs bun ../almaat/scripts/check-laws.ts [--also <dir>]...
 //
-// A law is a `HEAD :: law` formula of an ```aton fence (`formulasOf`) whose head has no `:=`. A variable is a name of one
-// letter, with optional subscripts or primes (`x`, `S₁`, `P'`); longer names are named Atons.
+// A law is a `HEAD :: law` formula of an ```eton fence (`formulasOf`) whose head has no `:=`. A variable is a name of one
+// letter, with optional subscripts or primes (`x`, `S₁`, `P'`); longer names are named Etons.
 // A variable is bound when the law names it:
 // - the head's name, the operand of an operator head (`A` in `A⁻¹`) or a parameter in its `<…>`,
 //   before `::` or right after it (`"LeftId" :: <A> LeftId.A == A`); an arg with a law binds its name, and its law is checked (`<A ⊆ S>`);
@@ -17,7 +17,7 @@
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { formulasOf } from "#src/aton/formulasOf.ts";
+import { formulasOf } from "#src/eton/formulasOf.ts";
 
 const AFTER_RE = /^<((?:[^<>]|<[^<>]*>)*)>\s*/;
 const HEAD_RE = /^"?([\p{L}][₀-₉']*)"?\s*(?:[:<{]|:=)/u;

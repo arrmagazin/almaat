@@ -7,7 +7,7 @@ keywords: [numbers, complex]
 Complex
 : `Tuple` of two `Rationals`: a real part and an imaginary part.
 
-```aton
+```eton
 "Complex" := <a,b> (a, b) // short a + b × Im
 ```
 
@@ -22,7 +22,7 @@ Complex
 Imaginary Unit
 : the (`Complex` =: **`Im`**) whose square is `−1`.
 
-```aton
+```eton
 "Im" := (0, 1)
 ```
 
@@ -33,7 +33,7 @@ Imaginary Unit
 Conjugate
 : `Complex` with its `Image` negated.
 
-```aton
+```eton
 "Conjugate" := { (a, b) ➔ (a, −b) | * ➔ Z }
 ```
 
@@ -44,7 +44,7 @@ Conjugate
 Complex Arithmetic
 : `Rational Arithmetic` carried to `Complexes` part by part, with `Im × Im` read as `−1`.
 
-```aton
+```eton
 "+Complex" := <a,b,c,d> (a + c, b + d) // short (a, b) + (c, d)
 
 "×Complex" := <a,b,c,d> (a × c − b × d, a × d + b × c) // short (a, b) × (c, d)

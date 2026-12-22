@@ -7,7 +7,7 @@ keywords: [reality, system, emergence, entropy]
 Emergence
 : a `Behavior` of a `System` not present in any individual `Participant`.
 
-```aton
+```eton
 "Emergence" := <S> Behavior[S] ⊄ ⋃[COD[{ P ➔ (P ∈ S)[Behavior[P]] }]]
 ```
 
@@ -18,7 +18,7 @@ Emergence
 Equilibrium *(Roynja\*)*
 : any `State` of the `System` at which all `Communication` among `Participants` balance, yielding an `Absorbing State` for the whole.
 
-```aton
+```eton
 "Equilibrium" :: Circuit[Equilibrium] = δ[Equilibrium]
 ```
 
@@ -29,7 +29,7 @@ Equilibrium *(Roynja\*)*
 Entropy
 : a measure of the uncertainty in the `State` of a `System` `S` at `Step` `i` — the count of micro-configurations of `Participant`s consistent with one observed macro-`State`.
 
-```aton
+```eton
 "Entropy" := <S,i> Σx ∈ ParticipantState[S][i]: P[x] × log[1 / P[x]]
 ```
 
@@ -40,7 +40,7 @@ Entropy
 Order *(Lad\*)*
 : the complement of `Entropy`, counted from the greatest `Entropy` `S` reaches over its `Step`s — the degree to which a `System`'s macro-`State` constrains the `State` of its `Participant`s.
 
-```aton
+```eton
 "Order" := <S,i> (max j ∈ Time: Entropy[S][j]) − Entropy[S][i]
 ```
 
@@ -51,7 +51,7 @@ Order *(Lad\*)*
 Dissipation *(Rassejvanne\*)*
 : the tendency of an isolated `System` — one with no `Environment` — to lose `Order` across `Step`s.
 
-```aton
+```eton
 "Dissipation" := <S> Environment[S] IS Z ⟹ Entropy[S][i + 1] ≥ Entropy[S][i]
 ```
 
@@ -62,7 +62,7 @@ Dissipation *(Rassejvanne\*)*
 Self-Organization *(Samaarganizacyja\*)*
 : a local decrease of `Entropy` in an open `System`, paid for by a greater increase of `Entropy` in its `Environment`.
 
-```aton
+```eton
 "Self-Organization" := <S,i> Entropy[S][i + 1] < Entropy[S][i] ∧ Entropy[S ∪ Environment[S]][i] < Entropy[S ∪ Environment[S]][i + 1]
 ```
 

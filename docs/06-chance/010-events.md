@@ -7,7 +7,7 @@ keywords: [chance, probability, events]
 SampleSpace *(Prastor Vynikaw\*)*
 : `Dictionary` whose `Words` are the mutually exclusive outcomes of one trial.
 
-```aton
+```eton
 "SampleSpace" :: ∃N ∈ Number: SampleSpace ∈ Dictionary[Alphabet[N]]
 ```
 
@@ -18,7 +18,7 @@ SampleSpace *(Prastor Vynikaw\*)*
 Outcome *(Vynik\*)*
 : any `Word` of the `SampleSpace` — what one trial yields.
 
-```aton
+```eton
 "Outcome" :: Outcome ∈ SampleSpace
 ```
 
@@ -27,7 +27,7 @@ Outcome *(Vynik\*)*
 Event *(Zjava)*
 : any `Sub` of a `SampleSpace`.
 
-```aton
+```eton
 "Event" :: Event ⊆ SampleSpace
 ```
 
@@ -40,7 +40,7 @@ Each `Event` below is a `Set` form of [Collections](../02-sets/020-collections.m
 Elementary Event
 : `Ton` of one `Outcome`.
 
-```aton
+```eton
 "ElementaryEvent" := <ω> {ω}
 ```
 
@@ -49,7 +49,7 @@ Elementary Event
 Certain Event
 : the `SampleSpace` itself, as an `Event`: it always occurs.
 
-```aton
+```eton
 "CertainEvent" := SampleSpace
 ```
 
@@ -58,7 +58,7 @@ Certain Event
 Impossible Event
 : `Puston`, as an `Event`: it never occurs.
 
-```aton
+```eton
 "ImpossibleEvent" := Z
 ```
 
@@ -67,7 +67,7 @@ Impossible Event
 Event Intersection
 : `Intersection` of two `Events`: it occurs when both occur.
 
-```aton
+```eton
 "EventIntersection" := <A, B> A ∩ B
 ```
 
@@ -78,7 +78,7 @@ Event Intersection
 Event Union
 : `Union` of two `Events`: it occurs when either occurs.
 
-```aton
+```eton
 "EventUnion" := <A, B> A ∪ B
 ```
 
@@ -89,7 +89,7 @@ Event Union
 Complementary Event
 : `Complement` of an `Event` in the `SampleSpace`: it occurs when that `Event` does not.
 
-```aton
+```eton
 "ComplementaryEvent" := <A> ∁[SampleSpace][A]
 ```
 
@@ -100,7 +100,7 @@ Complementary Event
 Subevent
 : any `Sub` of an `Event`: when it occurs, that `Event` occurs too.
 
-```aton
+```eton
 "Subevent" :: <B> Subevent ⊆ B
 ```
 
@@ -111,7 +111,7 @@ Subevent
 Mutually Exclusive
 : pair of `Events` with no `Outcome` in common: they never occur together.
 
-```aton
+```eton
 "MutuallyExclusive" := <A, B> (A ∩ B == Z)[(A, B)]
 ```
 
@@ -120,7 +120,7 @@ Mutually Exclusive
 Exhaustive
 : `Set` of `Events` whose `Union` is the `SampleSpace`: one of them always occurs.
 
-```aton
+```eton
 "Exhaustive" :: ⋃[Exhaustive] == SampleSpace
 ```
 

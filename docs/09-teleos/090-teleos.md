@@ -9,7 +9,7 @@ keywords: [teleos]
 Purpose *(Pryznaqenne)*
 : any method of using a given Entity to achieve a `Goal`.
 
-```aton
+```eton
 "Purpose" := Entity ⇒ Goal
 ```
 
@@ -20,7 +20,7 @@ Purpose *(Pryznaqenne)*
 Quality-Attribute *(Jakost)*
 : any evaluation of an Entity's suitability for a given `Purpose`.
 
-```aton
+```eton
 "Quality-Attribute" := Entity ⨉ Purpose ⇒ Number
 ```
 
@@ -31,7 +31,7 @@ Quality-Attribute *(Jakost)*
 Resources *(Majno)*
 : a series of Entities available for use according to their `Purpose`.
 
-```aton
+```eton
 "Resources" := Time ⇒ {Entity}
 ```
 

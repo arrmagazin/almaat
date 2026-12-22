@@ -7,7 +7,7 @@ keywords: [intellect, types, logic, programs]
 Set Theory
 : a foundation of mathematics on first-order logic, plus axioms about sets.
 
-```aton
+```eton
 "SetTheory" :: <Grammar> SetTheory ⊆ Axiom[Grammar]
 ```
 
@@ -20,7 +20,7 @@ Four judgments make up the whole of type theory. `Γ` is the context — the ass
 Type Formation
 : the judgment `Γ ⊢ A type`: `A` is a type.
 
-```aton
+```eton
 "TypeFormation" := <A> A ∈ Set
 ```
 
@@ -29,7 +29,7 @@ Type Formation
 Typing
 : the judgment `Γ ⊢ t : A`: `t` is a term of type `A`.
 
-```aton
+```eton
 "Typing" := <A, t> t ∈ A
 ```
 
@@ -38,7 +38,7 @@ Typing
 Type Equality
 : the judgment `Γ ⊢ A ≡ B`: types `A` and `B` are equal.
 
-```aton
+```eton
 "TypeEquality" := <A, B> A == B
 ```
 
@@ -47,7 +47,7 @@ Type Equality
 Term Equality
 : the judgment `Γ ⊢ t ≡ u : A`: terms `t` and `u` of type `A` are equal.
 
-```aton
+```eton
 "TermEquality" := <A, t ∈ A, u ∈ A> t == u
 ```
 
@@ -56,7 +56,7 @@ Term Equality
 Type Theory
 : a `Formalism` in which every term carries a type: its own logic, with no separate layer of axioms.
 
-```aton
+```eton
 "TypeTheory" := (TypeFormation, Typing, TypeEquality, TermEquality)
 ```
 
@@ -71,7 +71,7 @@ New types are built from simpler ones.
 Function Type
 : the type `A ⇒ B`: its value is a rule that turns any `A` into a `B`.
 
-```aton
+```eton
 "FunctionType" := <A, B> A ⇒ B
 ```
 
@@ -82,7 +82,7 @@ Function Type
 Product Type
 : the type `A ⨉ B`: its value is a pair, an `A` and a `B`.
 
-```aton
+```eton
 "ProductType" := <A, B> A ⨉ B
 ```
 
@@ -93,7 +93,7 @@ Product Type
 Sum Type
 : the type `A + B`: its value is either an `A` or a `B`, tagged with which.
 
-```aton
+```eton
 "SumType" := <A, B> {
   | (i, x) ➔ ((i IS 0 ∧ x ∈ A) ∨ (i IS 1 ∧ x ∈ B))[(i, x)]
   | * ➔ Z
@@ -107,7 +107,7 @@ Sum Type
 Dependent Type
 : a type that depends on a value: `Vec(n)` is a list of exactly `n` items (Martin-Löf, 1970s).
 
-```aton
+```eton
 "DependentType" :: <X> DependentType: X ⇒ Set
 ```
 
@@ -116,7 +116,7 @@ Dependent Type
 Curry–Howard Correspondence
 : the formal equivalence, not an analogy, that reads a proposition as a type and a proof of it as a `Program` of that type.
 
-```aton
+```eton
 "Curry-Howard" := Thesis ⇒ Set
 ```
 

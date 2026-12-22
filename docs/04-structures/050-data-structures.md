@@ -1,17 +1,17 @@
 ---
 title: "Data Structures"
-description: "The data structures of computing as Atons narrowed by one constraint: indexed and keyed."
+description: "The data structures of computing as Etons narrowed by one constraint: indexed and keyed."
 keywords: [structures, data-structures]
 ---
 
-The concrete data structures of computing, each an `Aton` already available from the earlier parts and narrowed by one constraint. Their carriers `Set`, `Graph`, `Path`, `Cycle` and `Tree` are not redefined here, an `Array` is a `List`, and a `Map` is a `Function Space`.
+The concrete data structures of computing, each an `Eton` already available from the earlier parts and narrowed by one constraint. Their carriers `Set`, `Graph`, `Path`, `Cycle` and `Tree` are not redefined here, an `Array` is a `List`, and a `Map` is a `Function Space`.
 
 ## Indexed
 
 Linked List<X>
 : any `Path` whose `Vertex` are `Elements` of a `Set`.
 
-```aton
+```eton
 "LinkedList" :: <X> LinkedList ∈ Paths[COD[LinkedList]] ; Vertex[COD[LinkedList]] ⊆ X ; ∀V ∈ Vertex[COD[LinkedList]]: |out[V]| ≤ 1
 ```
 
@@ -22,7 +22,7 @@ Linked List<X>
 Stack
 : any `Linked List` admitting insertion and removal at the same end.
 
-```aton
+```eton
 "Stack" :: <X> Stack ∈ LinkedList[X] ; pop[Stack] IS Root[Stack] ; ∀x ∈ X: Root[push[Stack][x]] IS x
 ```
 
@@ -33,20 +33,20 @@ Stack
 Fifo
 : any `Linked List` admitting insertion at one end and removal at the other.
 
-```aton
+```eton
 "Fifo" :: <X> Fifo ∈ LinkedList[X] ; pop[Fifo] IS Root[Fifo] ; ∀x ∈ X: Leaf[push[Fifo][x]] IS x
 ```
 
 *NOTE*: first in, first out — arrival order is preserved, so the structure is fair. Task scheduling, event processing, waiting lists.
 
-*NOTE*: named `Fifo`, not `Queue`: a `Queue` is an `Aton` over a `Ray`, an unbounded sequence, not a discipline of ends.
+*NOTE*: named `Fifo`, not `Queue`: a `Queue` is an `Eton` over a `Ray`, an unbounded sequence, not a discipline of ends.
 
 ## Keyed
 
 Hash Table
-: `Map` reached by `Composition` with a `Scoring` `Aton` sending every `Key` into an `Interval`.
+: `Map` reached by `Composition` with a `Scoring` `Eton` sending every `Key` into an `Interval`.
 
-```aton
+```eton
 "HashTable" := <hash, A ∈ List[LinkedList[DOM[hash]]]> (COD[hash] ⊆ DOM[A])[A.hash]
 ```
 
@@ -55,9 +55,9 @@ Hash Table
 ---
 
 Bloom Filter
-: any `Array` of bits marked by `n` distinct hash `Atons`, tested by their conjunction.
+: any `Array` of bits marked by `n` distinct hash `Etons`, tested by their conjunction.
 
-```aton
+```eton
 "add" :: <B, hash, x> (∀j ∈ DOM[B]: B[j] IS U ⟹ add[j] IS U) ; ∀i ∈ DOM[hash]: add[hash[i][x]] IS U
 
 "test" := <B> { x ➔ ∀i ∈ Interval[n]: B[hash[i][x]] IS U }

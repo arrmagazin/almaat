@@ -7,7 +7,7 @@ keywords: [teleos, agent, will]
 Self-Efficacy *(Ragna)*
 : `Opinion` about the possibility of an `Agent`'s personal influence on the Future.
 
-```aton
+```eton
 "Self-Efficacy" := Participant ⨉ Future ⇒ Opinion
 ```
 
@@ -18,7 +18,7 @@ Self-Efficacy *(Ragna)*
 Decision-Context *(Ataqenne Rashennia\*)*
 : the conjunction of `Core-Need`, `Drive`, `Self-Efficacy`, `Potency`, and `Resources`.
 
-```aton
+```eton
 "Decision-Context" := (Core-Need, Drive, Self-Efficacy, Potency, Resources)
 ```
 
@@ -29,7 +29,7 @@ Decision-Context *(Ataqenne Rashennia\*)*
 Solution *(Rashenne)*
 : a commitment to a specific `Plan`, chosen by trading expected `Core-Value`-satisfaction across `Potency`-weighted `Futures` against anticipated `Resources` `Cost` and accepted risk under `Circumstances`.
 
-```aton
+```eton
 "Solution" := Decision-Context ⨉ Circumstances ⇒ Plan
 ```
 
@@ -40,7 +40,7 @@ Solution *(Rashenne)*
 Wisdom *(Mudra\*)*
 : any mapping of `Knowledge` and `Circumstances` to a `Solution` that stays reliable across diverse `Circumstances`.
 
-```aton
+```eton
 "Wisdom" := Knowledge ⨉ Circumstances ⇒ Solution
 ```
 
@@ -51,7 +51,7 @@ Wisdom *(Mudra\*)*
 Agent *(Dzejaq)*
 : a `Participant` able to commit to a projected `Goal`, to select a `Solution` reaching it, and to sustain that commitment via `Will`.
 
-```aton
+```eton
 "Agent" :: Agent ∈ Participant ; Agent: Goal ⇒ Solution
 ```
 

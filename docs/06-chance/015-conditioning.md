@@ -9,7 +9,7 @@ keywords: [chance, probability, conditioning, bayes]
 Context *(Ataqenne\*)*
 : any `Text[SampleSpace]` of `Outcomes` preceding an `Event`, or `Puston` where there is none.
 
-```aton
+```eton
 "Context" :: Context ∈ Text[SampleSpace]
 ```
 
@@ -18,7 +18,7 @@ Context *(Ataqenne\*)*
 Conditional Event *(Umownaja Zjava\*)*
 : pair of `Context`, `Event`.
 
-```aton
+```eton
 "ConditionalEvent" := <c, A> (c, A)
 ```
 
@@ -29,7 +29,7 @@ Conditional Event *(Umownaja Zjava\*)*
 CompleteGroup *(Pownaja Grupa Zjaw\*)*
 : `Set` of `Conditional Events` with the same `Context`, whose `Events` comprise a `Cluster` of the `SampleSpace`.
 
-```aton
+```eton
 "CompleteGroup" := <c, K ∈ Cluster[SampleSpace]> COD[{ A ➔ (c, A) }.K]
 ```
 
@@ -40,7 +40,7 @@ CompleteGroup *(Pownaja Grupa Zjaw\*)*
 Conditional Probability *(Umownaja Veragodnasc\*)*
 : the `Probability` of an `Event` A given that an `Event` B of non-zero `Probability` occurred.
 
-```aton
+```eton
 "Pc" := <B> (P[B] > 0)[{ A ➔ P[A ∩ B] / P[B] }] // classically P(A | B)
 ```
 
@@ -51,7 +51,7 @@ Conditional Probability *(Umownaja Veragodnasc\*)*
 Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 : the `Probability` of an `Intersection` is the product of successive `Conditional Probabilities`.
 
-```aton
+```eton
 "ChainRule" := ∀n ∈ Numerals: ∀A ∈ Tuple[n][Event]: P[SampleSpace ∩ ⋂[COD[A]]] == Πi ∈ Interval[n]: Pc[SampleSpace ∩ ⋂[COD[A.Interval[i]]]][A[i]]
 ```
 
@@ -62,7 +62,7 @@ Chain Rule / Multiplication Rule *(Pravilo Lancuga\*)*
 Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 : the `Probability` of an `Event` is the sum of its `Conditional Probabilities` over the `Events` of a `Cluster` with non-zero `Probability`, each weighted by the `Probability` of the condition.
 
-```aton
+```eton
 "LTP" := ∀K ∈ Cluster[SampleSpace]: ∀A ∈ Event: P[A] == ΣB ∈ Support[P][K]: Pc[B][A] × P[B]
 ```
 
@@ -73,7 +73,7 @@ Law of Total Probability / LTP *(Zakon Pownaj Veragodnasci\*)*
 Bayes' Theorem *(Tearema Bajesa\*)*
 : reverses a `Conditional Probability`: the `Probability` of a hypothesis A given evidence B, from the `Probability` of B given A.
 
-```aton
+```eton
 "BayesTheorem" := <A, B> Pc[B][A] == Pc[A][B] × P[A] / P[B] // with P[B] == ΣH ∈ Support[P][K]: Pc[H][B] × P[H] over a Cluster K of hypotheses
 ```
 
@@ -84,7 +84,7 @@ Bayes' Theorem *(Tearema Bajesa\*)*
 Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 : `Events` whose joint `Probability` is the product of their `Probabilities`.
 
-```aton
+```eton
 "Independent" := <A,B> P[A ∩ B] == P[A] × P[B] // equivalently Pc[B][A] == P[A] when P[B] > 0
 ```
 
@@ -93,9 +93,9 @@ Independent Events / Independent *(Nezaleznyja Zjavy\*)*
 ---
 
 Conditional Distribution / Kernel *(Umownae Razmerkavanne\*)*
-: any `Aton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
+: any `Eton` that responds to each condition of a `Set` with a `Probability Distribution` over one and the same `Cluster`.
 
-```aton
+```eton
 "Kernel" :: <C, K> ∀c ∈ C: Kernel[c] ∈ PD[K] ; ∀A ∈ K: Kernel[c][A] == Pc[c][A]
 ```
 

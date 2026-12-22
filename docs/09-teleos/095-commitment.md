@@ -7,7 +7,7 @@ keywords: [teleos, result, success]
 Result
 : what executing a `Solution` produces.
 
-```aton
+```eton
 "Result" := Solution ⇒ State
 ```
 
@@ -16,7 +16,7 @@ Result
 Cost *(Cana\*)*
 : the `Resources` consumed in executing a `Solution`.
 
-```aton
+```eton
 "Cost" := Solution ⇒ Resources
 ```
 
@@ -27,7 +27,7 @@ Cost *(Cana\*)*
 Success *(Pospex)*
 : achievement of a `Goal` without worsening overall `Potency`.
 
-```aton
+```eton
 "Success" := Agent ⨉ Solution ⇒ {U, Z}
 ```
 
@@ -38,7 +38,7 @@ Success *(Pospex)*
 Victory *(Peremoga)*
 : a `Solution` whose `Success` is at the expense of other `Agent`s.
 
-```aton
+```eton
 "Victory" :: <A> Victory ∈ Solution ; Success[(A, Victory)] IS U ; ∃B ∈ Agent: Success[(B, Victory)] IS Z
 ```
 
@@ -49,7 +49,7 @@ Victory *(Peremoga)*
 Synergy *(Gorazd)*
 : a `Solution` whose `Success` is shared by all participating `Agent`s.
 
-```aton
+```eton
 "Synergy" :: <S> Synergy ∈ Solution ; ∀B ∈ S: Success[(B, Synergy)] IS U
 ```
 

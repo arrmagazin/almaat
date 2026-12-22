@@ -1,15 +1,15 @@
 ---
 title: "Composition"
-description: "Composition of Atons, the Identities and the Nils."
-keywords: [aton, composition]
+description: "Composition of Etons, the Identities and the Nils."
+keywords: [eton, composition]
 ---
 
 ## Composition
 
 Composition *(Tvor)*
-: the `Aton` that feeds the `Sponds` of one `Aton` to another as its `Args`.
+: the `Eton` that feeds the `Sponds` of one `Eton` to another as its `Args`.
 
-```aton
+```eton
 "." := <A, B> { x ➔ A[B[x]] } // infix A.B
 ```
 
@@ -22,27 +22,27 @@ Composition *(Tvor)*
 ## Identities
 
 LeftIdentity
-: any `Aton` that `Composition` with a given `Aton` leaves unchanged, on the left.
+: any `Eton` that `Composition` with a given `Eton` leaves unchanged, on the left.
 
-```aton
+```eton
 "LeftId" :: <A> LeftId.A == A
 ```
 
 ---
 
 RightIdentity
-: any `Aton` that `Composition` with a given `Aton` leaves unchanged, on the right.
+: any `Eton` that `Composition` with a given `Eton` leaves unchanged, on the right.
 
-```aton
+```eton
 "RightId" :: <A> A.RightId == A
 ```
 
 ---
 
 Identity
-: any `Aton` that `Composition` with a given `Aton` leaves unchanged, on either side.
+: any `Eton` that `Composition` with a given `Eton` leaves unchanged, on either side.
 
-```aton
+```eton
 "Id" :: <A> Id.A == A.Id == A
 ```
 
@@ -53,9 +53,9 @@ Identity
 ## Nil
 
 LeftNil
-: any `Aton` that `Composition` with any `Aton` turns into itself, on the left.
+: any `Eton` that `Composition` with any `Eton` turns into itself, on the left.
 
-```aton
+```eton
 "LeftNil" :: <A> LeftNil.A == LeftNil
 ```
 
@@ -64,17 +64,17 @@ LeftNil
 ---
 
 RightNil
-: any `Aton` that `Composition` with any `Aton` turns into itself, on the right.
+: any `Eton` that `Composition` with any `Eton` turns into itself, on the right.
 
-```aton
+```eton
 "RightNil" :: <A> A.RightNil == RightNil
 ```
 
 ---
 
 Nil
-: any `Aton` that `Composition` with any `Aton` turns into itself, on either side.
+: any `Eton` that `Composition` with any `Eton` turns into itself, on either side.
 
-```aton
+```eton
 "Nil" :: <A> Nil.A == A.Nil == Nil
 ```

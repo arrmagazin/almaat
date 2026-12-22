@@ -14,22 +14,22 @@ Combinatorics is the counting over finite `Sets` and `Tuples`: every classical c
 Permutation
 : any bijective `Tuple` from `Interval[n]` onto itself.
 
-```aton
+```eton
 "π" :: <n> π: Interval[n] ⇒ Interval[n] ; π ∈ Injective ; π ∈ Surjective[Interval[n]]
 ```
 
 ---
 
 Scoring
-: any `Aton` whose `Sponds` are `Numbers`.
+: any `Eton` whose `Sponds` are `Numbers`.
 
-```aton
+```eton
 "Scoring" :: COD[Scoring] ⊆ Numerals
 
 "Multiset" :: <S> Multiset: S ⇒ Number
 ```
 
-*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Aton` over a `Set` counts its `Elements`, allowing multiplicity.
+*NOTE*: a `Scoring` `Tuple` is a `Vector`; a `Scoring` `Eton` over a `Set` counts its `Elements`, allowing multiplicity.
 
 *REF*: (combinatorics) **`Multiset`**.
 
@@ -38,7 +38,7 @@ Scoring
 Factorial
 : the count of `Permutation` of `Interval[n]`.
 
-```aton
+```eton
 "n!" := |({i < n} ⇒ Interval[n]) ∩ Injective|
 ```
 
@@ -49,7 +49,7 @@ Factorial
 Arrangement
 : an `Injective` `Tuple` `{i < k} ⇒ Interval[n]` (order matters).
 
-```aton
+```eton
 "A" := <n, k> Πi ∈ Interval[k]: n − i
 ```
 
@@ -60,7 +60,7 @@ Arrangement
 Combination
 : a `Mask` over `Interval[n]` that picks `k` places: an `Arrangement` with its order dropped.
 
-```aton
+```eton
 "C" := <n, k> ×[A[k][k]]⁻¹[A[n][k]]
 
 "BinomialCoefficient" := ∀n, k ∈ Numerals: C[n][k] = |{ S ➔ (S ⊆ Interval[n] ; |S| IS k)[S] }|
@@ -81,18 +81,18 @@ Combination
 Composition-of-Number
 : a `Tuple` of positive `Number` summing to `n`.
 
-```aton
+```eton
 "Composition-of-Number" :: <n, k> Composition-of-Number: {i < k} ⇒ Numerals ∖ @[0] ; (Σi ∈ Interval[k]: Composition-of-Number[i]) == n
 ```
 
-*NOTE*: an ordered partition of `n`. Distinct from [Composition](../01-aton/020-compose.md#composition) of `Atons`.
+*NOTE*: an ordered partition of `n`. Distinct from [Composition](../01-eton/020-compose.md#composition) of `Etons`.
 
 ---
 
 Partition-of-Number
 : any `Multiset` of positive `Number` summing to `n`.
 
-```aton
+```eton
 "Partition" :: <n> Partition ∈ Multiset[Numerals ∖ @[0]] ; (Σk ∈ DOM[Partition]: k × Partition[k]) = n
 ```
 

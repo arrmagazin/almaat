@@ -11,10 +11,10 @@ import type { Term } from "../types";
 
 const DOCS = `${import.meta.dir}/../../../docs`;
 const CORE = [
-  "01-aton/010-aton",
-  "01-aton/015-compare",
-  "01-aton/020-compose",
-  "01-aton/030-predicates",
+  "01-eton/010-eton",
+  "01-eton/015-compare",
+  "01-eton/020-compose",
+  "01-eton/030-predicates",
   "02-sets/010-sets",
   "02-sets/012-subsets",
   "02-sets/013-domains",
@@ -23,8 +23,8 @@ const CORE = [
 ].map((p) => `${DOCS}/${p}.md`);
 const ALL = readdirSync(DOCS, { recursive: true }).flatMap((f) => (String(f).endsWith(".md") ? [`${DOCS}/${f}`] : []));
 const book = Book.fromPages(CORE);
-const nf = (src: string) => String(book.aton(src).normal());
-const is = (a: string, b: string) => book.aton(a).is(book.aton(b));
+const nf = (src: string) => String(book.eton(src).normal());
+const is = (a: string, b: string) => book.eton(a).is(book.eton(b));
 
 describe("parser", () => {
   test("every formula of the core pages parses", () => {
@@ -88,12 +88,12 @@ describe("parser", () => {
     }
   });
 
-  test("an aton fence holds formulas split by blank lines, each line continuing one, with `//` comments dropped", () => {
+  test("an eton fence holds formulas split by blank lines, each line continuing one, with `//` comments dropped", () => {
     const page = [
       "```sh",
       '"X" := U',
       "```",
-      "```aton",
+      "```eton",
       '"A" := <x> // gloss',
       "  x",
       "// note",
@@ -137,18 +137,18 @@ describe("parser", () => {
   });
 
   test("a match ends with `*` or a new name, so every Arg gets a response", () => {
-    expect(() => book.aton("{ Z ➔ U | U ➔ Z }")).toThrow("a Match ends with `*`");
-    expect(() => book.aton("{ (a, b) ➔ a }")).toThrow("a Match ends with `*`");
-    expect(String(book.aton("{ (a, b) ➔ a | * ➔ Z }[U]").normal())).toBe("Z");
+    expect(() => book.eton("{ Z ➔ U | U ➔ Z }")).toThrow("a Match ends with `*`");
+    expect(() => book.eton("{ (a, b) ➔ a }")).toThrow("a Match ends with `*`");
+    expect(String(book.eton("{ (a, b) ➔ a | * ➔ Z }[U]").normal())).toBe("Z");
   });
 
-  test("a pattern name binds the Arg; a defined one matches its Aton, unless it is the one pattern", () => {
+  test("a pattern name binds the Arg; a defined one matches its Eton, unless it is the one pattern", () => {
     const b = new Book(['"U" := { x ➔ x }', '"Z" := { x ➔ Z }', '"i" := (0, 1)']);
-    expect(String(b.aton("{ i ➔ i }[Z]").normal())).toBe("Z");
-    expect(String(b.aton("{ i ➔ U | * ➔ Z }[i]").normal())).toBe("U");
-    expect(String(b.aton("{ Z ➔ U | * ➔ Z }[U]").normal())).toBe("Z");
-    expect(String(b.aton("{ Z ➔ { Z ➔ U | * ➔ Z } }[i][i]").normal())).toBe("U");
-    expect(String(b.aton("{i < N}"))).toBe(String(b.aton("{ i ➔ (i < N)[i] }")));
+    expect(String(b.eton("{ i ➔ i }[Z]").normal())).toBe("Z");
+    expect(String(b.eton("{ i ➔ U | * ➔ Z }[i]").normal())).toBe("U");
+    expect(String(b.eton("{ Z ➔ U | * ➔ Z }[U]").normal())).toBe("Z");
+    expect(String(b.eton("{ Z ➔ { Z ➔ U | * ➔ Z } }[i][i]").normal())).toBe("U");
+    expect(String(b.eton("{i < N}"))).toBe(String(b.eton("{ i ➔ (i < N)[i] }")));
   });
 
   test("print parses back to the same term, for every definition", () => {
@@ -210,14 +210,14 @@ describe("parser", () => {
 });
 
 describe("α: bound names do not count", () => {
-  test("`{ a ➔ a }` and `{ b ➔ b }` are one Aton", () => {
-    expect(book.aton("{ a ➔ a }")).toBe(book.aton("{ b ➔ b }"));
+  test("`{ a ➔ a }` and `{ b ➔ b }` are one Eton", () => {
+    expect(book.eton("{ a ➔ a }")).toBe(book.eton("{ b ➔ b }"));
   });
   test("`*` names no Arg: a response that uses it is refused", () => {
-    expect(() => book.aton("{ * ➔ * }")).toThrow("`*` in a response");
+    expect(() => book.eton("{ * ➔ * }")).toThrow("`*` in a response");
   });
   test("a free name counts", () => {
-    expect(book.aton("{ a ➔ b }")).not.toBe(book.aton("{ a ➔ c }"));
+    expect(book.eton("{ a ➔ b }")).not.toBe(book.eton("{ a ➔ c }"));
   });
 });
 
@@ -235,7 +235,7 @@ describe("β: the first matching pattern gives its response", () => {
     expect(is("Z", "⊤")).toBe(false);
   });
   test("NOTE: `Bottom` never responds: `⊤` and `Z` drop `⊥[x]` unread, `!`, `#` and `IS` wait for it", () => {
-    const spond = (src: string) => book.aton(src).normal(500);
+    const spond = (src: string) => book.eton(src).normal(500);
     expect(spond("⊥[x]")).toBeUndefined();
     expect(spond("![⊥[x]]")).toBeUndefined();
     expect(spond("#[⊥[x]]")).toBeUndefined();
@@ -316,7 +316,7 @@ describe("β: the first matching pattern gives its response", () => {
   });
   test("Composition is associative: `(A.B).C == A.(B.C)`", () => {
     expect(nf("(A.B).C")).toBe("{ x ➔ A[B[C[x]]] }");
-    expect(book.aton("(A.B).C").is(book.aton("A.(B.C)"))).toBe(true);
+    expect(book.eton("(A.B).C").is(book.eton("A.(B.C)"))).toBe(true);
   });
 });
 
@@ -351,7 +351,7 @@ describe("IS: the same text, now or after conversion", () => {
     expect(nf("(U ? Z : ⊤) == ⊤")).toBe("Z");
   });
 
-  test("A30: reflexive on a `divergent` Aton", () => {
+  test("A30: reflexive on a `divergent` Eton", () => {
     const b = new Book([]);
     for (const line of [
       '"U" := { x ➔ x }',
@@ -363,17 +363,17 @@ describe("IS: the same text, now or after conversion", () => {
       '"W" := { x ➔ W[x] }',
     ])
       b.define(line);
-    expect(b.aton("W[x]").normal(500)).toBeUndefined();
-    expect(b.aton("W[x]").is(b.aton("W[x]"))).toBe(true);
-    expect(b.aton("W == W").is(b.aton("U"))).toBe(true);
-    expect(b.aton("W === W").is(b.aton("U"))).toBe(true);
-    expect(b.aton("W[x]").is(b.aton("Z"))).toBeUndefined();
+    expect(b.eton("W[x]").normal(500)).toBeUndefined();
+    expect(b.eton("W[x]").is(b.eton("W[x]"))).toBe(true);
+    expect(b.eton("W == W").is(b.eton("U"))).toBe(true);
+    expect(b.eton("W === W").is(b.eton("U"))).toBe(true);
+    expect(b.eton("W[x]").is(b.eton("Z"))).toBeUndefined();
   });
 });
 
 describe("Collections: `∪` passes what either `Part` passes (02-sets/020-collections)", () => {
   const sets = Book.fromPages([...CORE, `${DOCS}/02-sets/020-collections.md`]);
-  const n = (s: string) => String(sets.aton(s).normal());
+  const n = (s: string) => String(sets.eton(s).normal());
   test("an `Arg` in neither `Part` is absorbed, in either order", () => {
     expect(n("(@[⊤] ∪ Z)[!]")).toBe("Z");
     expect(n("(Z ∪ @[⊤])[!]")).toBe("Z");
@@ -385,8 +385,8 @@ describe("Collections: `∪` passes what either `Part` passes (02-sets/020-colle
 
 describe("Numbers: `Next` composed `n` times (03-numbers), which the model computes itself", () => {
   const all = Book.fromPages(ALL);
-  const n = (s: string) => String(all.aton(s).normal());
-  const same = (a: string, b: string) => all.aton(a).is(all.aton(b));
+  const n = (s: string) => String(all.eton(s).normal());
+  const same = (a: string, b: string) => all.eton(a).is(all.eton(b));
   test("a digit is a chain of `Next`; `+`, `×`, `−` and `<` follow", () => {
     expect(same("1 + 1", "2")).toBe(true);
     expect(same("2 × 3", "6")).toBe(true);

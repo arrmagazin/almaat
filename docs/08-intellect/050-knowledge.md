@@ -7,7 +7,7 @@ keywords: [intellect, knowledge]
 Interpretation *(Tlum)*
 : any predefined mapping from each formula of a given theory into an external structure.
 
-```aton
+```eton
 "Interpretation" :: <Theory> ∀f ∈ Theory: Interpretation[f] ∈ Entity ∨ Interpretation[f] ⊆ Predicate
 ```
 
@@ -24,7 +24,7 @@ A formula maps either to one corresponding entity — *denotation*: extension, r
 Information *(Infa)*
 : a `Message` encoded in `Data` that has precise influence on a receiver.
 
-```aton
+```eton
 "Information" := Data ⇒ Message
 ```
 
@@ -33,7 +33,7 @@ Information *(Infa)*
 Opinion *(Merkovanne)*
 : an `Expression` of `Language` associated with an evaluation of whether a `View` belongs to `Place`.
 
-```aton
+```eton
 "Opinion" := Expression ⇒ View ⨉ Place ⇒ {U, Z}
 ```
 
@@ -42,7 +42,7 @@ Opinion *(Merkovanne)*
 Knowledge *(Veda)*
 : any `Set` of `Opinions` accepted as valid.
 
-```aton
+```eton
 "Knowledge" :: Knowledge ⊆ Opinion
 ```
 
@@ -53,7 +53,7 @@ Knowledge *(Veda)*
 Thesis *(Domysl)*
 : any `Set` of `Opinion` in Logic.
 
-```aton
+```eton
 "Thesis" :: Thesis ⊆ Knowledge
 ```
 
@@ -64,7 +64,7 @@ Thesis *(Domysl)*
 Name *(Jmia)*
 : any `Expression` of `Language` associated with `Views` (Entities) of the `Frame`.
 
-```aton
+```eton
 "Name" := Expression ⇒ View
 ```
 
@@ -75,7 +75,7 @@ Name *(Jmia)*
 Concept *(Paniatte)*
 : any `Expression` of `Language` associated with `Place` (regions) of the `Frame`.
 
-```aton
+```eton
 "Concept" := Expression ⇒ Place
 ```
 

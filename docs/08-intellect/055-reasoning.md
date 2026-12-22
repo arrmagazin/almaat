@@ -9,7 +9,7 @@ keywords: [intellect, reasoning]
 Reasoning *(Razvaga)*
 : the process of generating new *a priori* `Knowledge` (conclusions) from existing `Knowledge` (premises).
 
-```aton
+```eton
 "Reasoning" := Knowledge ⇒ Knowledge
 ```
 
@@ -18,7 +18,7 @@ Reasoning *(Razvaga)*
 Inference *(Vysnova)*
 : a path of `Reasoning` that either validates a given `Opinion` or constructs a new valid `Opinion`.
 
-```aton
+```eton
 "Inference" := Knowledge ⇒ Opinion
 ```
 
@@ -29,7 +29,7 @@ Inference *(Vysnova)*
 Intuition *(Qujka)*
 : a non-constructive, direct way of reasoning without need of external foundations or proof.
 
-```aton
+```eton
 "Intuition" := Thought ⇒ Opinion
 ```
 
@@ -38,7 +38,7 @@ Intuition *(Qujka)*
 Logic *(Logika)*
 : a constructive way of inferencing based on an *a priori* foundation.
 
-```aton
+```eton
 "Logic" := Thesis ⇒ Opinion
 ```
 
@@ -47,7 +47,7 @@ Logic *(Logika)*
 Formalism *(Farmalizm\*)*
 : a defined way to construct some theory — a formal or axiomatic system.
 
-```aton
+```eton
 "Formalism" := <Axioms, Grammar> Axioms ⊆ Axiom[Grammar]
 ```
 
@@ -56,7 +56,7 @@ Formalism *(Farmalizm\*)*
 Proof *(Dokaz)*
 : any `Conclusion` that yields `Thesis` under a given `Formalism`.
 
-```aton
+```eton
 "Proof" :: <Grammar, a ∈ Axiom[Grammar]> Proof ∈ Conclusion[Grammar] ; Expression[a][Proof] ∈ Thesis
 ```
 
@@ -67,7 +67,7 @@ Proof *(Dokaz)*
 Deductive Reasoning
 : `Reasoning` from a general rule to a guaranteed specific conclusion.
 
-```aton
+```eton
 "DeductiveReasoning" := Concept ⨉ Name ⇒ Opinion
 ```
 
@@ -76,7 +76,7 @@ Deductive Reasoning
 Inductive Reasoning
 : `Reasoning` from limited observations to a generalized conclusion, likely in light of accumulated evidence.
 
-```aton
+```eton
 "InductiveReasoning" := Experience ⇒ Thesis
 ```
 
@@ -85,7 +85,7 @@ Inductive Reasoning
 Backward Reasoning
 : `Reasoning` from a hypothesis introduced first, back to the inference that would reach it.
 
-```aton
+```eton
 "BackwardReasoning" := Opinion ⇒ Inference
 ```
 
@@ -94,7 +94,7 @@ Backward Reasoning
 Abductive Reasoning
 : `Reasoning` from an incomplete set of information to the likeliest explanation.
 
-```aton
+```eton
 "AbductiveReasoning" := Information ⇒ Opinion
 ```
 
@@ -103,7 +103,7 @@ Abductive Reasoning
 Abstractive Reasoning
 : `Reasoning` by cutting off details, slicing dimensions, and reducing the qualities considered.
 
-```aton
+```eton
 "AbstractiveReasoning" := Frame ⇒ Frame
 ```
 
@@ -112,7 +112,7 @@ Abstractive Reasoning
 Analytic Reasoning
 : `Reasoning` by narrowing context, or splitting it into particular contexts.
 
-```aton
+```eton
 "AnalyticReasoning" := Context ⇒ {Context}
 ```
 
@@ -121,7 +121,7 @@ Analytic Reasoning
 Synthetic Reasoning
 : `Reasoning` by extending context, or gathering correlated contexts.
 
-```aton
+```eton
 "SyntheticReasoning" := {Context} ⇒ Context
 ```
 
@@ -130,7 +130,7 @@ Synthetic Reasoning
 Analogical Reasoning
 : `Reasoning` by partial mapping of phenomena between different contexts.
 
-```aton
+```eton
 "AnalogicalReasoning" := Context ⇒ Context
 ```
 
@@ -139,7 +139,7 @@ Analogical Reasoning
 Model-based Reasoning
 : `Reasoning` by constructing an abstract model of the phenomena, mapped to some extent.
 
-```aton
+```eton
 "ModelBasedReasoning" := System ⇒ DataModel
 ```
 
@@ -150,7 +150,7 @@ All logics are bounded along three axes. Each bound has a cost, and they trade a
 Completeness
 : ability to prove all truths.
 
-```aton
+```eton
 "Completeness" :: <Truths> Truths ⊆ Completeness
 ```
 
@@ -161,7 +161,7 @@ Completeness
 Consistency
 : not proving both true and false.
 
-```aton
+```eton
 "Consistency" :: { f ➔ ![f ∈ Consistency ∧ ![f] ∈ Consistency] }
 ```
 
@@ -172,7 +172,7 @@ Consistency
 Decidability
 : proving belonging to a theory.
 
-```aton
+```eton
 "Decidability" :: <T> { f ➔ Decidability[f] IS (f ∈ T) }
 ```
 

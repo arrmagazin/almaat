@@ -9,7 +9,7 @@ keywords: [reality, system, participant, communication]
 Thing<Entity> *(Shtuka)*
 : a `Queue` of `Attributions` of a single `Entity` across a `Flow`.
 
-```aton
+```eton
 "Thing" := <F, E> { t ➔ Attribution[F[t]][E] }
 ```
 
@@ -18,7 +18,7 @@ Thing<Entity> *(Shtuka)*
 State of a Participant *(Stan Udelnika\*)*
 : any `State` of a `Participant` at a given `Step`.
 
-```aton
+```eton
 "ParticipantState" :: <U, i> U[i] ∈ ParticipantState
 ```
 
@@ -29,7 +29,7 @@ State of a Participant *(Stan Udelnika\*)*
 Transition<Thing> *(Perexod)*
 : a change of `State` of a `Thing` between consecutive `Step` — a triple of moment, before-state, after-state.
 
-```aton
+```eton
 "Transition" := <X, i, a ∈ ParticipantState[X][i], b ∈ ParticipantState[X][i + 1]> (i, a, b)
 ```
 
@@ -38,7 +38,7 @@ Transition<Thing> *(Perexod)*
 Trajectory<Thing> *(Trajektoria)*
 : any track of a `Thing`'s `States` across its `Step`s.
 
-```aton
+```eton
 "Trajectory" :: <X> DOM[Trajectory] == DOM[X] ; ∀i ∈ DOM[X]: Trajectory[i] ∈ ParticipantState[X][i]
 ```
 
@@ -49,7 +49,7 @@ Trajectory<Thing> *(Trajektoria)*
 Behavior *(Pavoda)*
 : a `Participant`'s projection of its own `State` toward other `Participant`s.
 
-```aton
+```eton
 "Behavior" :: <A> Behavior: { S ➔ (|S ∩ COD[A]| > 0)[S] } ⇒ View
 ```
 
@@ -60,7 +60,7 @@ Behavior *(Pavoda)*
 Attention *(Uvaga)*
 : a `Participant`'s selection of *other* `Participant`s' `Behavior` into its own `State`.
 
-```aton
+```eton
 "Attention" :: <B> Attention: View ⇒ { S ➔ (|S ∩ COD[B]| > 0)[S] }
 ```
 
@@ -71,7 +71,7 @@ Attention *(Uvaga)*
 Communication *(Uplyv)*
 : projection of one `Participant`'s `Behavior` into another's `Attention`.
 
-```aton
+```eton
 "Communication" := <A, B> Attention[B].Behavior[A]
 ```
 
@@ -82,7 +82,7 @@ Communication *(Uplyv)*
 Participant *(Udelnik)*
 : any `Thing` that produces `Communication` toward another `Thing`.
 
-```aton
+```eton
 "Participant" :: (∃F, E ∈ U: Participant IS Thing[F][E]) ; ∃Q ∈ U: ![Q IS Participant] ; ![Communication[Participant][Q] IS Z]
 ```
 
@@ -93,7 +93,7 @@ Participant *(Udelnik)*
 Environment *(Aserodde)*
 : the part of the `System` that has mutual `Communication` with a `Participant`.
 
-```aton
+```eton
 "Environment" := <P, S, Q ∈ S> (![Communication[P][Q] IS Z] ; ![Communication[Q][P] IS Z])[Q]
 ```
 
@@ -104,7 +104,7 @@ Environment *(Aserodde)*
 System *(Svarga)*
 : any `Set` of `Participants` coupled by mutual `Communication`.
 
-```aton
+```eton
 "System" :: ∀P ∈ System: P ∈ Participant ; |Environment[P][System]| > 0
 ```
 
@@ -113,7 +113,7 @@ System *(Svarga)*
 Interface *(Oblik)*
 : a constraint on the `Behavior` of `Participants` relative to each other.
 
-```aton
+```eton
 "Interface" :: ∀b, a ∈ U: #[Interface[(b, a)]] IS Interface[(b, a)]
 ```
 
@@ -124,7 +124,7 @@ Interface *(Oblik)*
 Coupling *(Spluq)*
 : the persistence of mutual `Communication` between two `Participants` across multiple `Step`s.
 
-```aton
+```eton
 "Coupling" := <A, B> |{ i ➔ (![Communication[A][B][i] IS Z] ; ![Communication[B][A][i] IS Z])[i] }|
 ```
 
@@ -135,7 +135,7 @@ Coupling *(Spluq)*
 Feedback *(Vodguk)*
 : a `Composition` in which a `Participant`'s `Behavior` flows, through other `Participant`s, back into its own `Attention`.
 
-```aton
+```eton
 "Feedback" := <A, G> ∃C ∈ Cycle[G]: A ∈ Vertex[C]
 ```
 

@@ -7,7 +7,7 @@ keywords: [language, theory, axiom]
 Expression *(Vyraz)*
 : `Word` produced by a `Conclusion` from a given input `Word`.
 
-```aton
+```eton
 "Expression" := <Word, Conclusion> (Conclusion[0] == Word)[Conclusion[1]]
 ```
 
@@ -16,7 +16,7 @@ Expression *(Vyraz)*
 Theory *(Vyznanne)*
 : `Dictionary` of all `Expressions` derived from the `Word` within the `Grammar`.
 
-```aton
+```eton
 "Theory" := <Word, Grammar> COD[Expression[Word].Conclusion[Grammar]]
 ```
 
@@ -25,7 +25,7 @@ Theory *(Vyznanne)*
 Axiom *(Padvalina\*)*
 : any `Word` that no `Rewriting` of the given `Grammar` yields.
 
-```aton
+```eton
 "Axiom" :: <Grammar> ∀r ∈ Rewriting[Grammar]: ![r[1] == Axiom]
 ```
 
@@ -34,7 +34,7 @@ Axiom *(Padvalina\*)*
 Terminal *(Nazva)*
 : any `Word` that no `Rule` of the given `Grammar` applies to, anywhere inside it.
 
-```aton
+```eton
 "Terminal" :: <Grammar> ∀r ∈ Rewriting[Grammar]: ![r[0] == Terminal]
 ```
 
@@ -43,6 +43,6 @@ Terminal *(Nazva)*
 Language *(Mova)*
 : `Dictionary` of all `Terminals` expressed from given `Axioms` within given `Grammar`.
 
-```aton
+```eton
 "Language" := <Axioms, Grammar> Terminal[Grammar] ∩ ⋃[COD[{ a ➔ Theory[a][Grammar] }.Axioms]]
 ```

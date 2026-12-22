@@ -5,9 +5,9 @@ keywords: [sets]
 ---
 
 Set *(Sito)*
-: any `Aton` whose `Sponds` are `straight` or `empty`.
+: any `Eton` whose `Sponds` are `straight` or `empty`.
 
-```aton
+```eton
 "Set" :: Set == ::[Set] ; (Set ? ⊤ : ⊤) == ⊤ // a Set is its own Class, and halts at every Arg
 ```
 
@@ -30,7 +30,7 @@ Set *(Sito)*
 OneOf ("belongs to")
 : an `Element` is *inside* a `Set`, not *outside*.
 
-```aton
+```eton
 "∈" := <S> #S
 ```
 
@@ -41,7 +41,7 @@ OneOf ("belongs to")
 NotOneOf ("not belongs to")
 : the negation of `belongs to`.
 
-```aton
+```eton
 "∉" := <S> !.∈[S]
 ```
 
@@ -50,13 +50,13 @@ NotOneOf ("not belongs to")
 Contains
 : the converse, said of the `Set` toward the `Element`.
 
-```aton
+```eton
 "∋" := <x> { S ➔ (x ∈ S)[S] }
 ```
 
 *NOTE*: `Z ∉ S`, since `S[Z]` is `Z` whether `straight` or `empty`. `S ∉ Z`, since `Puston` responds `empty` to all.
 
-*NOTE*: `Proston` is a `Set` containing all `Atons` except `Puston`: `![x IS Z] ⟹ x ∈ U`.
+*NOTE*: `Proston` is a `Set` containing all `Etons` except `Puston`: `![x IS Z] ⟹ x ∈ U`.
 
 *NOTE*: `Ton` is a `Set` containing exactly one `Element`.
 
@@ -67,8 +67,8 @@ Contains
 Sole (Yota)
 : the one `Element` of a `Set` that has exactly one.
 
-```aton
+```eton
 "ι" := { @[a] ➔ a | * ➔ Z }
 ```
 
-*NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. It turns a `Class` that a law narrows to one `Aton` into that `Aton`, as `Slice` does with `Rank`.
+*NOTE*: the classical definite description `ιx: φ(x)`, *the* `x` such that `φ(x)`. It turns a `Class` that a law narrows to one `Eton` into that `Eton`, as `Slice` does with `Rank`.

@@ -7,7 +7,7 @@ keywords: [numbers, integers]
 Integer *(Cely Lik)*
 : `Set` of all `Tuples` `(r, s)` of `Numbers` that differ as `p` and `q` do: `p` taken back by `q`.
 
-```aton
+```eton
 "Integer" := <p,q> {
   | (r, s) ➔ (p + s == r + q)[(r, s)]
   | * ➔ Z
@@ -21,7 +21,7 @@ Integer *(Cely Lik)*
 Negation (−)
 : the `Integer` that swaps the two sides of another.
 
-```aton
+```eton
 "−Integer" := <p,q> Integer[q][p]
 ```
 
@@ -32,7 +32,7 @@ Negation (−)
 Integer Arithmetic
 : `Add` and `Times` carried to `Integers`, side by side.
 
-```aton
+```eton
 "+Integer" := <p,q,r,s> Integer[p + r][q + s] // short Integer[p][q] + Integer[r][s]
 
 "×Integer" := <p,q,r,s> Integer[p × r + q × s][p × s + q × r] // short Integer[p][q] × Integer[r][s]

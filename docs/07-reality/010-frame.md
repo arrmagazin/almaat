@@ -7,9 +7,9 @@ keywords: [reality, frame, attribute, form]
 ## Attribute and Frame
 
 Attribute *(Ulastivost)*
-: any `Aton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
+: any `Eton` *from* a (`Set` =: **`Basis`** *(Baza)*) *into* a `Fragment` of (`Cluster` =: **`Palette`**).
 
-```aton
+```eton
 "Attribute" :: <Basis, Palette> DOM[Attribute] == Basis ; COD[Attribute] ∈ Palette
 ```
 
@@ -20,7 +20,7 @@ Attribute *(Ulastivost)*
 Frame *(Kadr)*
 : any `Tuple` of `Attributes` with the same `Basis` and `Palette`.
 
-```aton
+```eton
 "Frame" :: <n, Basis, Palette> Frame: {i < n} ⇒ Attribute[Basis][Palette]
 ```
 
@@ -33,16 +33,16 @@ Frame *(Kadr)*
 Field
 : `Volume` of the `Signature` whose `Axes` are the `Codomains` of the `Attributes` of the `Frame`.
 
-```aton
+```eton
 "Field" := <M> Volume[{ i ➔ COD[M[i]] }]
 ```
 
 ---
 
 Attribution
-: `Aton` *from* `Basis` *into* the `Field` of the `Frame`.
+: `Eton` *from* `Basis` *into* the `Field` of the `Frame`.
 
-```aton
+```eton
 "Attribution" := <M> {
   E ➔ {
     i ➔ M[i][E]
@@ -55,7 +55,7 @@ Attribution
 Entity *(Asobnik)*
 : any `Element` of the `Basis` of the `Frame`.
 
-```aton
+```eton
 "Entity" :: <Basis> Entity ∈ Basis
 ```
 
@@ -66,7 +66,7 @@ Entity *(Asobnik)*
 Form *(Forma)*
 : any `Sub` of the `Field` of the `Frame`: the `Attributions` an `Entity` may have.
 
-```aton
+```eton
 "Form" :: <M> Form ⊆ Field[M]
 ```
 
@@ -75,7 +75,7 @@ Form *(Forma)*
 Content *(Zmest)*
 : `Set` of every `Entity` whose `Attribution` `Spond` falls within the `Form`.
 
-```aton
+```eton
 "Content" := <M, Form> { E ➔ (Attribution[M][E] ∈ Form)[E] }
 ```
 
@@ -84,9 +84,9 @@ Content *(Zmest)*
 ---
 
 Quality
-: any `Aton` *from* `Field` of `Frame`.
+: any `Eton` *from* `Field` of `Frame`.
 
-```aton
+```eton
 "Quality" :: <M> DOM[Quality] == Field[M]
 ```
 
@@ -95,7 +95,7 @@ Quality
 Sigma<n> *(Jadro<n>\*)*
 : smallest `Form` containing an `(n − 1) / n` proportion of the `Basis`.
 
-```aton
+```eton
 "Sigma" := <n, M, Basis> argmin F ∈ { Q ➔ (|Content[M][Q]| ≥ ((n − 1) / n) × |Basis|)[Q] }: |F|
 ```
 

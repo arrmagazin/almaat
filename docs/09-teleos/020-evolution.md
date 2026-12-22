@@ -7,7 +7,7 @@ keywords: [teleos, evolution, paradigm, adaptation, excellence, breakthrough, cr
 Paradigm *(Vega)*
 : any method that generates `Plans` for a `System`.
 
-```aton
+```eton
 "Paradigm" := System ⇒ Plan
 ```
 
@@ -16,7 +16,7 @@ Paradigm *(Vega)*
 Circumstances *(Varunki)*
 : the `State` bearing on a `Plan`'s evaluation that the `Plan` does not determine.
 
-```aton
+```eton
 "Circumstances" :: Circumstances ∈ State
 ```
 
@@ -27,7 +27,7 @@ Circumstances *(Varunki)*
 Potency *(Magna)*
 : an evaluation of a `Plan`, under given `Circumstances`.
 
-```aton
+```eton
 "Potency" := Plan ⇒ Circumstances ⇒ Number
 ```
 
@@ -38,7 +38,7 @@ Potency *(Magna)*
 Evolution *(Razvoj)*
 : a change of `Paradigm` `P` into `Q` toward strictly greater `Potency` across some `Plan`s, with no `Plan` worsened, under given `Circumstances` `C`.
 
-```aton
+```eton
 "Evolution" := <P,Q,C> (∀p ∈ Plan: PotencyIn[p][Q][C] ≥ PotencyIn[p][P][C]) ; ∃p ∈ Plan: PotencyIn[p][Q][C] > PotencyIn[p][P][C]
 ```
 
@@ -47,7 +47,7 @@ Evolution *(Razvoj)*
 Adaptation *(Gart)*
 : a change of `Paradigm` `P` into `Q` tracking a change of `Circumstances` `C` into `D`, so that `Potency` is preserved within a tolerance `ε`.
 
-```aton
+```eton
 "Adaptation" := <P,Q,C,D,ε> Potency[Q][D] ≥ Potency[P][C] − ε
 ```
 
@@ -56,7 +56,7 @@ Adaptation *(Gart)*
 Stagnation *(Zastoj)*
 : persistence of `Paradigm` `P` despite `Circumstances` shifting from `C` to `D`, with strictly declining `Potency`.
 
-```aton
+```eton
 "Stagnation" := <P,C,D> Potency[P][D] < Potency[P][C]
 ```
 
@@ -65,7 +65,7 @@ Stagnation *(Zastoj)*
 Regression *(Adkat\*)*
 : a change of `Paradigm` `P` itself into `Q` toward lower `Potency` under unchanged `Circumstances` `C`.
 
-```aton
+```eton
 "Regression" := <P,Q,C> Potency[Q][C] < Potency[P][C]
 ```
 
@@ -74,7 +74,7 @@ Regression *(Adkat\*)*
 Excellence *(Daskanalost)*
 : the ceiling of `Potency` achievable within a given `Paradigm` `P`, under `Circumstances` `C`.
 
-```aton
+```eton
 "Excellence" := <P,C> max p ∈ Plans[P]: PotencyIn[p][P][C]
 ```
 
@@ -87,7 +87,7 @@ Excellence *(Daskanalost)*
 Improvement *(Dhivna)*
 : intention toward `Excellence` *within* the bounds of the current `Paradigm` `P`: from a `Plan` `p` to a better `Plan` `q` of the same `Paradigm`, under `Circumstances` `C`.
 
-```aton
+```eton
 "Improvement" := <P,p,q,C> ({p, q} ⊆ Plans[P]) ∧ (PotencyIn[p][P][C] < PotencyIn[q][P][C] ≤ Excellence[P][C])
 ```
 
@@ -98,7 +98,7 @@ Improvement *(Dhivna)*
 Breakthrough *(Dxarna)*
 : intention to escape the current `Paradigm` `P` into a new one `Q`.
 
-```aton
+```eton
 "Breakthrough" := <P,Q> ![Q IS P]
 ```
 
@@ -107,7 +107,7 @@ Breakthrough *(Dxarna)*
 Crisis *(Zlam\*)*
 : a `State` at a `Bifurcation`: the existing `Paradigm` `P` is inadequate to current `Circumstances` `C` — its `Potency` is at most a tolerance `ε` — AND no replacement `Paradigm` in the `Set` `A` of attainable ones does better.
 
-```aton
+```eton
 "Crisis" := <P,C,A,ε> Potency[P][C] ≤ ε ∧ |A ∩ { x ➔ (Potency[x][C] > Potency[P][C])[x] }| < 1
 ```
 

@@ -9,7 +9,7 @@ keywords: [intellect, computation]
 Algorithm *(Algarytm\*)*
 : a prescription for how to apply certain transformations on data pursuing a specific goal; may halt with terminal output or never halt.
 
-```aton
+```eton
 "Algorithm" := Data ⇒ Data
 ```
 
@@ -18,7 +18,7 @@ Algorithm *(Algarytm\*)*
 Specification *(Speka)*
 : formal properties used to outline expected output of an algorithm in correspondence to its input.
 
-```aton
+```eton
 "Specification" := Data ⨉ Data ⇒ {U, Z}
 ```
 
@@ -27,7 +27,7 @@ Specification *(Speka)*
 Correctness *(Slushnost)*
 : satisfaction of an algorithm's actual computation with respect to a priori defined specification.
 
-```aton
+```eton
 "Correctness" :: <S> { x ➔ S[(x, Correctness[x])] IS U }
 ```
 
@@ -36,7 +36,7 @@ Correctness *(Slushnost)*
 Transformation *(Perawtvarenne\*)*
 : replacing input data with output data in some deterministic way.
 
-```aton
+```eton
 "Transformation" := Data ⇒ Data
 ```
 
@@ -45,7 +45,7 @@ Transformation *(Perawtvarenne\*)*
 Transformer *(Perawtvaralnik\*)*
 : a specific circuit that deterministically consumes input data, transforms it, and provides output data under some `Algorithm`.
 
-```aton
+```eton
 "Transformer" :: Transformer ∈ deterministic ; Transformer: Algorithm ⇒ Transformation
 ```
 
@@ -54,7 +54,7 @@ Transformer *(Perawtvaralnik\*)*
 Dataflow *(Rux Danyx\*)*
 : interdependent exchange of computed data between `Transformers` over time.
 
-```aton
+```eton
 "Dataflow" := Time ⇒ Transformer ⨉ Transformer ⇒ Data
 ```
 
@@ -63,7 +63,7 @@ Dataflow *(Rux Danyx\*)*
 Runtime *(Vykananne\*)*
 : a system of transformers able to execute dataflow — recognize, store, access, interpret, and transform `Data`.
 
-```aton
+```eton
 "Runtime" :: Runtime ∈ System ; Runtime ⊆ Transformer
 ```
 
@@ -72,7 +72,7 @@ Runtime *(Vykananne\*)*
 Computation *(Liqenne\*)*
 : the process of `Reasoning` by executing `Dataflow` on given input by some real `Runtime` until the outcome is evaluated.
 
-```aton
+```eton
 "Computation" := Runtime ⨉ Dataflow ⨉ Data ⇒ Data
 ```
 
@@ -81,7 +81,7 @@ Computation *(Liqenne\*)*
 Program *(Pragrama)*
 : Text in some formal language interpreted by a `Runtime` as instructions for `Data` transformations.
 
-```aton
+```eton
 "Program" := Runtime ⇒ Transformation
 ```
 
@@ -90,7 +90,7 @@ Program *(Pragrama)*
 Runtime-Contract *(Damova Vykanannia\*)*
 : conditions and limitations that guarantee predictable `Runtime` behavior; errors reported when violated.
 
-```aton
+```eton
 "Runtime-Contract" := Runtime ⨉ Program ⇒ {U, Z}
 ```
 
@@ -99,7 +99,7 @@ Runtime-Contract *(Damova Vykanannia\*)*
 Referential Transparency *(Spasylkavaja Prazrystost)*
 : ensuring an expression can be replaced with its value without changing program behavior.
 
-```aton
+```eton
 "ReferentialTransparency" :: ∀e, v ∈ U: e == v ⟹ ReferentialTransparency[e] == ReferentialTransparency[v]
 ```
 
@@ -108,7 +108,7 @@ Referential Transparency *(Spasylkavaja Prazrystost)*
 Program Equivalence (≡) *(Rawnaznaqnost)*
 : ensuring two expressions can be safely swapped in program text.
 
-```aton
+```eton
 "≡" := <a, b> ∀C ∈ ReferentialTransparency: C[a] == C[b]
 ```
 
@@ -117,6 +117,6 @@ Program Equivalence (≡) *(Rawnaznaqnost)*
 Equational Reasoning *(Rawnannae Razvazhanne\*)*
 : ability to infer truths about a system from its parts; possible when composed of expressions devoid of side effects.
 
-```aton
+```eton
 "EquationalReasoning" := ReferentialTransparency ⇒ Inference
 ```

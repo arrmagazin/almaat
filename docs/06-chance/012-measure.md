@@ -7,7 +7,7 @@ keywords: [chance, probability, measure]
 Probability *(Veragodnasc\*)*
 : `Set` of the `Rationals` from 0 to 1.
 
-```aton
+```eton
 "Probability" := <x ∈ ℚ> (0 ≤ x ≤ 1)[x]
 ```
 
@@ -18,7 +18,7 @@ Probability *(Veragodnasc\*)*
 Non-negativity Axiom
 : `P` responds to no `Event` with a negative value.
 
-```aton
+```eton
 "Non-negativityAxiom" := <P> ∀A ∈ Event: P[A] ≥ 0
 ```
 
@@ -27,7 +27,7 @@ Non-negativity Axiom
 Normalization Axiom
 : the `Certain Event` has `Probability` 1.
 
-```aton
+```eton
 "NormalizationAxiom" := <P> P[SampleSpace] == 1
 ```
 
@@ -36,7 +36,7 @@ Normalization Axiom
 Additivity Axiom
 : the `Probability` of the `Event Union` of two `Mutually Exclusive` `Events` is the sum of theirs.
 
-```aton
+```eton
 "AdditivityAxiom" := <P> ∀A, B ∈ Event: A ∩ B == Z ⟹ P[A ∪ B] == P[A] + P[B]
 ```
 
@@ -45,7 +45,7 @@ Additivity Axiom
 Countable Additivity Axiom
 : the same sum over the `Events` of any countable `Cluster`.
 
-```aton
+```eton
 "CountableAdditivityAxiom" := <P> { K ➔ K ∈ Cluster[⋃[K]] ⟹ P[⋃[K]] == ΣA ∈ K: P[A] }
 ```
 
@@ -54,9 +54,9 @@ Countable Additivity Axiom
 ---
 
 Probability Measure / P *(Mera Veragodnasci\*)*
-: `Aton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](012-measure.md#kolmogorov-axioms).
+: `Eton` *from* the `PowerSet` of the `SampleSpace` *into* `Probability`, under the four [Kolmogorov axioms](012-measure.md#kolmogorov-axioms).
 
-```aton
+```eton
 "P" :: P: PowerSet[SampleSpace] ⇒ Probability ; Non-negativityAxiom[P] ; NormalizationAxiom[P] ; AdditivityAxiom[P] ; CountableAdditivityAxiom[P]
 ```
 
@@ -69,7 +69,7 @@ These follow from the axioms.
 Impossible Event Rule
 : the `Impossible Event` has `Probability` 0.
 
-```aton
+```eton
 "ImpossibleEventRule" := P[Z] == 0
 ```
 
@@ -78,7 +78,7 @@ Impossible Event Rule
 Complement Rule
 : the `Complementary Event` takes the rest of the `Probability`.
 
-```aton
+```eton
 "ComplementRule" := ∀A ∈ Event: P[∁[SampleSpace][A]] == 1 − P[A]
 ```
 
@@ -87,7 +87,7 @@ Complement Rule
 Monotonicity Rule
 : a `Subevent` is no more probable than its `Event`.
 
-```aton
+```eton
 "MonotonicityRule" := ∀A, B ∈ Event: A ⊆ B ⟹ P[A] ≤ P[B]
 ```
 
@@ -96,7 +96,7 @@ Monotonicity Rule
 Inclusion–Exclusion Rule
 : the `Probability` of an `Event Union` is the sum of the two, less that of their `Event Intersection`.
 
-```aton
+```eton
 "InclusionExclusionRule" := ∀A, B ∈ Event: P[A ∪ B] == P[A] + P[B] − P[A ∩ B]
 ```
 
@@ -105,7 +105,7 @@ Inclusion–Exclusion Rule
 Outcome Sum Rule
 : the `Probability` of an `Event` is the sum over its `Elementary Events`.
 
-```aton
+```eton
 "OutcomeSumRule" := ∀A ∈ Event: P[A] == Σω ∈ A: P[{ω}]
 ```
 
@@ -114,7 +114,7 @@ Outcome Sum Rule
 Laplace Rule
 : where every `Outcome` is equally likely, the `Probability` of an `Event` is its share of the `SampleSpace`.
 
-```aton
+```eton
 "LaplaceRule" := ∀A ∈ Event: |COD[P.ElementaryEvent.SampleSpace]| == 1 ⟹ P[A] == |A| / |SampleSpace|
 ```
 
@@ -125,7 +125,7 @@ Laplace Rule
 Probability Space *(Shyr Veragodnasci\*)*
 : pair of a `SampleSpace` and a `Probability Measure` on it.
 
-```aton
+```eton
 "ProbabilitySpace" := (SampleSpace, P)
 ```
 
@@ -136,7 +136,7 @@ Probability Space *(Shyr Veragodnasci\*)*
 Normalization *(Narmavanne\*)*
 : the `Probability` values over a `Cluster` of the `SampleSpace` sum to 1.
 
-```aton
+```eton
 "Normalization" := ∀K ∈ Cluster[SampleSpace]: (ΣA ∈ K: P[A]) == 1
 ```
 
@@ -145,9 +145,9 @@ Normalization *(Narmavanne\*)*
 ---
 
 Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
-: any `Aton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
+: any `Eton` that responds with a `Probability` to each `Event` of a `Cluster` of the `SampleSpace`, under `Normalization`.
 
-```aton
+```eton
 "PD" :: <K ∈ Cluster[SampleSpace]> PD: K ⇒ Probability ; (ΣA ∈ K: PD[A]) == 1
 ```
 
@@ -158,18 +158,18 @@ Probability Distribution / PD *(Razmerkavanne Veragodnasci\*)*
 Stochastic Vector *(Staxastyqny Vektar\*)*
 : any `Tuple` of `Probabilities` whose entries sum to 1.
 
-```aton
+```eton
 "StochasticVector" :: <n> StochasticVector: {i < n} ⇒ Probability ; (Σi ∈ Interval[n]: StochasticVector[i]) == 1
 ```
 
-*NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Aton` in `Tuple` form.
+*NOTE*: a `PD` over a `Cluster` indexed by an `Interval` — the same `Eton` in `Tuple` form.
 
 ---
 
 Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 : any square `Matrix` whose every row is a `Stochastic Vector`.
 
-```aton
+```eton
 "StochasticMatrix" := <n> {i < n} ⇒ StochasticVector[n]
 ```
 
@@ -180,7 +180,7 @@ Stochastic Matrix *(Staxastyqnaja Mantra\*)*
 Support *(Nosbit\*)*
 : `Set` of `Events` of a `Cluster` with non-zero `Probability`.
 
-```aton
+```eton
 "Support" := <D, K, A ∈ K> (D[A] > 0)[A]
 ```
 
@@ -189,7 +189,7 @@ Support *(Nosbit\*)*
 Point Mass / δ *(Kropkavaja Masa\*)*
 : `PD` whose `Support` is a `Ton`.
 
-```aton
+```eton
 "δ" := <a, A ⊆ SampleSpace> { U ➔ 1 | * ➔ 0 }[a ∈ A]
 ```
 

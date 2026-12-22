@@ -1,8 +1,8 @@
-// The formulas of a page, read from its ```aton fences.
+// The formulas of a page, read from its ```eton fences.
 
 const COMMENT = /\s*\/\/.*$/;
 
-/** The formulas of a page's ```aton fences, each with the 1-based number of its first line: a blank line ends a
+/** The formulas of a page's ```eton fences, each with the 1-based number of its first line: a blank line ends a
  * formula, any other line continues it, and `//` starts a comment that runs to the end of its line. */
 export function formulasOf(page: string): { line: number; text: string }[] {
   const formulas: { line: number; text: string }[] = [];
@@ -14,7 +14,7 @@ export function formulasOf(page: string): { line: number; text: string }[] {
       return;
     }
     if (raw.startsWith("```")) fence = undefined;
-    if (fence !== "aton" || !raw.trim()) {
+    if (fence !== "eton" || !raw.trim()) {
       open = undefined;
       return;
     }

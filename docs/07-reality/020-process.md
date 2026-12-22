@@ -9,7 +9,7 @@ keywords: [reality, process, time, flow]
 Time *(Chasis\*)*
 : `Ray` whose (`Numbers` =: **`Steps`**) order the `Frames` of a `Flow`.
 
-```aton
+```eton
 "Time" := Ray[0]
 ```
 
@@ -18,7 +18,7 @@ Time *(Chasis\*)*
 Flow *(Rux)*
 : any `Queue` of `Frames` over `Time`, all with the same `Basis` and `Palette`.
 
-```aton
+```eton
 "Flow" :: <n, Basis, Palette> Flow: Time ⇒ Frame[n][Basis][Palette]
 ```
 
@@ -27,7 +27,7 @@ Flow *(Rux)*
 Plan
 : any finite `Tuple` of `Frames`, all with the same `Basis` and `Palette`, intended rather than observed.
 
-```aton
+```eton
 "Plan" :: <n, k, Basis, Palette> Plan: {i < k} ⇒ Frame[n][Basis][Palette]
 ```
 
@@ -38,7 +38,7 @@ Plan
 static
 : any `Flow` whose `Frames` are all the same.
 
-```aton
+```eton
 "static" :: ∀t ∈ Time: static[t] IS static[0]
 ```
 
@@ -47,7 +47,7 @@ static
 Process *(Praces\*)*
 : any `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
-```aton
+```eton
 "Process" :: <G, n> DOM[Process] == Time ; ∀i ∈ Time: Process[i + n + 1] IS G[{ j ➔ (j ≤ n)[Process[i + j]] }]
 ```
 
@@ -56,7 +56,7 @@ Process *(Praces\*)*
 State *(Stan)*
 : any `Event` a `Process` is in at a given `t ∈ Time`.
 
-```aton
+```eton
 "State" :: <Q, t> Q[t] ∈ State
 ```
 
@@ -65,15 +65,15 @@ State *(Stan)*
 Ingress *(Uvod\*)*
 : the `State` presented to a `Controller[Schema]` at a given `Step`, typed by that `Schema`.
 
-```aton
+```eton
 "Ingress" :: <Q, t, Schema> Ingress IS Q[t] ; Ingress ∈ Schema[0]
 ```
 
 ---
 
 Generator
-: any `Aton` that responds to a `Ingress` with a next `Frame`.
+: any `Eton` that responds to a `Ingress` with a next `Frame`.
 
-```aton
+```eton
 "Generator" := Ingress ⇒ Frame
 ```

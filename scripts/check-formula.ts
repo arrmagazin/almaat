@@ -5,21 +5,21 @@
 // line with `|`, and on a formula that names a definition placed later in reading order. Run in this repo, as its
 // `npm run check:formula`:
 //
-//   bun scripts/check-formula.ts docs/01-aton docs/02-sets … docs/08-intellect
+//   bun scripts/check-formula.ts docs/01-eton docs/02-sets … docs/08-intellect
 //
 // It reads the pages right inside each given folder, in the order given and then by file name: the reading order. A definition is a term line followed by a `: ` line; its
-// formula is one in an ```aton fence (`formulasOf`) before the next `---`, heading or definition. A formula is valid when `Book`
-// (src/aton) parses it by the grammar of `01-aton/000-notation.md` and converts it to a term. `Aton` needs no formula: it is
+// formula is one in an ```eton fence (`formulasOf`) before the next `---`, heading or definition. A formula is valid when `Book`
+// (src/eton) parses it by the grammar of `01-eton/000-notation.md` and converts it to a term. `Eton` needs no formula: it is
 // the primitive, and the grammar page defines it.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { Book } from "#src/aton/Book.ts";
-import { formulasOf } from "#src/aton/formulasOf.ts";
-import { Parser } from "#src/aton/Parser.ts";
-import type { Term } from "#src/aton/types.ts";
+import { Book } from "#src/eton/Book.ts";
+import { formulasOf } from "#src/eton/formulasOf.ts";
+import { Parser } from "#src/eton/Parser.ts";
+import type { Term } from "#src/eton/types.ts";
 
-const PRIMITIVE = "Aton";
+const PRIMITIVE = "Eton";
 
 /** Whether `line` holds a `{…}` inside another: its brace depth, counted from the line's start, reaches 2. */
 const nestsBraces = (line: string): boolean => {
@@ -122,7 +122,7 @@ const book = new Book(formulas.map((f) => f.text));
 for (const { line, error } of book.failed)
   for (const { at } of formulas.filter((f) => f.text === line)) errors.push(`${at}: ${error} in \`${line}\``);
 
-/** The named Atons a term calls. */
+/** The named Etons a term calls. */
 function namesOf(t: Term, names = new Set<string>()): Set<string> {
   if (t.t === "ref") names.add(t.name);
   else if (t.t === "app") namesOf(t.arg, namesOf(t.fn, names));

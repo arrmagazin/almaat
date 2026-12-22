@@ -7,7 +7,7 @@ keywords: [structures]
 Subsignature *(Padshyr)*
 : `Slice` of a `Signature`.
 
-```aton
+```eton
 "Subsignature" := <S,M> Slice[M][S]
 ```
 
@@ -16,16 +16,16 @@ Subsignature *(Padshyr)*
 View *(Vid)*
 : `Place` made of the `Slices` of every `Point` of a given (`Place` =: **`Origin`**) under one `Mask`.
 
-```aton
+```eton
 "View" := <Origin,M> COD[Slice[M].Origin]
 ```
 
 ---
 
 Dependency *(Zavisimost)*
-: any `Aton` that responds to the `Slice` of each `Point` of the `Origin` under (one `Mask` =: **`SourceMask`**) with the `Slice` of the same `Point` under (another `Mask` =: **`TargetMask`**).
+: any `Eton` that responds to the `Slice` of each `Point` of the `Origin` under (one `Mask` =: **`SourceMask`**) with the `Slice` of the same `Point` under (another `Mask` =: **`TargetMask`**).
 
-```aton
+```eton
 "Dependency" :: <Origin, SourceMask, TargetMask> ∀p ∈ Origin: Dependency[Slice[SourceMask][p]] == Slice[TargetMask][p]
 ```
 
@@ -38,7 +38,7 @@ Dependency *(Zavisimost)*
 KeyMask *(Zrez Kliuchow\*)*
 : any `Mask` whose `Slice` responds *back* with its own `Point`, for *every* `Point` of the `Origin`.
 
-```aton
+```eton
 "KeyMask" :: <Origin> Slice[KeyMask].Origin ∈ Injective
 ```
 
@@ -49,7 +49,7 @@ KeyMask *(Zrez Kliuchow\*)*
 Key *(Kluq)*
 : `Slice` of a `Point` under a `KeyMask`.
 
-```aton
+```eton
 "Key" := <Origin, M ∈ KeyMask[Origin], p ∈ Origin> Slice[M][p]
 ```
 
@@ -60,7 +60,7 @@ Key *(Kluq)*
 Operation *(Aperacya)*
 : any `Dependency` *from* an `EndoVolume` of `S` *into* `S`.
 
-```aton
+```eton
 "Operation" :: <S, n> Operation: EndoVolume[S][n] ⇒ S
 ```
 
@@ -69,7 +69,7 @@ Operation *(Aperacya)*
 Constant
 : any `0-ary` `Operation`: it takes no operand.
 
-```aton
+```eton
 "Constant" :: <S> Constant ∈ Operation[S][0]
 ```
 
@@ -80,7 +80,7 @@ Constant
 Unary
 : any `1-ary` `Operation`: it takes one operand.
 
-```aton
+```eton
 "Unary" :: <S> Unary: S ⇒ S
 ```
 
@@ -93,7 +93,7 @@ Unary
 Binary
 : any `2-ary` `Operation`: it takes two operands.
 
-```aton
+```eton
 "Binary" :: <S> Binary: S ⨉ S ⇒ S
 ```
 
@@ -104,7 +104,7 @@ Binary
 n-ary
 : any `Operation`, of any arity `n`: it takes a `Tuple` of `n` operands.
 
-```aton
+```eton
 "n-ary" := Operation
 ```
 
@@ -115,6 +115,6 @@ n-ary
 Structure *(Stroj)*
 : any `Set` of `Dependencies` under a law `L`.
 
-```aton
+```eton
 "Structure" :: <L> L[Structure]
 ```

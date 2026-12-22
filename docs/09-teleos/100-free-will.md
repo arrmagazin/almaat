@@ -11,7 +11,7 @@ keywords: [teleos, freedom, constraint, free will, determinism, responsibility]
 Freedom *(Svaboda)*
 : a `Participant`'s independence from `Communication` that would coerce a change of its `Paradigm`.
 
-```aton
+```eton
 "Freedom" := <A> { c ➔ (Accessible[A][Z] ⊆ Accessible[A][c])[c] }
 ```
 
@@ -22,7 +22,7 @@ Freedom *(Svaboda)*
 Constraint *(Skuta)*
 : the set of `Communication` that limit the range of accessible `Plan` for a `Participant` `A`.
 
-```aton
+```eton
 "Constraint" := <A> { c ➔ (Accessible[A][Z] ⊄ Accessible[A][c])[c] }
 ```
 
@@ -33,7 +33,7 @@ Constraint *(Skuta)*
 Will *(Volia)*
 : the sustained commitment of an `Agent` to a `Goal` across shifting `Circumstances`.
 
-```aton
+```eton
 "Will" := Agent ⨉ Goal ⇒ Circumstances ⇒ Solution
 ```
 
@@ -44,7 +44,7 @@ Will *(Volia)*
 Free-Will *(Svabodnaja Volia\*)*
 : the claimed capacity of an `Agent` to select a `Solution` independent of its prior `State`.
 
-```aton
+```eton
 "Free-Will" :: COD[Free-Will] ⊆ Solution ; ∀s, t ∈ U: Free-Will[s] IS Free-Will[t]
 ```
 
@@ -55,7 +55,7 @@ Free-Will *(Svabodnaja Volia\*)*
 Determinism *(Pradvyznaqanasc\*)*
 : every `Transition`, including a `Solution`, follows necessarily from the prior `State` under fixed law.
 
-```aton
+```eton
 "Determinism" :: ∀s, t ∈ U: s IS t ⟹ Determinism[s] IS Determinism[t]
 ```
 
@@ -66,7 +66,7 @@ Determinism *(Pradvyznaqanasc\*)*
 Authorship-Illusion *(Maroka Dzejstva\*)*
 : the conscious sense of being the source of a `Solution` that was in fact produced unconsciously.
 
-```aton
+```eton
 "Authorship-Illusion" := Solution ⇒ Opinion
 ```
 
@@ -79,7 +79,7 @@ Authorship-Illusion *(Maroka Dzejstva\*)*
 Veto *(Zaborona\*)*
 : the proposed capacity to cancel an impulse after it surfaces — "free won't" rather than free will.
 
-```aton
+```eton
 "Veto" := Thought ⇒ {U, Z}
 ```
 
@@ -90,7 +90,7 @@ Veto *(Zaborona\*)*
 Forward-Responsibility *(Napieradnaja Adkaznasc\*)*
 : responsibility treated as a lever to change future `Behavior`, not as retributive blame for a freely chosen past act.
 
-```aton
+```eton
 "Forward-Responsibility" := Result ⇒ Behavior
 ```
 
@@ -101,7 +101,7 @@ Forward-Responsibility *(Napieradnaja Adkaznasc\*)*
 Computational-Irreducibility *(Nieskaratnasc Liku\*)*
 : the only way to learn what a `System` will do is to let it run; no shortcut predicts it.
 
-```aton
+```eton
 "Computational-Irreducibility" := System ⨉ Time ⇒ State
 ```
 

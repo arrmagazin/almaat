@@ -7,7 +7,7 @@ keywords: [structures, data-structures, trees, tries]
 Heap
 : any `Tree` whose every `Vertex` precedes its children under a `Total Order`.
 
-```aton
+```eton
 "Heap" :: Heap ∈ Tree ; ∀V ∈ Vertex[Heap]: ∀C ∈ children[V]: V ≤ C
 ```
 
@@ -18,7 +18,7 @@ Heap
 Balanced Tree<k>
 : any `Tree` whose `Root`-to-`Leaf` `Paths` differ in length by at most `k`.
 
-```aton
+```eton
 "BalancedTree" :: <k> BalancedTree ∈ Tree ; ∀P, P' ∈ Branch[BalancedTree]: |DOM[P]| ≤ |DOM[P']| + k
 ```
 
@@ -29,7 +29,7 @@ Balanced Tree<k>
 B-tree<m>
 : any `Balanced Tree` with `k` 0 whose `Fan-Out` lies between `m/2` and `m`.
 
-```aton
+```eton
 "BTree" :: <m> BTree ∈ BalancedTree[0] ; ∀V ∈ Vertex[BTree] ∖ Root[BTree]: m/2 ≤ |out[V]| ≤ m
 ```
 
@@ -40,7 +40,7 @@ B-tree<m>
 AVL Tree
 : any `Balanced Tree` with `k` 1 and binary `Fan-Out`, measured on subtree height.
 
-```aton
+```eton
 "AVL" :: AVL ∈ Tree ; ∀V ∈ Vertex[AVL]: |out[V]| ≤ 2 ; height[left[V]] ≤ height[right[V]] + 1 ; height[right[V]] ≤ height[left[V]] + 1
 ```
 
@@ -51,7 +51,7 @@ AVL Tree
 Red-Black Tree
 : any binary `Tree` two-colored so that every `Root`-to-`Leaf` `Path` carries equally many black `Vertex`, and no red `Vertex` has a red parent.
 
-```aton
+```eton
 "RB" :: RB ∈ Tree ; color: Vertex[RB] ⇒ {red, black} ; (∀P, P' ∈ Branch[RB]: |black[P]| IS |black[P']|) ; ∀V ∈ Vertex[RB]: ![color[V] IS red ∧ color[parent[V]] IS red]
 ```
 
@@ -62,7 +62,7 @@ Red-Black Tree
 Segment Tree<S, op>
 : any `Tree` whose `Vertex` are `Ranges` — the `Root` the whole `Range`, each `Vertex` the `Union` of its children's — carrying `op` folded over its own `Range`.
 
-```aton
+```eton
 "SegmentTree" :: <S, op> SegmentTree ∈ Tree ; Root = Range[0][|DOM[S]|] ; ∀V ∈ Vertex[SegmentTree]: V IS ⋃[children[V]] ; value[V] IS op[S.V]
 ```
 
@@ -73,7 +73,7 @@ Segment Tree<S, op>
 Fenwick Tree
 : `Array` whose cell `i` holds the `Add`-fold of the `Range` ending at `i` whose length is the lowest set bit of `i`.
 
-```aton
+```eton
 "Fenwick" := <S> { i ➔ Σj ∈ Range[i − lowbit[i]][i]: S[j] }
 ```
 
@@ -84,7 +84,7 @@ Fenwick Tree
 K-Tree<Signature>
 : any `Tree` over a `Signature` in which each level splits its `Points` on one `Axis`, cycling through the `Axes`.
 
-```aton
+```eton
 "KTree" :: <Signature> KTree ∈ Tree ; (∀d ∈ DOM[Signature]: split[level[d]] IS Axis[d]) ; ∀d ∈ Numerals: split[level[d + |DOM[Signature]|]] IS split[level[d]]
 ```
 
@@ -95,7 +95,7 @@ K-Tree<Signature>
 Trie
 : any `Tree` whose `Pairs` are labeled by `Letters` of an `Alphabet`, so each `Path` from the `Root` spells a `Word`.
 
-```aton
+```eton
 "Trie" :: <Alphabet> Trie ∈ Tree ; label: Trie ⇒ Alphabet
 ```
 
@@ -106,7 +106,7 @@ Trie
 Suffix Tree
 : any `Trie` holding every suffix of one `Word`.
 
-```aton
+```eton
 "SuffixTree" :: <Alphabet, w> SuffixTree ∈ Trie[Alphabet] ; COD[{ P ➔ label.P }.Branch[SuffixTree]] = COD[Suffix[w].Interval[|w|]]
 ```
 

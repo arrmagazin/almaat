@@ -1,13 +1,13 @@
 ---
 title: "Domain and Codomain"
-description: "Domain and Codomain of an Aton, the Function Space between two Sets, and the Universal and Existential Quantifiers over a Set."
+description: "Domain and Codomain of an Eton, the Function Space between two Sets, and the Universal and Existential Quantifiers over a Set."
 keywords: [sets, functions]
 ---
 
 Domain *(Pryjom)*
-: `Set` of the `Args` that get a `valent` `Spond` from an `Aton`.
+: `Set` of the `Args` that get a `valent` `Spond` from an `Eton`.
 
-```aton
+```eton
 "DOM" := <A> ::[A]
 ```
 
@@ -16,9 +16,9 @@ Domain *(Pryjom)*
 ---
 
 Codomain *(Vydaqa)*
-: `Set` of the `valent` `Sponds` of an `Aton`.
+: `Set` of the `valent` `Sponds` of an `Eton`.
 
-```aton
+```eton
 "COD" := <A> ::[{ y ➔ @[y].A }]
 ```
 
@@ -27,15 +27,15 @@ Codomain *(Vydaqa)*
 ---
 
 Function Space (`⇒`)
-: any `Aton` going *from* one `Set` *into* another: its `Domain` is the first, and its `Codomain` lies in the second.
+: any `Eton` going *from* one `Set` *into* another: its `Domain` is the first, and its `Codomain` lies in the second.
 
-```aton
+```eton
 "⇒" :: <X, Y> DOM[⇒] == X ; COD[⇒] ⊆ Y // infix X ⇒ Y
 ```
 
-*NOTE*: `A: T` is short for `A ∈ T` and binds loosest: `A: X ⇒ Y` is `A ∈ (X ⇒ Y)`. Every `Aton` goes from its `Domain` into its `Codomain`: `A: DOM[A] ⇒ COD[A]`.
+*NOTE*: `A: T` is short for `A ∈ T` and binds loosest: `A: X ⇒ Y` is `A ∈ (X ⇒ Y)`. Every `Eton` goes from its `Domain` into its `Codomain`: `A: DOM[A] ⇒ COD[A]`.
 
-*NOTE*: an `Aton` `K ⇒ V` as a `Map` goes from `Keys` into values: `K` carries a `KeyMask`, so no two entries share a `Key`. An `Array` is the `Map` whose `K` is an `Interval`; a dictionary is the `Map` whose `K` is a `Set` of `Words`.
+*NOTE*: an `Eton` `K ⇒ V` as a `Map` goes from `Keys` into values: `K` carries a `KeyMask`, so no two entries share a `Key`. An `Array` is the `Map` whose `K` is an `Interval`; a dictionary is the `Map` whose `K` is a `Set` of `Words`.
 
 *REF*: (category theory) **`Morphism`**, with no extra structure; (computing) **`Map`**.
 
@@ -46,7 +46,7 @@ Function Space (`⇒`)
 Universal Quantifier (`∀`)
 : a `Predicate` gives a `valent` `Spond` to every `Element` of a `Set`.
 
-```aton
+```eton
 "∀" := <S, P> S ⊆ DOM[P]
 ```
 
@@ -59,10 +59,10 @@ Universal Quantifier (`∀`)
 Existential Quantifier (`∃`)
 : a `Predicate` gives a `valent` `Spond` to at least one `Element` of a `Set`.
 
-```aton
+```eton
 "∃" := <S, P> ![DOM[P].S == Z]
 ```
 
-*NOTE*: `DOM[P].S` is the part of `S` that `P` passes. The short form is `∃x ∈ S: φ`, as for `∀`; over every `Aton` the `Set` is `Proston`: `∃x ∈ U: φ`.
+*NOTE*: `DOM[P].S` is the part of `S` that `P` passes. The short form is `∃x ∈ S: φ`, as for `∀`; over every `Eton` the `Set` is `Proston`: `∃x ∈ U: φ`.
 
 *REF*: (predicate logic) bounded existential quantification.

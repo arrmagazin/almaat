@@ -7,7 +7,7 @@ keywords: [reality, circuit, markov]
 Circuit *(Dvigun)*
 : any `Set` of `CompleteGroup` with same-sized `Contexts` under `Normalization`.
 
-```aton
+```eton
 "Circuit" :: CompleteGroup[Circuit] ; Normalization[Circuit]
 ```
 
@@ -18,7 +18,7 @@ Circuit *(Dvigun)*
 memoryless
 : any `Circuit` whose distribution depends only on the present `State`, not on prior history.
 
-```aton
+```eton
 "memoryless" :: ∀i ∈ Time: Pc[⋂[COD[memoryless.Interval[i + 1]]]][memoryless[i + 1]] = Pc[memoryless[i]][memoryless[i + 1]]
 ```
 
@@ -29,7 +29,7 @@ memoryless
 context-free
 : a `Circuit` whose distribution does not depend on the `Context` at all — for all `Conditional Events` with the same `Event`, the `Probability` is the same.
 
-```aton
+```eton
 "context-free" :: context-free ∈ Circuit ; ∀c, d, A ∈ U: context-free[c][A] = context-free[d][A]
 ```
 
@@ -40,7 +40,7 @@ context-free
 TransitionMatrix *(Mantra Perexodaw\*)*
 : any `Stochastic Matrix` of transition probabilities between `State`s.
 
-```aton
+```eton
 "TransitionMatrix" :: ∀i ∈ DOM[TransitionMatrix]: (Σk ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][k]) IS 1 ; ∀j ∈ DOM[TransitionMatrix[i]]: TransitionMatrix[i][j] = Pc[i][j]
 ```
 
@@ -51,7 +51,7 @@ TransitionMatrix *(Mantra Perexodaw\*)*
 deterministic
 : any `Circuit` whose distribution is a `Point Mass` — one `State` carries all the probability.
 
-```aton
+```eton
 "deterministic" :: { i ➔ |support[deterministic[i]]| IS 1 }
 ```
 
@@ -60,7 +60,7 @@ deterministic
 periodic
 : any `Circuit` that is a `Flow` composed of infinite repetitions of a `Plan`.
 
-```aton
+```eton
 "periodic" :: ∃m ∈ Ray[1]: ∃k ∈ Time: ∀n ∈ Ray[k + 1]: periodic[m + n] IS periodic[n]
 ```
 

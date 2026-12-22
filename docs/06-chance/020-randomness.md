@@ -7,20 +7,20 @@ keywords: [chance, probability, random variable]
 ## Random Variables
 
 Random Variable / RV *(Vypadkovaja Veliqynia\*)*
-: any `Aton` *from* the `SampleSpace` *into* the `Rationals`.
+: any `Eton` *from* the `SampleSpace` *into* the `Rationals`.
 
-```aton
+```eton
 "RandomVariable" := SampleSpace ⇒ ℚ
 ```
 
-*NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Aton` is not. For `X ∈ RandomVariable`, its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `CompleteGroup` of the `Events` `DOM[@[x].X]`, short `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Aton` is measurable.
+*NOTE*: a numeric reading of each `Outcome`; the `Outcome` is random, the `Eton` is not. For `X ∈ RandomVariable`, its `Taxon` — the `Cluster` of the `SampleSpace` by shared value — is the `CompleteGroup` of the `Events` `DOM[@[x].X]`, short `{X = x}`. Classically a measurable function into ℝ; on a discrete `SampleSpace` every `Eton` is measurable.
 
 ---
 
 Indicator Variable *(Indykatarnaja Veliqynia\*)*
 : `Random Variable` responding with 1 on an `Event` and 0 outside it.
 
-```aton
+```eton
 "𝟙" := <A, ω ∈ SampleSpace> { U ➔ 1 | * ➔ 0 }[ω ∈ A]
 ```
 
@@ -31,7 +31,7 @@ Indicator Variable *(Indykatarnaja Veliqynia\*)*
 Distribution *(Razmerkavanne\*)*
 : the `Probability Distribution` a `Random Variable` induces over its `Taxon`.
 
-```aton
+```eton
 "Dist" := <X> { x ➔ P[DOM[@[x].X]] }
 ```
 
@@ -42,7 +42,7 @@ Distribution *(Razmerkavanne\*)*
 Joint Distribution *(Sumesnae Razmerkavanne\*)*
 : the `Distribution` of a `Tuple` of `Random Variables`, over the pairwise `Intersections` of their `Taxons`.
 
-```aton
+```eton
 "JointDist" := <X,Y> {
   | (x, y) ➔ P[DOM[@[x].X] ∩ DOM[@[y].Y]]
   | * ➔ Z
@@ -56,7 +56,7 @@ Joint Distribution *(Sumesnae Razmerkavanne\*)*
 Expected Value / Mean *(Qakanae Znaqenne\*)*
 : the `Probability`-weighted sum of the values of a `Random Variable`.
 
-```aton
+```eton
 "E" := <X> Σx ∈ COD[X]: x × Dist[X][x]
 ```
 
@@ -67,7 +67,7 @@ Expected Value / Mean *(Qakanae Znaqenne\*)*
 Variance *(Dyspersija\*)*
 : the `Expected Value` of the squared deviation from the `Expected Value`.
 
-```aton
+```eton
 "Var" := <X> E[(X − E[X])²] // equal to E[X²] − E[X]²
 ```
 
@@ -78,7 +78,7 @@ Variance *(Dyspersija\*)*
 Standard Deviation *(Standartnae Adxilenne\*)*
 : the square root of the `Variance`.
 
-```aton
+```eton
 "SD" := <X> √Var[X]
 ```
 
@@ -89,7 +89,7 @@ Standard Deviation *(Standartnae Adxilenne\*)*
 Covariance *(Kavaryjacyja\*)*
 : the `Expected Value` of the product of two deviations.
 
-```aton
+```eton
 "Cov" := <X, Y> E[(X − E[X]) × (Y − E[Y])] // equal to E[X × Y] − E[X] × E[Y]
 ```
 

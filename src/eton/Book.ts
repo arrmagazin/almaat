@@ -1,7 +1,7 @@
-// The named Atons of a book's formulas, read from the ```aton fences of its pages.
+// The named Etons of a book's formulas, read from the ```eton fences of its pages.
 
 import { readFileSync } from "node:fs";
-import { Aton } from "./Aton";
+import { Eton } from "./Eton";
 import { Converter } from "./Converter";
 import { formulasOf } from "./formulasOf";
 import { defTerm } from "./impl/defTerm";
@@ -10,12 +10,12 @@ import { toTerm } from "./impl/toTerm";
 import { Parser } from "./Parser";
 import type { Def, Term } from "./types";
 
-/** The named Atons of a set of formulas, and the formulas that did not parse (one with no head among them). */
+/** The named Etons of a set of formulas, and the formulas that did not parse (one with no head among them). */
 export class Book {
   readonly defs = new Map<string, Term>();
   readonly failed: { line: string; error: string }[] = [];
   private readonly globals = new Set<string>();
-  private readonly atons = new Map<string, Aton>();
+  private readonly etons = new Map<string, Eton>();
   readonly convert = new Converter(this.defs);
 
   constructor(lines: string[] = []) {
@@ -52,16 +52,16 @@ export class Book {
     }
   }
 
-  /** The Aton an expression names: `U[x]`, `{ a ➔ a }`, `A IS B`. */
-  aton(src: string): Aton {
+  /** The Eton an expression names: `U[x]`, `{ a ➔ a }`, `A IS B`. */
+  eton(src: string): Eton {
     return this.of(toTerm(Parser.expr(src), this.globals));
   }
 
-  /** One instance per α-class: α-equivalent terms give the same Aton. */
-  of(term: Term): Aton {
+  /** One instance per α-class: α-equivalent terms give the same Eton. */
+  of(term: Term): Eton {
     const k = key(term);
-    let a = this.atons.get(k);
-    if (!a) this.atons.set(k, (a = new Aton(this, term)));
+    let a = this.etons.get(k);
+    if (!a) this.etons.set(k, (a = new Eton(this, term)));
     return a;
   }
 }

@@ -8,11 +8,11 @@ Model how a human thinks on one formal base. Each term is defined from earlier o
 
 ## What It Is
 
-A book in markdown under [docs/](docs/index.md). It builds every term from the `Aton`, a function in the most basic sense, as in the λ-calculus. The sections follow that order:
+A book in markdown under [docs/](docs/index.md). It builds every term from the `Eton`, a function in the most basic sense, as in the λ-calculus. The sections follow that order:
 
 | Section | Builds |
 | --- | --- |
-| **01 Aton** | The primitive, composition, truth values |
+| **01 Eton** | The primitive, composition, truth values |
 | **02 Sets** | Sets, subsets, domains, collections |
 | **03 Numbers** | Numerals, sequences, counting, integers to complex numbers |
 | **04 Structures** | Graphs, categories, signatures, laws, algebras, data structures |
@@ -25,8 +25,8 @@ A book in markdown under [docs/](docs/index.md). It builds every term from the `
 ## How It Works
 
 - **One source.** The markdown builds the site, the EPUB and the PDF.
-- **One term, one definition.** Each term has a definition line and a formula in the [Aton notation](docs/01-aton/000-notation.md). A `*REF*` line names the matching concept of an established theory.
-- **Checked formulas.** `src/aton/` parses every formula and runs the core pages as tests. `npm run gates` runs these checks with the link, index and term checks.
+- **One term, one definition.** Each term has a definition line and a formula in the [Eton notation](docs/01-eton/000-notation.md). A `*REF*` line names the matching concept of an established theory.
+- **Checked formulas.** `src/eton/` parses every formula and runs the core pages as tests. `npm run gates` runs these checks with the link, index and term checks.
 
 ## Goals
 

@@ -11,7 +11,7 @@ The standard algebras built on `Structure`: each a `Set` under one or two `Opera
 Magma / Groupoid
 : any `Structure` with a single binary `Operation`.
 
-```aton
+```eton
 "Magma" :: <O> O: Magma ⨉ Magma ⇒ Magma
 ```
 
@@ -20,7 +20,7 @@ Magma / Groupoid
 Quasi-group
 : any `Magma` under the Latin square law.
 
-```aton
+```eton
 "Quasi-group" :: <O> Quasi-group ∈ Magma[O] ; LatinSquare[O][Quasi-group]
 ```
 
@@ -29,7 +29,7 @@ Quasi-group
 Loop
 : any `Quasi-group` with identity.
 
-```aton
+```eton
 "Loop" :: <O> Loop ∈ Quasi-group[O] ; Neutral[O][Loop]
 ```
 
@@ -38,7 +38,7 @@ Loop
 Semi-group
 : any `associative` `Magma`.
 
-```aton
+```eton
 "Semi-group" :: <O> Semi-group ∈ Magma[O] ; Associative[O][Semi-group]
 ```
 
@@ -49,7 +49,7 @@ Semi-group
 Semi-lattice
 : any idempotent and commutative `Semi-group`.
 
-```aton
+```eton
 "Semi-lattice" :: <O> Semi-lattice ∈ Semi-group[O] ; Idempotent[O][Semi-lattice] ; Commutative[O][Semi-lattice]
 ```
 
@@ -58,7 +58,7 @@ Semi-lattice
 Monoid
 : any `Semi-group` with an `Identity` on both sides.
 
-```aton
+```eton
 "Monoid" :: <O> Monoid ∈ Semi-group[O] ; Neutral[O][Monoid]
 ```
 
@@ -67,7 +67,7 @@ Monoid
 Group
 : any `Monoid` with an `inverse` (LR-inverse).
 
-```aton
+```eton
 "Group" :: <O> Group ∈ Monoid[O] ; Invertible[O][Group]
 ```
 
@@ -76,7 +76,7 @@ Group
 Abelian Group
 : any `Group` with commutative `sum`.
 
-```aton
+```eton
 "AbelianGroup" :: <O> AbelianGroup ∈ Group[O] ; Commutative[O][AbelianGroup]
 ```
 
@@ -85,7 +85,7 @@ Abelian Group
 Ringoid
 : any `Set` with `add` and `multiply`, multiplication distributing over addition.
 
-```aton
+```eton
 "Ringoid" :: <add, mul> Distributive[mul][add][Ringoid]
 ```
 
@@ -94,7 +94,7 @@ Ringoid
 Semiring
 : any `Ringoid` that is also a `Monoid` under each `Operation`.
 
-```aton
+```eton
 "Semiring" :: <add, mul> Semiring ∈ Ringoid[add][mul] ; Semiring ∈ Monoid[add] ; Semiring ∈ Monoid[mul]
 ```
 
@@ -103,7 +103,7 @@ Semiring
 Near-ring
 : any `Set` whose `add` is a `Group` and whose `multiply` is a `Semi-group`, distributing on one side only.
 
-```aton
+```eton
 "Near-ring" :: <add, mul> Near-ring ∈ Ringoid[add][mul] ; Near-ring ∈ Group[add] ; Near-ring ∈ Semi-group[mul]
 ```
 
@@ -112,7 +112,7 @@ Near-ring
 Ring
 : any `Semiring` whose `add` is an `Abelian Group`.
 
-```aton
+```eton
 "Ring" :: <add, mul> Ring ∈ Semiring[add][mul] ; Ring ∈ AbelianGroup[add]
 ```
 
@@ -121,7 +121,7 @@ Ring
 Boolean Ring
 : any commutative `Ring` with idempotent multiplication.
 
-```aton
+```eton
 "BooleanRing" :: <add, mul> BooleanRing ∈ Ring[add][mul] ; Commutative[mul][BooleanRing] ; Idempotent[mul][BooleanRing]
 ```
 
@@ -130,7 +130,7 @@ Boolean Ring
 Algebraic Field
 : any commutative `Ring` with a multiplicative `inverse` for every nonzero element.
 
-```aton
+```eton
 "AlgebraicField" :: <add, mul> AlgebraicField ∈ Ring[add][mul] ; AlgebraicField ∖ @[0] ∈ AbelianGroup[mul]
 ```
 
@@ -139,7 +139,7 @@ Algebraic Field
 Lattice
 : any `Set` under a `PartialOrder`, with `∧` (meet, infimum) and `∨` (join, supremum).
 
-```aton
+```eton
 "Lattice" :: <meet, join> Lattice ∈ Semi-lattice[meet] ; Lattice ∈ Semi-lattice[join] ; Absorption[meet][join][Lattice]
 ```
 
@@ -148,7 +148,7 @@ Lattice
 Complete Lattice
 : any `Lattice` with arbitrary meets and joins.
 
-```aton
+```eton
 "CompleteLattice" :: <meet, join> CompleteLattice ∈ Lattice[meet][join] ; ∀K ∈ PowerSet[CompleteLattice]: {⋀[K], ⋁[K]} ⊆ CompleteLattice
 ```
 
@@ -157,7 +157,7 @@ Complete Lattice
 Bounded Lattice
 : any `Lattice` with `1` (greatest, top) and `0` (least, bottom).
 
-```aton
+```eton
 "BoundedLattice" :: <meet, join> BoundedLattice ∈ Lattice[meet][join] ; ∀x ∈ BoundedLattice: 0 ≤ x ≤ 1
 ```
 
@@ -166,7 +166,7 @@ Bounded Lattice
 Complemented Lattice
 : any `Bounded Lattice` with a unary complement `compl`.
 
-```aton
+```eton
 "ComplementedLattice" :: <meet, join, compl> ComplementedLattice ∈ BoundedLattice[meet][join] ; ∀a ∈ ComplementedLattice: join[(a, compl[a])] = 1 ; meet[(a, compl[a])] = 0
 ```
 
@@ -175,7 +175,7 @@ Complemented Lattice
 Distributive Lattice
 : any `Lattice` where meet and join distribute over each other.
 
-```aton
+```eton
 "DistributiveLattice" :: <meet, join> DistributiveLattice ∈ Lattice[meet][join] ; Distributive[meet][join][DistributiveLattice]
 ```
 
@@ -184,6 +184,6 @@ Distributive Lattice
 Boolean Algebra
 : any `Complemented Lattice` that is also a `Distributive Lattice`.
 
-```aton
+```eton
 "BooleanAlgebra" :: <meet, join, compl> BooleanAlgebra ∈ ComplementedLattice[meet][join][compl] ; BooleanAlgebra ∈ DistributiveLattice[meet][join]
 ```

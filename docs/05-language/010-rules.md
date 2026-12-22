@@ -7,7 +7,7 @@ keywords: [language]
 Rule *(Pravilo)*
 : `Pair` of `Words` from same `Dictionary`.
 
-```aton
+```eton
 "Rule" := <Dictionary> Dictionary ⨉ Dictionary
 ```
 
@@ -16,7 +16,7 @@ Rule *(Pravilo)*
 Grammar *(Pravapis)*
 : `Graph` of `Rules` on given `Dictionary`.
 
-```aton
+```eton
 "Grammar" :: <Dictionary> Grammar ⊆ Rule[Dictionary]
 ```
 
@@ -25,7 +25,7 @@ Grammar *(Pravapis)*
 Rewriting *(Perapis\*)*
 : `Graph` of every `Pair` that applies a `Rule` of the `Grammar` inside a `Word`, keeping the `Letters` before and after it.
 
-```aton
+```eton
 "Rewriting" := <G> COD[{
   | (r, w, i) ➔ (r[0] == Suffix[w][i].DOM[r[0]])[(w, w.Interval[i] ⧺ r[1] ⧺ Suffix[w][i + |DOM[r[0]]|])]
   | * ➔ Z
@@ -39,6 +39,6 @@ Rewriting *(Perapis\*)*
 Conclusion *(Vyvod)*
 : `Pair` of the first `Subject` and the last `Object` of some `Path` in the `Rewriting` of a given `Grammar`.
 
-```aton
+```eton
 "Conclusion" := <Grammar> COD[{ p ➔ (p[0][0], p[|DOM[p]| − 1][1]) }.Paths[Rewriting[Grammar]]]
 ```

@@ -7,7 +7,7 @@ keywords: [structures, graphs]
 Graph *(Tiaga)*
 : any `Mesh` that holds none of its own `Vertex`: no `Pair` of it is also its `Subject` or `Object`.
 
-```aton
+```eton
 "Graph" :: Graph ∈ Mesh ; Graph.Vertex[Graph] == Z
 ```
 
@@ -16,7 +16,7 @@ Graph *(Tiaga)*
 Path *(Cug)*
 : any `Tuple` of `Pairs` of a `Graph`, each starting where the one before ends.
 
-```aton
+```eton
 "Paths" :: <G> { i ➔ Paths ∈ List[G] ; i + 1 ∈ DOM[Paths] ⟹ Paths[i][1] == Paths[i + 1][0] }
 
 "Path" :: <G,A,B> Path ∈ Paths[G] ; Path[0][0] ∈ A ; Path[|DOM[Path]| − 1][1] ∈ B
@@ -29,7 +29,7 @@ Path *(Cug)*
 Cycle *(Kola)*
 : any `Path` that ends at its own starting `Vertex`.
 
-```aton
+```eton
 "Cycle" :: <G> Cycle ∈ Paths[G] ; Cycle[0][0] == Cycle[|DOM[Cycle]| − 1][1]
 ```
 
@@ -40,7 +40,7 @@ Cycle *(Kola)*
 Tree *(Dreva)*
 : `Graph` with exactly one `Root`, exactly one ingoing `Pair` into every other `Vertex`, and no `Cycle`.
 
-```aton
+```eton
 "Tree" :: Tree ∈ Graph ; |Root[Tree]| == 1 ; |Tree| == |Vertex[Tree]| − 1 ; Cycle[Tree] == Z
 ```
 
@@ -51,7 +51,7 @@ Tree *(Dreva)*
 Branch
 : `Set` of the `Paths` of a `Tree` from its `Root` to a `Leaf`.
 
-```aton
+```eton
 "Branch" := <T> Path[T][Root[T]][Leaf[T]]
 ```
 
@@ -60,15 +60,15 @@ Branch
 Connected Graph
 : `Graph` in which, however its `Vertex` are split into two non-empty parts, some `Pair` joins the parts.
 
-```aton
+```eton
 "Connected" :: Connected ∈ Graph ; ∀S ∈ PowerSet[Vertex[Connected]]: (|S| > 0 ∧ |Vertex[Connected] ∖ S| > 0) ⟹ ∃a ∈ Connected: ![(a[0] ∈ S) == (a[1] ∈ S)]
 ```
 
 ---
 
 Functional Graph (Mapping)
-: `Graph` with at most one outgoing `Pair` per `Vertex`; it *is* the `Aton` responding to each `x` with single `y`.
+: `Graph` with at most one outgoing `Pair` per `Vertex`; it *is* the `Eton` responding to each `x` with single `y`.
 
-```aton
+```eton
 "Functional" :: Functional ∈ Graph ; { v ➔ |Outgoing[Functional][v]| ≤ 1 }
 ```

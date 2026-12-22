@@ -1,6 +1,6 @@
-// α, β and η conversion, and Sameness, as `docs/01-aton/015-compare.md` states them.
+// α, β and η conversion, and Sameness, as `docs/01-eton/015-compare.md` states them.
 // - α: free, since `key` ignores bound names.
-// - β: a literal applied to an Arg gives the response of its first matching pattern; a named Aton
+// - β: a literal applied to an Arg gives the response of its first matching pattern; a named Eton
 //   unfolds to its formula when applied, and stays folded when that leads nowhere.
 // - η: `{ x ➔ f[x] }` is `f` when `x` is not free in `f`.
 // - `same` is `IS`: `true` once both become the same text, `false` once both are reached and still
@@ -29,7 +29,7 @@ const Z: Term = { t: "ref", name: "Z" };
 export class Converter {
   /** Fresh names that stand for the Arg of two literals under comparison. */
   private readonly rigid = new Set<string>();
-  /** Per fresh name, the keys of the Atons it is known not to be. */
+  /** Per fresh name, the keys of the Etons it is known not to be. */
   private readonly unlike = new Map<string, Set<string>>();
   /** Pattern tests on a fresh name that could not be decided: the cases to split on. */
   private readonly blocked: { name: string; term: Term }[] = [];
@@ -47,7 +47,7 @@ export class Converter {
   /** Whether a name is defined: a digit is. */
   private readonly known = (name: string): boolean => this.defs.has(name) || DIGITS.test(name);
 
-  /** Reduces the head until no rule applies: β on a literal, or unfolding a named Aton. */
+  /** Reduces the head until no rule applies: β on a literal, or unfolding a named Eton. */
   whnf(t: Term, fuel: Fuel): Term {
     let [h, args] = spine(t);
     while (args.length > 0) {
@@ -235,7 +235,7 @@ export class Converter {
     return not(a, b) || not(b, a);
   }
 
-  /** Records an undecided test of a fresh name against a closed Aton, to split on. */
+  /** Records an undecided test of a fresh name against a closed Eton, to split on. */
   private block(a: Term, b: Term): void {
     for (const [n, other] of [
       [a, b],
@@ -265,7 +265,7 @@ export class Converter {
     }
   }
 
-  /** Compares two normal forms; a named Aton unfolds to its formula when the texts differ. */
+  /** Compares two normal forms; a named Eton unfolds to its formula when the texts differ. */
   private eq(a: Term, b: Term, fuel: Fuel, depth = 0, bound = new Set<string>()): Same {
     if (key(a) === key(b)) return true;
     for (const [x, y] of [
@@ -441,7 +441,7 @@ function closed(t: Term, rigid: Set<string>, depth = 0): boolean {
   }
 }
 
-/** Puts a closed Aton in place of a fresh name: the `*is*` case of a split. */
+/** Puts a closed Eton in place of a fresh name: the `*is*` case of a split. */
 function put(t: Term, at: { name: string; term: Term }): Term {
   switch (t.t) {
     case "ref":

@@ -7,10 +7,10 @@ colors:
   base-300: "oklch(90.5% 0.012 85)"    # hairlines, borders
   base-content: "oklch(23% 0.01 70)"   # ink
   primary: "oklch(42% 0.11 255)"       # ink blue: links, the current page, actions
-  secondary: "oklch(47% 0.09 225)"     # cyan: Aton text, term code spans
-  error: "oklch(50% 0.18 22)"          # rose: Aton heads
-  warning: "oklch(52% 0.12 75)"        # ochre: Aton brackets
-  accent: "oklch(50% 0.17 350)"        # pink: Aton symbols
+  secondary: "oklch(47% 0.09 225)"     # cyan: Eton text, term code spans
+  error: "oklch(50% 0.18 22)"          # rose: Eton heads
+  warning: "oklch(52% 0.12 75)"        # ochre: Eton brackets
+  accent: "oklch(50% 0.17 350)"        # pink: Eton symbols
 fonts: { display: Crimson Pro, text: Atkinson Hyperlegible, code: JetBrains Mono }
 radius: { box: 0.375rem, field: 0.25rem }
 depth: 0
@@ -22,7 +22,7 @@ Tokens live in `index.css` (the `treatise` DaisyUI theme and `@theme`); keep the
 
 ## Overview
 
-The Treatise: the book reads like a printed work of philosophy. Ink on a near-white paper, a book serif for terms and headings, one ink-blue accent, hairline rules in place of boxes. It fits the book's purpose, a theory of human thinking built term by term: the definition is the content, and nothing competes with it. The Aton formulas are the one coloured element on the page.
+The Treatise: the book reads like a printed work of philosophy. Ink on a near-white paper, a book serif for terms and headings, one ink-blue accent, hairline rules in place of boxes. It fits the book's purpose, a theory of human thinking built term by term: the definition is the content, and nothing competes with it. The Eton formulas are the one coloured element on the page.
 
 ## Layout
 
@@ -47,14 +47,14 @@ The layout comes from `arrmatura-books`, shared with the other books; almaat cha
 | --- | --- | --- |
 | Display | Crimson Pro | Site title, markdown headings, section bars, definition terms (`dt`, 1.5rem, ink) |
 | Text | Atkinson Hyperlegible | Running text, definitions at 1rem, the sidebar |
-| Code | JetBrains Mono | Aton fences, term code spans |
+| Code | JetBrains Mono | Eton fences, term code spans |
 
 A gloss `*(Name)*` after a term sets in the display italic. No tracking on headings.
 
 ## Colour
 
 - Ink for every heading and term; `primary` marks links, the current page and actions only.
-- The Aton fences keep the hues of the old dark theme, each deepened to read on paper. They come from theme roles (`SCOPE_CLASSES` in `arrmatura-markdown/src/utils/highlight.ts`), so a new theme must keep them:
+- The Eton fences keep the hues of the old dark theme, each deepened to read on paper. They come from theme roles (`SCOPE_CLASSES` in `arrmatura-markdown/src/utils/highlight.ts`), so a new theme must keep them:
 
 | Token | Role | Hue |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ A gloss `*(Name)*` after a term sets in the display italic. No tracking on headi
 - ✅ Theme tokens only; a look change goes into `index.css`, never into the shared libs' templates.
 - ✅ Hairlines (`base-300`) between sections; one surface grade per level.
 - ⛔ Side stripes on section bars, glass, glows, gradients, wide letter-spacing on serif headings.
-- ⛔ A second accent: the formula hues stay inside the Aton fences and term code spans.
+- ⛔ A second accent: the formula hues stay inside the Eton fences and term code spans.
 
 ## Responsive
 

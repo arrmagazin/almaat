@@ -9,7 +9,7 @@ keywords: [numbers, sequences]
 Interval *(Dlina)*
 : `Set` of all `Numbers` less than `N`.
 
-```aton
+```eton
 "Interval" := <N> { i ➔ (i < N)[i] } // short {i < N}
 ```
 
@@ -18,7 +18,7 @@ Interval *(Dlina)*
 Ray *(Promenj)*
 : `Set` of all `Numbers` not less than `N`.
 
-```aton
+```eton
 "Ray" := <N> { i ➔ (i ≥ N)[i] } // short {i ≥ N}
 ```
 
@@ -27,16 +27,16 @@ Ray *(Promenj)*
 Range *(Adrezok)*
 : `Set` of all `Numbers` strictly greater than `N` and at most `M`, with `N < M`.
 
-```aton
+```eton
 "Range" := <N, M> { i ➔ (N < i ≤ M)[i] } // short {N < i ≤ M}
 ```
 
 ## Tuple and Queue
 
 Tuple *(Radok)*
-: any `Aton` over `Interval`.
+: any `Eton` over `Interval`.
 
-```aton
+```eton
 "Tuple" :: <N, S> DOM[Tuple] == Interval[N] ; COD[Tuple] ⊆ S // short {i < N} ⇒ S
 ```
 
@@ -47,7 +47,7 @@ Tuple *(Radok)*
 Cardinality
 : the `Number` of `Elements` of a finite `Set`: the length of a `Tuple` that lists each of them once.
 
-```aton
+```eton
 "Cardinality" := <S> ι[{ N ➔ (N ∈ Numerals ; ![Tuple[N][S] ∩ Injective ∩ Surjective[S] == Z])[N] }]
 ```
 
@@ -58,7 +58,7 @@ Cardinality
 List
 : any `Tuple` over a given `Set`, of any length.
 
-```aton
+```eton
 "List" :: <S> List ∈ Tuple[|DOM[List]|][S]
 ```
 
@@ -71,16 +71,16 @@ List
 Vector
 : `Tuple` of `Numbers`.
 
-```aton
+```eton
 "Vector" := <N> {i < N} ⇒ Numerals
 ```
 
 ---
 
 Queue *(Qerga)*
-: any `Aton` over `Ray`.
+: any `Eton` over `Ray`.
 
-```aton
+```eton
 "Queue" :: <N, S> DOM[Queue] == Ray[N] ; COD[Queue] ⊆ S // short {i ≥ N} ⇒ S
 ```
 
@@ -89,7 +89,7 @@ Queue *(Qerga)*
 Mask
 : any `Predicate` over `{i < N}`: `Proston` at the places it picks, `Puston` at the rest.
 
-```aton
+```eton
 "Mask" :: <N> Mask ∈ Predicate ; DOM[Mask] ⊆ Interval[N]
 ```
 
@@ -98,7 +98,7 @@ Mask
 Rank
 : any `Tuple` that lists a `Set` of `Numbers` in ascending order.
 
-```aton
+```eton
 "Rank" :: <D> Rank: {i < |D|} ⇒ D ; ∀i, j ∈ Interval[|D|]: i < j ⟹ Rank[i] < Rank[j]
 ```
 
@@ -107,7 +107,7 @@ Rank
 Slice *(Zrez)*
 : `Tuple` of the entries of a `Tuple` at the places a `Mask` picks, in order.
 
-```aton
+```eton
 "Slice" := <M, T> T.ι[Rank[DOM[M]]]
 ```
 
@@ -118,7 +118,7 @@ Slice *(Zrez)*
 Tuple Space
 : `Set` of `Tuples` shared between participants and read by `Mask` rather than by `Key`.
 
-```aton
+```eton
 "read" := <S, Mask, pattern, t ∈ S> (Slice[Mask][t] IS pattern)[t]
 ```
 
@@ -129,7 +129,7 @@ Tuple Space
 Concatenation *(Zluqenne)*
 : `Tuple` that runs through one `Tuple`, then through another.
 
-```aton
+```eton
 "⧺" := <a,b> Interval[|DOM[a]|] ? a : { i ➔ b[i − |DOM[a]|] } // short a ⧺ b
 ```
 
@@ -140,7 +140,7 @@ Concatenation *(Zluqenne)*
 Suffix
 : `Tuple` that runs through a `Tuple` from a given place to its end.
 
-```aton
+```eton
 "Suffix" := <a, i> { k ➔ a[i + k] }
 ```
 
@@ -151,7 +151,7 @@ Suffix
 Matrix (2D-array) *(Mantra)*
 : any `Tuple` of `Tuples`.
 
-```aton
+```eton
 "Matrix" := <n> {i < n} ⇒ List[U]
 ```
 
@@ -160,7 +160,7 @@ Matrix (2D-array) *(Mantra)*
 Flat *(Sklejka)*
 : a `Tuple` built from a `Matrix` by joining its rows end to end.
 
-```aton
+```eton
 "⊕" := {
   | Z ➔ Z
   | m ➔ ⊕[m.Interval[|DOM[m]| − 1]] ⧺ m[|DOM[m]| − 1]
@@ -172,9 +172,9 @@ Flat *(Sklejka)*
 ## Currying
 
 Currying
-: `Aton` that turns an `Aton` over `Interval[2]` into one that responds to `x` with another `Aton` awaiting `y`.
+: `Eton` that turns an `Eton` over `Interval[2]` into one that responds to `x` with another `Eton` awaiting `y`.
 
-```aton
+```eton
 "curry" := <A> {
   x ➔ {
     y ➔ A[(x, y)]
@@ -182,6 +182,6 @@ Currying
 }
 ```
 
-*NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Atons`.
+*NOTE*: both forms give the same `Spond`: `curry[A][x][y] IS A[(x, y)]`. `Currying` unfolds any arity into a chain of single-`Arg` `Etons`.
 
-*NOTE*: a family is curried already, so `A[C]` fixes its first parameter to `C`; an `Aton` over `Tuples` takes `curry[A]` first.
+*NOTE*: a family is curried already, so `A[C]` fixes its first parameter to `C`; an `Eton` over `Tuples` takes `curry[A]` first.

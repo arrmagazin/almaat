@@ -9,7 +9,7 @@ keywords: [reality, process, flow, ergodic]
 Future<State> *(Majbutnee)*
 : `Set` of `State` accessible from a given `State`.
 
-```aton
+```eton
 "Future" := <s> { x ➔ (∃k ∈ Time: T^k[s][x] > 0)[x] }
 ```
 
@@ -18,7 +18,7 @@ Future<State> *(Majbutnee)*
 Absorbing State *(Krant)*
 : any `State` whose `Circuit` distribution is the `Point Mass` on itself — once entered, never left.
 
-```aton
+```eton
 "AbsorbingState" :: Circuit[AbsorbingState] = δ[AbsorbingState] ; Pc[AbsorbingState][AbsorbingState] = 1 ; TransitionMatrix[AbsorbingState][AbsorbingState] = 1
 ```
 
@@ -29,7 +29,7 @@ Absorbing State *(Krant)*
 Bifurcation *(Razvoda\*)*
 : any `State` whose `Circuit` distribution has more than one `State` in its `Support`.
 
-```aton
+```eton
 "Bifurcation" :: |support[Circuit[Bifurcation]]| > 1
 ```
 
@@ -40,7 +40,7 @@ Bifurcation *(Razvoda\*)*
 Recurrent *(Zvarotny\*)*
 : any `State` returned to with probability 1.
 
-```aton
+```eton
 "Recurrent" :: Pc[Recurrent][Return[Recurrent]] = 1
 ```
 
@@ -51,7 +51,7 @@ Recurrent *(Zvarotny\*)*
 Transient *(Perexodny\*)*
 : any `State` eventually abandoned — returned to with probability less than 1.
 
-```aton
+```eton
 "Transient" :: Pc[Transient][Return[Transient]] < 1
 ```
 
@@ -62,7 +62,7 @@ Transient *(Perexodny\*)*
 Stationary Distribution *(Stalae Razmerkavanne\*)*
 : any `Probability Distribution` over `State` left unchanged by the `Circuit`'s `TransitionMatrix` `T`.
 
-```aton
+```eton
 "Stationary" :: <T> (Σi ∈ DOM[Stationary]: Stationary[i]) = 1 ; ∀j ∈ DOM[Stationary]: (Σi ∈ DOM[Stationary]: Stationary[i] × T[i][j]) IS Stationary[j]
 ```
 
@@ -73,7 +73,7 @@ Stationary Distribution *(Stalae Razmerkavanne\*)*
 Ergodic *(Ergadyqny\*)*
 : any `Flow` that converges to a unique `Stationary Distribution` regardless of the starting `State`.
 
-```aton
+```eton
 "Ergodic" :: <π> ∀i ∈ DOM[Ergodic]: Lim[{ k ➔ Ergodic^k[i] }] IS π
 ```
 

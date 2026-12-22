@@ -7,9 +7,9 @@ keywords: [structures, meshes]
 ## Definitions
 
 Pair
-: any `Tuple` of two `valent` `Atons`.
+: any `Tuple` of two `valent` `Etons`.
 
-```aton
+```eton
 "Pair" := {i < 2} ⇒ U
 ```
 
@@ -20,7 +20,7 @@ Pair
 Mesh *(Klubok)*
 : any `Set` of `Pairs`.
 
-```aton
+```eton
 "Mesh" :: Mesh ⊆ Pair
 ```
 
@@ -29,7 +29,7 @@ Mesh *(Klubok)*
 Vertex *(Styk)*
 : one of `Arg` or `Spond` of `Pairs` of `Mesh`.
 
-```aton
+```eton
 "Vertex" := <G> COD[{ a ➔ a[0] }.G]
   ∪ COD[{ a ➔ a[1] }.G]
 ```
@@ -43,7 +43,7 @@ A `Vertex` is classified by how many `Pairs` enter and leave it.
 Ingoing
 : the `Pairs` of a `Graph` whose `Object` is a given `Vertex`.
 
-```aton
+```eton
 "Ingoing" := <G,v> G ∩ { a ➔ (v == a[1])[a] }
 ```
 
@@ -52,7 +52,7 @@ Ingoing
 Outgoing
 : the `Pairs` of a `Graph` whose `Subject` is a given `Vertex`.
 
-```aton
+```eton
 "Outgoing" := <G,v> G ∩ { a ➔ (v == a[0])[a] }
 ```
 
@@ -61,7 +61,7 @@ Outgoing
 Root
 : `Vertex` that no `Pair` enters.
 
-```aton
+```eton
 "Root" := <G, v ∈ Vertex[G]> (Ingoing[G][v] == Z)[v]
 ```
 
@@ -70,7 +70,7 @@ Root
 Leaf
 : `Vertex` that no `Pair` leaves.
 
-```aton
+```eton
 "Leaf" := <G, v ∈ Vertex[G]> (Outgoing[G][v] == Z)[v]
 ```
 
@@ -79,7 +79,7 @@ Leaf
 Relay
 : `Vertex` with one `Pair` in and one out.
 
-```aton
+```eton
 "Relay" := <G, v ∈ Vertex[G]> (|Ingoing[G][v]| == 1 ; |Outgoing[G][v]| == 1)[v]
 ```
 
@@ -88,7 +88,7 @@ Relay
 Fan-Out
 : `Vertex` with one `Pair` in and many out.
 
-```aton
+```eton
 "Fan-Out" := <G, v ∈ Vertex[G]> (|Ingoing[G][v]| == 1 ; |Outgoing[G][v]| > 1)[v]
 ```
 
@@ -97,6 +97,6 @@ Fan-Out
 Fan-In
 : `Vertex` with many `Pairs` in and one out.
 
-```aton
+```eton
 "Fan-In" := <G, v ∈ Vertex[G]> (|Ingoing[G][v]| > 1 ; |Outgoing[G][v]| == 1)[v]
 ```

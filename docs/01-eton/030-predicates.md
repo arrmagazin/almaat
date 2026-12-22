@@ -1,28 +1,28 @@
 ---
 title: "Binary Predicates"
 description: "The Predicate, Hold, Logitron and the sixteen Logical Connectives."
-keywords: [aton, predicates, logic]
+keywords: [eton, predicates, logic]
 ---
 
 ## Predicate
 
 Predicate
-: any `Aton` with `Indicator` as its `LeftIdentity`.
+: any `Eton` with `Indicator` as its `LeftIdentity`.
 
-```aton
+```eton
 "Predicate" :: #Predicate == Predicate
 ```
 
-*DEF*: an `Aton` *holds* at `x` where its `Indicator` responds `U` to `x`.
+*DEF*: an `Eton` *holds* at `x` where its `Indicator` responds `U` to `x`.
 
 *NOTE*: a comparison such as `x ∈ S` or `A == B` gives `U` or `Z`. A literal law over every `Arg` gives `⊤`, a `Predicate`.
 
 ## Logitron
 
 Hold
-: `Aton` responding `upper` at `x` where `P` is `U`, or `P[x]` is not `Puston`, otherwise `empty`.
+: `Eton` responding `upper` at `x` where `P` is `U`, or `P[x]` is not `Puston`, otherwise `empty`.
 
-```aton
+```eton
 "Hold" := <P, x> { U ➔ U | * ➔ #[P[x]] }[P]
 ```
 
@@ -33,7 +33,7 @@ Hold
 Logitron
 : it builds a binary `Predicate` from `P` and `Q`, applying `TT`.
 
-```aton
+```eton
 "Logitron" := <TT, P, Q> { x ➔ TT[Hold[P][x]][Hold[Q][x]] }
 ```
 
@@ -52,7 +52,7 @@ There are sixteen applications of `Logitrons`, one per `TT`.
 Contradiction
 : `Logitron` that `holds` nowhere.
 
-```aton
+```eton
 "Contradiction" := Logitron[{ * ➔ Z }]
 ```
 
@@ -61,7 +61,7 @@ Contradiction
 Joint Denial
 : `Logitron` that `holds` where neither `P` nor `Q` `holds`.
 
-```aton
+```eton
 "JointDenial" := Logitron[{ Z ➔ ! | * ➔ Z }]
 ```
 
@@ -70,7 +70,7 @@ Joint Denial
 Converse Nonimplication
 : `Logitron` that `holds` where `Q` `holds` and `P` does not.
 
-```aton
+```eton
 "ConverseNonimplication" := Logitron[{ Z ➔ U | * ➔ Z }]
 ```
 
@@ -79,7 +79,7 @@ Converse Nonimplication
 NotFirst
 : `Logitron` that `holds` where `P` does not.
 
-```aton
+```eton
 "NotFirst" := Logitron[{ Z ➔ ⊤ | * ➔ Z }]
 ```
 
@@ -88,7 +88,7 @@ NotFirst
 Nonimplication
 : `Logitron` that `holds` where `P` `holds` and `Q` does not.
 
-```aton
+```eton
 "Nonimplication" := Logitron[{ Z ➔ Z | * ➔ ! }]
 ```
 
@@ -97,7 +97,7 @@ Nonimplication
 NotSecond
 : `Logitron` that `holds` where `Q` does not.
 
-```aton
+```eton
 "NotSecond" := Logitron[{ * ➔ ! }]
 ```
 
@@ -106,7 +106,7 @@ NotSecond
 Exclusive Disjunction
 : `Logitron` that `holds` where exactly one of `P` and `Q` `holds`.
 
-```aton
+```eton
 "ExclusiveDisjunction" := Logitron[{ Z ➔ U | * ➔ ! }]
 ```
 
@@ -115,7 +115,7 @@ Exclusive Disjunction
 Alternative Denial
 : `Logitron` that `holds` where `P` and `Q` do not both `hold`.
 
-```aton
+```eton
 "AlternativeDenial" := Logitron[{ Z ➔ ⊤ | * ➔ ! }]
 ```
 
@@ -124,7 +124,7 @@ Alternative Denial
 Conjunction
 : `Logitron` that `holds` where both `P` and `Q` `hold`.
 
-```aton
+```eton
 "∧" := Logitron[{ Z ➔ Z | * ➔ U }]
 ```
 
@@ -133,7 +133,7 @@ Conjunction
 Biconditional
 : `Logitron` that `holds` where `P` and `Q` both `hold` or both do not.
 
-```aton
+```eton
 "Biconditional" := Logitron[{ Z ➔ ! | * ➔ U }]
 ```
 
@@ -142,7 +142,7 @@ Biconditional
 SecondOnly
 : `Logitron` that `holds` where `Q` `holds`.
 
-```aton
+```eton
 "SecondOnly" := Logitron[{ * ➔ U }]
 ```
 
@@ -151,7 +151,7 @@ SecondOnly
 Implication
 : `Logitron` that `holds` where `Q` `holds` or `P` does not.
 
-```aton
+```eton
 "⟹" := Logitron[{ Z ➔ ⊤ | * ➔ U }]
 ```
 
@@ -160,7 +160,7 @@ Implication
 FirstOnly
 : `Logitron` that `holds` where `P` `holds`.
 
-```aton
+```eton
 "FirstOnly" := Logitron[{ Z ➔ Z | * ➔ ⊤ }]
 ```
 
@@ -169,7 +169,7 @@ FirstOnly
 Converse Implication
 : `Logitron` that `holds` where `P` `holds` or `Q` does not.
 
-```aton
+```eton
 "ConverseImplication" := Logitron[{ Z ➔ ! | * ➔ ⊤ }]
 ```
 
@@ -178,7 +178,7 @@ Converse Implication
 Disjunction
 : `Logitron` that `holds` where `P` or `Q` `holds`.
 
-```aton
+```eton
 "∨" := Logitron[{ Z ➔ U | * ➔ ⊤ }]
 ```
 
@@ -187,6 +187,6 @@ Disjunction
 Tautology
 : `Logitron` that `holds` everywhere.
 
-```aton
+```eton
 "Tautology" := Logitron[{ * ➔ ⊤ }]
 ```

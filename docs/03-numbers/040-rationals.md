@@ -7,7 +7,7 @@ keywords: [numbers, rationals]
 Ratio
 : `Tuple` of two `Integers`, the second not `0`.
 
-```aton
+```eton
 "/" := <p,q> (![q == 0])[(p, q)] // short p / q
 ```
 
@@ -16,7 +16,7 @@ Ratio
 Proportion
 : `Equivalence` of `Ratios` by cross-multiplication.
 
-```aton
+```eton
 "≃" := { // short (p, q) ≃ (r, s)
   | (p, q) ➔ { (r, s) ➔ p × s == r × q | * ➔ Z }
   | * ➔ Z
@@ -28,7 +28,7 @@ Proportion
 Rational
 : `Set` of all `Proportion`-equivalent `Ratios`.
 
-```aton
+```eton
 "Rational" := <p,q> DOM[≃[(p, q)]]
 ```
 
@@ -41,7 +41,7 @@ Rational
 Rational Arithmetic
 : `Add`, `Times` and their reversals carried to `Rationals`.
 
-```aton
+```eton
 "+Rational" := <p,q,r,s> (p × s + r × q) / (q × s) // short p / q + r / s
 
 "×Rational" := <p,q,r,s> (p × r) / (q × s) // short (p / q) × (r / s)

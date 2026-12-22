@@ -1,6 +1,6 @@
-// The types of the Aton model: the grammar of `docs/01-aton/000-notation.md`, one type per rule, and the core term.
+// The types of the Eton model: the grammar of `docs/01-eton/000-notation.md`, one type per rule, and the core term.
 
-/** `Aton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is refused. */
+/** `Eton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is refused. */
 export type Def =
   { kind: "define"; name: string; formula: Formula } | { kind: "law"; name: string; args: string[]; law: Expr };
 
@@ -18,7 +18,7 @@ export type Pattern =
   | { kind: "star" }; // matches any Arg the patterns before it missed
 
 export type Expr =
-  | { kind: "name"; name: string } // an arg, a bound name or a named Aton (operators too: `!`, `⊤`)
+  | { kind: "name"; name: string } // an arg, a bound name or a named Eton (operators too: `!`, `⊤`)
   | { kind: "star" } // parsed only to become a Pattern: a response names its Arg
   | { kind: "apply"; fn: Expr; arg: Expr } // `A[x]`
   | { kind: "match"; match: Match } // `{ Match }`
@@ -30,10 +30,10 @@ export type Expr =
   | { kind: "bind"; op: string; name: string; over: Expr; body: Expr }; // `Σi ∈ S: body`; `∀a, b ∈ S` nests two
 
 // The core term: the grammar with names resolved. A bound name is a `var` that counts the literals
-// out to its binder (`up`), so α-equivalent Atons share one `key`.
+// out to its binder (`up`), so α-equivalent Etons share one `key`.
 
 export type Term =
-  | { t: "ref"; name: string } // a named Aton, or a free name
+  | { t: "ref"; name: string } // a named Eton, or a free name
   | { t: "var"; up: number; part?: number } // the Arg of the literal `up` levels out, or one of its parts
   | { t: "app"; fn: Term; arg: Term }
   | { t: "lit"; clauses: Clause[] }

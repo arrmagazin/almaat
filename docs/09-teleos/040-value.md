@@ -9,7 +9,7 @@ keywords: [teleos, value, goal]
 Core-Value *(Skarb)*
 : any criterion for ranking `Future` such that, if a `Future` violates it, continued participation in the `System` is rated worse than ceasing.
 
-```aton
+```eton
 "Core-Value" := Future ⨉ Future ⇒ {U, Z}
 ```
 
@@ -20,7 +20,7 @@ Core-Value *(Skarb)*
 Core-Need *(Patreba)*
 : what is deemed necessary for satisfying `Core-Value`.
 
-```aton
+```eton
 "Core-Need" := Core-Value ⇒ {State}
 ```
 
@@ -31,7 +31,7 @@ Core-Need *(Patreba)*
 Drive *(Prugna)*
 : a tension between evaluations of Being (actual) and Needed (required).
 
-```aton
+```eton
 "Drive" := State ⨉ Core-Need ⇒ Number
 ```
 
@@ -42,7 +42,7 @@ Drive *(Prugna)*
 Goal *(Ajmeta)*
 : an image of a `Future` selected for achievement, given `Drive` and `Potency` across alternative `Plan`.
 
-```aton
+```eton
 "Goal" := Drive ⨉ Potency ⇒ Future
 ```
 

@@ -13,7 +13,7 @@ A law on an `Operation` and its `Set` is a `Predicate` that holds when its formu
 Neutral
 : some element `e` leaves every operand unchanged, from both sides.
 
-```aton
+```eton
 "Neutral" := <O, S> ∃e ∈ S: ∀a ∈ S: O[(e, a)] == a ; O[(a, e)] == a
 ```
 
@@ -22,7 +22,7 @@ Neutral
 Invertible
 : every element is undoable.
 
-```aton
+```eton
 "Invertible" := <O, S, e> ∀a ∈ S: ∃b ∈ S: O[(a, b)] == e ; O[(b, a)] == e
 ```
 
@@ -33,7 +33,7 @@ Invertible
 Idempotent
 : repeating an operand has no effect.
 
-```aton
+```eton
 "Idempotent" := <O, S> O[(a, a)] == a
 ```
 
@@ -42,7 +42,7 @@ Idempotent
 Reflexive
 : a relation relates every element to itself.
 
-```aton
+```eton
 "Reflexive" := <O, S> a ∈ S ⟹ O[(a, a)]
 ```
 
@@ -51,7 +51,7 @@ Reflexive
 Symmetric
 : a relation relates `b` to `a` whenever it relates `a` to `b`.
 
-```aton
+```eton
 "Symmetric" := <O, S> {a, b} ⊆ S ⟹ (O[(a, b)] ⟹ O[(b, a)])
 ```
 
@@ -62,7 +62,7 @@ Symmetric
 Antisymmetric
 : a relation relates two elements both ways only when they are the same.
 
-```aton
+```eton
 "Antisymmetric" := <O, S> ({a, b} ⊆ S ∧ O[(a, b)] ∧ O[(b, a)]) ⟹ a == b
 ```
 
@@ -73,7 +73,7 @@ Antisymmetric
 Transitive
 : a relation chains: relating `a` to `b` and `b` to `c`, it relates `a` to `c`.
 
-```aton
+```eton
 "Transitive" := <O, S> ({a, b, c} ⊆ S ∧ O[(a, b)] ∧ O[(b, c)]) ⟹ O[(a, c)]
 ```
 
@@ -82,7 +82,7 @@ Transitive
 Equivalence
 : a relation that is `Reflexive`, `Symmetric` and `Transitive`.
 
-```aton
+```eton
 "Equivalence" := <O, S> Reflexive[O][S] ; Symmetric[O][S] ; Transitive[O][S]
 ```
 
@@ -95,7 +95,7 @@ Equivalence
 PartialOrder
 : a relation that is `Reflexive`, `Antisymmetric` and `Transitive`.
 
-```aton
+```eton
 "PartialOrder" := <O, S> Reflexive[O][S] ; Antisymmetric[O][S] ; Transitive[O][S]
 ```
 
@@ -110,7 +110,7 @@ PartialOrder
 Associative
 : the order of grouping is irrelevant.
 
-```aton
+```eton
 "Associative" := <O, S> O[(O[(a, b)], c)] == O[(a, O[(b, c)])]
 ```
 
@@ -119,7 +119,7 @@ Associative
 Commutative
 : the order of operands is irrelevant.
 
-```aton
+```eton
 "Commutative" := <O, S> O[(a, b)] == O[(b, a)]
 ```
 
@@ -128,7 +128,7 @@ Commutative
 Distributive
 : `O` distributes over a second `Operation` `P`.
 
-```aton
+```eton
 "Distributive" := <O, P, S> O[(a, P[(b, c)])] == P[(O[(a, b)], O[(a, c)])]
 ```
 
@@ -137,7 +137,7 @@ Distributive
 Absorption
 : `O` and `P` absorb each other.
 
-```aton
+```eton
 "Absorption" := <O, P, S> O[(a, P[(a, b)])] == a ; P[(a, O[(a, b)])] == a
 ```
 
@@ -148,7 +148,7 @@ Absorption
 LatinSquare
 : every `b` has a unique left and a unique right solution under each `a`.
 
-```aton
+```eton
 "LatinSquare" := <O, S> {a, b} ⊆ S ⟹ (|S ∩ { x ➔ (O[(a, x)] == b)[x] }| == 1
   ∧ |S ∩ { y ➔ (O[(y, a)] == b)[y] }| == 1)
 ```
@@ -162,7 +162,7 @@ LatinSquare
 Jacobi
 : a weakened associativity used in Lie algebras.
 
-```aton
+```eton
 "Jacobi" := <O, S> O[(a, O[(b, c)])] + O[(b, O[(c, a)])] + O[(c, O[(a, b)])] == 0
 ```
 

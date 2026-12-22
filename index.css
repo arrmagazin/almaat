@@ -14,7 +14,7 @@
   themes: false;
 }
 /* The only theme: the Treatise. Ink on a near-white paper, one ink-blue accent, serif display over a readable sans;
-   flat, hairline-ruled, square-ish corners. The Aton fences keep the hues of the deep-space theme, each deepened to
+   flat, hairline-ruled, square-ish corners. The Eton fences keep the hues of the deep-space theme, each deepened to
    read on paper: formula text cyan (secondary), heads rose (error), brackets ochre (warning), symbols pink (accent). */
 @plugin "daisyui/theme" {
   name: "treatise";

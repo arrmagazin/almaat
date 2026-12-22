@@ -9,7 +9,7 @@ keywords: [reality, frame, schema, normal forms]
 KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 : any `Injective` `Attribute` — its singleton `Mask` is a `KeyMask` of the `Frame`.
 
-```aton
+```eton
 "KeyAttribute" :: <Basis, Palette> KeyAttribute ∈ Attribute[Basis][Palette] ; KeyAttribute ∈ Injective
 ```
 
@@ -18,7 +18,7 @@ KeyAttribute (primary key) *(Prykmeta Kliuchow\*)*
 Reference (foreign key) *(Spasylka\*)*
 : `Attribute` who are `KeyAttribute` of other `Frames`.
 
-```aton
+```eton
 "Reference" :: <Basis, Palette, K> Reference ∈ Attribute[Basis][Palette] ; COD[Reference] ⊆ COD[K]
 ```
 
@@ -29,7 +29,7 @@ Reference (foreign key) *(Spasylka\*)*
 Schema *(Skema)*
 : `Graph` of `References` between `Frames`.
 
-```aton
+```eton
 "Schema" := <T, R> (T, R)
 ```
 
@@ -44,7 +44,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 1NF
 : atomic values; no repeating groups.
 
-```aton
+```eton
 "1NF" :: <n, Basis, Palette> 1NF ∈ Frame[n][Basis][Palette]
 ```
 
@@ -55,7 +55,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 2NF
 : 1NF and every non-key attribute depends on the whole `Key`.
 
-```aton
+```eton
 "2NF" :: <K ∈ KeyMask[2NF]> ∀S ∈ PowerSet[K]: ∀T ∈ U: (![S == K] ∧ T ∩ K == Z) ⟹ Dependency[2NF][S][T] == Z
 ```
 
@@ -66,7 +66,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 3NF
 : 2NF and no transitive dependency between non-key attributes.
 
-```aton
+```eton
 "3NF" :: <K ∈ KeyMask[3NF]> ∀S, T ∈ U: (S ∩ K == Z ∧ T ∩ K == Z) ⟹ Dependency[3NF][S][T] == Z
 ```
 
@@ -77,7 +77,7 @@ The relational normal forms 1NF to BCNF, stated over `Frame`, `Attribute`, `KeyM
 BCNF
 : every functional determinant is a `Key`.
 
-```aton
+```eton
 "BCNF" :: ∀S, T ∈ U: ![Dependency[BCNF][S][T] == Z] ⟹ S ∈ KeyMask[BCNF]
 ```
 
