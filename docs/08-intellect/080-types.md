@@ -30,7 +30,7 @@ Typing
 : the judgment `Γ ⊢ t : A`: `t` is a term of type `A`.
 
 ```aton
-"Typing" := <t, A> t ∈ A
+"Typing" := <A, t> t ∈ A
 ```
 
 ---
