@@ -125,3 +125,5 @@ Curry–Howard Correspondence
 In practice the type plays the role of a `Specification`, and type-checking proves `Correctness` before the program runs. With dependent types the checker can prove exact properties — a list's length, an index in range — and so rule out whole classes of bugs. Proof assistants such as Lean, Agda and Coq check every step of a proof this way.
 
 *NOTE*: *Homotopy type theory* reads a type as a space and a proof of `a = b` as a path from `a` to `b`, which gives equality its own structure.
+
+*NOTE*: *Cubical type theory* builds such a path as a function from an abstract interval with two endpoints. A path from `a` to `b` gives `a` at one endpoint and `b` at the other. Paths between paths form squares and cubes, hence the name. In it, equivalent types are equal, a law called *univalence*, and proofs that use it still compute. Cubical Agda checks proofs this way.
