@@ -15,7 +15,7 @@ A book in markdown under [docs/](docs/index.md). It builds every term from the `
 | **01 Eton** | The primitive, composition, truth values |
 | **02 Sets** | Sets, subsets, domains, collections |
 | **03 Numbers** | Numerals, sequences, counting, integers to complex numbers |
-| **04 Structures** | Graphs, categories, signatures, laws, algebras, data structures |
+| **04 Structures** | Graphs, categories, spaces, laws, algebras, data structures |
 | **05 Language** | Letters, words, grammars, theories |
 | **06 Chance** | Events, probability, random variables, limit laws |
 | **07 Reality** | Frames, processes, circuits, systems, the whole |

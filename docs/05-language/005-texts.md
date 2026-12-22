@@ -38,7 +38,7 @@ Word *(Slogva)*
 "Word" := <A> List[A]
 ```
 
-*NOTE*: a `List` over the `Alphabet`: the `Union` of its `Signatures` of every length, with `Letters` in place of `Axes`.
+*NOTE*: a `List` over the `Alphabet`: the `Union` of its `Spaces` of every length, with `Letters` in place of `Axes`.
 
 ---
 

@@ -1,14 +1,14 @@
 ---
 title: "Structures"
-description: "The Structure: a Set of Dependencies under a law — Subsignature, View, Dependency, KeyMask, Key, and the Operations of each arity."
+description: "The Structure: a Set of Dependencies under a law — Subspace, View, Dependency, KeyMask, Key, and the Operations of each arity."
 keywords: [structures]
 ---
 
-Subsignature *(Padshyr)*
-: `Slice` of a `Signature`.
+Subspace *(Padshyr)*
+: `Slice` of a `Space`.
 
 ```eton
-"Subsignature" := <S,M> Slice[M][S]
+"Subspace" := <S,M> Slice[M][S]
 ```
 
 ---

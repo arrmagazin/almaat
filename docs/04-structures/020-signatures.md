@@ -1,33 +1,33 @@
 ---
-title: "Signatures"
-description: "The Signature as a Tuple of Axes, the Point, Place and Volume in it, and its Refinements and Regions."
+title: "Spaces"
+description: "The Space as a Tuple of Axes, the Point, Place and Volume in it, and its Refinements and Regions."
 keywords: [structures, signatures]
 ---
 
-## Signature, Point, Place, Volume
+## Space, Point, Place, Volume
 
-Signature
+Space
 : `Tuple` of (`Fragments` =: **`Axes`**) of a `Cluster`.
 
 ```eton
-"Signature" := <K, N> {i < N} ⇒ K
+"Space" := <K, N> {i < N} ⇒ K
 ```
 
-*NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSignature` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
+*NOTE*: the `Tuple` may name one `Fragment` at several places, as an `EndoSpace` does. Two `Axes` are then one and the same `Set`, or share no `Element`: the `Cluster` keeps different `Fragments` apart.
 
 ---
 
-EndoSignature
-: `Signature` whose `Axes` are all one `Set`.
+EndoSpace
+: `Space` whose `Axes` are all one `Set`.
 
 ```eton
-"EndoSignature" := <A,n> { i ➔ (i < n)[A] }
+"EndoSpace" := <A,n> { i ➔ (i < n)[A] }
 ```
 
 ---
 
 Point *(Kropka)*
-: any `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Signature`.
+: any `Tuple` of `Elements`, each drawn from the matching `Axis` of the `Space`.
 
 ```eton
 "Point" :: <S> Point: (i ∈ DOM[S]) ⇒ S[i]
@@ -36,7 +36,7 @@ Point *(Kropka)*
 ---
 
 Volume (Cartesian product) *(Obshar)*
-: `Set` of *all* `Points` of the `Signature`.
+: `Set` of *all* `Points` of the `Space`.
 
 ```eton
 "Volume" := <S> Point[S]
@@ -49,7 +49,7 @@ Volume (Cartesian product) *(Obshar)*
 ---
 
 Place *(Mesto)*
-: any `Sub` of `Volume` of one `Signature`.
+: any `Sub` of `Volume` of one `Space`.
 
 ```eton
 "Place" :: <S> Place ⊆ Volume[S]
@@ -58,18 +58,18 @@ Place *(Mesto)*
 ---
 
 EndoVolume
-: `Volume` of an `EndoSignature`.
+: `Volume` of an `EndoSpace`.
 
 ```eton
 "EndoVolume" := <S, n> {i < n} ⇒ S // short S⨉ⁿ
 ```
 
-*NOTE*: the same `Set` as `Volume[EndoSignature[S][n]]`: a `Point` of `EndoSignature[S][n]` is a `Tuple` of length `n` with every entry in `S`.
+*NOTE*: the same `Set` as `Volume[EndoSpace[S][n]]`: a `Point` of `EndoSpace[S][n]` is a `Tuple` of length `n` with every entry in `S`.
 
 ## Refinement
 
 Refinement
-: any `Signature` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Signature`.
+: any `Space` whose every `Axis` is a `Sub` of the matching `Axis` of a given `Space`.
 
 ```eton
 "Refinement" :: <S> Refinement: (i ∈ DOM[S]) ⇒ Sub[S[i]]
@@ -78,7 +78,7 @@ Refinement
 ---
 
 Region *(Ramka)*
-: `Volume` of a `Refinement` of a `Signature`.
+: `Volume` of a `Refinement` of a `Space`.
 
 ```eton
 "Region" := <S, Q ∈ Refinement[S]> Volume[Q]
