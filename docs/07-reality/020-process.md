@@ -6,7 +6,7 @@ keywords: [reality, process, time, flow]
 
 ## Time and Flow
 
-Time *(Chasis\*)*
+Time (Chasis)
 : `Ray` whose (`Numbers` =: **`Steps`**) order the `Frames` of a `Flow`.
 
 ```eton
@@ -44,7 +44,7 @@ static
 
 ## Parts of a Process
 
-Process *(Praces\*)*
+Process
 : any `Flow` produced by some `Generator` from its initial `Frames` `Q[0]` to `Q[n]`.
 
 ```eton
