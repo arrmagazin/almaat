@@ -11,7 +11,7 @@ Self-Efficacy *(Ragna)*
 "Self-Efficacy" := Participant ⨉ Future ⇒ Opinion
 ```
 
-*NOTE*: the `Agent`'s belief about its own causal capacity. Distinct from `Potency`: `Self-Efficacy` is opinion about *self* as cause; `Potency` is opinion about *`Plan`* (or `Paradigm`, `Goal`) feasibility. `Self-Efficacy` is itself causal — believed efficacy shapes actual efficacy through `Will`.
+*NOTE*: the `Agent`'s belief about its own causal capacity. Distinct from `Potency`: `Self-Efficacy` is opinion about *self* as cause; `Potency` is opinion about *`Plan`* (or `Vega`, `Goal`) feasibility. `Self-Efficacy` is itself causal — believed efficacy shapes actual efficacy through `Will`.
 
 ---
 
@@ -27,7 +27,7 @@ Decision-Context *(Ataqenne Rashennia\*)*
 ---
 
 Solution *(Rashenne)*
-: a commitment to a specific `Plan`, chosen by trading expected `Core-Value`-satisfaction across `Potency`-weighted `Futures` against anticipated `Resources` `Cost` and accepted risk under `Circumstances`.
+: a commitment to a specific `Plan`, chosen by trading expected `CoreValue`-satisfaction across `Potency`-weighted `Futures` against anticipated `Resources` `Cost` and accepted risk under `Circumstances`.
 
 ```eton
 "Solution" := Decision-Context ⨉ Circumstances ⇒ Plan

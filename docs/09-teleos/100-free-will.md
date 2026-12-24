@@ -9,7 +9,7 @@ keywords: [teleos, freedom, constraint, free will, determinism, responsibility]
 ## External Bounds
 
 Freedom *(Svaboda)*
-: a `Participant`'s independence from `Communication` that would coerce a change of its `Paradigm`.
+: a `Participant`'s independence from `Communication` that would coerce a change of its `Vega`.
 
 ```eton
 "Freedom" := <A> { c ➔ (Accessible[A][Z] ⊆ Accessible[A][c])[c] }
@@ -111,7 +111,7 @@ Computational-Irreducibility *(Nieskaratnasc Liku\*)*
 
 Why carry an `Authorship-Illusion` at all? A `System` whose parts each act on momentary impulse, with no part answerable for outcomes, degrades.
 
-To bind a constantly-renewing process to its own future, one part must hold a unified, time-extended view and feel itself to be the whole that persists. The felt single `Agent` is that locus: the thing for which consequences land, so that long-range `Core-Value` can outrank short-range impulse.
+To bind a constantly-renewing process to its own future, one part must hold a unified, time-extended view and feel itself to be the whole that persists. The felt single `Agent` is that locus: the thing for which consequences land, so that long-range `CoreValue` can outrank short-range impulse.
 
 This makes the illusion functionally real. Believing one is the author strengthens the control and motivation that produce better `Solution` — the same point as `Self-Efficacy` being itself causal.
 
