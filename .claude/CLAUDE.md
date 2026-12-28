@@ -61,6 +61,8 @@ Term *(Name)*
 
 `src/eton/` reads the formulas from the fences (`formulasOf.ts`), parses them and converts them (α, β, η, `IS`), and computes `Numbers` as chains of `Next` (`rule` in `Converter.ts`); `check:model` runs its tests: cases from the core pages (`CORE` in `src/eton/test/Eton.test.ts`: `01-eton` and the `02-sets` pages before `020-collections.md`), and every formula of the book printed and parsed back.
 
+The model tests are the executable spec of [000-notation.md](../docs/01-eton/000-notation.md): settle what a notation form means in `src/eton/test/`, not by assumption.
+
 ## Checks
 
 | Command | What it checks |
