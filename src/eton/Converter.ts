@@ -15,9 +15,7 @@
 import { Divergent } from "./Divergent";
 import { Fuel } from "./Fuel";
 import { app } from "./impl/app";
-import { countOf } from "./impl/countOf";
 import { key } from "./impl/key";
-import { numeral } from "./impl/numeral";
 import type { Clause, Defs, Pat, Same, Term } from "./types";
 
 /** How many case splits one comparison of two literals may take. */
@@ -25,6 +23,7 @@ const SPLITS = 6;
 const DIGITS = /^\d+$/;
 const U: Term = { t: "ref", name: "U" };
 const Z: Term = { t: "ref", name: "Z" };
+const NEXT: Term = { t: "ref", name: "Next" };
 
 export class Converter {
   /** Fresh names that stand for the Arg of two literals under comparison. */
@@ -392,6 +391,32 @@ function uses(t: Term, level: number): boolean {
     case "ref":
       return false;
   }
+}
+
+/**
+ * The `Number` `k` as the model writes it (docs/03-numbers/010-numerals.md): `U` for 0, `Next` for 1, else
+ * `{ x ➔ Next[…Next[x]] }` with `k` calls of `Next`.
+ */
+function numeral(k: number): Term {
+  if (k === 0) return U;
+  if (k === 1) return NEXT;
+  let body: Term = { t: "var", up: 0 };
+  for (let n = 0; n < k; n++) body = { t: "app", fn: NEXT, arg: body };
+  return { t: "lit", clauses: [{ pat: { p: "any" }, body }] };
+}
+
+/**
+ * How many times a normal form composes `Next`, the inverse of `numeral`: `U` or `{ x ➔ x }` is 0, a digit is itself;
+ * `undefined` for any other text.
+ */
+function countOf(t: Term): number | undefined {
+  if (t.t === "ref")
+    return t.name === "U" ? 0 : t.name === "Next" ? 1 : /^\d+$/.test(t.name) ? Number(t.name) : undefined;
+  if (t.t !== "lit" || t.clauses.length !== 1 || t.clauses[0].pat.p !== "any") return undefined;
+  let k = 0;
+  let b = t.clauses[0].body;
+  for (; b.t === "app" && b.fn.t === "ref" && b.fn.name === "Next"; b = b.arg) k++;
+  return b.t === "var" && b.up === 0 && b.part === undefined ? k : undefined;
 }
 
 /** `A` composed `k` times: `U` for 0. */
