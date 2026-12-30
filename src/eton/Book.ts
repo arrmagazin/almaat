@@ -1,8 +1,8 @@
 // The named Etons of a book's formulas, read from the ```eton fences of its pages.
 
 import { readFileSync } from "node:fs";
-import { Eton } from "./Eton";
 import { Converter } from "./Converter";
+import { Eton } from "./Eton";
 import { formulasOf } from "./formulasOf";
 import { defTerm } from "./impl/defTerm";
 import { key } from "./impl/key";
