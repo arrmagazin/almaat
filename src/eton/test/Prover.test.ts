@@ -378,17 +378,95 @@ describe("Prover: the order of `Numbers`, and a law under a premise (03-numbers/
     expect(p.proves("∀a, b, c ∈ Numerals: a < b ⟹ c × a < c × b", [POWER, PARTS, POWERS, INSIDE])).toBe(false);
   });
 
-  test("a law under `⟹`, or a `<` law under `∀`, gives no rule: `by` refuses it, an induction goes on without", () => {
+  test("a law under `⟹`, or a `<` law under `∀`, is a step: a law follows through it once each `P` holds", () => {
     const p = prover();
     expect(p.proves(CHAIN, [POWER, INSIDE])).toBe(true);
     expect(p.proves(ABOVE, [POWER, PASS])).toBe(true);
-    const TWICE = "∀a ∈ Numerals: a < Next.Next.a";
-    expect(() => p.proves(TWICE, [CHAIN])).toThrow("gives a proof no rule");
-    expect(() => p.proves(TWICE, [ABOVE])).toThrow("gives a proof no rule");
-    expect(p.proves(TWICE, [POWER, PASS])).toBe(true);
-    expect(p.proves("∀a, b ∈ Numerals: a < b ⟹ b < a", ALL_BY)).toBe(false);
+    const LATER = "∀a, b ∈ Numerals: a < b ⟹ a < Next.b";
+    expect(p.proves(LATER, [CHAIN, ABOVE])).toBe(true);
+    expect(p.proves(LATER, [CHAIN])).toBe(false);
+    expect(p.proves(LATER, [ABOVE])).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a < Next.b", [CHAIN, ABOVE])).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a < b ⟹ b < a", [CHAIN, ABOVE, POWER, INSIDE])).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: a IS Next.a", [ABOVE])).toBe(false);
     const each = "∀f ∈ U: (∀n ∈ Numerals: n < f[n]) ⟹ (∀m ∈ Numerals: f[Next.m] IS Next.f[m])";
     expect(p.proves(each, ALL_BY)).toBe(false);
     expect(p.proves("∀a ∈ Numerals: (a IS Next.a ⟹ a IS U) ⟹ a IS U", ALL_BY)).toBe(false);
+  });
+
+  test("a name that the end of a step leaves open takes each name supposed so far", () => {
+    const p = prover();
+    expect(p.proves(CHAIN, [POWER, INSIDE])).toBe(true);
+    const FOUR = "∀a, b, c, d ∈ Numerals: (a < b ∧ b < c ∧ c < d) ⟹ a < d";
+    expect(p.proves(FOUR, [CHAIN])).toBe(true);
+    expect(p.proves(FOUR)).toBe(false);
+    expect(p.proves("∀a, b, c, d ∈ Numerals: (a < b ∧ b < c ∧ c < d) ⟹ d < a", [CHAIN])).toBe(false);
+  });
+
+  test("each name of a step takes only an `Eton` known to be in its `Set`", () => {
+    const p = prover();
+    expect(p.proves(CHAIN, [POWER, INSIDE])).toBe(true);
+    expect(p.proves(ABOVE, [POWER, PASS])).toBe(true);
+    expect(p.proves("∀a ∈ Numerals: a < Next.a", [ABOVE])).toBe(true);
+    expect(p.proves("∀f ∈ U: f < Next.f", [ABOVE])).toBe(false);
+    expect(p.proves("∀a, c ∈ Numerals: ∀f ∈ U: (a < f ∧ f < c) ⟹ a < c", [CHAIN])).toBe(false);
+  });
+});
+
+describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in each `Set` that holds it", () => {
+  const small = new Book([
+    '"U" := { x ➔ x }',
+    '"Z" := { * ➔ Z }',
+    '"⊤" := { * ➔ U }',
+    '"#" := { Z ➔ Z | * ➔ U }',
+    '"∈" := <S> { x ➔ #[S[x]] }',
+    '"@" := <A> { A ➔ A | * ➔ Z }',
+    '"Keeps" :: ∀a, s ∈ ⊤: a ∈ s ⟹ Keeps[a] ∈ s',
+    '"Wrap" :: ∀a ∈ ⊤: Wrap[a] IS Keeps[a]',
+    '"Apart" :: ∀a, b ∈ ⊤: Wrap[a] IS Wrap[b] ⟹ a IS b',
+    '"Stays" :: ∀s ∈ ⊤: ∀a ∈ s: U ∈ s ⟹ Keeps[a] ∈ s',
+  ]);
+
+  test("the small book reads", () => {
+    expect(small.failed).toEqual([]);
+  });
+
+  test("a step that ends in `∈`: its `P` holds, so its end does", () => {
+    const p = new Prover(small);
+    expect(p.proves("U ∈ @[U]")).toBe(true);
+    expect(p.proves("Keeps[U] ∈ @[U]", ["Keeps"])).toBe(true);
+    expect(p.proves("Keeps[U] ∈ @[U]")).toBe(false);
+    expect(p.proves("Keeps[Z] ∈ @[U]", ["Keeps"])).toBe(false);
+  });
+
+  test("`STEPS` steps at most follow one another", () => {
+    const p = new Prover(small);
+    expect(p.proves("Keeps[Keeps[U]] ∈ @[U]", ["Keeps"])).toBe(true);
+    expect(p.proves("Keeps[Keeps[Keeps[U]]] ∈ @[U]", ["Keeps"])).toBe(false);
+  });
+
+  test("the limit holds for a law that was shown before with more steps left", () => {
+    const p = new Prover(small);
+    expect(p.proves("Keeps[Keeps[U]] ∈ @[U] ∧ Keeps[Keeps[Keeps[U]]] ∈ @[U]", ["Keeps"])).toBe(false);
+    expect(p.proves("Keeps[Keeps[Keeps[U]]] ∈ @[U] ∧ Keeps[Keeps[U]] ∈ @[U]", ["Keeps"])).toBe(false);
+  });
+
+  test("a `Set` of a step that names an earlier name is read with the `Eton` that name took", () => {
+    const p = new Prover(small);
+    expect(p.proves("Keeps[U] ∈ @[U]", ["Stays"])).toBe(true);
+    expect(p.proves("Keeps[Z] ∈ @[U]", ["Stays"])).toBe(false);
+  });
+
+  test("the end of a step is tried on each `Eton` reached from a side of the law", () => {
+    const p = new Prover(small);
+    expect(p.proves("Wrap[U] ∈ @[U]", ["Keeps", "Wrap"])).toBe(true);
+    expect(p.proves("Wrap[U] ∈ @[U]", ["Keeps"])).toBe(false);
+  });
+
+  test("a step that ends in `IS`: two `Etons` are the same once their `P` holds", () => {
+    const p = new Prover(small);
+    expect(p.proves("Wrap[Z] IS Wrap[U] ⟹ Z IS U", ["Apart"])).toBe(true);
+    expect(p.proves("Wrap[Z] IS Wrap[U] ⟹ Z IS U")).toBe(false);
+    expect(p.proves("Z IS U", ["Apart"])).toBe(false);
   });
 });
