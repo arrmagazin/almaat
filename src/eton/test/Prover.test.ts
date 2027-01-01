@@ -41,6 +41,15 @@ const ABOVE = "∀a ∈ Numerals: a < Next.a";
 /** `LessThan` is transitive. */
 const CHAIN = "∀a, b, c ∈ Numerals: (a < b ∧ b < c) ⟹ a < c";
 
+/** `Add` cancels on the left. */
+const CANCEL = "∀a ∈ Numerals: ∀b, c ∈ Numerals: a + b IS a + c ⟹ b IS c";
+/** No `Number` is less than itself. */
+const STRICT = "∀a ∈ Numerals: ![a < a]";
+/** Two `Numbers` are never each less than the other. */
+const ONEWAY = "∀a, b ∈ Numerals: ![a < b ∧ b < a]";
+/** Of two `Numbers`, one is less than the other, or they are the same. */
+const COMPARES = "∀a, b ∈ Numerals: a < b ∨ a IS b ∨ b < a";
+
 /** `Times` distributes over `Add`. */
 const SPREAD = "∀a, b, c ∈ Numerals: a × (b + c) IS (a × b) + (a × c)";
 /** `Times` is associative. */
@@ -288,11 +297,11 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(p.proves("∀a, b, c ∈ Numerals: (a × b) × c IS a × b", [POWER, NEST, POWERS])).toBe(false);
   });
 
-  test("guard: only an `IS`, `∈` or `<` law, under `∀`, `;`, `∧` and `⟹`, is read", () => {
+  test("guard: only an `IS`, `∈` or `<` law, under `∀`, `∃`, `;`, `∧`, `∨`, `!` and `⟹`, is read", () => {
     const p = new Prover(book);
-    expect(() => p.proves("∀a, b ∈ Numerals: a < b ∨ b < a")).toThrow("the prover reads");
-    expect(() => p.proves("∀a ∈ Numerals: ![a < a]")).toThrow("the prover reads");
+    expect(() => p.proves("∀a, b ∈ Numerals: a ∣ b")).toThrow("the prover reads");
     expect(() => p.proves("![U]")).toThrow("the prover reads");
+    expect(() => p.proves("∀a ∈ Numerals: ∃b ∈ Numerals: a < b")).toThrow("for a name of an `IS` law only");
     expect(p.proves("U IS U ; Next^0 IS U")).toBe(true);
     expect(p.proves("U IS U ; U IS Z")).toBe(false);
     expect(p.proves("U IS U ∧ Next^0 IS U")).toBe(true);
@@ -413,6 +422,96 @@ describe("Prover: the order of `Numbers`, and a law under a premise (03-numbers/
   });
 });
 
+describe("Prover: `∃`, `![…]`, `∨` and a proof by cases (03-numbers/010-numerals.md)", () => {
+  /** The laws of the chains of `Next` (03-numbers/proofs.md). */
+  const CHAINS = ["NextIterate", "NextPasses", "NumbersCommute", "NumbersCompose"];
+  const SUMS = ["NextIterate", "NumbersCompose"];
+
+  test("`∃x ∈ S: A IS B`: an `Eton` is found for `x`, and it is known to be in `S`", () => {
+    const p = new Prover(book);
+    expect(p.proves("∀a ∈ Numerals: ∃b ∈ Numerals: b IS Next.a")).toBe(true);
+    expect(p.proves("∀a ∈ Numerals: ∃b ∈ Numerals: a IS Next.b", CHAINS)).toBe(false);
+    expect(p.proves("∀a ∈ U: ∃b ∈ Numerals: b IS Next.a")).toBe(false);
+  });
+
+  test("a supposed `∃x ∈ S: A` gives a fresh name for `x`, known to be in `S`", () => {
+    const p = new Prover(book);
+    expect(p.proves("∀a, b ∈ Numerals: a < b ⟹ ∃j ∈ Numerals: b IS a + Next.j")).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: (∃j ∈ Numerals: b IS a + Next.j) ⟹ a < b")).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: (∃j ∈ U: b IS a + Next.j) ⟹ a < b", CHAINS)).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: (∃j ∈ Numerals: b IS a + j) ⟹ a < b", CHAINS)).toBe(false);
+  });
+
+  test("each supposed `∃` names its own `Eton`: `a` divides `c` once it divides `b`, and `b` divides `c`", () => {
+    const p = new Prover(book);
+    const parts = "(∃m ∈ Numerals: b IS a × m) ∧ (∃n ∈ Numerals: c IS b × n)";
+    const divides = `∀a, b, c ∈ Numerals: (${parts}) ⟹ ∃k ∈ Numerals: c IS a × k`;
+    const by = ["NextIterate", "IteratesNest", "IterateClosed"];
+    expect(p.proves(divides, by)).toBe(true);
+    expect(p.proves(divides, ["NextIterate", "IterateClosed"])).toBe(false);
+    expect(p.proves(`∀a, b, c ∈ Numerals: (${parts}) ⟹ ∃k ∈ Numerals: a IS c × k`, by)).toBe(false);
+  });
+
+  test("a supposed `A IS B` also holds between the `Etons` that the rules settle `A` and `B` at", () => {
+    const p = new Prover(book);
+    expect(p.proves(CANCEL, [...SUMS, "NextCancels"])).toBe(true);
+    expect(p.proves(CANCEL, SUMS)).toBe(false);
+    expect(p.proves(CANCEL, ["NextCancels"])).toBe(false);
+  });
+
+  test("`![P]`: `P` is supposed, and a law that says `![Q]` has its `Q` shown", () => {
+    const p = proverWith([CANCEL, [...SUMS, "NextCancels"]]);
+    expect(p.proves(STRICT, ["NextIterate", "NextMissesProston", CANCEL])).toBe(true);
+    expect(p.proves(STRICT, ["NextIterate", CANCEL])).toBe(false);
+    expect(p.proves(STRICT, ["NextIterate", "NextMissesProston"])).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: ![a < Next.a]", ["NextIterate", "NextMissesProston", CANCEL])).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a < b ⟹ ![a IS b]", [STRICT])).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: a IS b ⟹ ![a < b]", [STRICT])).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: ![a IS b]", [STRICT])).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: ![a IS a]", [STRICT])).toBe(false);
+  });
+
+  test("a law that says `![Q]` takes each name supposed so far, and its `Q` follows through a step", () => {
+    const p = proverWith(
+      [CANCEL, [...SUMS, "NextCancels"]],
+      [STRICT, ["NextIterate", "NextMissesProston", CANCEL]],
+      [CHAIN, SUMS]
+    );
+    expect(p.proves(ONEWAY, [STRICT, CHAIN])).toBe(true);
+    expect(p.proves(ONEWAY, [STRICT])).toBe(false);
+    expect(p.proves(ONEWAY, [CHAIN])).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: ![a < b]", [STRICT, CHAIN])).toBe(false);
+  });
+
+  test("`A ∨ B`: one part holds", () => {
+    const p = new Prover(book);
+    expect(p.proves("∀n ∈ Numerals: n IS U ∨ ∃i ∈ Numerals: n IS Next.i")).toBe(true);
+    expect(p.proves("∀n ∈ Numerals: n IS U ∨ ∃i ∈ Numerals: n IS Next.Next.i", CHAINS)).toBe(false);
+  });
+
+  test("by cases: a supposed `A ∨ B` is split, and the law holds with each part supposed in turn", () => {
+    const p = new Prover(book);
+    expect(p.proves("∀a, b, c ∈ Numerals: ((a < b ∨ a IS b) ∧ b < c) ⟹ a < c", SUMS)).toBe(true);
+    expect(p.proves("∀a, b, c ∈ Numerals: ((a < b ∨ a IS b) ∧ b < c) ⟹ a < c")).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: ((a < b ∨ a IS b) ∧ b < c) ⟹ c < a", SUMS)).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: ((a < b ∨ c IS b) ∧ b < c) ⟹ a < c", SUMS)).toBe(false);
+  });
+
+  test("by cases on what the law says of `k`: of two `Numbers`, one is less, or they are the same", () => {
+    const p = new Prover(book);
+    expect(p.proves(COMPARES, SUMS)).toBe(true);
+    expect(p.proves(COMPARES)).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a < b ∨ b < a", CHAINS)).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a < b ∨ a IS b", CHAINS)).toBe(false);
+  });
+
+  test("one split at most lies on each way to a law: a case inside a case is not tried", () => {
+    const p = new Prover(book);
+    const both = "((a < b ∨ a IS b) ∧ (b < c ∨ b IS c)) ⟹ (a < c ∨ a IS c)";
+    expect(p.proves(`∀a, b, c ∈ Numerals: ${both}`, SUMS)).toBe(false);
+  });
+});
+
 describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in each `Set` that holds it", () => {
   const small = new Book([
     '"U" := { x ➔ x }',
@@ -425,6 +524,10 @@ describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in eac
     '"Wrap" :: ∀a ∈ ⊤: Wrap[a] IS Keeps[a]',
     '"Apart" :: ∀a, b ∈ ⊤: Wrap[a] IS Wrap[b] ⟹ a IS b',
     '"Stays" :: ∀s ∈ ⊤: ∀a ∈ s: U ∈ s ⟹ Keeps[a] ∈ s',
+    '"Pair" :: ∀a ∈ @[U]: ∃b ∈ ⊤: a IS Wrap[b]',
+    '"Kind" :: ∀a ∈ ⊤: Keeps[a] IS U ∨ Keeps[a] IS Z',
+    '"Never" :: ∀a ∈ ⊤: ![Keeps[a] IS Z]',
+    '"Unless" :: ∀a ∈ ⊤: a ∈ @[U] ⟹ ![Wrap[a] IS Z]',
   ]);
 
   test("the small book reads", () => {
@@ -445,12 +548,6 @@ describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in eac
     expect(p.proves("Keeps[Keeps[Keeps[U]]] ∈ @[U]", ["Keeps"])).toBe(false);
   });
 
-  test("the limit holds for a law that was shown before with more steps left", () => {
-    const p = new Prover(small);
-    expect(p.proves("Keeps[Keeps[U]] ∈ @[U] ∧ Keeps[Keeps[Keeps[U]]] ∈ @[U]", ["Keeps"])).toBe(false);
-    expect(p.proves("Keeps[Keeps[Keeps[U]]] ∈ @[U] ∧ Keeps[Keeps[U]] ∈ @[U]", ["Keeps"])).toBe(false);
-  });
-
   test("a `Set` of a step that names an earlier name is read with the `Eton` that name took", () => {
     const p = new Prover(small);
     expect(p.proves("Keeps[U] ∈ @[U]", ["Stays"])).toBe(true);
@@ -468,5 +565,60 @@ describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in eac
     expect(p.proves("Wrap[Z] IS Wrap[U] ⟹ Z IS U", ["Apart"])).toBe(true);
     expect(p.proves("Wrap[Z] IS Wrap[U] ⟹ Z IS U")).toBe(false);
     expect(p.proves("Z IS U", ["Apart"])).toBe(false);
+  });
+
+  test("the `Eton` found for the name of a `∃` does not name that name itself", () => {
+    const p = new Prover(small);
+    expect(p.proves("∃x ∈ ⊤: x IS Keeps[U]")).toBe(true);
+    expect(p.proves("∃x ∈ ⊤: x IS Keeps[x]")).toBe(false);
+  });
+
+  test("a `∃` law under `∀` is a step: it names its `Eton` for each name supposed so far", () => {
+    const p = new Prover(small);
+    expect(p.proves("∀a ∈ @[U]: ∃c ∈ ⊤: a IS Keeps[c]", ["Pair", "Wrap"])).toBe(true);
+    expect(p.proves("∀a ∈ @[U]: ∃c ∈ ⊤: a IS Keeps[c]", ["Pair"])).toBe(false);
+    expect(p.proves("∀a ∈ @[U]: ∃c ∈ ⊤: a IS Keeps[c]", ["Wrap"])).toBe(false);
+    expect(p.proves("∀a ∈ ⊤: ∃c ∈ ⊤: a IS Keeps[c]", ["Pair", "Wrap"])).toBe(false);
+  });
+
+  test("an `∨` law under `∀` is a step: a law holds once it holds in each case", () => {
+    const p = new Prover(small);
+    expect(p.proves("∀a ∈ ⊤: Wrap[a] IS U ∨ Wrap[a] IS Z", ["Kind", "Wrap"])).toBe(true);
+    expect(p.proves("∀a ∈ ⊤: Wrap[a] IS U ∨ Wrap[a] IS Z", ["Kind"])).toBe(false);
+    expect(p.proves("∀a ∈ ⊤: Wrap[a] IS U", ["Kind", "Wrap"])).toBe(false);
+  });
+
+  test("a case that a law denies never comes, so the law needs no proof there", () => {
+    const p = new Prover(small);
+    expect(p.proves("∀a ∈ ⊤: Wrap[a] IS U", ["Kind", "Wrap", "Never"])).toBe(true);
+    expect(p.proves("∀a ∈ ⊤: Wrap[a] IS U", ["Kind", "Never"])).toBe(false);
+    expect(p.proves("∀a ∈ ⊤: Wrap[a] IS Z", ["Kind", "Wrap", "Never"])).toBe(false);
+  });
+
+  test("`![P]` by a law of `by` that denies what `P` rewrites to", () => {
+    const p = new Prover(small);
+    expect(p.proves("∀a ∈ ⊤: ![Wrap[a] IS Z]", ["Wrap", "Never"])).toBe(true);
+    expect(p.proves("∀a ∈ ⊤: ![Wrap[a] IS Z]", ["Wrap"])).toBe(false);
+    expect(p.proves("∀a ∈ ⊤: ![Wrap[a] IS U]", ["Wrap", "Never"])).toBe(false);
+  });
+
+  test("`Q ⟹ ![P]` denies `P` only once `Q` holds", () => {
+    const p = new Prover(small);
+    expect(p.proves("∀a ∈ @[U]: ![Wrap[a] IS Z]", ["Unless"])).toBe(true);
+    expect(p.proves("∀a ∈ ⊤: ![Wrap[a] IS Z]", ["Unless"])).toBe(false);
+    expect(p.proves("∀a ∈ @[U]: ![Wrap[a] IS Z]")).toBe(false);
+  });
+
+  test("a law that says `![Q]` costs a step: `STEPS` at most follow one another", () => {
+    const p = new Prover(small);
+    expect(p.proves("∀a ∈ ⊤: ![![![Keeps[a] IS Z]]]", ["Never"])).toBe(true);
+    expect(p.proves("∀a ∈ ⊤: ![![![Keeps[a] IS Z]]]")).toBe(false);
+    expect(p.proves("∀a ∈ ⊤: ![![![![![Keeps[a] IS Z]]]]]", ["Never"])).toBe(false);
+  });
+
+  test("`P ⟹ ∃x ∈ S: A` names its `Eton` only once `P` holds", () => {
+    const p = new Prover(small);
+    expect(p.proves("(U IS U ⟹ ∃x ∈ ⊤: Z IS Keeps[x]) ⟹ ∃y ∈ ⊤: Keeps[y] IS Z")).toBe(true);
+    expect(p.proves("(U IS Z ⟹ ∃x ∈ ⊤: Z IS Keeps[x]) ⟹ ∃y ∈ ⊤: Keeps[y] IS Z")).toBe(false);
   });
 });
