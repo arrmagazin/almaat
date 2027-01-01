@@ -1,6 +1,6 @@
 ---
 title: "Number Proofs"
-description: "The laws of Numbers, each with its Proof: Numbers commute under Composition, Add and Times commute, Add is associative, and each gives a Number."
+description: "The laws of Numbers, each with its Proof: Numbers commute under Composition, Add and Times commute and are associative, Times distributes over Add, and each gives a Number."
 keywords: [numbers, proofs]
 ---
 
