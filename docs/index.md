@@ -96,7 +96,7 @@ How a `Thesis` is formed and carried forward: the `Mind` that holds it, units of
 - [Mind](08-intellect/045-mind.md) — Mind as a System of Neuron and Sensor — thought as state and memory as disposition.
 - [Knowledge](08-intellect/050-knowledge.md) — The atomic units of knowing — Interpretation and Information, Opinion, Knowledge and Thesis, Name and Concept.
 - [Reasoning](08-intellect/055-reasoning.md) — Generating new a priori Knowledge from existing Knowledge — the Inference path and Formalism, the nine modes a Mind reasons in, and the three bounds every logic runs into.
-- [Proof](08-intellect/060-proof.md) — A Conclusion that yields Thesis under a Formalism — the six moves of a Proof, and how the Eton notation writes them.
+- [Proof](08-intellect/060-proof.md) — A Conclusion that yields Thesis under a Formalism — the six moves of a Proof, its standards by field, the classic methods, and the checks of a sound proof.
 - [Computation](08-intellect/070-computation.md) — Reasoning mechanized: Data carried through Transformers by a Runtime, expressed as a Program, prescribed by an Algorithm, and judged against a Specification.
 - [Type Theory](08-intellect/080-types.md) — A Formalism in which every term carries a type: its four judgments, the type constructors, and the Curry–Howard Correspondence, where a proof is a program.
 
