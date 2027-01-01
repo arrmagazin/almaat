@@ -5,6 +5,8 @@ import { formulasOf } from "../formulasOf";
 import { defTerm } from "../impl/defTerm";
 import { key } from "../impl/key";
 import { print } from "../impl/print";
+import { shift } from "../impl/shift";
+import { subst } from "../impl/subst";
 import { toTerm } from "../impl/toTerm";
 import { Parser } from "../Parser";
 import type { Term } from "../types";
@@ -414,6 +416,24 @@ describe("Once: `nf` reaches the normal form of a term once, and keeps it (Conve
         expect([shape(1), steps(shape(12)) < 5 * steps(shape(6))]).toEqual([shape(1), true]);
   });
 
+  test("a part that `shift` and `subst` do not change stays the same object: a nest of `∧` keeps its normal forms", () => {
+    const whnf = spyOn(all.convert, "whnf");
+    /** How many times `whnf` runs for the normal form of `src`, which is `⊤`. */
+    const steps = (src: string): number => {
+      whnf.mockClear();
+      expect([src, String(all.eton(src).normal())]).toEqual([src, "{ * ➔ U }"]);
+      return whnf.mock.calls.length;
+    };
+    const nest = (wrap: (inner: string) => string, depth: number) =>
+      Array.from({ length: depth }).reduce<string>(wrap, "U");
+    try {
+      for (const wrap of [(x: string) => `(${x}) ∧ U`, (x: string) => `(${x}) ∨ U`, (x: string) => `(${x}) ⟹ U`])
+        expect([wrap("U"), steps(nest(wrap, 12)) < 5 * steps(nest(wrap, 6))]).toEqual([wrap("U"), true]);
+    } finally {
+      whnf.mockRestore();
+    }
+  });
+
   test("a new formula drops the normal forms reached before it", () => {
     const b = new Book(['"U" := { x ➔ x }']);
     expect(String(b.eton("W[U]").normal())).toBe("W[U]");
@@ -426,6 +446,46 @@ describe("Once: `nf` reaches the normal form of a term once, and keeps it (Conve
     const e = all.eton("Iterate[⊤][Iterate[U][1100][Next]]");
     expect(String(e.normal())).toBe("Iterate[⊤][Next]");
     expect(String(e.normal())).toBe("{ * ➔ U }");
+  });
+});
+
+describe("`shift` and `subst` keep each part that they do not change as the same object (impl/)", () => {
+  const ref = (name: string): Term => ({ t: "ref", name });
+  const arg = (up: number): Term => ({ t: "var", up });
+  const lit = (...clauses: [pattern: Term | undefined, body: Term][]): Term => ({
+    t: "lit",
+    clauses: clauses.map(([term, body]) => ({ pat: term ? { p: "is", term } : { p: "any" }, body })),
+  });
+  /** One term of each kind that holds `x`, with `x` last, and once more inside a literal: as a body (`inside`) and
+   * as a pattern. */
+  const around = (x: Term, inside = x): Term[] => [
+    { t: "app", fn: ref("F"), arg: x },
+    { t: "tuple", items: [ref("A"), x] },
+    { t: "set", items: [ref("A"), x] },
+    lit([undefined, ref("A")], [undefined, inside]),
+    lit([ref("A"), ref("B")], [x, ref("B")]),
+  ];
+
+  test("a term that names no `Arg` from outside is the same object after both", () => {
+    const own = lit([undefined, arg(0)]);
+    for (const t of [...around(ref("X")), ...around(own), own]) {
+      expect([print(t), shift(t, 1) === t]).toEqual([print(t), true]);
+      expect([print(t), subst(t, ref("Y")) === t]).toEqual([print(t), true]);
+    }
+  });
+
+  test("a term around a changed part is a new one: only that part changes, and the part before it is kept", () => {
+    const shifted = around(arg(0), arg(1)).map((t) => shift(t, 1));
+    expect(shifted).toEqual(around(arg(1), arg(2)));
+    const filled = around(arg(0), arg(1)).map((t) => subst(t, ref("Y")));
+    expect(filled).toEqual(around(ref("Y")));
+    for (const t of around(arg(0), arg(1)))
+      for (const out of [shift(t, 1), subst(t, ref("Y"))]) {
+        expect(out).not.toBe(t);
+        if (t.t === "app" && out.t === "app") expect(out.fn).toBe(t.fn);
+        if ((t.t === "tuple" || t.t === "set") && out.t === t.t) expect(out.items[0]).toBe(t.items[0]);
+        if (t.t === "lit" && out.t === "lit") expect(out.clauses[0]).toBe(t.clauses[0]);
+      }
   });
 });
 

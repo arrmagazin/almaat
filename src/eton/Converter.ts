@@ -14,7 +14,7 @@
 // - Once: a call normalizes an Arg to see whether it can step (a count, a place, a pattern test), and `nf` then
 //   meets the same Arg again. So `nf` keeps the normal form of each term it reached (`normal`): without it a nest
 //   of folded calls takes twice the steps at each level. A term is the same one while it is the same object,
-//   which `shift` keeps when it adds nothing.
+//   which `shift` and `subst` keep for each part that they do not change.
 
 import { Divergent } from "./Divergent";
 import { Fuel } from "./Fuel";
