@@ -16,6 +16,22 @@ const TURN = "∀j, m ∈ Numerals: j.m IS m.j";
 /** `Add` commutes. */
 const ADD = "∀j, m ∈ Numerals: j + m IS m + j";
 
+/** Two `Numbers` compose into a `Number`. */
+const INSIDE = "∀a, b ∈ Numerals: a.b ∈ Numerals";
+/** `Add` is associative. */
+const ASSOC = "∀a, b, c ∈ Numerals: (a + b) + c IS a + (b + c)";
+
+/** `Proston` composed with itself any number of times is `Proston`. */
+const ONE = "∀n ∈ Numerals: U^n IS U";
+/** An `Iterate` of a `Number` by a `Number` is a `Number`. */
+const POWERS = "∀k, n ∈ Numerals: k^n ∈ Numerals";
+/** An `Iterate` of a `Successor` splits into the `Number` and the `Iterate` below. */
+const SPLIT = "∀k, n ∈ Numerals: (Next.k)^n IS n.(k^n)";
+/** Two `Numbers` iterate each other into one `Number`. */
+const GRID = "∀a, b ∈ Numerals: a^b IS b^a";
+/** `Times` commutes. */
+const TIMES = "∀a, b ∈ Numerals: a × b IS b × a";
+
 /** A prover that has proved each law of `steps`, in order. */
 function proverWith(...steps: [law: string, by: string[]][]): Prover {
   const p = new Prover(book);
@@ -55,6 +71,12 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(p.proves("∀k ∈ Numerals: k + 0 IS k", [settled, POWER])).toBe(true);
   });
 
+  test("a rule that gives an `Eton` back is passed over, so the next rule takes its place", () => {
+    const p = proverWith([POWER, ["Iterate"]], [PASS, []]);
+    expect(p.proves("∀n ∈ Numerals: Next.Next.Next^n IS Next.Next.n", [PASS, POWER])).toBe(true);
+    expect(p.proves("∀n ∈ Numerals: Next.Next.Next^n IS Next.n", [PASS, POWER])).toBe(false);
+  });
+
   test("a law over `Numerals` rewrites only what is known to be a `Number`", () => {
     const p = proverWith([POWER, ["Iterate"]]);
     expect(p.proves("Next^q IS q", [POWER])).toBe(false);
@@ -68,8 +90,10 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(p.proves("∀j, m ∈ Numerals: j + m IS m", [POWER, TURN])).toBe(false);
   });
 
-  test("`Numbers` compose in either order only by the law that a `Number` passes `Next` through", () => {
-    expect(new Prover(book).proves(TURN)).toBe(false);
+  test("`Next` is known to be a `Number`, so a law for every `Number` holds at `Next` too", () => {
+    const p = new Prover(book);
+    expect(p.proves(TURN)).toBe(true);
+    expect(p.proves("∀j ∈ Numerals: ∀m ∈ U: j.m IS m.j")).toBe(false);
   });
 
   test("a name of a rule inside a literal takes no Arg that the literal binds", () => {
@@ -87,10 +111,80 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(p.proves("{ z ➔ Peel[{ y ➔ y }] } IS { z ➔ z }", ["Peel"])).toBe(false);
   });
 
-  test("guard: only an `IS` law, under `∀` and `;`, is read", () => {
+  test("known to be in a `Closure`: what it starts from, the step of a known one, and what a rule says", () => {
     const p = new Prover(book);
-    expect(() => p.proves("∀n ∈ Numerals: n < Next.n")).toThrow("reads `IS` laws");
-    expect(() => p.proves("![U]")).toThrow("reads `IS` laws");
+    expect(p.proves("U ∈ Numerals")).toBe(true);
+    expect(p.proves("Next ∈ Numerals")).toBe(true);
+    expect(p.proves("∀k ∈ Numerals: Next.k ∈ Numerals")).toBe(true);
+    expect(p.proves("Next ∈ U")).toBe(true);
+    expect(p.proves("3 ∈ Numerals")).toBe(true);
+    expect(p.proves("12 ∈ Numerals")).toBe(true);
+    expect(p.proves("⊤ ∈ Numerals")).toBe(false);
+    expect(p.proves("{ x ➔ Next[⊤[x]] } ∈ Numerals")).toBe(false);
+    expect(p.proves("∀q ∈ U: q ∈ Numerals")).toBe(false);
+    expect(p.proves("∀k ∈ Numerals: k ∈ {U}")).toBe(false);
+  });
+
+  test("a membership law, by induction: two `Numbers` compose into a `Number`", () => {
+    const p = new Prover(book);
+    expect(p.proves(INSIDE)).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: a.b ∈ {U}")).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: ∀b ∈ U: a.b ∈ Numerals")).toBe(false);
+  });
+
+  test("a membership that rests on itself proves nothing, and ends", () => {
+    const p = proverWith([INSIDE, []]);
+    expect(p.proves("Next ∈ Numerals", [INSIDE])).toBe(true);
+    expect(p.proves("⊤ ∈ Numerals", [INSIDE])).toBe(false);
+  });
+
+  test("`Add` is associative, once a sum of two `Numbers` is known to be a `Number`", () => {
+    const p = proverWith([POWER, ["Iterate"]], [INSIDE, []]);
+    expect(p.proves("∀a, b ∈ Numerals: a + b ∈ Numerals", [POWER, INSIDE])).toBe(true);
+    expect(p.proves(ASSOC, [POWER, INSIDE])).toBe(true);
+    expect(p.proves(ASSOC, [POWER])).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: (a + b) + c IS a + b", [POWER, INSIDE])).toBe(false);
+  });
+
+  test("an `Element` of a `Closure` is in `U`, as no `Set` holds `Z` (02-sets/010-sets.md)", () => {
+    const p = new Prover(book);
+    expect(p.proves("∀n ∈ Numerals: n ∈ U")).toBe(true);
+    expect(p.proves("∀n ∈ Numerals: Next.n ∈ U")).toBe(true);
+    expect(p.proves("Z ∈ U")).toBe(false);
+    expect(p.proves("∀G ∈ ⊤: G ∈ U")).toBe(false);
+    expect(p.proves("∀n ∈ Numerals: n ∈ {U}")).toBe(false);
+  });
+
+  test("a law that only turns its names around is a step toward the smaller text, so it ends", () => {
+    const p = proverWith([POWER, ["Iterate"]], [PASS, []], [TURN, []]);
+    expect(p.proves("∀n ∈ Numerals: n + 1 IS Next.n", [POWER, TURN])).toBe(true);
+    expect(p.proves("∀n ∈ Numerals: n + 12 IS 12 + n", [POWER, TURN])).toBe(true);
+    expect(p.proves("∀n ∈ Numerals: n + 1 IS Next.n", [POWER, PASS, TURN])).toBe(true);
+    expect(p.proves("∀n ∈ Numerals: n + 1 IS n", [POWER, PASS, TURN])).toBe(false);
+  });
+
+  test("`Times` commutes for every pair of `Numbers` (03-numbers/010-numerals.md)", () => {
+    const p = proverWith(
+      [TURN, []],
+      [INSIDE, []],
+      [ONE, ["Iterate"]],
+      [POWERS, ["Iterate", INSIDE]],
+      [SPLIT, ["Iterate", TURN]],
+      [GRID, ["Iterate", SPLIT]]
+    );
+    expect(p.proves(TIMES, [GRID])).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: a × b ∈ Numerals", [POWERS])).toBe(true);
+    expect(p.proves(TIMES)).toBe(false);
+    expect(p.proves(SPLIT, ["Iterate"])).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a × b IS a", [GRID])).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a^b IS a.b", ["Iterate", SPLIT])).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: ∀b ∈ U: a × b IS b × a", [GRID])).toBe(false);
+  });
+
+  test("guard: only an `IS` or `∈` law, under `∀` and `;`, is read", () => {
+    const p = new Prover(book);
+    expect(() => p.proves("∀n ∈ Numerals: n < Next.n")).toThrow("reads `IS` and `∈` laws");
+    expect(() => p.proves("![U]")).toThrow("reads `IS` and `∈` laws");
     expect(p.proves("U IS U ; Next^0 IS U")).toBe(true);
     expect(p.proves("U IS U ; U IS Z")).toBe(false);
   });
@@ -98,7 +192,7 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
   test("`by` names a law of the book, or a law proved before; anything else is refused", () => {
     const p = new Prover(book);
     expect(() => p.proves(POWER, ["+"])).toThrow('"+" is no law');
-    expect(() => p.proves(POWER, ["Next"])).toThrow("reads `IS` laws");
+    expect(() => p.proves(POWER, ["Next"])).toThrow("reads `IS` and `∈` laws");
     expect(() => p.proves(ADD, [TURN])).toThrow("not proved");
     expect(p.proves("∀n ∈ Numerals: Next^n IS Next.n", ["Iterate"])).toBe(false);
     expect(() => p.proves(ADD, ["∀n ∈ Numerals: Next^n IS Next.n"])).toThrow("not proved");
