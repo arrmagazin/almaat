@@ -45,6 +45,8 @@ const CHAIN = "∀a, b, c ∈ Numerals: (a < b ∧ b < c) ⟹ a < c";
 const CANCEL = "∀a ∈ Numerals: ∀b, c ∈ Numerals: a + b IS a + c ⟹ b IS c";
 /** No `Number` is less than itself. */
 const STRICT = "∀a ∈ Numerals: ![a < a]";
+/** No `Number` is its own `Successor`. */
+const MOVES = "∀n ∈ Numerals: ![Next.n IS n]";
 /** Two `Numbers` are never each less than the other. */
 const ONEWAY = "∀a, b ∈ Numerals: ![a < b ∧ b < a]";
 /** Of two `Numbers`, one is less than the other, or they are the same. */
@@ -483,6 +485,28 @@ describe("Prover: `∃`, `![…]`, `∨` and a proof by cases (03-numbers/010-nu
     expect(p.proves("∀a, b ∈ Numerals: ![a < b]", [STRICT, CHAIN])).toBe(false);
   });
 
+  test("a name of a law that says `![Q]` also takes the `Eton` that a side of `Q` meets in a supposed law", () => {
+    const p = new Prover(book);
+    expect(p.proves("![Next.U IS U]", ["NextMissesProston"])).toBe(true);
+    expect(p.proves("![U IS Next.U]", ["NextMissesProston"])).toBe(true);
+    expect(p.proves("![Next.U IS U]")).toBe(false);
+    expect(p.proves("![U IS U]", ["NextMissesProston"])).toBe(false);
+    expect(p.proves("∀n ∈ Numerals: ![Next.(Next.n) IS U]", ["NextMissesProston"])).toBe(true);
+    expect(p.proves("∀n ∈ U: ![Next.(Next.n) IS U]", ["NextMissesProston"])).toBe(false);
+  });
+
+  test("a side that is one name meets every `Eton`, so it is not tried: that name takes supposed names only", () => {
+    const p = proverWith([CANCEL, [...SUMS, "NextCancels"]], [STRICT, ["NextIterate", "NextMissesProston", CANCEL]]);
+    expect(p.proves("∀a ∈ Numerals: ![Next.a < Next.a]", [STRICT])).toBe(false);
+  });
+
+  test("no `Number` is its own `Successor`: a law denies it for `U`, and `Next` cancels from `Next.k` to `k`", () => {
+    const p = new Prover(book);
+    expect(p.proves(MOVES, ["NextMissesProston", "NextCancels"])).toBe(true);
+    expect(p.proves(MOVES, ["NextMissesProston"])).toBe(false);
+    expect(p.proves(MOVES, ["NextCancels"])).toBe(false);
+  });
+
   test("`A ∨ B`: one part holds", () => {
     const p = new Prover(book);
     expect(p.proves("∀n ∈ Numerals: n IS U ∨ ∃i ∈ Numerals: n IS Next.i")).toBe(true);
@@ -528,6 +552,12 @@ describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in eac
     '"Kind" :: ∀a ∈ ⊤: Keeps[a] IS U ∨ Keeps[a] IS Z',
     '"Never" :: ∀a ∈ ⊤: ![Keeps[a] IS Z]',
     '"Unless" :: ∀a ∈ ⊤: a ∈ @[U] ⟹ ![Wrap[a] IS Z]',
+    '"Only" :: ∀a ∈ @[U]: ![Keeps[a] IS Z]',
+    '"Both" :: ∀a ∈ ⊤: ![Keeps[a] IS U ∧ Wrap[a] IS Z]',
+    '"Split" :: ∀a, b ∈ ⊤: ![Wrap[a] IS Keeps[b]]',
+    '"Shut" :: ∀a, s ∈ ⊤: ![Keeps[a] ∈ Keeps[s]]',
+    '"Flat" :: ∀a ∈ ⊤: Keeps[a] IS Z',
+    '"Lest" :: ∀a ∈ ⊤: Wrap[a] IS Z ⟹ ![a ∈ @[U]]',
   ]);
 
   test("the small book reads", () => {
@@ -620,5 +650,78 @@ describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in eac
     const p = new Prover(small);
     expect(p.proves("(U IS U ⟹ ∃x ∈ ⊤: Z IS Keeps[x]) ⟹ ∃y ∈ ⊤: Keeps[y] IS Z")).toBe(true);
     expect(p.proves("(U IS Z ⟹ ∃x ∈ ⊤: Z IS Keeps[x]) ⟹ ∃y ∈ ⊤: Keeps[y] IS Z")).toBe(false);
+  });
+
+  test("a name of a denying law takes the `Eton` that a side of the law meets in a supposed law", () => {
+    const p = new Prover(small);
+    expect(p.proves("![Keeps[U] IS Z]", ["Never"])).toBe(true);
+    expect(p.proves("![Z IS Keeps[U]]", ["Never"])).toBe(true);
+    expect(p.proves("![Keeps[U] IS Z]")).toBe(false);
+    expect(p.proves("![Keeps[U] IS U]", ["Never"])).toBe(false);
+  });
+
+  test("the `Eton` met may be a part of a side: `Keeps[U]` in `Wrap[Keeps[U]]`", () => {
+    const p = new Prover(small);
+    expect(p.proves("![Wrap[Keeps[U]] IS Wrap[Z]]", ["Apart", "Never"])).toBe(true);
+    expect(p.proves("![Wrap[Keeps[U]] IS Wrap[Z]]", ["Never"])).toBe(false);
+    expect(p.proves("![Wrap[Keeps[U]] IS Wrap[U]]", ["Apart", "Never"])).toBe(false);
+  });
+
+  test("the `Eton` met may name a supposed name, and may be a part of what a supposed law settles at", () => {
+    const p = new Prover(small);
+    expect(p.proves("∀a ∈ ⊤: ![Keeps[Keeps[a]] IS Z]", ["Never"])).toBe(true);
+    expect(p.proves("![Wrap[Keeps[U]] IS Z]", ["Wrap", "Never"])).toBe(true);
+    expect(p.proves("![Wrap[Keeps[U]] IS Z]", ["Never"])).toBe(false);
+  });
+
+  test("the `Eton` that a name of a denying law takes is known to be in the `Set` of that name", () => {
+    const p = new Prover(small);
+    expect(p.proves("![Keeps[U] IS Z]", ["Only"])).toBe(true);
+    expect(p.proves("![Keeps[Z] IS Z]", ["Only"])).toBe(false);
+  });
+
+  test("`Q ⟹ ![P]` at the `Eton` that `P` meets: `Q` holds for that `Eton`", () => {
+    const p = new Prover(small);
+    expect(p.proves("![Wrap[U] IS Z]", ["Unless"])).toBe(true);
+    expect(p.proves("![Wrap[Z] IS Z]", ["Unless"])).toBe(false);
+  });
+
+  test("`Q ⟹ ![P]`: a side of `Q` meets an `Eton` too", () => {
+    const p = new Prover(small);
+    expect(p.proves("Wrap[Keeps[U]] IS Z ⟹ ![Keeps[U] ∈ @[U]]", ["Lest"])).toBe(true);
+    expect(p.proves("Wrap[Keeps[Z]] IS Z ⟹ ![Keeps[U] ∈ @[U]]", ["Lest"])).toBe(false);
+  });
+
+  test("each law of `![A ∧ B]` gives its sides, and each name takes the `Eton` that its own side meets", () => {
+    const p = new Prover(small);
+    expect(p.proves("![Keeps[U] IS U ∧ Wrap[U] IS Z]", ["Both"])).toBe(true);
+    expect(p.proves("![Keeps[U] IS U ∧ Wrap[Z] IS Z]", ["Both"])).toBe(false);
+    expect(p.proves("![Wrap[U] IS Keeps[Z]]", ["Split"])).toBe(true);
+    expect(p.proves("∀c ∈ ⊤: ![Wrap[U] IS Keeps[c]]", ["Split"])).toBe(true);
+    expect(p.proves("![Wrap[U] IS Wrap[Z]]", ["Split"])).toBe(false);
+  });
+
+  test("a supposed `A ∈ S` puts the parts of `A` and of `S` in sight", () => {
+    const p = new Prover(small);
+    expect(p.proves("![Keeps[U] ∈ Keeps[Z]]", ["Shut"])).toBe(true);
+    expect(p.proves("![Keeps[U] ∈ Keeps[Z]]")).toBe(false);
+  });
+
+  test("a name that meets an `Eton` still takes each supposed name", () => {
+    const p = new Prover(small);
+    const both = "∀a ∈ @[U]: ![Keeps[a] IS Z ∧ Wrap[U] IS U]";
+    expect(p.proves(both, ["Wrap", "Unless"])).toBe(true);
+    expect(p.proves(both, ["Unless"])).toBe(false);
+  });
+
+  test("an `Eton` that names the `Arg` of a literal around it is not taken", () => {
+    const p = new Prover(small);
+    expect(p.proves("![{ x ➔ Keeps[Keeps[x]] } IS { x ➔ Z }]", ["Never"])).toBe(false);
+  });
+
+  test("a name of a law of `by` is no `Eton` in sight: two such laws alone deny nothing", () => {
+    const p = new Prover(small);
+    expect(p.proves("![U IS U]", ["Flat", "Never"])).toBe(false);
+    expect(p.proves("![Keeps[U] IS U]", ["Flat", "Never"])).toBe(true);
   });
 });

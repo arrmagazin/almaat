@@ -20,7 +20,8 @@
 //   another.
 // - Not: `![P]` is shown by supposing `P`: then the rules cannot all hold. As a rule, `![P]` is a step with no end:
 //   its `P` never holds, so the rules that show `P` cannot all hold. Each name of such a step takes a name supposed
-//   so far, and the step counts among the `STEPS`.
+//   so far, or an Eton that it meets: each side of `P` is tried on each part of the laws supposed so far, so
+//   `Next.n` on `Next.U` gives `U` for `n`. The step counts among the `STEPS`.
 // - Cases: `A ∨ B` is shown by one of its parts. As a rule it is a step too, and so is a step that ends in
 //   `∃x ∈ S: A`: a law follows by cases when, with each part supposed in turn, it holds or the rules cannot all
 //   hold. One such split at most lies on each way to a law, and `![P]` is not shown by cases.
@@ -256,17 +257,49 @@ export class Prover {
     });
   }
 
-  /** Whether the rules cannot all hold: a step says that its laws never all hold, and they do. It costs a step. */
+  /** Whether the rules cannot all hold: a step says that its laws never all hold, and they do. It costs a step. A
+   * name of such a step also takes each Eton that it meets among those in sight. */
   private absurd(rules: Rule[], steps: number): boolean {
     return (
       steps > 0 &&
-      rules.some(
-        (r) =>
-          "given" in r &&
-          !r.law &&
-          [...this.instances(r.sets, new Map(), rules)].some((all) => this.met(r.given, all, rules, steps - 1))
-      )
+      rules.some((r) => {
+        if (!("given" in r) || r.law) return false;
+        const meets = this.meets(r.given, r.sets, this.seen(rules));
+        return [...this.instances(r.sets, new Map(), rules, meets)].some((all) =>
+          this.met(r.given, all, rules, steps - 1)
+        );
+      })
     );
+  }
+
+  /** The Etons in sight: each part of a side of a law supposed so far, normalized, but a part that names an Arg
+   * bound outside it. A law with a name of its own is no such law: that name is no Eton. */
+  private seen(rules: Rule[]): Term[] {
+    const parts: Term[] = [];
+    for (const r of rules) {
+      if ("given" in r || r.sets.size > 0) continue;
+      for (const side of [r.lhs, "rhs" in r ? r.rhs : r.set])
+        mapTerm(this.nf(side), (x) => {
+          if (!loose(x)) parts.push(x);
+          return undefined;
+        });
+    }
+    return parts;
+  }
+
+  /** The Etons that each name of a step meets: each side of an `IS`, `∈` or `<` law that the step needs is tried on
+   * each Eton of `seen`. A side that is one name would meet them all, so it is not tried. */
+  private meets(given: Term[], sets: Names, seen: Term[]): Map<string, Term[]> {
+    const met = new Map<string, Term[]>();
+    for (const side of given.flatMap(sides).map((x) => this.nf(x))) {
+      if (side.t === "ref" && sets.has(side.name)) continue;
+      for (const x of seen) {
+        const bound = new Map<string, Term>();
+        if (this.match(side, x, sets, bound))
+          for (const [name, b] of bound) met.set(name, [...(met.get(name) ?? []), b]);
+      }
+    }
+    return met;
   }
 
   /** Whether each law that a step needs holds, once the names of the step took the Etons of `all`. */
@@ -290,13 +323,18 @@ export class Prover {
   }
 
   /** Each way to give every name of `sets` an Eton known to be in its Set: a name that `bound` leaves open takes
-   * each name supposed so far. */
-  private *instances(sets: Names, bound: Map<string, Term>, rules: Rule[]): Generator<Map<string, Term>> {
+   * each name supposed so far, then each Eton that it meets (`meets`), each once. */
+  private *instances(
+    sets: Names,
+    bound: Map<string, Term>,
+    rules: Rule[],
+    meets?: Map<string, Term[]>
+  ): Generator<Map<string, Term>> {
     const open = [...sets.keys()].find((x) => !bound.has(x));
     if (open !== undefined) {
-      for (const r of rules)
-        if ("set" in r && r.sets.size === 0 && r.lhs.t === "ref")
-          yield* this.instances(sets, new Map([...bound, [open, r.lhs]]), rules);
+      const names = rules.flatMap((r) => ("set" in r && r.sets.size === 0 && r.lhs.t === "ref" ? [r.lhs] : []));
+      const takes = new Map([...names, ...(meets?.get(open) ?? [])].map((x) => [key(x), x]));
+      for (const x of takes.values()) yield* this.instances(sets, new Map([...bound, [open, x]]), rules, meets);
       return;
     }
     const known = [...sets].every(([x, set]) => {
@@ -563,6 +601,12 @@ function atom(law: Law): { kind: "is" | "in" | "less"; sides: [Term, Term] } | u
   if ("in" in law) return { kind: "in", sides: law.in };
   if ("less" in law) return { kind: "less", sides: law.less };
   return undefined;
+}
+
+/** The sides of each `IS`, `∈` and `<` law among the parts of `A ∧ B ∧ …`. */
+function sides(t: Term): Term[] {
+  const law = read(t);
+  return "and" in law ? law.and.flatMap(sides) : (atom(law)?.sides ?? []);
 }
 
 /** The Arg of the literal right around a term. */
