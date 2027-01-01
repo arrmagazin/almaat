@@ -1,6 +1,6 @@
 ---
 title: "Proof"
-description: "A Conclusion that yields Thesis under a Formalism — the six moves of a Proof, its standards by field, the classic methods, and the checks of a sound proof."
+description: "A Conclusion that yields Thesis under a Formalism — the six moves of a Proof, its standards by field, the classic methods, what makes a proof sound, and the five pitfalls that break one."
 keywords: [intellect, proof]
 ---
 
@@ -46,7 +46,7 @@ A `Proof` starts from axioms and definitions, and each step to its claim follows
 - **Contrapositive** — prove "if not `Q`, then not `P`": it holds exactly where "if `P`, then `Q`" holds. So an even `n²` has an even `n`.
 - **Contradiction** — suppose that the claim is false, and reach an impossible result. `√2` is no fraction `a / b` in lowest terms: both `a` and `b` would be even.
 - **Induction** — prove the first case, then that each case gives the next. So the first `n` odd numbers add up to `n²`.
-- **Counterexample** — one case that fails disproves a claim about all cases. `n² + n + 41` is prime for each `n` from 0 to 39, but is `41²` at 40.
+- **Counterexample** — one case that fails disproves a claim about all cases, as `n = 40` does in [Proof by Example](060-proof.md#proof-by-example).
 
 Direct proof and contradiction are the **Suppose** move of this page, and induction is **Conclude for all**.
 
@@ -58,10 +58,54 @@ A true conclusion is not enough: the way to it must hold too.
 - **Sound** — valid, and each premise is true. Every `Proof` aims at it.
 - **Fallacy** — a step that does not follow. "If `P`, then `Q`" does not give "if `Q`, then `P`": `x² = 4` does not give `x = 2`.
 
-These checks catch the common flaws:
+## Proof Pitfalls
 
-- **Start from the given facts.** A chain that starts from the claim and reaches a true line proves nothing. A false claim does that too: `−1 = 1`, squared, gives `1 = 1`.
-- **Prove the first case.** The step from `k` to `k + 1` alone lets no case hold: `n = n + 1` passes that step.
-- **Prove for any case.** Cases that hold prove no claim about all cases: the polynomial above holds 40 times, then fails.
-- **Check the edge cases.** A divisor may be 0: dividing by `a − b` where `a = b` "proves" `2 = 1`.
-- **Give each thing its own name.** `x = 2 × k + 1` and `y = 2 × k + 1` make `x` and `y` one number: write `y = 2 × m + 1`.
+Five flaws break a proof that looks right. Each comes with a broken proof and its fix.
+
+### Circular Reasoning
+
+The proof takes its own claim as given: it starts from the claim and reaches a true line. That proves nothing, as a false claim does it too: `−1 = 1`, squared, gives `1 = 1`. A broken proof of `√(a × b) ≤ (a + b) / 2`, for `a ≥ 0` and `b ≥ 0`:
+
+- Start with `√(a × b) ≤ (a + b) / 2`: the claim, written as a fact.
+- Square both sides and multiply by 4: `4 × a × b ≤ (a + b)²`.
+- Subtract `4 × a × b`: `0 ≤ (a − b)²`, which is true.
+
+The fix: start from the given fact `(a − b)² ≥ 0`, and take the same steps in reverse.
+
+### Missing Base Case
+
+The step from `k` to `k + 1` says only that one falling domino takes the next. With no first case, no domino falls. A broken proof that `n = n + 1` for each `n` from 1 up:
+
+- Suppose `k = k + 1` for some `k`.
+- Add 1 to both sides: `k + 1 = (k + 1) + 1`.
+- The step holds, but the claim is false: the first case, `1 = 2`, never holds.
+
+The fix: prove the first case on its own, without the supposed case. The law `NextMoves` says the opposite, and its first step is its first case: `![Next.U IS U]`.
+
+### Proof by Example
+
+Testing cases can disprove a claim about all cases, and can never prove it. The cases that hold show `∃`, and the claim says `∀`. `n² + n + 41` gives a prime 40 times in a row, for each `n` from 0 to 39. Then `40² + 40 + 41` is `40 × 41 + 41`, that is `41²`.
+
+The fix: prove the claim for a name that stands for any case. Examples build intuition, not a proof.
+
+### Hidden Division by Zero
+
+A step may be illegal in an edge case: a divisor that is 0, or a root of a negative number. A broken proof that `2 = 1`:
+
+- Let `a = b`, both other than 0.
+- Multiply by `a`: `a² = a × b`.
+- Subtract `b²`: `a² − b² = a × b − b²`.
+- Factor both sides: `(a − b) × (a + b) = b × (a − b)`.
+- Cancel `a − b`: `a + b = b`.
+- Put `b` for `a`: `2 × b = b`, so `2 = 1`.
+
+The flaw is the cancel step: it divides by `a − b`, which is 0. The fix: ask of each divisor whether it can be 0.
+
+### Reused Name
+
+A definition used twice needs a name for each use. One name for both makes the two things one, and proves a special case only. A broken start on "the sum of two odd numbers is even":
+
+- **Wrong** — `x = 2 × k + 1` and `y = 2 × k + 1`: this shows only that `x + x` is even.
+- **Right** — `x = 2 × k + 1` and `y = 2 × m + 1`: then `x + y` is `2 × (k + m + 1)`, even.
+
+The names `k` and `m` differ, but they may still stand for one number.
