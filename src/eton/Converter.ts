@@ -16,6 +16,10 @@ import { Divergent } from "./Divergent";
 import { Fuel } from "./Fuel";
 import { app } from "./impl/app";
 import { key } from "./impl/key";
+import { samePat } from "./impl/samePat";
+import { shift } from "./impl/shift";
+import { spine } from "./impl/spine";
+import { subst } from "./impl/subst";
 import type { Clause, Defs, Pat, Same, Term } from "./types";
 
 /** How many case splits one comparison of two literals may take. */
@@ -314,7 +318,7 @@ export class Converter {
             const pats: Same =
               c.pat.p === "is" && d.pat.p === "is"
                 ? this.eq(c.pat.term, d.pat.term, fuel, depth, bound)
-                : patKeyEq(c.pat, d.pat)
+                : samePat(c.pat, d.pat)
                   ? true
                   : differ();
             return [pats, this.eq(c.body, d.body, fuel, depth + 1, bound)];
@@ -324,55 +328,6 @@ export class Converter {
       default:
         return differ();
     }
-  }
-}
-
-/** Adds `by` to every var that points past `cut` literals. */
-function shift(t: Term, by: number, cut = 0): Term {
-  switch (t.t) {
-    case "var":
-      return t.up >= cut ? { ...t, up: t.up + by } : t;
-    case "app":
-      return { t: "app", fn: shift(t.fn, by, cut), arg: shift(t.arg, by, cut) };
-    case "tuple":
-    case "set":
-      return { t: t.t, items: t.items.map((x) => shift(x, by, cut)) };
-    case "lit":
-      return {
-        t: "lit",
-        clauses: t.clauses.map((c) => ({ pat: shiftPat(c.pat, by, cut), body: shift(c.body, by, cut + 1) })),
-      };
-    case "ref":
-      return t;
-  }
-}
-const shiftPat = (p: Pat, by: number, cut: number): Pat =>
-  p.p === "is" ? { p: "is", term: shift(p.term, by, cut) } : p;
-
-/** Puts `arg` for the Arg of the literal `depth` levels out, and drops that literal. */
-function subst(t: Term, arg: Term, depth = 0): Term {
-  switch (t.t) {
-    case "var": {
-      if (t.up < depth) return t;
-      if (t.up > depth) return { ...t, up: t.up - 1 };
-      const part = t.part === undefined ? arg : (arg as { items: Term[] }).items[t.part];
-      return shift(part, depth);
-    }
-    case "app":
-      return { t: "app", fn: subst(t.fn, arg, depth), arg: subst(t.arg, arg, depth) };
-    case "tuple":
-    case "set":
-      return { t: t.t, items: t.items.map((x) => subst(x, arg, depth)) };
-    case "lit":
-      return {
-        t: "lit",
-        clauses: t.clauses.map((c) => ({
-          pat: c.pat.p === "is" ? { p: "is", term: subst(c.pat.term, arg, depth) } : c.pat,
-          body: subst(c.body, arg, depth + 1),
-        })),
-      };
-    case "ref":
-      return t;
   }
 }
 
@@ -495,18 +450,4 @@ function all(results: Same[]): Same {
 
 function head(t: Term): Term {
   return t.t === "app" ? head(t.fn) : t;
-}
-
-/** `F[a][b]` as `F` and `[a, b]`. */
-function spine(t: Term): [Term, Term[]] {
-  const args: Term[] = [];
-  while (t.t === "app") {
-    args.unshift(t.arg);
-    t = t.fn;
-  }
-  return [t, args];
-}
-
-function patKeyEq(p: Pat, q: Pat): boolean {
-  return p.p === q.p && (p.p !== "parts" || p.n === (q as { n: number }).n);
 }
