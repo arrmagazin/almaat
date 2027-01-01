@@ -159,3 +159,47 @@ TimesClosed
 ```
 
 *PROOF*: by `NextIterate`, `IterateClosed`. `a × b` is `a^b`, an `Iterate` of a `Number` by a `Number`.
+
+---
+
+IterateSplits
+: an `Iterate` by a `Composition` of two `Numbers` is the `Composition` of the two `Iterates`.
+
+```eton
+"IterateSplits" :: ∀a, m, n ∈ Numerals: a^(m.n) IS a^m.a^n
+```
+
+*PROOF*: by `Iterate`, `NumbersCompose`. For `U`, `a^(U.n)` is `a^n`, and so is `a^U.a^n`. For a `Successor`, `a^((Next.k).n)` is `a.a^(k.n)`, as `(Next.k).n` is the `Successor` of the `Number` `k.n`. `a^(k.n)` is `a^k.a^n`, so both sides are `a.a^k.a^n`.
+
+---
+
+TimesDistributes
+: `Times` of a `Number` and a sum is the sum of the two `Times`.
+
+```eton
+"TimesDistributes" :: ∀a, b, c ∈ Numerals: a × (b + c) IS (a × b) + (a × c)
+```
+
+*PROOF*: by `NextIterate`, `IterateSplits`, `IterateClosed`. `b + c` is `b.c`, so `a × (b + c)` is `a^(b.c)`. The other side is `a^b.a^c`. So the law says that `a^(b.c)` splits.
+
+---
+
+IteratesNest
+: an `Iterate` of an `Iterate` is one `Iterate`, by the `Iterate` of one count by the other.
+
+```eton
+"IteratesNest" :: ∀a, b, c ∈ Numerals: (a^b)^c IS a^(b^c)
+```
+
+*PROOF*: by `IterateSplits`, `IterateClosed`. For `U`, `(a^b)^U` is `U`, and `a^(b^U)` is `a^U`, which is `U`. For a `Successor`, `Next.k` is a `Composition` of two `Numbers`, so `(a^b)^(Next.k)` splits into `a^b.(a^b)^k`, and `(a^b)^k` is `a^(b^k)`. The other side, `a^(b^(Next.k))`, is `a^(b.b^k)`, which splits into `a^b.a^(b^k)`.
+
+---
+
+TimesAssociates
+: `Times` of three `Numbers` gives the same `Number` however they are grouped.
+
+```eton
+"TimesAssociates" :: ∀a, b, c ∈ Numerals: (a × b) × c IS a × (b × c)
+```
+
+*PROOF*: by `NextIterate`, `IteratesNest`, `IterateClosed`. `(a × b) × c` is `(a^b)^c`, and `a × (b × c)` is `a^(b^c)`. So the law says that the two `Iterates` nest.

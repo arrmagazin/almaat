@@ -91,7 +91,7 @@ Times
 "×" := <n,m> (Next^n)^m // infix n × m
 ```
 
-*NOTE*: `Times` is associative, as an `Iterate` of an `Iterate` is one `Iterate`, and commutative (`TimesCommutes`), as `(Next^n)^m` and `(Next^m)^n` read one grid of `Next` by rows and by columns. It distributes over `Add`, as an `Iterate` by a sum splits into a `Composition`: `A^(m + k) == A^m.A^k`, with `A` as `Next^n`.
+*NOTE*: `Times` is associative (`TimesAssociates`), as an `Iterate` of an `Iterate` is one `Iterate`, and commutative (`TimesCommutes`), as `(Next^n)^m` and `(Next^m)^n` read one grid of `Next` by rows and by columns. It distributes over `Add` (`TimesDistributes`), as an `Iterate` by a sum splits into a `Composition`: `A^(m + k) == A^m.A^k`, with `A` as `Next^n`.
 
 ---
 
