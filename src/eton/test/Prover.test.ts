@@ -207,6 +207,8 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     const grow = "∀n ∈ Numerals: n IS Next^n";
     const p = proverWith([grow, ["Iterate"]]);
     expect(p.proves("∀k ∈ Numerals: k + 0 IS k", [grow])).toBe(true);
+    expect(p.proves("∀k ∈ Numerals: Next^k ∈ Numerals", [grow])).toBe(true);
+    expect(p.proves("∀k ∈ Numerals: Next^k ∈ Numerals")).toBe(false);
     expect(p.proves("∀k ∈ Numerals: k IS Next.k", [grow])).toBe(false);
   });
 
