@@ -1,10 +1,17 @@
 // Proofs over the Converter: a law for every Element of a Set, where conversion alone stays undecided.
-// - Law: `A IS B` or `A ∈ S`, under `∀x ∈ S:` and `;`. Any other formula is refused: one that may never end is no
-//   step of a proof.
-// - Suppose: under `∀x ∈ S:` the law is shown for a fresh name, which stands for any Element of `S`.
+// - Law: `A IS B`, `A ∈ S` or `a < b`, under `∀x ∈ S:`, `;`, `∧` and `P ⟹ Q`. Any other formula is refused: one
+//   that may never end is no step of a proof.
+// - Suppose: under `∀x ∈ S:` the law is shown for a fresh name, which stands for any Element of `S`. Under
+//   `P ⟹ Q`, `Q` is shown with `P` as a rule.
+// - Less: `a < b` says that `b` is `a + k` for a Number `k` other than `U` (docs/03-numbers/010-numerals.md). It is
+//   read as `b IS a + Next.j` for a Number `j`. Two facts of that page are taken as given, as no law here can state
+//   them: a Number other than `U` is a Successor, and no Successor is `U`. To show the law, `a` is known to be a
+//   Number, so that `b` is one and not `Z`, and an Eton is found for `j`. As a rule, `j` is a fresh name.
 // - Reuse: each law of `by` is a rule. `A IS B` lets `A` rewrite to `B` wherever an Eton is `A`; `A ∈ S` says that
 //   an Eton that is `A` is in `S`. A name that `∀x ∈ S:` binds takes any Eton known to be in `S` (`isIn`).
 //   `n IS Next^n` would only grow an Eton, as `Next^n` holds `n`: such a law rewrites `B` to `A`.
+// - No rule: a law under `⟹` gives none, as its `P` would need a proof at each use. Nor does a `<` law under `∀`,
+//   as its `j` would be another Number at each use. `by` refuses both.
 // - Turn: a law that only puts its names in another order (`j.m IS m.j`) rewrites toward the smaller text only, so
 //   two sides that differ by order meet at the smallest one.
 // - Induction: `Closure[F][{a, …}]` is the least Set that holds each `a` and is closed under `F`
@@ -32,8 +39,14 @@ import type { Clause, Term } from "./types";
  * to be in its Set; with no Set, any Eton at all. A `turn` only puts the names of `lhs` in another order. */
 type Rule = { lhs: Term; sets: ReadonlyMap<string, Term | undefined> } & ({ rhs: Term; turn: boolean } | { set: Term });
 
-/** The four forms of a law. */
-type Law = { is: [Term, Term] } | { in: [Term, Term] } | { and: [Term, Term] } | { all: Term; body: Term };
+/** The forms of a law. */
+type Law =
+  | { is: [Term, Term] }
+  | { in: [Term, Term] }
+  | { less: [Term, Term] }
+  | { and: [Term, Term] }
+  | { if: [Term, Term] }
+  | { all: Term; body: Term };
 
 /** A Closure: the Etons it starts from, its step `F`, and the rule that `F[x]` is in it for each `x` in it. */
 type Closure = { seeds: Term[]; step: Term; closed: Rule };
@@ -42,6 +55,9 @@ type Closure = { seeds: Term[]; step: Term; closed: Rule };
 const REACH = 64;
 const ref = (name: string): Term => ({ t: "ref", name });
 const PROSTON = ref("U");
+const NUMERALS = ref("Numerals");
+/** `a + Next.j`: what `a < b` says that `b` is, for a Number `j`. */
+const above = (a: Term, j: Term): Term => app(ref("+"), a, app(ref("."), ref("Next"), j));
 
 export class Prover {
   /** The keys of the laws proved so far. */
@@ -61,15 +77,9 @@ export class Prover {
    * (`"Iterate"`), or the text of a law proved before. */
   proves(law: string, by: string[] = []): boolean {
     const term = this.book.eton(law).term;
-    const laws = by.map((b) => this.lawOf(b));
     try {
-      if (
-        !this.holds(
-          term,
-          laws.flatMap((l) => this.rulesOf(l))
-        )
-      )
-        return false;
+      const rules = by.flatMap((b) => this.rulesOf(this.lawOf(b), new Map(), b));
+      if (!this.holds(term, rules)) return false;
     } catch (e) {
       if (e instanceof Divergent) return false;
       throw e;
@@ -91,13 +101,25 @@ export class Prover {
     throw new Error(`"${by}" is no law of the book: it is defined with \`:=\`, or it takes args`);
   }
 
-  /** The rules of a law: one per `IS` and per `∈`, with a fresh name for each `∀` around it. */
-  private rulesOf(t: Term, sets: Rule["sets"] = new Map()): Rule[] {
+  /** The rules of a law: one per `IS`, `∈` and `<`, with a fresh name for each `∀` around it. A law under `⟹` and a
+   * `<` law under `∀` give none: a proof that names one (`reused`) is refused. */
+  private rulesOf(t: Term, sets: Rule["sets"] = new Map(), reused?: string): Rule[] {
     const law = read(t);
-    if ("and" in law) return law.and.flatMap((x) => this.rulesOf(x, sets));
+    const go = (x: Term, names = sets) => this.rulesOf(x, names, reused);
+    if ("and" in law) return law.and.flatMap((x) => go(x));
     if ("all" in law) {
       const x = this.name("?");
-      return this.rulesOf(subst(law.body, ref(x)), new Map([...sets, [x, law.all]]));
+      return go(subst(law.body, ref(x)), new Map([...sets, [x, law.all]]));
+    }
+    if ("if" in law || ("less" in law && sets.size > 0)) {
+      if (reused !== undefined)
+        throw new Error(`\`${reused}\` gives a proof no rule: it is a law under \`⟹\`, or a \`<\` law under \`∀\``);
+      return [];
+    }
+    if ("less" in law) {
+      const j = ref(this.name("$"));
+      const [a, b] = law.less;
+      return [{ lhs: j, set: NUMERALS, sets }, ...go(app(ref("IS"), b, above(a, j)))];
     }
     if ("in" in law) return [{ lhs: this.nf(law.in[0]), set: law.in[1], sets }];
     const [lhs, rhs] = law.is.map((x) => this.nf(x));
@@ -121,7 +143,9 @@ export class Prover {
     const law = read(t);
     if ("is" in law) return this.meet(law.is[0], law.is[1], rules);
     if ("in" in law) return this.lands(law.in[0], law.in[1], rules);
+    if ("less" in law) return this.less(law.less, rules);
     if ("and" in law) return law.and.every((x) => this.holds(x, rules));
+    if ("if" in law) return this.holds(law.if[1], [...this.rulesOf(law.if[0]), ...rules]);
     const at = (x: Term) => subst(law.body, x);
     const suppose = (name: string): Rule[] => [{ lhs: ref(name), set: law.all, sets: new Map() }, ...rules];
     const any = this.name("$");
@@ -169,6 +193,24 @@ export class Prover {
     return false;
   }
 
+  /** Whether `a < b` follows: it computes to `U`, or `a` is known to be in `Numerals`, and an Eton that the rules
+   * reach from `b` is one that they reach from `a + Next.j`, once `j` takes an Eton known to be in `Numerals`. */
+  private less([a, b]: [Term, Term], rules: Rule[]): boolean {
+    if (this.book.convert.same(app(ref("<"), a, b), PROSTON) === true) return true;
+    if (!this.lands(a, NUMERALS, rules)) return false;
+    const j = this.name("?");
+    const sets = new Map([[j, NUMERALS]]);
+    const sums = [...this.reach(above(a, ref(j)), [{ lhs: ref(j), set: NUMERALS, sets: new Map() }, ...rules])];
+    for (const at of this.reach(b, rules)) {
+      const fits = sums.some((s) => {
+        const bound = new Map<string, Term>();
+        return this.match(s, at, sets, bound) && this.known(sets, bound, rules);
+      });
+      if (fits) return true;
+    }
+    return false;
+  }
+
   /** The Etons that the rules reach from `t`, `REACH` at most, each once: `t`, then each Eton along its first step
    * to the end, then the other steps, the nearest first. */
   private *reach(t: Term, rules: Rule[]): Generator<Term> {
@@ -209,15 +251,15 @@ export class Prover {
   private apply(t: Term, rules: Rule[]): Term[] {
     return rules.flatMap((r) => {
       const bound = new Map<string, Term>();
-      if (!("rhs" in r && this.match(r.lhs, t, r.sets, bound) && this.known(r, bound, rules))) return [];
+      if (!("rhs" in r && this.match(r.lhs, t, r.sets, bound) && this.known(r.sets, bound, rules))) return [];
       const out = this.nf(fill(r.rhs, bound));
       return r.turn && key(out) >= key(t) ? [] : [out];
     });
   }
 
   /** Whether each name of a rule took an Eton that is known to be in its Set. */
-  private known(r: Rule, bound: Map<string, Term>, rules: Rule[], asked: string[] = []): boolean {
-    return [...r.sets].every(([x, set]) => {
+  private known(sets: Rule["sets"], bound: Map<string, Term>, rules: Rule[], asked: string[] = []): boolean {
+    return [...sets].every(([x, set]) => {
       const b = bound.get(x);
       return b !== undefined && (set === undefined || this.isIn(b, fill(set, bound), rules, asked));
     });
@@ -252,7 +294,7 @@ export class Prover {
     const said = [...rules, ...(closure ? [closure.closed] : [])].some((r) => {
       const bound = new Map<string, Term>();
       const fits = "set" in r && this.match(r.lhs, t, r.sets, bound) && key(fill(r.set, bound)) === key(set);
-      return fits && this.known(r, bound, rules, next);
+      return fits && this.known(r.sets, bound, rules, next);
     });
     if (said) return true;
     const closures = new Map(rules.flatMap((r) => ("set" in r && this.closure(r.set) ? [[key(r.set), r.set]] : [])));
@@ -335,11 +377,15 @@ function read(t: Term): Law {
   if (h.t === "ref" && args.length === 2) {
     if (h.name === "IS") return { is: [a, b] };
     if (h.name === "∈") return { in: [b, a] };
-    if (h.name === ";") return { and: [a, b] };
+    if (h.name === "<") return { less: [a, b] };
+    if (h.name === ";" || h.name === "∧") return { and: [a, b] };
+    if (h.name === "⟹") return { if: [a, b] };
     if (h.name === "∀" && b.t === "lit" && b.clauses.length === 1 && b.clauses[0].pat.p === "any")
       return { all: a, body: b.clauses[0].body };
   }
-  throw new Error(`the prover reads \`IS\` and \`∈\` laws under \`∀\` and \`;\` only: ${print(t)}`);
+  throw new Error(
+    `the prover reads \`IS\`, \`∈\` and \`<\` laws under \`∀\`, \`;\`, \`∧\` and \`⟹\` only: ${print(t)}`
+  );
 }
 
 /** The Arg of the literal right around a term. */

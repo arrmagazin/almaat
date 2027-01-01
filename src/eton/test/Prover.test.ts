@@ -36,6 +36,11 @@ const TIMES = "∀a, b ∈ Numerals: a × b IS b × a";
 const PARTS = "∀a, m, n ∈ Numerals: a^(m.n) IS a^m.a^n";
 /** An `Iterate` of an `Iterate` is one `Iterate`. */
 const NEST = "∀a, b, c ∈ Numerals: (a^b)^c IS a^(b^c)";
+/** A `Number` is less than its `Successor`. */
+const ABOVE = "∀a ∈ Numerals: a < Next.a";
+/** `LessThan` is transitive. */
+const CHAIN = "∀a, b, c ∈ Numerals: (a < b ∧ b < c) ⟹ a < c";
+
 /** `Times` distributes over `Add`. */
 const SPREAD = "∀a, b, c ∈ Numerals: a × (b + c) IS (a × b) + (a × c)";
 /** `Times` is associative. */
@@ -283,20 +288,107 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(p.proves("∀a, b, c ∈ Numerals: (a × b) × c IS a × b", [POWER, NEST, POWERS])).toBe(false);
   });
 
-  test("guard: only an `IS` or `∈` law, under `∀` and `;`, is read", () => {
+  test("guard: only an `IS`, `∈` or `<` law, under `∀`, `;`, `∧` and `⟹`, is read", () => {
     const p = new Prover(book);
-    expect(() => p.proves("∀n ∈ Numerals: n < Next.n")).toThrow("reads `IS` and `∈` laws");
-    expect(() => p.proves("![U]")).toThrow("reads `IS` and `∈` laws");
+    expect(() => p.proves("∀a, b ∈ Numerals: a < b ∨ b < a")).toThrow("the prover reads");
+    expect(() => p.proves("∀a ∈ Numerals: ![a < a]")).toThrow("the prover reads");
+    expect(() => p.proves("![U]")).toThrow("the prover reads");
     expect(p.proves("U IS U ; Next^0 IS U")).toBe(true);
     expect(p.proves("U IS U ; U IS Z")).toBe(false);
+    expect(p.proves("U IS U ∧ Next^0 IS U")).toBe(true);
+    expect(p.proves("U IS U ∧ U IS Z")).toBe(false);
   });
 
   test("`by` names a law of the book, or a law proved before; anything else is refused", () => {
     const p = new Prover(book);
     expect(() => p.proves(POWER, ["+"])).toThrow('"+" is no law');
-    expect(() => p.proves(POWER, ["Next"])).toThrow("reads `IS` and `∈` laws");
+    expect(() => p.proves(POWER, ["Next"])).toThrow("the prover reads");
     expect(() => p.proves(ADD, [TURN])).toThrow("not proved");
     expect(p.proves("∀n ∈ Numerals: Next^n IS Next.n", ["Iterate"])).toBe(false);
     expect(() => p.proves(ADD, ["∀n ∈ Numerals: Next^n IS Next.n"])).toThrow("not proved");
+  });
+});
+
+describe("Prover: the order of `Numbers`, and a law under a premise (03-numbers/010-numerals.md)", () => {
+  /** The laws that a false law below may reuse, so that it fails for no missing one. */
+  const ALL_BY = [POWER, PASS, TURN, INSIDE];
+  const prover = () => proverWith([POWER, ["Iterate"]], [PASS, []], [TURN, [PASS]], [INSIDE, []]);
+
+  test("`a < b` is read as `b IS a + Next.j`: an `Eton` is found for `j`", () => {
+    const p = prover();
+    expect(p.proves("∀a, b ∈ Numerals: a < a + Next.b")).toBe(true);
+    expect(p.proves(ABOVE, [POWER, PASS])).toBe(true);
+    expect(p.proves("∀a ∈ Numerals: U < Next.a", [POWER])).toBe(true);
+    expect(p.proves("∀a ∈ Numerals: a < a", ALL_BY)).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: Next.a < a", ALL_BY)).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: a < U", ALL_BY)).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a < b", ALL_BY)).toBe(false);
+  });
+
+  test("the `Eton` found for `j` is known to be a `Number`", () => {
+    const p = prover();
+    expect(p.proves("∀a, b ∈ Numerals: a < a.Next.b", [POWER])).toBe(true);
+    expect(p.proves("∀a ∈ Numerals: ∀f ∈ U: a < a.Next.f", ALL_BY)).toBe(false);
+  });
+
+  test("`a` is known to be a `Number` too: else `a + Next.j` may be `Z`, which is in no `Set`", () => {
+    const p = prover();
+    expect(p.proves("∀a, b ∈ Numerals: a < a + Next.b")).toBe(true);
+    expect(p.proves("∀f ∈ U: ∀b ∈ Numerals: f < f + Next.b", ALL_BY)).toBe(false);
+  });
+
+  test("a `<` law that conversion settles holds with no law to reuse", () => {
+    const p = prover();
+    expect(p.proves("3 < 5")).toBe(true);
+    expect(p.proves("5 < 3", ALL_BY)).toBe(false);
+    expect(p.proves("3 < 3", ALL_BY)).toBe(false);
+  });
+
+  test("`P ⟹ Q`: `Q` is shown with `P` as a rule", () => {
+    const p = prover();
+    expect(p.proves("∀a, b ∈ Numerals: a IS b ⟹ Next.a IS Next.b")).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: Next.a IS Next.b", ALL_BY)).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a IS b ⟹ a IS Next.b", ALL_BY)).toBe(false);
+  });
+
+  test("`LessThan` is transitive: each premise names its `Number`, and their sum is found", () => {
+    const p = prover();
+    expect(p.proves(CHAIN, [POWER, INSIDE])).toBe(true);
+    expect(p.proves("∀a, b, c ∈ Numerals: a < b ⟹ b < c ⟹ a < c", [POWER, INSIDE])).toBe(true);
+    expect(p.proves(CHAIN, [POWER])).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: (a < b ∧ c < b) ⟹ a < c", ALL_BY)).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: a < b ⟹ a < c", ALL_BY)).toBe(false);
+    expect(p.proves("∀a, b ∈ Numerals: a < b ⟹ a IS b", ALL_BY)).toBe(false);
+  });
+
+  test("by induction: what the law says of a `Number` is a rule for its `Successor`, with a `Number` of its own", () => {
+    const p = prover();
+    expect(p.proves(ABOVE, [POWER])).toBe(true);
+    expect(p.proves(ABOVE)).toBe(false);
+  });
+
+  test("`Add` and `Times` keep the order (03-numbers/010-numerals.md)", () => {
+    const p = prover();
+    expect(p.proves("∀a, b, c ∈ Numerals: a < b ⟹ a + c < b + c", [POWER, TURN, INSIDE])).toBe(true);
+    expect(p.proves("∀a, b, c ∈ Numerals: a < b ⟹ a + c < b", ALL_BY)).toBe(false);
+    for (const law of [POWERS, PARTS]) expect(p.proves(law, ["Iterate", INSIDE])).toBe(true);
+    const KEEPS = "∀a, b, c ∈ Numerals: a < b ⟹ Next.c × a < Next.c × b";
+    expect(p.proves(KEEPS, [POWER, PARTS, POWERS, INSIDE])).toBe(true);
+    expect(p.proves(KEEPS, [POWER, POWERS, INSIDE])).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: a < b ⟹ c × a < c × b", [POWER, PARTS, POWERS, INSIDE])).toBe(false);
+  });
+
+  test("a law under `⟹`, or a `<` law under `∀`, gives no rule: `by` refuses it, an induction goes on without", () => {
+    const p = prover();
+    expect(p.proves(CHAIN, [POWER, INSIDE])).toBe(true);
+    expect(p.proves(ABOVE, [POWER, PASS])).toBe(true);
+    const TWICE = "∀a ∈ Numerals: a < Next.Next.a";
+    expect(() => p.proves(TWICE, [CHAIN])).toThrow("gives a proof no rule");
+    expect(() => p.proves(TWICE, [ABOVE])).toThrow("gives a proof no rule");
+    expect(p.proves(TWICE, [POWER, PASS])).toBe(true);
+    expect(p.proves("∀a, b ∈ Numerals: a < b ⟹ b < a", ALL_BY)).toBe(false);
+    const each = "∀f ∈ U: (∀n ∈ Numerals: n < f[n]) ⟹ (∀m ∈ Numerals: f[Next.m] IS Next.f[m])";
+    expect(p.proves(each, ALL_BY)).toBe(false);
+    expect(p.proves("∀a ∈ Numerals: (a IS Next.a ⟹ a IS U) ⟹ a IS U", ALL_BY)).toBe(false);
   });
 });
