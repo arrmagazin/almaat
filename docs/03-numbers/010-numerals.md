@@ -115,9 +115,13 @@ LessThan
 
 *NOTE*: `a > b` is `b < a`; `a ≤ b` is `a < b ∨ a IS b`; `a ≥ b` is `b ≤ a`.
 
+*NOTE*: a `Number` other than `Proston` is a `Successor`. So `a < b` says that `b IS a + Next.j` for some `Number` `j`.
+
 *DEF*: property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds, *called* **`Total Order`** *(Powny Lad)*.
 
 *NOTE*: the order is no extra relation: `Composition` alone states it, and it is total because no two `Iterates` of `Next` are the same.
+
+*NOTE*: a `Number` is less than its `Successor` (`LessThanSuccessor`), and `LessThan` is transitive (`LessThanChains`). `Add` and `Times` keep the order (`AddKeepsOrder`, `TimesKeepsOrder`).
 
 ---
 
