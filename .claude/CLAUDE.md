@@ -40,7 +40,8 @@ Term *(Name)*
 | Heading | No `#`: the title is the heading. Sections are `##`, at most `###` below. Title Case. |
 | Opening | A definition, a lead paragraph or a `##`. Never a pronoun, never a bare list. |
 | Definition | `Term *(Name)*`, then `: definition`, ending with a period, or with a colon when its list follows. It starts in lowercase unless its first word is a defined term: `: a Set of …`, but `: Predicate over …`. One `:` line per term. After it, in this order: an `eton` formula fence (see Formula), then, all optional, a `*NOTE*: lowercase note`, a list, a `*REF*` line. `---` between two definitions in a row. |
-| Formula | Every definition carries one, `Eton` aside: a formula in an `eton` fence, in the notation of [000-notation.md](../docs/01-eton/000-notation.md): a blank line ends it, `//` starts a comment, no line holds a `{…}` inside another or opens two Matches, and a Match of several arms over 60 characters puts each arm on a line of its own, led by `|`. It has a head (`"Name" := …` or `"Name" :: …`). `check:formula` reads each with the model and refuses a formula with no head, or with nested braces, two Matches on one line, a long Match on one line, or a split arm not led by `|`, or a formula that names a definition placed later in reading order (self-use aside); `check:laws` refuses a law with a free variable. |
+| Formula | Every definition carries one, `Eton` aside: a formula in an `eton` fence, in the notation of [000-notation.md](../docs/01-eton/000-notation.md): a blank line ends it, `//` starts a comment, no line holds a `{…}` inside another or opens two Matches, and a Match of several arms over 60 characters puts each arm on a line of its own, led by `\|`. It has a head (`"Name" := …` or `"Name" :: …`). `check:formula` reads each with the model and refuses a formula with no head, or with nested braces, two Matches on one line, a long Match on one line, or a split arm not led by `\|`, or a formula that names a definition placed later in reading order (self-use aside); `check:laws` refuses a law with a free variable. |
+| Proof | A chapter's `proofs.md` page holds laws only: each definition carries `"Name" :: law`, with `IS` or `∈` under `∀` and `;`, and its name is one word (`AddCommutes`). A `*PROOF*:` line follows the fence: the laws it reuses, in code style, then the reason in words (`*PROOF*: by `Iterate`, `NextIterate`. For `U`, …`); with no law to reuse it opens with the reason. A reused law is a `::` law of another page, or stands above on a `proofs.md` page in reading order. `check:proofs` proves each law by the laws its line names. A page that argues the law names it in code style. |
 | Theory reference | `*REF*: (theory) concept.` names the matching concept of another theory (`*REF*: (abstract algebra) setoid.`), several joined by `;` (`*REF*: (category theory) composition of morphisms; (mathematics) function composition.`), in plain words; a gloss follows the concept (`*REF*: (combinatorics) Latin square: the operation table of a finite quasi-group.`). A name other text cites in code style is bold (`**`Morphism`**`), so it stays defined. A gloss (`KeyAttribute (primary key)`) or a `*NOTE*` that already names the theory needs none. |
 | Term reference | `Term` in code style, never a link: the site links each defined term itself. |
 | Link | `file.md#anchor`, also inside the same page. Never a bare `#anchor`. A standalone "see" reference to a section of another page reads `[Page → Section](file.md#section)`; a link inside a sentence keeps the sentence's words. |
@@ -54,12 +55,13 @@ Term *(Name)*
 
 - Folder and file names are numbered and kebab-case. The number is the reading order.
 - A file name is a public URL. Do not rename or renumber a page without a reason.
+- Other repos name this book's terms, pages and notation: `../gumanitarium`, whose `check:terms` reads these docs, and, for the `eton` fence, `../../libs/arrmatura-markdown` and `../../libs/arrmatura-books`. A rename here → `rg` the old name there and run the gates of each. No gate checks gumanitarium's links to almaat.web.app. Then rebuild `www/`: `npm run glossary`, `npm run build:index` and `npm run build:sitemap`.
 - Each folder's `index.md` and the root `docs/index.md` list every page, with the title and the description copied from the page's frontmatter.
 - `www/index.html` repeats the description and the author of `package.json`: change both.
 
 ## Model
 
-`src/eton/` reads the formulas from the fences (`formulasOf.ts`), parses them and converts them (α, β, η, `IS`), and computes `Numbers` as chains of `Next` (`rule` in `Converter.ts`); `check:model` runs its tests: cases from the core pages (`CORE` in `src/eton/test/Eton.test.ts`: `01-eton` and the `02-sets` pages before `020-collections.md`), and every formula of the book printed and parsed back.
+`src/eton/` reads the formulas from the fences (`formulasOf.ts`), parses them and converts them (α, β, η, `IS`), and computes `Numbers` as chains of `Next` (`rule` in `Converter.ts`); `check:model` runs its tests: cases from the core pages (`CORE` in `src/eton/test/Eton.test.ts`: `01-eton` and the `02-sets` pages before `020-collections.md`), and every formula of the book printed and parsed back. `Prover.ts` proves an `IS` or `∈` law for every `Element` of a `Closure`, such as `Numerals`: it supposes the law for a fresh name, reuses the laws it is given, and concludes by induction (`src/eton/test/Prover.test.ts`). `check:proofs` proves every law of the `proofs.md` pages with it.
 
 The model tests are the executable spec of [000-notation.md](../docs/01-eton/000-notation.md): settle what a notation form means in `src/eton/test/`, not by assumption.
 
@@ -67,7 +69,7 @@ The model tests are the executable spec of [000-notation.md](../docs/01-eton/000
 
 | Command | What it checks |
 | --- | --- |
-| `npm run gates` | Dependencies, every relative link and `#anchor`, every index line, every term in code style (defined on some page), every formula, law and diagram, and the model |
+| `npm run gates` | Dependencies, every relative link and `#anchor`, every index line, every term in code style (defined on some page), every formula, law and diagram, the model, and the `Proof` of every law of a `proofs.md` page |
 | `npm run book -- --markdown` | The book assembles and every heading and link target resolves |
 
 ## Gotchas

@@ -1,6 +1,6 @@
 ---
 title: "Compare To Others"
-description: "The untyped λ-calculus as the Eton core, what the Eton adds to it, the closest calculi with patterns, and the Class beside a type."
+description: "The untyped λ-calculus as the Eton core, what the Eton adds to it, the closest calculi with patterns, the Class beside a type, and the Eton beside Lean."
 keywords: [eton, lambda, calculus]
 ---
 
@@ -65,3 +65,17 @@ The `Eton` has no types: every value is an `Eton`. A `Class` takes a type's role
 - **Dependent args** — in `<G, v ∈ Vertex[G]>`, the law of `v` names `G`, as the dependent type `Π G. Vertex G → …` does.
 - **Checked by computing** — a type checker proves membership before a run; `a :: P` computes `Hold[P][a]`, which gives `U` or `Z`. A law may diverge, so membership is undecidable in general. PVS meets the same limit: it hands such obligations to its prover.
 - **Contracts** — a contract checks its law at run time too, and a failure blames a party (Findler and Felleisen, 2002). A failed `Class` or arg law gives `Z` instead, an `empty` response that flows on.
+
+## Compare with Lean Language
+
+Lean is a proof assistant and a programming language on a dependent `Type Theory` (de Moura and Ullrich, 2021). Both grow from the λ-calculus: the `Eton` untyped, Lean with a type for every term. So Lean proves a law for every case before a run, and the `Eton` computes it.
+
+- **Law as a type** — in Lean a law is a type, and its proof is a term of that type (`Curry–Howard Correspondence`). In the `Eton` a law is a formula: it gives `U` or `Z`, or never ends. A `Class` takes the type's role there, as [Compare with Type Systems](others.md#compare-with-type-systems) shows.
+- **Proof by induction** — both settle a law by conversion, the steps of [Sameness](015-compare.md#sameness). Lean adds induction and the reuse of proved laws, and its kernel checks each proof. The `Eton` computes `2 + 3 == 3 + 2`, but only a [note](../03-numbers/010-numerals.md#numeric-arithmetic) argues that `Add` commutes for every `Number`.
+- **Safe recursion** — Lean wants a reason that each recursive function is safe: free recursion makes its logic inconsistent. A function marked `partial` still runs, but no proof reads its body. An `Eton` may call itself freely, and the `Bottom` is one that never responds.
+- **Strict positivity** — Lean refuses a type built from functions over its own values, since such a type can prove a falsehood. The `Eton` writes the self-application `x[x]`. Russell's `R` is a `Class` there, and it only diverges at itself ([Sets](../02-sets/010-sets.md)).
+- **Hidden text** — in Lean functions with equal responses are equal, so none reads the text of its `Arg`. Only a macro reads text, before the check. In the `Eton` a constant pattern reads it, which keeps `IS` apart from `==`.
+- **Ground** — Lean rests on universes, function types, quotients and inductive types, plus axioms such as choice. The `Eton` rests on one primitive, and states the rest as formulas.
+- **Compiler and macros** — Lean compiles to native code, and its users extend its syntax and tactics in Lean itself. The [Eton Notation](000-notation.md) has one rule per form, and a new name is its only extension.
+
+*NOTE*: conversion works as a calculator: it settles one case, and leaves a law for every `Number` undecided. A `Proof` adds its moves: it supposes a law, reuses a proved one, and concludes for all `Numerals` from `U` through each `Successor`. With them, and the law of `Iterate`, `Add` commutes for every two `Numbers` (`AddCommutes`).

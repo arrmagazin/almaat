@@ -11,12 +11,15 @@ The sources behind each page, under the page's title: the main pages in reading 
 - [Abstract syntax tree (Wikipedia)](https://en.wikipedia.org/wiki/Abstract_syntax_tree) — what the types of the grammar block describe.
 - [Pattern matching (Wikipedia)](https://en.wikipedia.org/wiki/Pattern_matching) — first-match clauses with a catch-all, the reading of a literal.
 
-## λ-Calculus
+## Compare To Others
 
 - Samson Abramsky, "The Lazy Lambda Calculus" — convergence to weak head normal form as the observation. (1990)
 - Horatiu Cirstea and Claude Kirchner, "The Rewriting Calculus — Part I" — the ρ-calculus. (2001)
 - Jan Willem Klop, Vincent van Oostrom and Roel de Vrijer, "Lambda Calculus with Patterns" — `λP. M` and its confluence. (2008)
 - Barry Jay and Thomas Given-Wilson, "A Combinatory Account of Internal Structure" — the SF-calculus and its equality of normal forms. (2011)
+- Leonardo de Moura and Sebastian Ullrich, "The Lean 4 Theorem Prover and Programming Language" — Lean as a proof assistant and a programming language that its users extend. (2021)
+- [The Lean Language Reference](https://lean-lang.org/doc/reference/latest/) — the type theory of Lean: safe recursion, strict positivity, quotients and function extensionality, axioms, macros.
+- [Lean (lean-lang.org)](https://lean-lang.org/) — Lean compiles to native code.
 
 ## Eton
 

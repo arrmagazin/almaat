@@ -406,6 +406,11 @@ describe("Numbers: `Next` composed `n` times (03-numbers), which the model compu
     expect(n("Suffix[(⊤, #, !)][1][2]")).toBe("Z");
   });
   test("an open `Number` keeps the call folded", () => expect(n("Iterate[Next][x]")).toBe("Iterate[Next][x]"));
+  test("others.md, Proof by induction: a closed sum computes, `Add` on open `Numbers` stays undecided", () => {
+    expect(n("2 + 3 == 3 + 2")).toBe("U");
+    expect(n("2 + 3 == 3 + 3")).toBe("Z");
+    expect(same("k + j", "j + k")).toBeUndefined();
+  });
   test("Rewriting's guard: `.DOM[r[0]]` and `.Interval[|DOM[r[0]]|]` agree at each place", () => {
     const guard = (r: string, i: string, cut: string) => n(`${r} == Suffix[(⊤, #, !)][${i}].${cut}`);
     for (const [r, i, holds] of [

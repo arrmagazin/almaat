@@ -50,7 +50,7 @@ Puston
 
 *DEF*: response with `Puston` *called* **`empty`**, any other `constructive` response **`valent`**.
 
-*HINT*: `U[x]` is `x` and `Z[x]` is `Z`. So a condition that gives `U` or `Z` works as a guard: `(cond)[x]` passes `x` where the condition holds, and gives `Z` elsewhere.
+*HINT*: `U[x]` is `x` and `Z[x]` is `Z`. So a condition that gives `U` or `Z` works as a guard: `(cond)[x]` passes `x` where the condition **`holds`**, and gives `Z` elsewhere.
 
 *REF*: (λ-calculus) `Y K`, which eats every argument: `Y K x = Y K`.
 

@@ -16,7 +16,7 @@ The primitive and its first steps: the `Eton`, `Composition`, and the truth valu
 - [Composition](01-eton/020-compose.md) — Composition of Etons, the Identities and the Nils.
 - [Binary Predicates](01-eton/030-predicates.md) — The Predicate, Hold, Logitron and the sixteen Logical Connectives.
 
-Also [Compare To Others](01-eton/others.md) — The untyped λ-calculus as the Eton core, what the Eton adds to it, and the closest calculi with patterns.
+Also [Compare To Others](01-eton/others.md) — The untyped λ-calculus as the Eton core, what the Eton adds to it, the closest calculi with patterns, the Class beside a type, and the Eton beside Lean.
 
 ## 02 — Sets · Collecting
 
