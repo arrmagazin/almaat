@@ -72,6 +72,19 @@ ProstonOrSuccessor
 
 *PROOF*: for `U`, the first part holds. For a `Successor` `Next.k`, the second part holds, with `k` as `i`.
 
+---
+
+NextMoves
+: no `Number` is its own `Successor`.
+
+```eton
+"NextMoves" :: ∀n ∈ Numerals: ![Next.n IS n]
+```
+
+*PROOF*: by `NextMissesProston`, `NextCancels`. For `U`, no `Successor` is `U`. For a `Successor`, suppose `Next.(Next.k)` is `Next.k`: `Next` cancels, so `Next.k` is `k`. But the law holds for `k`.
+
+*REF*: (mathematics) fixed-point-free map.
+
 ## Add
 
 AddCommutes
