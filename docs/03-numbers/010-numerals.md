@@ -56,6 +56,28 @@ Number *(Lik)*
 "Number" :: Number ∈ Numerals
 ```
 
+---
+
+NextCancels
+: two `Numbers` with the same `Successor` are the same `Number`.
+
+```eton
+"NextCancels" :: ∀m, n ∈ Numerals: Next.m IS Next.n ⟹ m IS n
+```
+
+*NOTE*: by `Injective`: `Next` gives two `Args` the same `Spond` only when they are the same `Arg`.
+
+---
+
+NextMissesProston
+: no `Successor` is `Proston`.
+
+```eton
+"NextMissesProston" :: ∀n ∈ Numerals: ![Next.n IS U]
+```
+
+*NOTE*: `Next` misses some `Arg` `s`: `Proston` gives `s` back, but a `Successor` gives only `Sponds` of `Next`.
+
 ## Numeric arithmetic
 
 Arithmetic is not a new primitive: it is recovered from `Next`, `Iterate` and `Composition`.
