@@ -28,6 +28,7 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 - [Properties by Domain and Codomain](02-sets/014-properties.md) — The properties of an Eton by its Domain and Codomain: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective.
 - [Presence and Absence](02-sets/016-presence.md) — Presence of an Eton, the Universe closed under it, and the Complement and Absence of a Set.
 - [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Eton.
+- [Composition Proofs](02-sets/proofs.md) — The laws of Composition over the Elements of Proston, each with its Proof: it is associative, Proston is its Identity, and Puston its LeftNil.
 
 ## 03 — Numbers · Counting
 
@@ -39,6 +40,7 @@ The `Numbers` are the chains of `Next`, the `Tuples` run over them, and the `Int
 - [Integers](03-numbers/030-integers.md) — Integers as Tuples of Numbers, their Negation, and Integer Arithmetic.
 - [Rational Numbers](03-numbers/040-rationals.md) — Ratios of Integers, their Proportion, the Rationals, and Rational Arithmetic.
 - [Complex Numbers](03-numbers/050-complex.md) — Complexes as Tuples of two Rationals, the Imaginary Unit, the Conjugate, and Complex Arithmetic.
+- [Number Proofs](03-numbers/proofs.md) — The laws of Numbers, each with its Proof: Numbers commute under Composition, Add and Times commute, Add is associative, and each gives a Number.
 
 ## 04 — Structures · Relating
 

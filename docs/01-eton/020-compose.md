@@ -13,7 +13,7 @@ Composition *(Tvor)*
 "." := <A, B> { x ➔ A[B[x]] } // infix A.B
 ```
 
-*NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C == A.(B.C)`.
+*NOTE*: `Composition` is **`associative`**, straight from the formula: `(A.B).C == A.(B.C)` (`CompositionAssociates`).
 
 *NOTE*: the `.` may be dropped in infix form after a one-character punctuation symbol (`#` and `!`): `#P` is `#.P`.
 
@@ -46,7 +46,7 @@ Identity
 "Id" :: <A> Id.A == A.Id == A
 ```
 
-*NOTE*: `Proston` is the *universal* `Identity`. `Proston` narrowed to a `Set` `X` is `X` itself.
+*NOTE*: `Proston` is the *universal* `Identity` (`ProstonIdentity`). `Proston` narrowed to a `Set` `X` is `X` itself.
 
 *REF*: (category theory) **`Identity Morphism`**, which is `X` on `X`.
 
@@ -59,7 +59,7 @@ LeftNil
 "LeftNil" :: <A> LeftNil.A == LeftNil
 ```
 
-*NOTE*: `Puston` is the *universal* `LeftNil` (not `RightNil`): `Z.A == Z`.
+*NOTE*: `Puston` is the *universal* `LeftNil` (not `RightNil`): `Z.A == Z` (`PustonLeftNil`).
 
 ---
 

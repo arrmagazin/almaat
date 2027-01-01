@@ -57,6 +57,7 @@
     "check:formula": "bun scripts/check-formula.ts docs/01-eton docs/02-sets docs/03-numbers docs/04-structures docs/05-language docs/06-chance docs/07-reality docs/08-intellect docs/09-teleos",
     "check:model": "bun test src/eton",
     "check:laws": "find docs -name '*.md' | sort | xargs bun scripts/check-laws.ts",
+    "check:proofs": "find docs -name '*.md' | sort | xargs bun scripts/check-proofs.ts",
     "check:diagrams": "find docs -name '*.md' -print0 | sort -z | xargs -0 arrmatura-markdown check-diagrams"
   },
   "esbuild": {

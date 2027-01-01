@@ -82,3 +82,7 @@ The sources behind each page, under the page's title: the main pages in reading 
 ## Algebras
 
 - [Algebraic structure (Wikipedia)](https://en.wikipedia.org/wiki/Algebraic_structure) — the classical algebras the page restates.
+
+## Reasoning
+
+- [Curry's Paradox (Stanford Encyclopedia of Philosophy)](https://plato.stanford.edu/entries/curry-paradox/) — a sentence that says of itself that, if it is true, an arbitrary claim is true; its existence appears to imply that claim.

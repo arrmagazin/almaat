@@ -67,7 +67,7 @@ Iterate
 "Iterate" :: ∀A ∈ U: A^U IS U ; ∀n ∈ Numerals: A^(Next.n) IS A.A^n // short A^n
 ```
 
-*NOTE*: so `Next^n IS n`: the `Number` `n` is `Next` composed `n` times, `0` is `U` and `1` is `Next`.
+*NOTE*: so `Next^n IS n` (`NextIterate`): the `Number` `n` is `Next` composed `n` times, `0` is `U` and `1` is `Next`.
 
 *REF*: (mathematics) iterated function: the n-th iterate of f.
 
@@ -80,7 +80,7 @@ Add
 "+" := <n,m> Next^n.Next^m // infix n + m
 ```
 
-*NOTE*: `Add` is associative, as `Composition` is, and commutative: `Iterates` of one `Eton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`.
+*NOTE*: `Add` is associative (`AddAssociates`), as `Composition` is, and commutative (`AddCommutes`): `Iterates` of one `Eton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`.
 
 ---
 
@@ -91,7 +91,7 @@ Times
 "×" := <n,m> (Next^n)^m // infix n × m
 ```
 
-*NOTE*: `Times` is associative, as an `Iterate` of an `Iterate` is one `Iterate`, and commutative, as `(Next^n)^m` and `(Next^m)^n` read one grid of `Next` by rows and by columns. It distributes over `Add`, as an `Iterate` by a sum splits into a `Composition`: `A^(m + k) == A^m.A^k`, with `A` as `Next^n`.
+*NOTE*: `Times` is associative, as an `Iterate` of an `Iterate` is one `Iterate`, and commutative (`TimesCommutes`), as `(Next^n)^m` and `(Next^m)^n` read one grid of `Next` by rows and by columns. It distributes over `Add`, as an `Iterate` by a sum splits into a `Composition`: `A^(m + k) == A^m.A^k`, with `A` as `Next^n`.
 
 ---
 
