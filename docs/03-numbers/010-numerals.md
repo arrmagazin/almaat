@@ -102,7 +102,7 @@ Add
 "+" := <n,m> Next^n.Next^m // infix n + m
 ```
 
-*NOTE*: `Add` is associative (`AddAssociates`), as `Composition` is, and commutative (`AddCommutes`): `Iterates` of one `Eton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`.
+*NOTE*: `Add` is associative (`AddAssociates`), as `Composition` is, and commutative (`AddCommutes`): `Iterates` of one `Eton` commute, so `Next^n.Next^m` and `Next^m.Next^n` are the same chain of `Next`. It cancels (`AddCancels`), as `Next` does.
 
 ---
 
@@ -137,11 +137,11 @@ LessThan
 
 *NOTE*: `a > b` is `b < a`; `a ≤ b` is `a < b ∨ a IS b`; `a ≥ b` is `b ≤ a`.
 
-*NOTE*: a `Number` other than `Proston` is a `Successor`. So `a < b` says that `b IS a + Next.j` for some `Number` `j`.
+*NOTE*: a `Number` other than `Proston` is a `Successor` (`ProstonOrSuccessor`). So `a < b` says that `b IS a + Next.j` for some `Number` `j`.
 
 *DEF*: property of `Numbers` that for any `a, b` exactly one of `a < b`, `a IS b`, `a > b` holds, *called* **`Total Order`** *(Powny Lad)*.
 
-*NOTE*: the order is no extra relation: `Composition` alone states it, and it is total because no two `Iterates` of `Next` are the same.
+*NOTE*: the order is no extra relation: `Composition` alone states it. It is total (`LessThanTotal`), because no two `Iterates` of `Next` are the same. Two `Numbers` compare (`LessThanCompares`). No `Number` is less than itself (`LessThanStrict`), and `LessThan` goes one way only (`LessThanOneWay`).
 
 *NOTE*: a `Number` is less than its `Successor` (`LessThanSuccessor`), and `LessThan` is transitive (`LessThanChains`). `Add` and `Times` keep the order (`AddKeepsOrder`, `TimesKeepsOrder`).
 

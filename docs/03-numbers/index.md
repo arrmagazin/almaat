@@ -12,4 +12,5 @@ The `Numbers` are the chains of `Next`, the `Tuples` run over them, and the `Int
 - [Integers](030-integers.md) — Integers as Tuples of Numbers, their Negation, and Integer Arithmetic.
 - [Rational Numbers](040-rationals.md) — Ratios of Integers, their Proportion, the Rationals, and Rational Arithmetic.
 - [Complex Numbers](050-complex.md) — Complexes as Tuples of two Rationals, the Imaginary Unit, the Conjugate, and Complex Arithmetic.
-- [Number Proofs](proofs.md) — The laws of Numbers, each with its Proof: Numbers commute under Composition, Add and Times commute and are associative, Times distributes over Add, and each gives a Number. LessThan is transitive, and Add and Times keep the order.
+- [Number Proofs](proofs.md) — The laws of Numbers, each with its Proof: a Number is Proston or a Successor, Numbers commute under Composition, Add and Times commute and are associative, Add cancels, Times distributes over Add, and each gives a Number.
+- [Total Order Proofs](total-order-proofs.md) — The laws of LessThan, each with its Proof: it is transitive, Add and Times keep the order, no Number is less than itself, and of two Numbers exactly one is less, or they are the same.

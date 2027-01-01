@@ -1,13 +1,13 @@
 /// <reference types="node" />
-// Proves every law of the `proofs.md` pages. Run in the book repo, as its `npm run check:proofs`:
+// Proves every law of the proofs pages: each `proofs.md`, and each `<topic>-proofs.md` beside it. Run in the book repo, as its `npm run check:proofs`:
 //
 //   find docs -name '*.md' | sort | xargs bun scripts/check-proofs.ts
 //
-// Every page gives the Prover its formulas (`src/eton/Prover.ts`); the pages named `proofs.md` hold the laws to prove.
-// - A `proofs.md` page holds laws only: each formula of its ```eton fences is `"Name" :: law`.
+// Every page gives the Prover its formulas (`src/eton/Prover.ts`); the proofs pages hold the laws to prove.
+// - A proofs page holds laws only: each formula of its ```eton fences is `"Name" :: law`.
 // - A `*PROOF*:` line follows the fence of each law. It may open with the laws the proof reuses, in code style, then
 //   gives the reason in words: `*PROOF*: by `Iterate`, `NextIterate`. For `U`, …`.
-// - A reused law is a `::` law of another page, which the book states, or a law of a `proofs.md` page that stands
+// - A reused law is a `::` law of another page, which the book states, or a law of a proofs page that stands
 //   above it in reading order, so it is proved first.
 // - The Prover must prove the law from the formulas of the book and the laws its proof reuses.
 
@@ -24,9 +24,9 @@ const PROOF = "*PROOF*:";
 const BY_RE = /^by ((?:`[^`]+`(?:, )?)+)\. \S/;
 
 const files = process.argv.slice(2);
-const pages = files.filter((file) => basename(file) === "proofs.md");
+const pages = files.filter((file) => /^(.+-)?proofs\.md$/.test(basename(file)));
 const texts = new Map(pages.map((file) => [file, readFileSync(file, "utf8")]));
-/** The name of every law of a `proofs.md` page. */
+/** The name of every law of a proofs page. */
 const toProve = new Set(
   [...texts.values()].flatMap((text) => formulasOf(text).flatMap((f) => LAW_RE.exec(f.text)?.[1] ?? []))
 );

@@ -1,6 +1,6 @@
 ---
 title: "Number Proofs"
-description: "The laws of Numbers, each with its Proof: Numbers commute under Composition, Add and Times commute and are associative, Times distributes over Add, and each gives a Number. LessThan is transitive, and Add and Times keep the order."
+description: "The laws of Numbers, each with its Proof: a Number is Proston or a Successor, Numbers commute under Composition, Add and Times commute and are associative, Add cancels, Times distributes over Add, and each gives a Number."
 keywords: [numbers, proofs]
 ---
 
@@ -61,6 +61,17 @@ NumbersInProston
 
 *PROOF*: `Numerals` is a `Closure`, so it is a `Set`. No `Set` holds `Puston`, and `Proston` holds every other `Eton`, as [Sets](../02-sets/010-sets.md) notes.
 
+---
+
+ProstonOrSuccessor
+: a `Number` is `Proston`, or the `Successor` of a `Number`.
+
+```eton
+"ProstonOrSuccessor" :: ∀n ∈ Numerals: n IS U ∨ ∃i ∈ Numerals: n IS Next.i
+```
+
+*PROOF*: for `U`, the first part holds. For a `Successor` `Next.k`, the second part holds, with `k` as `i`.
+
 ## Add
 
 AddCommutes
@@ -93,6 +104,19 @@ AddAssociates
 ```
 
 *PROOF*: by `NextIterate`, `NumbersCompose`, `CompositionAssociates`. Each sum of two `Numbers` is their `Composition`, a `Number`. So the sides are `(a.b).c` and `a.(b.c)`.
+
+---
+
+AddCancels
+: `Add` of one `Number` to two others gives the same `Number` only when the two are the same.
+
+```eton
+"AddCancels" :: ∀a, b, c ∈ Numerals: a + b IS a + c ⟹ b IS c
+```
+
+*PROOF*: by `NextIterate`, `NumbersCompose`, `NextCancels`. For `U`, `U + b` is `b`, and `U + c` is `c`. For a `Successor`, `Next.k + b` is `Next.(k + b)`, so the two `Successors` are the same. `Next` cancels: `k + b` is `k + c`, and the law holds for `k`.
+
+*REF*: (abstract algebra) cancellation property.
 
 ## Times
 
@@ -203,49 +227,3 @@ TimesAssociates
 ```
 
 *PROOF*: by `NextIterate`, `IteratesNest`, `IterateClosed`. `(a × b) × c` is `(a^b)^c`, and `a × (b × c)` is `a^(b^c)`. So the law says that the two `Iterates` nest.
-
-## Order
-
-`a < b` says that `b` is `a + Next.j` for some `Number` `j`, as [Numerals](010-numerals.md) notes. A `Proof` of such a law names that `j`.
-
-LessThanSuccessor
-: a `Number` is less than its `Successor`.
-
-```eton
-"LessThanSuccessor" :: ∀a ∈ Numerals: a < Next.a
-```
-
-*PROOF*: by `NextIterate`, `NextPasses`. `a + Next.U` is `a.Next`, which is `Next.a`, as `a` passes `Next`. So `j` is `U`.
-
----
-
-LessThanChains
-: `LessThan` passes along a chain: from `a < b` and `b < c` to `a < c`.
-
-```eton
-"LessThanChains" :: ∀a, b, c ∈ Numerals: (a < b ∧ b < c) ⟹ a < c
-```
-
-*PROOF*: by `NextIterate`, `NumbersCompose`. `b` is `a + Next.j`, and `c` is `b + Next.k`. So `c` is `a.Next.j.Next.k`, which is `a + Next.(j.Next.k)`. `j.Next.k` is a `Number`, as a `Composition` of two `Numbers`.
-
----
-
-AddKeepsOrder
-: `Add` of one `Number` to two others keeps their order.
-
-```eton
-"AddKeepsOrder" :: ∀a, b, c ∈ Numerals: a < b ⟹ a + c < b + c
-```
-
-*PROOF*: by `NextIterate`, `NumbersCommute`, `NumbersCompose`. `b` is `a + Next.j`, so `b + c` is `a.Next.j.c`. `c` commutes with `Next.j`, so `b + c` is `(a + c) + Next.j`.
-
----
-
-TimesKeepsOrder
-: `Times` of a `Successor` by two `Numbers` keeps their order.
-
-```eton
-"TimesKeepsOrder" :: ∀a, b, c ∈ Numerals: a < b ⟹ Next.c × a < Next.c × b
-```
-
-*PROOF*: by `NextIterate`, `IterateSplits`, `IterateClosed`, `NumbersCompose`. `b` is `a + Next.j`, which is `a.Next.j`. So `Next.c × b` splits into `(Next.c)^a.(Next.c)^(Next.j)`. The first part is `Next.c × a`. The second is `Next.(c.(Next.c)^j)`, the `Successor` of a `Number`.

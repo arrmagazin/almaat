@@ -26,7 +26,7 @@ A book in markdown under [docs/](docs/index.md). It builds every term from the `
 
 - **One source.** The markdown builds the site, the EPUB and the PDF.
 - **One term, one definition.** Each term has a definition line and a formula in the [Eton notation](docs/01-eton/000-notation.md). A `*REF*` line names the matching concept of an established theory.
-- **Checked formulas.** `src/eton/` parses every formula, runs the core pages as tests, and proves every law of the `proofs.md` pages, by induction where it holds for every `Number`. `npm run gates` runs these checks with the link, index and term checks.
+- **Checked formulas.** `src/eton/` parses every formula, runs the core pages as tests, and proves every law of the proofs pages, by induction where it holds for every `Number`. `npm run gates` runs these checks with the link, index and term checks.
 
 ## Goals
 
