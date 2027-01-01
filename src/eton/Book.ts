@@ -7,8 +7,9 @@ import { formulasOf } from "./formulasOf";
 import { defTerm } from "./impl/defTerm";
 import { key } from "./impl/key";
 import { toTerm } from "./impl/toTerm";
+import { namesOf } from "./namesOf";
 import { Parser } from "./Parser";
-import type { Def, Term } from "./types";
+import type { Def, Expr, Term } from "./types";
 
 /** The named Etons of a set of formulas, and the formulas that did not parse (one with no head among them). */
 export class Book {
@@ -52,6 +53,12 @@ export class Book {
     }
   }
 
+  /** A law and the steps of its Proof, as terms: each step under the binders at the head of the law (`stepTerm`). */
+  proof(def: Def & { kind: "law" }): { law: Term; steps: Term[] } {
+    const steps = def.proof.steps.map((step) => stepTerm(def.law, step.law, this.globals));
+    return { law: toTerm(def.law, this.globals), steps };
+  }
+
   /** The Eton an expression names: `U[x]`, `{ a ➔ a }`, `A IS B`. */
   eton(src: string): Eton {
     return this.of(toTerm(Parser.expr(src), this.globals));
@@ -64,4 +71,17 @@ export class Book {
     if (!a) this.etons.set(k, (a = new Eton(this, term)));
     return a;
   }
+}
+
+/** A step of a Proof as a term: the step under each `∀` at the head of its law that it needs, so a name bound there
+ * keeps its Set in the step (000-notation.md, Reason). A `∀` is needed when the step names what it binds, or when
+ * the Set of a needed `∀` inside it does. A `∀` that the step does not need is left out: as a rule, its name would
+ * take no Eton. */
+function stepTerm(law: Expr, step: Expr, globals: Set<string>): Term {
+  const head: (Expr & { kind: "bind" })[] = [];
+  for (let e = law; e.kind === "bind" && e.op === "∀"; e = e.body) head.push(e);
+  let closed = step;
+  for (const bind of head.reverse())
+    if (namesOf(toTerm(closed, globals)).has(bind.name)) closed = { ...bind, body: closed };
+  return toTerm(closed, globals);
 }

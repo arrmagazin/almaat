@@ -96,9 +96,10 @@ export class Prover {
   constructor(readonly book: Book) {}
 
   /** Whether `law` follows from the formulas of the book and the laws of `by`: each a law of the book by its name
-   * (`"Iterate"`), or the text of a law proved before. */
-  proves(law: string, by: string[] = []): boolean {
-    const term = this.book.eton(law).term;
+   * (`"Iterate"`), or a law proved before. A law is given as its text, or as its term: a step of a Proof
+   * (`Book.proof`). */
+  proves(law: string | Term, by: (string | Term)[] = []): boolean {
+    const term = this.termOf(law);
     try {
       const rules = by.flatMap((b) => this.rulesOf(this.lawOf(b)));
       if (!this.holds(term, rules)) return false;
@@ -110,12 +111,17 @@ export class Prover {
     return true;
   }
 
+  /** The term of a law given as its text or as its term. */
+  private termOf(law: string | Term): Term {
+    return typeof law === "string" ? this.book.eton(law).term : law;
+  }
+
   /** The law a `by` entry names: `"N" :: law` of the book, said of `N` itself, or a law proved before. */
-  private lawOf(by: string): Term {
-    const def = this.book.defs.get(by);
-    if (!def) {
-      const term = this.book.eton(by).term;
-      if (!this.proved.has(key(term))) throw new Error(`not proved yet: ${by}`);
+  private lawOf(by: string | Term): Term {
+    const def = typeof by === "string" ? this.book.defs.get(by) : undefined;
+    if (!def || typeof by !== "string") {
+      const term = this.termOf(by);
+      if (!this.proved.has(key(term))) throw new Error(`not proved yet: ${typeof by === "string" ? by : print(by)}`);
       return term;
     }
     const [h, [lit]] = spine(def);

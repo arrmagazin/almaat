@@ -16,8 +16,8 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Book } from "#src/eton/Book.ts";
 import { formulasOf } from "#src/eton/formulasOf.ts";
+import { namesOf } from "#src/eton/namesOf.ts";
 import { Parser } from "#src/eton/Parser.ts";
-import type { Term } from "#src/eton/types.ts";
 
 const PRIMITIVE = "Eton";
 
@@ -121,16 +121,6 @@ for (const file of files) {
 const book = new Book(formulas.map((f) => f.text));
 for (const { line, error } of book.failed)
   for (const { at } of formulas.filter((f) => f.text === line)) errors.push(`${at}: ${error} in \`${line}\``);
-
-/** The named Etons a term calls. */
-function namesOf(t: Term, names = new Set<string>()): Set<string> {
-  if (t.t === "ref") names.add(t.name);
-  else if (t.t === "app") namesOf(t.arg, namesOf(t.fn, names));
-  else if (t.t === "tuple" || t.t === "set") for (const item of t.items) namesOf(item, names);
-  else if (t.t === "lit")
-    for (const { pat, body } of t.clauses) namesOf(body, pat.p === "is" ? namesOf(pat.term, names) : names);
-  return names;
-}
 
 const placed = new Map<string, string>();
 for (const { at, text } of formulas)

@@ -1,8 +1,15 @@
 // The types of the Eton model: the grammar of `docs/01-eton/000-notation.md`, one type per rule, and the core term.
 
-/** `Eton ::= "Name" := Formula` | `"Name" :: <arg…> Expr`; a line with no head is refused. */
+/** `Eton ::= "Name" := Formula` | `"Name" :: <arg…> Expr` | `"Name" :: Expr ∵ Reason…`; a line with no head is refused. */
 export type Def =
-  { kind: "define"; name: string; formula: Formula } | { kind: "law"; name: string; args: string[]; law: Expr };
+  | { kind: "define"; name: string; formula: Formula }
+  | { kind: "law"; name: string; args: string[]; law: Expr; proof: Proof };
+
+/** `∵ Reason…`: the laws that a Proof reuses, by name, then its steps; both are empty for a law with no Proof. */
+export type Proof = { laws: string[]; steps: Step[] };
+
+/** `Reason ::= Expr`: a step of a Proof, a law of its own, with its text as written. */
+export type Step = { law: Expr; text: string };
 
 /** `Formula ::= <arg…> Expr`: `<…>` is omitted when there are no args; `{ Match }` is one form of `Expr`. */
 export type Formula = { args: string[]; body: Expr };

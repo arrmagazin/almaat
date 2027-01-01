@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { Book } from "../Book";
+import { Parser } from "../Parser";
 import { Prover } from "../Prover";
 
 const DOCS = `${import.meta.dir}/../../../docs`;
@@ -317,6 +318,18 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(() => p.proves(ADD, [TURN])).toThrow("not proved");
     expect(p.proves("∀n ∈ Numerals: Next^n IS Next.n", ["Iterate"])).toBe(false);
     expect(() => p.proves(ADD, ["∀n ∈ Numerals: Next^n IS Next.n"])).toThrow("not proved");
+  });
+
+  test("a law is given as its text or as its term: a step of a Proof is a term (`Book.proof`)", () => {
+    const def = Parser.def(`"Sum" :: ${ADD} ∵ j + m IS j.m ∵ j.m IS m.j`);
+    if (def.kind !== "law") throw new Error("no law");
+    const { law, steps } = book.proof(def);
+    const p = new Prover(book);
+    expect(() => p.proves(law, steps)).toThrow("not proved yet: ∀x, y ∈ Numerals: x + y IS x.y");
+    expect(p.proves(steps[0], ["NextIterate"])).toBe(true);
+    expect(p.proves(steps[1], ["NumbersCommute"])).toBe(true);
+    expect(p.proves(law, steps)).toBe(true);
+    expect(new Prover(book).proves(law)).toBe(false);
   });
 });
 

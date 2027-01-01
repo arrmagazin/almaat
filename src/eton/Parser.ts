@@ -1,6 +1,6 @@
 // Parser for the Eton notation: a formula (`"Name" := …` or `"Name" :: …`) or a bare expression.
 
-import type { Def, Expr, Match, Pattern } from "./types";
+import type { Def, Expr, Match, Pattern, Proof } from "./types";
 
 type Token = { kind: "name" | "op" | "punct" | "string"; text: string; at: number };
 
@@ -41,6 +41,8 @@ const ARG_LAWS = new Set(["::", "∈", "∉", "∋", "⊆"]);
 const BINDERS = new Set(["Σ", "Π", "max", "min", "argmax", "argmin", "∃", "∀"]);
 /** One-character punctuation that composes with what follows: `#P` is `#.P`. */
 const PREFIX = new Set(["#", "!"]);
+/** Leads each Reason of a Proof: `"Name" :: law ∵ "Law" ∵ step` (000-notation.md, Reason). */
+const BECAUSE = "∵";
 
 class ParseError extends Error {}
 
@@ -57,10 +59,11 @@ export class Parser {
   static readonly RELATIONS: ReadonlySet<string> = RELATIONS;
   static readonly BINDERS: ReadonlySet<string> = BINDERS;
 
-  /** A formula: `"Name" := Formula`, `"Name" :: <arg…> Expr` or `Name { Match }`; a line with no head is refused. An operator head
-   * (`"A⁻¹"`) names the operator and takes its operand as the first arg. */
+  /** A formula: `"Name" := Formula`, `"Name" :: <arg…> Expr`, a law with its Proof (`"Name" :: Expr ∵ Reason…`) or
+   * `Name { Match }`; a line with no head is refused. An operator head (`"A⁻¹"`) names the operator and takes its
+   * operand as the first arg. */
   static def(src: string): Def {
-    const p = new Parser(tokenize(src));
+    const p = new Parser(tokenize(src), src);
     const def = p.def();
     p.end();
     return def;
@@ -75,7 +78,11 @@ export class Parser {
   }
 
   private i = 0;
-  private constructor(private readonly tokens: Token[]) {}
+  /** `src` is the text that the tokens came from: a step of a Proof keeps its own part of it. */
+  private constructor(
+    private readonly tokens: Token[],
+    private readonly src = ""
+  ) {}
 
   private peek(ahead = 0): Token | undefined {
     return this.tokens[this.i + ahead];
@@ -121,7 +128,39 @@ export class Parser {
     }
     if (operand) this.bindOperand(operand, operator);
     const body = this.body();
-    return { kind: "law", name, args, law: law ? { kind: "infix", op: ";", left: law, right: body } : body };
+    const proof = this.proof();
+    if (args.length > 0 && proof.laws.length + proof.steps.length > 0)
+      throw new ParseError(`"${name}" takes args: only a law with no arg carries a Proof`);
+    return { kind: "law", name, args, law: law ? { kind: "infix", op: ";", left: law, right: body } : body, proof };
+  }
+
+  /** The Proof after a law, each Reason led by `∵`: first the laws it reuses, by name, then its steps. A step ends
+   * at the next `∵`: no binder inside it runs past that mark. */
+  private proof(): Proof {
+    const proof: Proof = { laws: [], steps: [] };
+    for (let first = true; this.is(BECAUSE); first = false) {
+      const mark = this.next();
+      const from = this.peek();
+      if (from?.kind !== "string") {
+        const law = this.expr();
+        const text = this.src.slice(from?.at, this.peek()?.at).trim().replace(/\s+/g, " ");
+        proof.steps.push({ law, text });
+        continue;
+      }
+      if (!first)
+        throw new ParseError(
+          `the laws that a Proof reuses lead it, in one Reason: '${BECAUSE} "Law", "Law"' at ${mark.at}`
+        );
+      for (;;) {
+        const t = this.next();
+        if (t.kind !== "string")
+          throw new ParseError(`expected the name of a law in quotes at ${t.at}, got '${t.text}'`);
+        proof.laws.push(t.text);
+        if (!this.is(",")) break;
+        this.next();
+      }
+    }
+    return proof;
   }
 
   /** In the law of an operator head, the operator on its operand is the bound name: `"A⁻¹" :: law` is
@@ -286,7 +325,12 @@ export class Parser {
       const body = this.expr();
       return names.reduceRight<Expr>((inner, name) => ({ kind: "bind", op: t.text, name, over, body: inner }), body);
     }
-    if (t.kind === "name" || t.text === "<" || t.text === ">" || (t.kind === "op" && t.text !== "➔"))
+    if (
+      t.kind === "name" ||
+      t.text === "<" ||
+      t.text === ">" ||
+      (t.kind === "op" && t.text !== "➔" && t.text !== BECAUSE)
+    )
       return { kind: "name", name: t.text };
     throw new ParseError(`unexpected '${t.text}' at ${t.at}`);
   }

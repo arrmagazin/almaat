@@ -209,6 +209,55 @@ describe("parser", () => {
     expect(call('"F" := <a :: U> a', "(Z, U)")).toBe("(Z, U)");
     expect(call('"F" := <a :: Z> a', "(Z, U)")).toBe("Z");
   });
+
+  test("a law carries its Proof after `∵`: first the laws it reuses, by name, then its steps", () => {
+    const def = Parser.def(
+      ['"L" :: ∀n ∈ S: F[n] IS n', '  ∵ "A", "B"', "  ∵ F[U] IS U", "  ∵ ∀k ∈ S: F[k] IS k ⟹ F[N.k] IS  N.k"].join("\n")
+    );
+    if (def.kind !== "law") throw new Error("no law");
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    expect(key(toTerm(def.law, new Set()))).toBe(k("∀n ∈ S: F[n] IS n"));
+    expect(def.proof.laws).toEqual(["A", "B"]);
+    expect(def.proof.steps.map((step) => step.text)).toEqual(["F[U] IS U", "∀k ∈ S: F[k] IS k ⟹ F[N.k] IS N.k"]);
+    // A binder of a step ends at the next `∵`: the second step is no part of the first.
+    const two = Parser.def('"L" :: U IS U ∵ ∀k ∈ S: k IS k ∵ Z IS Z');
+    expect(two.kind === "law" && two.proof.steps.map((step) => key(toTerm(step.law, new Set())))).toEqual([
+      k("∀k ∈ S: k IS k"),
+      k("Z IS Z"),
+    ]);
+    expect(Parser.def('"L" :: U IS U')).toMatchObject({ proof: { laws: [], steps: [] } });
+  });
+
+  test("a Proof is refused after `:=`, after a law with args, with its laws not in the lead, and `∵` as a name", () => {
+    expect(() => Parser.def('"F" := U ∵ U IS U')).toThrow("unexpected '∵'");
+    expect(() => Parser.def('"M" :: <S> M ∈ S ∵ U IS U')).toThrow("only a law with no arg carries a Proof");
+    expect(() => Parser.def('"L" :: U IS U ∵ Z IS Z ∵ "A"')).toThrow("lead it");
+    expect(() => Parser.def('"L" :: U IS U ∵ "A" ∵ "B"')).toThrow("lead it");
+    expect(() => Parser.def('"L" :: U IS U ∵ "A", B')).toThrow("in quotes");
+    expect(() => Parser.def('"L" :: U IS U ∵ "A" Z IS Z')).toThrow("unexpected 'Z'");
+    expect(() => Parser.def('"L" :: U IS U ∵')).toThrow("unexpected end");
+    expect(() => Parser.expr("U IS ∵")).toThrow("unexpected '∵'");
+  });
+
+  test("a step stands under each `∀` at the head of its law that it needs, and under no other", () => {
+    const steps = (line: string) => {
+      const def = Parser.def(line);
+      if (def.kind !== "law") throw new Error("no law");
+      return new Book().proof(def).steps.map(key);
+    };
+    const k = (s: string) => key(toTerm(Parser.expr(s), new Set()));
+    // `b` is needed, `a` and `c` are not.
+    expect(steps('"L" :: ∀a, b, c ∈ S: a.b IS c ∵ F[b] IS b')).toEqual([k("∀b ∈ S: F[b] IS b")]);
+    // The Set of a needed `∀` names `s`, so `s` is needed too, in the order of the law.
+    expect(steps('"L" :: ∀s ∈ T: ∀a ∈ s: a IS a ∵ F[a] IS a')).toEqual([k("∀s ∈ T: ∀a ∈ s: F[a] IS a")]);
+    // A step binds its own names, and may bind a name of the head again.
+    expect(steps('"L" :: ∀a ∈ S: a IS a ∵ ∀k ∈ S: k IS k ∵ ∀a ∈ T: a IS a')).toEqual([
+      k("∀k ∈ S: k IS k"),
+      k("∀a ∈ T: a IS a"),
+    ]);
+    // Only the `∀`s at the head count: `i` of a later `∃` stays a free name in the step.
+    expect(steps('"L" :: ∀n ∈ S: n IS U ∨ ∃i ∈ S: n IS N.i ∵ N.i IS n')).toEqual([k("∀n ∈ S: N.i IS n")]);
+  });
 });
 
 describe("α: bound names do not count", () => {
