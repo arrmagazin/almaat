@@ -32,6 +32,15 @@ const GRID = "∀a, b ∈ Numerals: a^b IS b^a";
 /** `Times` commutes. */
 const TIMES = "∀a, b ∈ Numerals: a × b IS b × a";
 
+/** An `Iterate` by a `Composition` of two `Numbers` is the `Composition` of the two `Iterates`. */
+const PARTS = "∀a, m, n ∈ Numerals: a^(m.n) IS a^m.a^n";
+/** An `Iterate` of an `Iterate` is one `Iterate`. */
+const NEST = "∀a, b, c ∈ Numerals: (a^b)^c IS a^(b^c)";
+/** `Times` distributes over `Add`. */
+const SPREAD = "∀a, b, c ∈ Numerals: a × (b + c) IS (a × b) + (a × c)";
+/** `Times` is associative. */
+const GROUP = "∀a, b, c ∈ Numerals: (a × b) × c IS a × (b × c)";
+
 /** A prover that has proved each law of `steps`, in order. */
 function proverWith(...steps: [law: string, by: string[]][]): Prover {
   const p = new Prover(book);
@@ -71,7 +80,7 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(p.proves("∀k ∈ Numerals: k + 0 IS k", [settled, POWER])).toBe(true);
   });
 
-  test("a rule that gives an `Eton` back is passed over, so the next rule takes its place", () => {
+  test("a rule that gives an `Eton` back leads nowhere, so the next rule takes its place", () => {
     const p = proverWith([POWER, ["Iterate"]], [PASS, []]);
     expect(p.proves("∀n ∈ Numerals: Next.Next.Next^n IS Next.Next.n", [PASS, POWER])).toBe(true);
     expect(p.proves("∀n ∈ Numerals: Next.Next.Next^n IS Next.n", [PASS, POWER])).toBe(false);
@@ -179,6 +188,97 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(p.proves("∀a, b ∈ Numerals: a × b IS a", [GRID])).toBe(false);
     expect(p.proves("∀a, b ∈ Numerals: a^b IS a.b", ["Iterate", SPLIT])).toBe(false);
     expect(p.proves("∀a ∈ Numerals: ∀b ∈ U: a × b IS b × a", [GRID])).toBe(false);
+  });
+
+  test("each rule is tried at each place, so no law of `by` stands in the way of another", () => {
+    const p = proverWith([POWER, ["Iterate"]], [TURN, []], [SPLIT, ["Iterate", TURN]]);
+    expect(p.proves("∀n ∈ Numerals: n + 1 IS Next.n", [SPLIT, POWER, TURN])).toBe(true);
+    expect(p.proves("∀n ∈ Numerals: n + 1 IS n", [SPLIT, POWER, TURN])).toBe(false);
+  });
+
+  test("a long proof: each `Eton` is followed along its first step, and the other steps wait", () => {
+    const p = proverWith([POWER, ["Iterate"]], [TURN, []], [INSIDE, []], [POWERS, ["Iterate", INSIDE]]);
+    const by = [POWER, POWERS, "Iterate", TURN, INSIDE];
+    expect(p.proves("∀a, b, c ∈ Numerals: (a + b) × c IS (a × c) + (b × c)", by)).toBe(true);
+    expect(p.proves("∀a, b, c ∈ Numerals: (a + b) × c IS (a × c) + b", by)).toBe(false);
+  });
+
+  test("a law that would only grow an `Eton` rewrites the other way (`n IS Next^n`)", () => {
+    const grow = "∀n ∈ Numerals: n IS Next^n";
+    const p = proverWith([grow, ["Iterate"]]);
+    expect(p.proves("∀k ∈ Numerals: k + 0 IS k", [grow])).toBe(true);
+    expect(p.proves("∀k ∈ Numerals: k IS Next.k", [grow])).toBe(false);
+  });
+
+  test("a law that grows an `Eton` at each step is cut off, so the search ends", () => {
+    const small = new Book([
+      '"U" := { x ➔ x }',
+      '"Z" := { * ➔ Z }',
+      '"⊤" := { * ➔ U }',
+      '"#" := { Z ➔ Z | * ➔ U }',
+      '"∈" := <S> { x ➔ #[S[x]] }',
+      '"Grow" :: ∀a ∈ ⊤: Grow[{ y ➔ a }] IS Grow[{ y ➔ { z ➔ a } }]',
+    ]);
+    expect(small.failed).toEqual([]);
+    const p = new Prover(small);
+    expect(p.proves("Grow[{ y ➔ Z }] IS Grow[{ y ➔ { z ➔ { w ➔ Z } } }]", ["Grow"])).toBe(true);
+    expect(p.proves("Grow[{ y ➔ Z }] IS Z", ["Grow"])).toBe(false);
+  });
+
+  test("a turn is a step toward the smaller text only, so a turning law among six leaves room for the proof", () => {
+    const p = proverWith(
+      [POWER, ["Iterate"]],
+      [TURN, []],
+      [INSIDE, []],
+      [POWERS, ["Iterate", INSIDE]],
+      [SPLIT, ["Iterate", TURN]]
+    );
+    expect(p.proves(SPREAD, [POWER, POWERS, "Iterate", TURN, INSIDE, SPLIT])).toBe(true);
+  });
+
+  test("the two sides meet at any `Eton` that either has reached, not only at the newest one", () => {
+    const p = proverWith([TURN, []], [INSIDE, []], [POWERS, ["Iterate", INSIDE]]);
+    expect(p.proves(SPLIT, ["Iterate", TURN, INSIDE, POWERS])).toBe(true);
+    expect(p.proves("∀k, n ∈ Numerals: (Next.k)^n IS k^n", ["Iterate", TURN, INSIDE, POWERS])).toBe(false);
+  });
+
+  test("a `no` found while another question is open is asked again, as the open one may have hidden the way", () => {
+    const chain = "Closure[.[Next]][{U}]";
+    const into = `∀x ∈ Numerals: x ∈ ${chain}`;
+    const back = `∀x ∈ ${chain}: x ∈ Numerals`;
+    const p = proverWith([into, []], [back, []]);
+    expect(p.proves(`Number ∈ Numerals ; Number ∈ ${chain}`, [back, into, "Number"])).toBe(true);
+    expect(p.proves(`Number ∈ Numerals ; Number ∈ ${chain}`, [back, into])).toBe(false);
+    expect(p.proves(`⊤ ∈ Numerals ; ⊤ ∈ ${chain}`, [back, into, "Number"])).toBe(false);
+  });
+
+  test("an answer holds for the laws it was found with, so another `by` asks again", () => {
+    const p = new Prover(book);
+    expect(p.proves("Number ∈ Numerals")).toBe(false);
+    expect(p.proves("Number ∈ Numerals", ["Number"])).toBe(true);
+    const q = new Prover(book);
+    expect(q.proves("Number ∈ Numerals", ["Number"])).toBe(true);
+    expect(q.proves("Number ∈ Numerals")).toBe(false);
+  });
+
+  test("`Times` distributes over `Add`, and is associative (03-numbers/010-numerals.md)", () => {
+    const p = proverWith(
+      [POWER, ["Iterate"]],
+      [INSIDE, []],
+      [POWERS, ["Iterate", INSIDE]],
+      [PARTS, ["Iterate", INSIDE]],
+      [NEST, ["Iterate", PARTS, POWERS]]
+    );
+    expect(p.proves(SPREAD, [POWER, PARTS, POWERS])).toBe(true);
+    expect(p.proves(GROUP, [POWER, NEST, POWERS])).toBe(true);
+    expect(p.proves(PARTS, ["Iterate"])).toBe(false);
+    expect(p.proves(NEST, ["Iterate", POWERS])).toBe(false);
+    expect(p.proves(SPREAD, [POWER, POWERS])).toBe(false);
+    expect(p.proves(GROUP, [POWER, POWERS])).toBe(false);
+    expect(p.proves("∀a, m, n ∈ Numerals: a^(m.n) IS a^m.a", ["Iterate", INSIDE])).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: (a^b)^c IS a^(b.c)", ["Iterate", PARTS, POWERS])).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: a × (b + c) IS (a × b) + c", [POWER, PARTS, POWERS])).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: (a × b) × c IS a × b", [POWER, NEST, POWERS])).toBe(false);
   });
 
   test("guard: only an `IS` or `∈` law, under `∀` and `;`, is read", () => {

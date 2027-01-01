@@ -4,13 +4,17 @@
 // - Suppose: under `∀x ∈ S:` the law is shown for a fresh name, which stands for any Element of `S`.
 // - Reuse: each law of `by` is a rule. `A IS B` lets `A` rewrite to `B` wherever an Eton is `A`; `A ∈ S` says that
 //   an Eton that is `A` is in `S`. A name that `∀x ∈ S:` binds takes any Eton known to be in `S` (`isIn`).
+//   `n IS Next^n` would only grow an Eton, as `Next^n` holds `n`: such a law rewrites `B` to `A`.
 // - Turn: a law that only puts its names in another order (`j.m IS m.j`) rewrites toward the smaller text only, so
-//   two sides that differ by order meet and no turn undoes another.
+//   two sides that differ by order meet at the smallest one.
 // - Induction: `Closure[F][{a, …}]` is the least Set that holds each `a` and is closed under `F`
 //   (docs/02-sets/020-collections.md). So a law that holds for each `a`, and for `F[k]` once it holds for `k`,
 //   holds for every Element. `Numerals` is `Closure[.[Next]][{U}]` (docs/03-numbers/010-numerals.md).
-// - `proves` gives `true` only for a law it proved. `false` is "not proved", never "refuted": the search takes the
-//   first rule that fits, so a law may need its steps named one by one, and more laws in `by` can hide a proof.
+// - Search: a side of a law is rewritten by each rule, at each place that takes it. Each Eton is followed along
+//   its first step to the end; then the other steps are taken, the nearest first. So no law of `by` stands in the
+//   way of another, within `REACH`: the most Etons that one side may reach.
+// - `proves` gives `true` only for a law it proved. `false` is "not proved", never "refuted": a proof may lie past
+//   `REACH`, or need a law that `by` does not name.
 
 import type { Book } from "./Book";
 import { Divergent } from "./Divergent";
@@ -34,8 +38,8 @@ type Law = { is: [Term, Term] } | { in: [Term, Term] } | { and: [Term, Term] } |
 /** A Closure: the Etons it starts from, its step `F`, and the rule that `F[x]` is in it for each `x` in it. */
 type Closure = { seeds: Term[]; step: Term; closed: Rule };
 
-/** How many rewrites one side of a law may take. */
-const STEPS = 32;
+/** How many Etons the rules may reach from one side of a law. */
+const REACH = 64;
 const ref = (name: string): Term => ({ t: "ref", name });
 const PROSTON = ref("U");
 
@@ -46,6 +50,8 @@ export class Prover {
   private readonly folded = new Map<string, Clause[]>();
   /** Each Set read so far, by its key: its Closure, if it is one. */
   private readonly closures = new Map<string, Closure | undefined>();
+  /** Each membership question answered so far, by the rules it was asked under. */
+  private readonly answers = new WeakMap<Rule[], Map<string, boolean>>();
   /** Counts the fresh names: `$n` is supposed in a Set, `?n` is a name of a rule. The notation reads neither. */
   private fresh = 0;
 
@@ -102,12 +108,12 @@ export class Prover {
     return [this.rewrite(lhs, rhs, sets), this.rewrite(at(lhs), at(rhs), new Map([...sets, [x, undefined]]))];
   }
 
-  /** The rule that `lhs` rewrites to `rhs`. It is a turn when `rhs` is `lhs` with its names in another order. */
-  private rewrite(lhs: Term, rhs: Term, sets: Rule["sets"]): Rule {
+  /** The rule of `a IS b`: `a` rewrites to `b`. When a part of `b` is `a` itself, each step would only grow the
+   * Eton: then `b` rewrites to `a`. It is a turn when `b` is `a` with its names in another order. */
+  private rewrite(a: Term, b: Term, sets: Rule["sets"]): Rule {
     const bound = new Map<string, Term>();
-    const turn =
-      this.match(lhs, rhs, sets, bound) && [...bound.values()].every((x) => x.t === "ref" && sets.has(x.name));
-    return { lhs, rhs, sets, turn };
+    const turn = this.match(a, b, sets, bound) && [...bound.values()].every((x) => x.t === "ref" && sets.has(x.name));
+    return has(b, a) ? { lhs: b, rhs: a, sets, turn } : { lhs: a, rhs: b, sets, turn };
   }
 
   /** Whether a law holds, given the rules so far. */
@@ -142,58 +148,71 @@ export class Prover {
     return { seeds: seeds.items, step, closed: { lhs: this.nf(app(step, ref(x))), set, sets: new Map([[x, set]]) } };
   }
 
-  /** Whether `a IS b` follows: the two sides are rewritten a step at a time, in turn, until they are the same. */
+  /** Whether `a IS b` follows: an Eton that the rules reach from `a` is one that they reach from `b`. The two
+   * sides grow in turn, an Eton at a time. */
   private meet(a: Term, b: Term, rules: Rule[]): boolean {
-    const sides = [this.nf(a), this.nf(b)];
-    const same = () => this.book.convert.same(sides[0], sides[1]) === true;
-    if (same()) return true;
-    for (let n = 0; n < STEPS; n++) {
-      let moved = false;
-      for (const i of [0, 1]) {
-        const next = this.step(sides[i], rules);
-        if (!next) continue;
-        sides[i] = next;
-        moved = true;
-        if (same()) return true;
-      }
-      if (!moved) return false;
+    const sides = [this.reach(a, rules), this.reach(b, rules)];
+    const reached: Term[][] = [[], []];
+    for (let i = 0, ended = 0; ended < 2; i = 1 - i) {
+      const { value, done } = sides[i].next();
+      ended = done ? ended + 1 : 0;
+      if (done) continue;
+      if (reached[1 - i].some((x) => this.book.convert.same(value, x) === true)) return true;
+      reached[i].push(value);
     }
     return false;
   }
 
-  /** Whether `t ∈ set` follows: `t` is rewritten a step at a time, until it is known to be in `set`. */
+  /** Whether `t ∈ set` follows: an Eton that the rules reach from `t` is known to be in `set`. */
   private lands(t: Term, set: Term, rules: Rule[]): boolean {
-    let at: Term | undefined = this.nf(t);
-    for (let n = 0; at && n <= STEPS; n++) {
-      if (this.isIn(at, set, rules)) return true;
-      at = this.step(at, rules);
-    }
+    for (const at of this.reach(t, rules)) if (this.isIn(at, set, rules)) return true;
     return false;
   }
 
-  /** One rule applied at the outermost place that takes one, then normalized; `undefined` when none fits. */
-  private step(t: Term, rules: Rule[]): Term | undefined {
-    let done = false;
-    const next = mapTerm(t, (x) => {
-      if (done) return x;
-      const y = this.apply(x, rules);
-      done = y !== undefined;
-      return y;
-    });
-    return done ? this.nf(next) : undefined;
+  /** The Etons that the rules reach from `t`, `REACH` at most, each once: `t`, then each Eton along its first step
+   * to the end, then the other steps, the nearest first. */
+  private *reach(t: Term, rules: Rule[]): Generator<Term> {
+    const todo = [this.nf(t)];
+    const keys = new Set(todo.map(key));
+    for (let n = 0; n < REACH; n++) {
+      const at = todo.shift();
+      if (!at) return;
+      yield at;
+      let first = true;
+      for (const next of this.steps(at, rules)) {
+        if (keys.has(key(next))) continue;
+        keys.add(key(next));
+        if (first) todo.unshift(next);
+        else todo.push(next);
+        first = false;
+      }
+    }
   }
 
-  /** The right side of the first rule whose left side is `t`, once each of its names took an Eton of its Set. A
-   * rule that gives `t` back is passed over, so a law that conversion settles stands in the way of none. A turn is
-   * taken only toward the smaller text: else two turns would undo each other without end. */
-  private apply(t: Term, rules: Rule[]): Term | undefined {
-    for (const r of rules) {
+  /** Each Eton that one rule gives from `t`, at one place of it, normalized. */
+  private steps(t: Term, rules: Rule[]): Term[] {
+    const places: Term[] = [];
+    mapTerm(t, (x) => {
+      places.push(x);
+      return undefined;
+    });
+    return places.flatMap((x, place) =>
+      this.apply(x, rules).map((out) => {
+        let n = 0;
+        return this.nf(mapTerm(t, () => (n++ === place ? out : undefined)));
+      })
+    );
+  }
+
+  /** The right side of each rule whose left side is `t`, once each of its names took an Eton of its Set. A turn is
+   * taken only toward the smaller text, so two sides that differ by order meet at the smallest one. */
+  private apply(t: Term, rules: Rule[]): Term[] {
+    return rules.flatMap((r) => {
       const bound = new Map<string, Term>();
-      if (!("rhs" in r && this.match(r.lhs, t, r.sets, bound) && this.known(r, bound, rules))) continue;
+      if (!("rhs" in r && this.match(r.lhs, t, r.sets, bound) && this.known(r, bound, rules))) return [];
       const out = this.nf(fill(r.rhs, bound));
-      if (r.turn ? key(out) < key(t) : key(out) !== key(t)) return out;
-    }
-    return undefined;
+      return r.turn && key(out) >= key(t) ? [] : [out];
+    });
   }
 
   /** Whether each name of a rule took an Eton that is known to be in its Set. */
@@ -204,18 +223,30 @@ export class Prover {
     });
   }
 
+  /** Whether `t` is known to be in `set`. A question that rests on itself (`asked`) proves nothing. Under such an open
+   * question a `false` may come from that cut alone, so only a `true` is kept there. */
+  private isIn(t: Term, set: Term, rules: Rule[], asked: string[] = []): boolean {
+    const question = `${key(t)} ∈ ${key(set)}`;
+    if (asked.includes(question)) return false;
+    let answers = this.answers.get(rules);
+    if (!answers) this.answers.set(rules, (answers = new Map()));
+    let answer = answers.get(question);
+    if (answer === undefined) {
+      answer = this.decides(t, set, rules, [...asked, question]);
+      if (answer || asked.length === 0) answers.set(question, answer);
+    }
+    return answer;
+  }
+
   /**
-   * Whether `t` is known to be in `set`. A question that rests on itself (`asked`) proves nothing.
+   * Whether `t ∈ set` follows, with that question open (`next`):
    * - `set` is a Closure, and `t` is one of the Etons it starts from.
    * - A rule says so, that of a Closure among them.
    * - `set` is `U`, and `t` is known to be in a Closure: a Closure is a Set (docs/02-sets/020-collections.md), no
    *   Set holds `Z`, and `U` holds every other Eton (docs/02-sets/010-sets.md).
    * - `t ∈ set` computes to `U`.
    */
-  private isIn(t: Term, set: Term, rules: Rule[], asked: string[] = []): boolean {
-    const question = `${key(t)} ∈ ${key(set)}`;
-    if (asked.includes(question)) return false;
-    const next = [...asked, question];
+  private decides(t: Term, set: Term, rules: Rule[], next: string[]): boolean {
     const closure = this.closure(set);
     if (closure?.seeds.some((a) => this.book.convert.same(t, a) === true)) return true;
     const said = [...rules, ...(closure ? [closure.closed] : [])].some((r) => {
@@ -319,6 +350,16 @@ const lit1 = (body: Term): Term & { t: "lit" } => ({ t: "lit", clauses: [{ pat: 
 /** Whether two lists pair up, item by item. */
 function same<T>(a: T[], b: T[], pair: (x: T, y: T) => boolean): boolean {
   return a.length === b.length && a.every((x, i) => pair(x, b[i]));
+}
+
+/** Whether a part of `t` is `part`. */
+function has(t: Term, part: Term): boolean {
+  let found = false;
+  mapTerm(t, (x) => {
+    found ||= key(x) === key(part);
+    return undefined;
+  });
+  return found;
 }
 
 /** Whether `t` names an Arg bound outside it. */
