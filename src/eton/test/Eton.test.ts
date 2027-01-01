@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import { readdirSync } from "node:fs";
 import { Book } from "../Book";
 import { formulasOf } from "../formulasOf";
@@ -380,6 +380,52 @@ describe("Collections: `∪` passes what either `Part` passes (02-sets/020-colle
     expect(n("(@[⊤] ∪ @[!])[#]")).toBe("Z");
     expect(n("(@[⊤] ∪ Z)[⊤]")).toBe("⊤");
     expect(n("(Z ∪ @[!])[!]")).toBe("!");
+  });
+});
+
+describe("Once: `nf` reaches the normal form of a term once, and keeps it (Converter.ts)", () => {
+  const all = Book.fromPages(ALL);
+
+  test("a folded call normalizes its `Arg` once: a nest twice as deep takes at most about four times the steps", () => {
+    /** How many times `whnf` runs for the normal form of `src`. */
+    const steps = (src: string): number => {
+      const spy = spyOn(all.convert, "whnf");
+      try {
+        expect([src, all.eton(src).normal() !== undefined]).toEqual([src, true]);
+        return spy.mock.calls.length;
+      } finally {
+        spy.mockRestore();
+      }
+    };
+    const nest = (wrap: (inner: string) => string, depth: number, inner: string) =>
+      Array.from({ length: depth }).reduce<string>(wrap, inner);
+    // Each nest goes around the open name `x`, then around the Arg of a literal.
+    for (const wrap of [
+      (x: string) => `Iterate[Next][${x}]`,
+      (x: string) => `Iterate[U == ⊤][${x}]`,
+      (x: string) => `(0, 1, 2)[${x}]`,
+      (x: string) => `(${x}) < 3`,
+      (x: string) => `(${x}) − 1`,
+      (x: string) => `(${x}) + 1`,
+      (x: string) => `#[${x}]`,
+      (x: string) => `(${x}) IS U`,
+    ])
+      for (const shape of [(d: number) => nest(wrap, d, "x"), (d: number) => `{ y ➔ ${nest(wrap, d, "y")} }`])
+        expect([shape(1), steps(shape(12)) < 5 * steps(shape(6))]).toEqual([shape(1), true]);
+  });
+
+  test("a new formula drops the normal forms reached before it", () => {
+    const b = new Book(['"U" := { x ➔ x }']);
+    expect(String(b.eton("W[U]").normal())).toBe("W[U]");
+    b.define('"W" := { x ➔ x }');
+    expect(String(b.eton("W[U]").normal())).toBe("U");
+  });
+
+  test("a normal form cut short by fuel is not kept: asked again, it gets further", () => {
+    // The count takes more fuel than one run may take (`bounded`), so the call stays folded at first.
+    const e = all.eton("Iterate[⊤][Iterate[U][1100][Next]]");
+    expect(String(e.normal())).toBe("Iterate[⊤][Next]");
+    expect(String(e.normal())).toBe("{ * ➔ U }");
   });
 });
 

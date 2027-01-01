@@ -1,7 +1,9 @@
 import type { Pat, Term } from "../types";
 
-/** Adds `by` to every var that points past `cut` literals. */
+/** Adds `by` to every var that points past `cut` literals. With nothing to add, the term is given back as it is:
+ * the same object, so its normal form is still known (`normal` in Converter.ts). */
 export function shift(t: Term, by: number, cut = 0): Term {
+  if (by === 0) return t;
   switch (t.t) {
     case "var":
       return t.up >= cut ? { ...t, up: t.up + by } : t;

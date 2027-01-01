@@ -11,6 +11,10 @@
 //   stays folded, a constructor; a digit `k` is `Next` composed `k` times (`0` is `U`); `Iterate`, `<`, `−`,
 //   the size of a `Tuple`'s or an `Interval`'s domain and a `Tuple` at a place follow (`rule`). A place on a
 //   fresh name splits it on each place the `Tuple` has.
+// - Once: a call normalizes an Arg to see whether it can step (a count, a place, a pattern test), and `nf` then
+//   meets the same Arg again. So `nf` keeps the normal form of each term it reached (`normal`): without it a nest
+//   of folded calls takes twice the steps at each level. A term is the same one while it is the same object,
+//   which `shift` keeps when it adds nothing.
 
 import { Divergent } from "./Divergent";
 import { Fuel } from "./Fuel";
@@ -36,6 +40,13 @@ export class Converter {
   private readonly unlike = new Map<string, Set<string>>();
   /** Pattern tests on a fresh name that could not be decided: the cases to split on. */
   private readonly blocked: { name: string; term: Term }[] = [];
+  /** The normal form of each term reached so far, by the term itself. It holds for the `formulas` it was reached
+   * with, and for one case of the fresh names: a new formula drops it, and each of `cases` has its own. */
+  private normal = new WeakMap<Term, Term>();
+  /** How many formulas `normal` was reached with. */
+  private formulas = 0;
+  /** How many runs ran out of fuel and took their fallback: what is reached past one holds for that fuel only. */
+  private starved = 0;
 
   constructor(
     readonly defs: Defs,
@@ -131,8 +142,24 @@ export class Converter {
     return own === key(shift(first.pat.term, 1)) || own === key({ t: "var", up: 0 }) ? first.pat.term : undefined;
   }
 
-  /** The normal form: every redex reduced, inside literals too, then η. */
+  /** The normal form: every redex reduced, inside literals too, then η. It is reached once per term, and kept
+   * unless a run inside it ran out of fuel. */
   nf(t: Term, fuel: Fuel): Term {
+    if (this.formulas !== this.defs.size) {
+      this.normal = new WeakMap();
+      this.formulas = this.defs.size;
+    }
+    const kept = this.normal;
+    const had = kept.get(t);
+    if (had) return had;
+    const starved = this.starved;
+    const out = this.normalize(t, fuel);
+    if (starved === this.starved) kept.set(t, out);
+    return out;
+  }
+
+  /** The walk behind `nf`: the head first, then each part. */
+  private normalize(t: Term, fuel: Fuel): Term {
     const w = this.whnf(t, fuel);
     switch (w.t) {
       case "app": {
@@ -176,8 +203,9 @@ export class Converter {
     try {
       return run(sub);
     } catch (e) {
-      if (e instanceof Divergent) return fallback;
-      throw e;
+      if (!(e instanceof Divergent)) throw e;
+      this.starved++;
+      return fallback;
     } finally {
       fuel.left -= Math.min(fuel.left, 2_000) - Math.max(sub.left, 0);
     }
@@ -248,8 +276,21 @@ export class Converter {
         this.blocked.push({ name: n.name, term: other });
   }
 
-  /** Compares two terms in each case of the fresh names they get stuck on. */
+  /** Compares two terms in each case of the fresh names they get stuck on. A normal form holds for one case, and
+   * each case marks its own undecided tests: so a case starts with none reached, and hands back those reached
+   * before it. */
   private cases(a: Term, b: Term, fuel: Fuel, depth: number, bound: Set<string>, splits: number): Same {
+    const before = this.normal;
+    this.normal = new WeakMap();
+    try {
+      return this.split(a, b, fuel, depth, bound, splits);
+    } finally {
+      this.normal = before;
+    }
+  }
+
+  /** One case: compares the two, then splits on the first undecided test that the comparison marked. */
+  private split(a: Term, b: Term, fuel: Fuel, depth: number, bound: Set<string>, splits: number): Same {
     const mark = this.blocked.length;
     const result = this.eq(this.nf(a, fuel), this.nf(b, fuel), fuel, depth, bound);
     const found = this.blocked.splice(mark);
