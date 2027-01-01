@@ -4,16 +4,15 @@ description: "The laws of Composition over the Elements of Proston, each with it
 keywords: [sets, proofs, composition]
 ---
 
-Each law of this page holds for every `Element` of `Proston`, which is every `Eton` but `Puston`, and carries its `Proof`. These three reuse no law: their two sides convert to the same text, by the steps of [Sameness](../01-eton/015-compare.md#sameness).
+Each law of this page holds for every `Element` of `Proston`, which is every `Eton` but `Puston`, and carries its `Proof`. The `Proof` is the `∵` lines under the law, as the [Eton Notation](../01-eton/000-notation.md) writes them. These three reuse no law: each step names the text that both sides of its law convert to, by the steps of [Sameness](../01-eton/015-compare.md#sameness).
 
 CompositionAssociates
 : `Composition` of three `Etons` gives the same `Eton` however they are grouped.
 
 ```eton
 "CompositionAssociates" :: ∀A, B, C ∈ U: (A.B).C IS A.(B.C)
+  ∵ (A.B).C IS { x ➔ A[B[C[x]]] } IS A.(B.C)
 ```
-
-*PROOF*: both sides give each `Arg` `x` the same `Spond`, `A[B[C[x]]]`.
 
 ---
 
@@ -22,9 +21,9 @@ ProstonIdentity
 
 ```eton
 "ProstonIdentity" :: ∀A ∈ U: U.A IS A ; A.U IS A
+  ∵ U.A IS { x ➔ A[x] } IS A
+  ∵ A.U IS { x ➔ A[x] } IS A
 ```
-
-*PROOF*: `Proston` gives each `Arg` back. So `U.A` and `A.U` both give `x` the `Spond` `A[x]`, as `A` does.
 
 ---
 
@@ -33,6 +32,5 @@ PustonLeftNil
 
 ```eton
 "PustonLeftNil" :: ∀A ∈ U: Z.A IS Z
+  ∵ Z.A IS { x ➔ Z } IS Z
 ```
-
-*PROOF*: `Puston` gives `Z` to every `Arg`. So `Z.A` gives `Z` to every `Arg` too.

@@ -10,7 +10,7 @@ The book builds a theory of human thinking: one ontology from a single primitive
 
 The primitive and its first steps: the `Eton`, `Composition`, and the truth values a `Predicate` gives.
 
-- [Eton Notation](01-eton/000-notation.md) — The Eton notation: a definition, a Formula, a Match, a Pattern, and an Expr, one rule per form.
+- [Eton Notation](01-eton/000-notation.md) — The Eton notation: a definition, a Formula, a Match, a Pattern, an Expr, and a Proof, one rule per form.
 - [Eton](01-eton/010-eton.md) — Eton, the sole primitive, and the primitive Etons: Proston, Veron, Puston and Bottom; Indicator and Invertor; Also, Conditional; Class.
 - [Equality](01-eton/015-compare.md) — Sameness of Etons, the Ton and IsSame, the Intensional, Extensional and full Equality.
 - [Composition](01-eton/020-compose.md) — Composition of Etons, the Identities and the Nils.

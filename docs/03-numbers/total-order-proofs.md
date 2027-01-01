@@ -4,7 +4,7 @@ description: "The laws of LessThan, each with its Proof: it is transitive, Add a
 keywords: [numbers, proofs, order]
 ---
 
-Each law of this page is a part of the `Total Order` of `Numbers`, and carries its `Proof`. `a < b` says that `b` is `a + Next.j` for some `Number` `j`, as [Numerals](010-numerals.md) notes. A `Proof` of such a law names that `j`. A `Proof` of `![P]` supposes `P`, and ends at what a law denies.
+Each law of this page is a part of the `Total Order` of `Numbers`, and carries its `Proof`. The `Proof` is the `∵` lines under the law, as the [Eton Notation](../01-eton/000-notation.md) writes them: first the laws it reuses, then its steps. `a < b` says that `b` is `a + Next.j` for some `Number` `j`, as [Numerals](010-numerals.md) notes. A step of such a law names that `j`: `Next.a IS a + Next.U`. A step `P ⟹ Q` supposes `P`. A `Proof` of `![P]` supposes `P` too, and ends at what a reused law denies.
 
 ## Order
 
@@ -13,9 +13,9 @@ LessThanSuccessor
 
 ```eton
 "LessThanSuccessor" :: ∀a ∈ Numerals: a < Next.a
+  ∵ "NextIterate", "NextPasses"
+  ∵ Next.a IS a.Next IS a + Next.U
 ```
-
-*PROOF*: by `NextIterate`, `NextPasses`. `a + Next.U` is `a.Next`, which is `Next.a`, as `a` passes `Next`. So `j` is `U`.
 
 ---
 
@@ -24,9 +24,10 @@ LessThanChains
 
 ```eton
 "LessThanChains" :: ∀a, b, c ∈ Numerals: (a < b ∧ b < c) ⟹ a < c
+  ∵ "NextIterate", "NumbersCompose"
+  ∵ ∀j, k ∈ Numerals: (b IS a + Next.j ∧ c IS b + Next.k) ⟹ c IS a.Next.j.Next.k IS a + Next.(j.Next.k)
+  ∵ ∀j, k ∈ Numerals: j.Next.k ∈ Numerals
 ```
-
-*PROOF*: by `NextIterate`, `NumbersCompose`. `b` is `a + Next.j`, and `c` is `b + Next.k`. So `c` is `a.Next.j.Next.k`, which is `a + Next.(j.Next.k)`. `j.Next.k` is a `Number`, as a `Composition` of two `Numbers`.
 
 ---
 
@@ -35,9 +36,9 @@ AddKeepsOrder
 
 ```eton
 "AddKeepsOrder" :: ∀a, b, c ∈ Numerals: a < b ⟹ a + c < b + c
+  ∵ "NextIterate", "NumbersCommute", "NumbersCompose"
+  ∵ ∀j ∈ Numerals: b IS a + Next.j ⟹ b + c IS a.Next.j.c IS a.c.Next.j IS (a + c) + Next.j
 ```
-
-*PROOF*: by `NextIterate`, `NumbersCommute`, `NumbersCompose`. `b` is `a + Next.j`, so `b + c` is `a.Next.j.c`. `c` commutes with `Next.j`, so `b + c` is `(a + c) + Next.j`.
 
 ---
 
@@ -46,9 +47,12 @@ TimesKeepsOrder
 
 ```eton
 "TimesKeepsOrder" :: ∀a, b, c ∈ Numerals: a < b ⟹ Next.c × a < Next.c × b
+  ∵ "NextIterate", "IterateSplits", "IterateClosed", "NumbersCompose"
+  ∵ ∀j ∈ Numerals: b IS a + Next.j ⟹ Next.c × b IS (Next.c)^a.(Next.c)^(Next.j)
+  ∵ Next.c × a IS (Next.c)^a
+  ∵ ∀j ∈ Numerals: (Next.c)^(Next.j) IS Next.(c.(Next.c)^j)
+  ∵ ∀j ∈ Numerals: c.(Next.c)^j ∈ Numerals
 ```
-
-*PROOF*: by `NextIterate`, `IterateSplits`, `IterateClosed`, `NumbersCompose`. `b` is `a + Next.j`, which is `a.Next.j`. So `Next.c × b` splits into `(Next.c)^a.(Next.c)^(Next.j)`. The first part is `Next.c × a`. The second is `Next.(c.(Next.c)^j)`, the `Successor` of a `Number`.
 
 ## Total Order
 
@@ -57,9 +61,10 @@ LessThanStrict
 
 ```eton
 "LessThanStrict" :: ∀a ∈ Numerals: ![a < a]
+  ∵ "NextIterate", "NextMissesProston", "AddCancels"
+  ∵ a IS a + U
+  ∵ ∀j ∈ Numerals: a IS a + Next.j ⟹ Next.j IS U
 ```
-
-*PROOF*: by `NextIterate`, `NextMissesProston`, `AddCancels`. Suppose `a < a`: then `a` is `a + Next.j`. `a` is also `a + U`, so `Add` cancels `a`: `Next.j` is `U`. But no `Successor` is `U`.
 
 *REF*: (order theory) irreflexive relation.
 
@@ -70,9 +75,9 @@ LessThanOneWay
 
 ```eton
 "LessThanOneWay" :: ∀a, b ∈ Numerals: ![a < b ∧ b < a]
+  ∵ "LessThanStrict", "LessThanChains"
+  ∵ (a < b ∧ b < a) ⟹ a < a
 ```
-
-*PROOF*: by `LessThanStrict`, `LessThanChains`. Suppose both: the chain from `a` to `b` and back gives `a < a`. But no `Number` is less than itself.
 
 *REF*: (order theory) asymmetric relation.
 
@@ -83,9 +88,12 @@ LessThanCompares
 
 ```eton
 "LessThanCompares" :: ∀a, b ∈ Numerals: a < b ∨ a IS b ∨ b < a
+  ∵ "NextIterate"
+  ∵ U IS U
+  ∵ ∀m ∈ Numerals: U < Next.m
+  ∵ ∀k, j ∈ Numerals: Next.(k + Next.j) IS Next.k + Next.j
+  ∵ ∀k, m ∈ Numerals: k < m ⟹ Next.k < Next.m
 ```
-
-*PROOF*: by `NextIterate`. For `U` and `U`, the two are the same. `U` is less than each `Successor`, as `Next.m` is `U + Next.m`. For two `Successors`, the law holds for `k` and `m`, and each of its three cases passes to `Next.k` and `Next.m`: `Next.(k + Next.j)` is `Next.k + Next.j`.
 
 *REF*: (order theory) connected relation.
 
@@ -96,8 +104,9 @@ LessThanTotal
 
 ```eton
 "LessThanTotal" :: ∀a, b ∈ Numerals: (a < b ∨ a IS b ∨ b < a) ∧ ![a < b ∧ a IS b] ∧ ![a IS b ∧ b < a] ∧ ![a < b ∧ b < a]
+  ∵ "LessThanCompares", "LessThanOneWay"
+  ∵ (a < b ∧ a IS b) ⟹ b < a
+  ∵ (a IS b ∧ b < a) ⟹ a < b
 ```
-
-*PROOF*: by `LessThanCompares`, `LessThanOneWay`. One of the three holds, as two `Numbers` compare. No two hold together: with `a IS b`, each of `a < b` and `b < a` gives the other, and the two never hold together.
 
 *REF*: (order theory) strict total order; law of trichotomy.

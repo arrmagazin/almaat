@@ -4,7 +4,7 @@ description: "The laws of Numbers, each with its Proof: a Number is Proston or a
 keywords: [numbers, proofs]
 ---
 
-Each law of this page holds for every `Number`, and carries its `Proof`. The `Proof` names the laws it reuses, then gives the reason in two steps: for `U`, and for the `Successor` of any `Number` `k` that the law holds for. `Numerals` is the least `Set` that holds `U` and each `Successor`, so the law holds for every `Number`.
+Each law of this page holds for every `Number`, and carries its `Proof`. The `Proof` is the `∵` lines under the law, as the [Eton Notation](../01-eton/000-notation.md) writes them: first the laws it reuses, then its steps. Two steps conclude for all: one for `U`, and one that passes the law from any `Number` `k` to its `Successor`. `Numerals` is the least `Set` that holds `U` and each `Successor`, so the law holds for every `Number`. A law that only unfolds its terms takes one step: a chain from one side to the other.
 
 ## Chains Of Next
 
@@ -13,9 +13,10 @@ NextIterate
 
 ```eton
 "NextIterate" :: ∀n ∈ Numerals: Next^n IS n
+  ∵ "Iterate"
+  ∵ Next^U IS U
+  ∵ ∀k ∈ Numerals: Next^k IS k ⟹ Next^(Next.k) IS Next.Next^k IS Next.k
 ```
-
-*PROOF*: by `Iterate`. For `U`, `Next^U` is `U`. For a `Successor`, `Next^(Next.k)` is `Next.Next^k`, and `Next^k` is `k`.
 
 ---
 
@@ -24,9 +25,9 @@ NextPasses
 
 ```eton
 "NextPasses" :: ∀m ∈ Numerals: m.Next IS Next.m
+  ∵ U.Next IS Next IS Next.U
+  ∵ ∀k ∈ Numerals: k.Next IS Next.k ⟹ (Next.k).Next IS Next.(k.Next) IS Next.(Next.k)
 ```
-
-*PROOF*: for `U`, both sides are `Next`. For a `Successor`, `(Next.k).Next` is `Next.(k.Next)`, and `k.Next` is `Next.k`.
 
 ---
 
@@ -35,9 +36,10 @@ NumbersCommute
 
 ```eton
 "NumbersCommute" :: ∀j, m ∈ Numerals: j.m IS m.j
+  ∵ "NextPasses"
+  ∵ U.m IS m IS m.U
+  ∵ ∀k ∈ Numerals: k.m IS m.k ⟹ (Next.k).m IS Next.(m.k) IS m.(Next.k)
 ```
-
-*PROOF*: by `NextPasses`. For `U`, both sides are `m`. For a `Successor`, `(Next.k).m` is `Next.(m.k)`, as `k.m` is `m.k`. `m.(Next.k)` is the same, as `m` passes `Next`.
 
 ---
 
@@ -46,9 +48,9 @@ NumbersCompose
 
 ```eton
 "NumbersCompose" :: ∀a, b ∈ Numerals: a.b ∈ Numerals
+  ∵ U.b IS b
+  ∵ ∀k ∈ Numerals: k.b ∈ Numerals ⟹ (Next.k).b IS Next.(k.b) ∧ Next.(k.b) ∈ Numerals
 ```
-
-*PROOF*: for `U`, `U.b` is `b`. For a `Successor`, `(Next.k).b` is `Next.(k.b)`: the `Successor` of the `Number` `k.b`.
 
 ---
 
@@ -59,7 +61,7 @@ NumbersInProston
 "NumbersInProston" :: ∀n ∈ Numerals: n ∈ U
 ```
 
-*PROOF*: `Numerals` is a `Closure`, so it is a `Set`. No `Set` holds `Puston`, and `Proston` holds every other `Eton`, as [Sets](../02-sets/010-sets.md) notes.
+*NOTE*: `Numerals` is a `Closure`, so it is a `Set`. No `Set` holds `Puston`, and `Proston` holds every other `Eton`, as [Sets](../02-sets/010-sets.md) notes. So this law takes no step.
 
 ---
 
@@ -68,9 +70,9 @@ ProstonOrSuccessor
 
 ```eton
 "ProstonOrSuccessor" :: ∀n ∈ Numerals: n IS U ∨ ∃i ∈ Numerals: n IS Next.i
+  ∵ U IS U
+  ∵ ∀k ∈ Numerals: ∃i ∈ Numerals: Next.k IS Next.i
 ```
-
-*PROOF*: for `U`, the first part holds. For a `Successor` `Next.k`, the second part holds, with `k` as `i`.
 
 ---
 
@@ -79,9 +81,10 @@ NextMoves
 
 ```eton
 "NextMoves" :: ∀n ∈ Numerals: ![Next.n IS n]
+  ∵ "NextMissesProston", "NextCancels"
+  ∵ ![Next.U IS U]
+  ∵ ∀k ∈ Numerals: Next.(Next.k) IS Next.k ⟹ Next.k IS k
 ```
-
-*PROOF*: by `NextMissesProston`, `NextCancels`. For `U`, no `Successor` is `U`. For a `Successor`, suppose `Next.(Next.k)` is `Next.k`: `Next` cancels, so `Next.k` is `k`. But the law holds for `k`.
 
 *REF*: (mathematics) fixed-point-free map.
 
@@ -92,9 +95,9 @@ AddCommutes
 
 ```eton
 "AddCommutes" :: ∀j, m ∈ Numerals: j + m IS m + j
+  ∵ "NextIterate", "NumbersCommute"
+  ∵ j + m IS Next^j.Next^m IS j.m IS m.j IS Next^m.Next^j IS m + j
 ```
-
-*PROOF*: by `NextIterate`, `NumbersCommute`. `j + m` is `Next^j.Next^m`, which is `j.m`. So the law says that `j.m` is `m.j`.
 
 ---
 
@@ -103,9 +106,9 @@ AddClosed
 
 ```eton
 "AddClosed" :: ∀a, b ∈ Numerals: a + b ∈ Numerals
+  ∵ "NextIterate", "NumbersCompose"
+  ∵ a + b IS Next^a.Next^b IS a.b
 ```
-
-*PROOF*: by `NextIterate`, `NumbersCompose`. `a + b` is `a.b`, the `Composition` of two `Numbers`.
 
 ---
 
@@ -114,9 +117,9 @@ AddAssociates
 
 ```eton
 "AddAssociates" :: ∀a, b, c ∈ Numerals: (a + b) + c IS a + (b + c)
+  ∵ "NextIterate", "NumbersCompose", "CompositionAssociates"
+  ∵ (a + b) + c IS (a.b).c IS a.(b.c) IS a + (b + c)
 ```
-
-*PROOF*: by `NextIterate`, `NumbersCompose`, `CompositionAssociates`. Each sum of two `Numbers` is their `Composition`, a `Number`. So the sides are `(a.b).c` and `a.(b.c)`.
 
 ---
 
@@ -125,9 +128,11 @@ AddCancels
 
 ```eton
 "AddCancels" :: ∀a, b, c ∈ Numerals: a + b IS a + c ⟹ b IS c
+  ∵ "NextIterate", "NumbersCompose", "NextCancels"
+  ∵ U + b IS b
+  ∵ ∀k ∈ Numerals: Next.k + b IS Next.(k + b)
+  ∵ ∀k ∈ Numerals: Next.(k + b) IS Next.(k + c) ⟹ k + b IS k + c
 ```
-
-*PROOF*: by `NextIterate`, `NumbersCompose`, `NextCancels`. For `U`, `U + b` is `b`, and `U + c` is `c`. For a `Successor`, `Next.k + b` is `Next.(k + b)`, so the two `Successors` are the same. `Next` cancels: `k + b` is `k + c`, and the law holds for `k`.
 
 *REF*: (abstract algebra) cancellation property.
 
@@ -138,9 +143,10 @@ ProstonIterate
 
 ```eton
 "ProstonIterate" :: ∀n ∈ Numerals: U^n IS U
+  ∵ "Iterate"
+  ∵ U^U IS U
+  ∵ ∀k ∈ Numerals: U^k IS U ⟹ U^(Next.k) IS U.U^k IS U
 ```
-
-*PROOF*: by `Iterate`. For `U`, `U^U` is `U`. For a `Successor`, `U^(Next.k)` is `U.U^k`, and `U^k` is `U`.
 
 ---
 
@@ -149,9 +155,10 @@ IterateClosed
 
 ```eton
 "IterateClosed" :: ∀k, n ∈ Numerals: k^n ∈ Numerals
+  ∵ "Iterate", "NumbersInProston", "NumbersCompose"
+  ∵ k^U IS U
+  ∵ ∀j ∈ Numerals: k^j ∈ Numerals ⟹ k^(Next.j) IS k.k^j ∧ k.k^j ∈ Numerals
 ```
-
-*PROOF*: by `Iterate`, `NumbersInProston`, `NumbersCompose`. For `U`, `k^U` is `U`. For a `Successor`, `k^(Next.j)` is `k.k^j`, the `Composition` of two `Numbers`.
 
 ---
 
@@ -160,9 +167,12 @@ SuccessorIterate
 
 ```eton
 "SuccessorIterate" :: ∀k, n ∈ Numerals: (Next.k)^n IS n.(k^n)
+  ∵ "Iterate", "NumbersInProston", "NumbersCommute"
+  ∵ (Next.k)^U IS U IS U.(k^U)
+  ∵ ∀j ∈ Numerals: (Next.k)^j IS j.k^j ⟹ (Next.k)^(Next.j) IS Next.k.j.k^j
+  ∵ ∀j ∈ Numerals: (Next.j).k^(Next.j) IS Next.j.k.k^j
+  ∵ ∀j ∈ Numerals: Next.k.j.k^j IS Next.j.k.k^j
 ```
-
-*PROOF*: by `Iterate`, `NumbersInProston`, `NumbersCommute`. For `U`, both sides are `U`. For a `Successor`, `(Next.k)^(Next.j)` is `Next.k.j.k^j`, as `(Next.k)^j` is `j.k^j`. The other side, `(Next.j).k^(Next.j)`, is `Next.j.k.k^j`. The two differ by the order of `k` and `j`.
 
 ---
 
@@ -171,9 +181,10 @@ IteratesSwap
 
 ```eton
 "IteratesSwap" :: ∀a, b ∈ Numerals: a^b IS b^a
+  ∵ "Iterate", "NumbersInProston", "ProstonIterate", "SuccessorIterate"
+  ∵ U^b IS U IS b^U
+  ∵ ∀k ∈ Numerals: k^b IS b^k ⟹ (Next.k)^b IS b.k^b IS b.b^k IS b^(Next.k)
 ```
-
-*PROOF*: by `Iterate`, `NumbersInProston`, `ProstonIterate`, `SuccessorIterate`. For `U`, `U^b` is `U`, and so is `b^U`. For a `Successor`, `(Next.k)^b` is `b.k^b`, and `b^(Next.k)` is `b.b^k`. `k^b` is `b^k`.
 
 ---
 
@@ -182,9 +193,9 @@ TimesCommutes
 
 ```eton
 "TimesCommutes" :: ∀a, b ∈ Numerals: a × b IS b × a
+  ∵ "NextIterate", "IteratesSwap"
+  ∵ a × b IS (Next^a)^b IS a^b IS b^a IS (Next^b)^a IS b × a
 ```
-
-*PROOF*: by `NextIterate`, `IteratesSwap`. `a × b` is `(Next^a)^b`, which is `a^b`. So the law says that `a^b` is `b^a`.
 
 ---
 
@@ -193,9 +204,9 @@ TimesClosed
 
 ```eton
 "TimesClosed" :: ∀a, b ∈ Numerals: a × b ∈ Numerals
+  ∵ "NextIterate", "IterateClosed"
+  ∵ a × b IS (Next^a)^b IS a^b
 ```
-
-*PROOF*: by `NextIterate`, `IterateClosed`. `a × b` is `a^b`, an `Iterate` of a `Number` by a `Number`.
 
 ---
 
@@ -204,9 +215,10 @@ IterateSplits
 
 ```eton
 "IterateSplits" :: ∀a, m, n ∈ Numerals: a^(m.n) IS a^m.a^n
+  ∵ "Iterate", "NumbersCompose"
+  ∵ a^(U.n) IS a^n IS a^U.a^n
+  ∵ ∀k ∈ Numerals: a^(k.n) IS a^k.a^n ⟹ a^((Next.k).n) IS a.a^(k.n) IS a.a^k.a^n IS a^(Next.k).a^n
 ```
-
-*PROOF*: by `Iterate`, `NumbersCompose`. For `U`, `a^(U.n)` is `a^n`, and so is `a^U.a^n`. For a `Successor`, `a^((Next.k).n)` is `a.a^(k.n)`, as `(Next.k).n` is the `Successor` of the `Number` `k.n`. `a^(k.n)` is `a^k.a^n`, so both sides are `a.a^k.a^n`.
 
 ---
 
@@ -215,9 +227,9 @@ TimesDistributes
 
 ```eton
 "TimesDistributes" :: ∀a, b, c ∈ Numerals: a × (b + c) IS (a × b) + (a × c)
+  ∵ "NextIterate", "IterateSplits", "IterateClosed"
+  ∵ a × (b + c) IS a^(b.c) IS a^b.a^c IS (a × b) + (a × c)
 ```
-
-*PROOF*: by `NextIterate`, `IterateSplits`, `IterateClosed`. `b + c` is `b.c`, so `a × (b + c)` is `a^(b.c)`. The other side is `a^b.a^c`. So the law says that `a^(b.c)` splits.
 
 ---
 
@@ -226,9 +238,10 @@ IteratesNest
 
 ```eton
 "IteratesNest" :: ∀a, b, c ∈ Numerals: (a^b)^c IS a^(b^c)
+  ∵ "IterateSplits", "IterateClosed"
+  ∵ (a^b)^U IS U IS a^U IS a^(b^U)
+  ∵ ∀k ∈ Numerals: (a^b)^k IS a^(b^k) ⟹ (a^b)^(Next.k) IS a^b.(a^b)^k IS a^b.a^(b^k) IS a^(b.b^k) IS a^(b^(Next.k))
 ```
-
-*PROOF*: by `IterateSplits`, `IterateClosed`. For `U`, `(a^b)^U` is `U`, and `a^(b^U)` is `a^U`, which is `U`. For a `Successor`, `Next.k` is a `Composition` of two `Numbers`, so `(a^b)^(Next.k)` splits into `a^b.(a^b)^k`, and `(a^b)^k` is `a^(b^k)`. The other side, `a^(b^(Next.k))`, is `a^(b.b^k)`, which splits into `a^b.a^(b^k)`.
 
 ---
 
@@ -237,6 +250,6 @@ TimesAssociates
 
 ```eton
 "TimesAssociates" :: ∀a, b, c ∈ Numerals: (a × b) × c IS a × (b × c)
+  ∵ "NextIterate", "IteratesNest", "IterateClosed"
+  ∵ (a × b) × c IS (a^b)^c IS a^(b^c) IS a × (b × c)
 ```
-
-*PROOF*: by `NextIterate`, `IteratesNest`, `IterateClosed`. `(a × b) × c` is `(a^b)^c`, and `a × (b × c)` is `a^(b^c)`. So the law says that the two `Iterates` nest.

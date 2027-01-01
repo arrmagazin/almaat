@@ -2,8 +2,8 @@
 // Fails on a definition with no formula, on a formula the model cannot read, one with no head among them, on a
 // formula line that holds a `{…}` inside another (the outer one opens at the end of its line instead) or opens two
 // Matches, on a Match of several arms on one line over 60 characters, on a split one whose arm does not lead its
-// line with `|`, and on a formula that names a definition placed later in reading order. Run in this repo, as its
-// `npm run check:formula`:
+// line with `|`, on a Reason of a Proof that does not lead a line of its own with `∵`, and on a formula that names a
+// definition placed later in reading order, in its Proof too. Run in this repo, as its `npm run check:formula`:
 //
 //   bun scripts/check-formula.ts docs/01-eton docs/02-sets … docs/08-intellect
 //
@@ -30,6 +30,8 @@ const nestsBraces = (line: string): boolean => {
 
 /** The longest line that holds a whole Match of several arms. */
 const LONG = 60;
+/** Leads each Reason of a Proof (000-notation.md, Reason). */
+const BECAUSE = "∵";
 
 /** Each Match of `text`: where its `{` and `}` stand, and the `➔` of each of its arms. */
 function matchesOf(text: string): { open: number; close: number; arrows: number[] }[] {
@@ -56,6 +58,9 @@ function layoutOf(text: string): { line: number; error: string }[] {
     if (nestsBraces(l)) errors.push({ line: k, error: `nested braces on one line in \`${l.trim()}\`` });
     if (matches.filter((m) => lineAt(m.open) === k).length > 1)
       errors.push({ line: k, error: `two Matches open on one line in \`${l.trim()}\`` });
+    const marks = [...l].filter((ch) => ch === BECAUSE).length;
+    if (marks > 1 || (marks === 1 && !/^\s+∵ \S/u.test(l)))
+      errors.push({ line: k, error: `a Reason leads a line of its own, as \`${BECAUSE} …\`, in \`${l.trim()}\`` });
   });
   for (const { open, close, arrows } of matches.filter((m) => m.arrows.length > 1)) {
     const k = lineAt(open);
@@ -123,14 +128,21 @@ for (const { line, error } of book.failed)
   for (const { at } of formulas.filter((f) => f.text === line)) errors.push(`${at}: ${error} in \`${line}\``);
 
 const placed = new Map<string, string>();
+/** What the Proof of each law names: the laws it reuses, and the named Etons of its steps. */
+const proofs = new Map<string, string[]>();
 for (const { at, text } of formulas)
   try {
-    const { name } = Parser.def(text);
-    if (!placed.has(name)) placed.set(name, at);
-  } catch {}
+    const def = Parser.def(text);
+    if (placed.has(def.name)) continue;
+    placed.set(def.name, at);
+    if (def.kind === "law")
+      proofs.set(def.name, [...def.proof.laws, ...book.proof(def).steps.flatMap((step) => [...namesOf(step)])]);
+  } catch {
+    // `book.failed` holds the formula that the model cannot read, with its error.
+  }
 const order = new Map([...book.defs.keys()].map((name, i) => [name, i]));
 for (const [name, term] of book.defs)
-  for (const used of namesOf(term))
+  for (const used of new Set([...namesOf(term), ...(proofs.get(name) ?? [])]))
     if (used !== name && (order.get(used) ?? -1) > (order.get(name) ?? -1))
       errors.push(`${placed.get(name)}: ${name} uses ${used}, defined later at ${placed.get(used)}`);
 

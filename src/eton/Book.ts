@@ -47,7 +47,11 @@ export class Book {
   private add(line: string, def: Def): void {
     try {
       if (this.defs.has(def.name)) this.failed.push({ line, error: `"${def.name}" is defined twice` });
-      else this.defs.set(def.name, defTerm(def, this.globals));
+      else {
+        this.defs.set(def.name, defTerm(def, this.globals));
+        // A step that does not convert fails with its formula, as the law does.
+        if (def.kind === "law") this.proof(def);
+      }
     } catch (e) {
       this.failed.push({ line, error: (e as Error).message });
     }

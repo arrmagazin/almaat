@@ -1,5 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { Book } from "../Book";
 import { formulasOf } from "../formulasOf";
 import { defTerm } from "../impl/defTerm";
@@ -237,6 +237,19 @@ describe("parser", () => {
     expect(() => Parser.def('"L" :: U IS U ∵ "A" Z IS Z')).toThrow("unexpected 'Z'");
     expect(() => Parser.def('"L" :: U IS U ∵')).toThrow("unexpected end");
     expect(() => Parser.expr("U IS ∵")).toThrow("unexpected '∵'");
+  });
+
+  test("every step of a Proof of the book converts, prints and parses back to the same term", () => {
+    const all = Book.fromPages(ALL);
+    const globals = new Set(all.defs.keys());
+    const steps = ALL.flatMap((page) =>
+      formulasOf(readFileSync(page, "utf8")).flatMap((f) => {
+        const def = Parser.def(f.text);
+        return def.kind === "law" ? all.proof(def).steps : [];
+      })
+    );
+    expect(steps.length).toBeGreaterThan(50);
+    for (const step of steps) expect(key(toTerm(Parser.expr(print(step)), globals))).toBe(key(step));
   });
 
   test("a step stands under each `∀` at the head of its law that it needs, and under no other", () => {

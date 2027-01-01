@@ -12,6 +12,8 @@
 // - an index (`Σk ∈ K: …`, `∀x ∈ S: …`, `∃c: …`), to the end of its group;
 // - the first name of a condition that stands for a domain (`i` in `{i < n} ⇒ S`), inside it;
 // - the name of a dependent domain (`x` in `A: (x ∈ X) ⇒ Y[x]`), to the end of its group;
+// - a `∀` at the head of a law, in each step of its Proof too (`"L" :: ∀a ∈ S: … ∵ step`); any other name of a step is
+//   bound inside that step: an index of one step does not reach the next;
 // - a single-letter head of another formula on the same page (`"P" :: P: PowerSet[SampleSpace] ⇒ Probability`);
 // - a single-letter term of either book (`Point Mass / δ`); `--also <dir>` reads a dir's pages for these.
 
@@ -27,23 +29,35 @@ const INDEX_RE = /(?:[ΣΠ∃∀]|\b(?:max|min|argmax|argmin) )\s*([\p{L}][₀-�
 const RESERVED = new Set(["U", "Z", "ℕ", "ℤ", "ℚ", "ℝ"]);
 const OPEN = "([{";
 const CLOSE = ")]}";
+/** Leads each Reason of a Proof (000-notation.md, Reason). */
+const BECAUSE = "∵";
+const HEAD_INDEX_RE = /^\s*∀\s*([\p{L}][₀-₉']*(?:,\s*[\p{L}][₀-₉']*)*)\s*∈/u;
 
 const namesIn = (text: string): string[] => text.match(TOKEN_RE) ?? [];
 
-/** The parts of `text` between its top-level commas: the args of a `<…>`. */
-function topLevel(text: string): string[] {
+/** The parts of `text` between each top-level `mark`: the args of a `<…>` by `,`, a law and its Reasons by `∵`. */
+function topLevel(text: string, mark = ","): string[] {
   const parts: string[] = [];
   let depth = 0;
   let start = 0;
   for (let i = 0; i < text.length; i++) {
     if (OPEN.includes(text[i])) depth++;
     else if (CLOSE.includes(text[i])) depth--;
-    else if (text[i] === "," && depth === 0) {
+    else if (text[i] === mark && depth === 0) {
       parts.push(text.slice(start, i));
       start = i + 1;
     }
   }
   return [...parts, text.slice(start)];
+}
+
+/** The names that the `∀`s at the head of a law bind: each keeps its meaning in the steps of the Proof. */
+function headNames(law: string): string[] {
+  const index = HEAD_INDEX_RE.exec(law);
+  if (!index) return [];
+  const set = topLevel(law.slice(index[0].length), ":")[0];
+  const body = law.slice(index[0].length + set.length + 1);
+  return index[0].length + set.length < law.length ? [...namesIn(index[1]), ...headNames(body)] : [];
 }
 
 /** The index of the `➔` that ends the pattern of the arm opening at `start` (a `{`, or a `|` between arms), or -1: a
@@ -187,8 +201,14 @@ for (const file of files) {
     const sets = params.flatMap((p) => (argLaw.test(p) ? [p.split(argLaw)[1]] : []));
     const heads = namesIn(head.replace(/<.*>/, "").replace(/⁻¹/g, " "));
     const bound = new Set([...terms, ...pageNames, ...heads, ...params.flatMap((p) => namesIn(p.split(argLaw)[0]))]);
-    const free = freeIn([...sets, body.slice(after?.[0].length ?? 0)].join(" ; "), bound);
-    if (free.length) errors.push(`${file}:${line}: free ${free.join(", ")} in \`${span}\``);
+    const [law, ...reasons] = topLevel(body.slice(after?.[0].length ?? 0), BECAUSE);
+    const inSteps = new Set([...bound, ...headNames(law)]);
+    const steps = reasons.filter((reason) => !reason.trimStart().startsWith('"'));
+    const free = new Set([
+      ...freeIn([...sets, law].join(" ; "), bound),
+      ...steps.flatMap((step) => freeIn(step, inSteps)),
+    ]);
+    if (free.size) errors.push(`${file}:${line}: free ${[...free].join(", ")} in \`${span}\``);
   });
 }
 for (const error of errors) console.error(`❌ ${error}`);
