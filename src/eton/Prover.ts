@@ -29,7 +29,8 @@
 //   two sides that differ by order meet at the smallest one.
 // - Induction: `Closure[F][{a, …}]` is the least Set that holds each `a` and is closed under `F`
 //   (docs/02-sets/020-collections.md). So a law that holds for each `a`, and for `F[k]` once it holds for `k`,
-//   holds for every Element. `Numerals` is `Closure[.[Next]][{U}]` (docs/03-numbers/010-numerals.md).
+//   holds for every Element. `Numerals` is `Closure[.[Next]][{U}]` (docs/03-numbers/010-numerals.md). `follows`
+//   leaves this move out: a step of a Proof takes no induction of its own.
 // - Search: a side of a law is rewritten by each rule, at each place that takes it. Each Eton is followed along
 //   its first step to the end; then the other steps are taken, the nearest first. So no law of `by` stands in the
 //   way of another, within `REACH`: the most Etons that one side may reach.
@@ -92,6 +93,8 @@ export class Prover {
   private readonly answers = new WeakMap<Rule[], Map<string, boolean>>();
   /** Counts the fresh names: `$n` is supposed in a Set, `?n` is a name of a rule. The notation reads neither. */
   private fresh = 0;
+  /** Whether the proof in hand may conclude for all by an induction of its own: `proves` may, `follows` may not. */
+  private induces = true;
 
   constructor(readonly book: Book) {}
 
@@ -99,7 +102,19 @@ export class Prover {
    * (`"Iterate"`), or a law proved before. A law is given as its text, or as its term: a step of a Proof
    * (`Book.proof`). */
   proves(law: string | Term, by: (string | Term)[] = []): boolean {
+    return this.shown(law, by, true);
+  }
+
+  /** Whether `law` follows as in `proves`, but with no induction of the Prover's own: what a step of a Proof must
+   * do. So a step names the law that gives each of its links, and only its law concludes for all, from its steps. */
+  follows(law: string | Term, by: (string | Term)[] = []): boolean {
+    return this.shown(law, by, false);
+  }
+
+  /** Whether `law` holds, given the laws of `by`; a law shown is a law proved before. */
+  private shown(law: string | Term, by: (string | Term)[], induces: boolean): boolean {
     const term = this.termOf(law);
+    this.induces = induces;
     try {
       const rules = by.flatMap((b) => this.rulesOf(this.lawOf(b)));
       if (!this.holds(term, rules)) return false;
@@ -206,7 +221,7 @@ export class Prover {
       const among = (name: string): Rule[] => [{ lhs: ref(name), set: law.all, sets: new Map() }, ...rules];
       const any = this.name("$");
       if (this.holds(at(ref(any)), among(any), steps, split)) return true;
-      const closure = this.closure(law.all);
+      const closure = this.induces ? this.closure(law.all) : undefined;
       if (!closure) return false;
       const k = this.name("$");
       const step = this.suppose(at(ref(k)), among(k));

@@ -320,6 +320,16 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
     expect(() => p.proves(ADD, ["∀n ∈ Numerals: Next^n IS Next.n"])).toThrow("not proved");
   });
 
+  test("`follows` takes no induction of its own, so a step names the law that gives each link", () => {
+    const p = new Prover(book);
+    expect(p.proves(TURN)).toBe(true);
+    expect(p.follows(TURN)).toBe(false);
+    expect(p.follows(TURN, ["NumbersCommute"])).toBe(true);
+    expect(p.follows("∀G, H, K ∈ U: (G.H).K IS G.(H.K)")).toBe(true);
+    expect(p.follows(POWER, ["Iterate"])).toBe(false);
+    expect(p.proves(POWER, ["Iterate"])).toBe(true);
+  });
+
   test("a law is given as its text or as its term: a step of a Proof is a term (`Book.proof`)", () => {
     const def = Parser.def(`"Sum" :: ${ADD} ∵ j + m IS j.m ∵ j.m IS m.j`);
     if (def.kind !== "law") throw new Error("no law");
