@@ -12,4 +12,4 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 - [Properties by Domain and Codomain](014-properties.md) — The properties of an Eton by its Domain and Codomain: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective.
 - [Presence and Absence](016-presence.md) — Presence of an Eton, the Universe closed under it, and the Complement and Absence of a Set.
 - [Collections](020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Eton.
-- [Composition Proofs](proofs.md) — The laws of Composition over the Elements of Proston, each with its Proof: it is associative, Proston is its Identity, and Puston its LeftNil.
+- [Composition Proofs](proofs.md) — The laws of Composition over every Eton, each with its Proof: it is associative, Proston is its Identity, and Puston its LeftNil.
