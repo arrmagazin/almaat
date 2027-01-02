@@ -36,6 +36,6 @@ Expr ::= `Expr[Expr]` # applies the first 'Expr' to the second, its one `Arg`, i
 Expr ::= `Q name… ∈ Expr: Expr` # a binder 'Q' (`∀`, `∃`, `Σ`, `Π`, `max`, `min`, `argmax`, `argmin`) takes the Set, then `{ name ➔ Expr }`, one name at a time: `∀a, b ∈ S: e` is `∀[S][{ a ➔ ∀[S][{ b ➔ e }] }]`; the last 'Expr' runs to the end of its group.
 Expr ::= `Expr ? Expr : Expr` # the Conditional: `C ? A : B` is `?:[C][A][B]`, `A` where `C` holds and `B` elsewhere.
 
-Reason ::= `"Name"…` # the laws that the Proof reuses, by name: only the first Reason may be this row: `∵ "NextIterate", "NumbersCommute"`. The Proof needs each of them: without it, a step or the law no longer follows.
-Reason ::= `Expr` # a step: a law of its own, which follows from the reused laws and the steps above it, with no induction of its own: only the law concludes for all `Numerals`, from a step for `U` and a step from `k` to `Next.k`. A name that a `∀` at the head of the law binds keeps its Set in the step: under `∀A ∈ U:`, the step `Z.A IS { x ➔ Z }` is `∀A ∈ U: Z.A IS { x ➔ Z }`.
+Reason ::= `"Name"…` # the laws that the Proof reuses, by name: only the first Reason may be this row: `∵ "NextIterate", "NumbersCommute"`. A step needs each of them: without it, that step no longer follows.
+Reason ::= `Expr` # a step: a law of its own, which follows from the reused laws and the steps above it, with no induction of its own. The law follows from its steps alone: a step states what each reused law gives, and the law concludes for all `Numerals` from a step for `U` and a step from `k` to `Next.k`. A name that a `∀` at the head of the law binds keeps its Set in the step: under `∀A ∈ U:`, the step `Z.A IS { x ➔ Z }` is `∀A ∈ U: Z.A IS { x ➔ Z }`.
 ```

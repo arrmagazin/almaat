@@ -4,7 +4,7 @@ description: "The laws of Numbers, each with its Proof: a Number is Proston or a
 keywords: [numbers, proofs]
 ---
 
-Each law of this page holds for every `Number`, and carries its `Proof`. The `Proof` is the `∵` lines under the law, as the [Eton Notation](../01-eton/000-notation.md) writes them: first the laws it reuses, then its steps. Two steps conclude for all: one for `U`, and one that passes the law from any `Number` `k` to its `Successor`. `Numerals` is the least `Set` that holds `U` and each `Successor`, so the law holds for every `Number`. A law that only unfolds its terms takes one step: a chain from one side to the other.
+Each law of this page holds for every `Number`, and carries its `Proof`. The `Proof` is the `∵` lines under the law, as the [Eton Notation](../01-eton/000-notation.md) writes them: first the laws it reuses, then its steps. The law follows from its steps alone. A reused law serves a step, which states what that law gives: `a.b ∈ Numerals` in `AddClosed`. Two steps conclude for all: one for `U`, and one that passes the law from any `Number` `k` to its `Successor`. `Numerals` is the least `Set` that holds `U` and each `Successor`, so the law holds for every `Number`. A law that only unfolds its terms takes one step: a chain from one side to the other.
 
 ## Chains Of Next
 
@@ -108,6 +108,7 @@ AddClosed
 "AddClosed" :: ∀a, b ∈ Numerals: a + b ∈ Numerals
   ∵ "NextIterate", "NumbersCompose"
   ∵ a + b IS Next^a.Next^b IS a.b
+  ∵ a.b ∈ Numerals
 ```
 
 ---
@@ -206,6 +207,7 @@ TimesClosed
 "TimesClosed" :: ∀a, b ∈ Numerals: a × b ∈ Numerals
   ∵ "NextIterate", "IterateClosed"
   ∵ a × b IS (Next^a)^b IS a^b
+  ∵ a^b ∈ Numerals
 ```
 
 ---

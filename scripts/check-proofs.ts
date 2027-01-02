@@ -10,10 +10,10 @@
 //   book states, or a law of a proofs page that stands above it in reading order, so it is proved first.
 // - `∵ step` is a law of its own. It must follow from the reused laws and the steps above it, with no induction of
 //   the Prover's own (`Prover.follows`): so a step names the law that gives each of its links.
-// - The Prover must then prove the law from its steps, or from its steps and the laws it reuses. The steps go alone
-//   first: each law more is one more rule of the search, and may hide a proof that the steps alone give.
-// - Each reused law is needed: with one left out, a step or the law must fail. A law that the Proof holds without
-//   is refused.
+// - The Prover must then prove the law from its steps alone. A reused law serves a step only: so a step states what
+//   that law gives, and a Proof that names its laws but leaves their steps out is refused.
+// - Each reused law is needed: with one left out, a step must fail. A law that every step follows without is
+//   refused.
 
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
@@ -55,16 +55,15 @@ const toProve = new Set(
 const proved = new Set<string>();
 let steps = 0;
 
-/** The first part of a Proof that these reused laws do not give: the index of a step, or the count of the steps
- * for the law itself; `undefined` once the whole Proof holds. */
-function gap(law: Term, steps: Term[], laws: string[]): number | undefined {
+/** The first step that these reused laws and the steps above it do not give: its index; `undefined` once each step
+ * follows. */
+function gap(steps: Term[], laws: string[]): number | undefined {
   const done: Term[] = [];
   for (const [i, step] of steps.entries()) {
     if (!prover.follows(step, [...laws, ...done])) return i;
     done.push(step);
   }
-  const shown = (done.length > 0 && prover.proves(law, done)) || prover.proves(law, [...laws, ...done]);
-  return shown ? undefined : steps.length;
+  return undefined;
 }
 
 /** What is wrong with one law or its Proof, with its place; `undefined` once the law is proved. */
@@ -78,17 +77,20 @@ function fault(file: string, formula: Formula): string | undefined {
   if (unknown.length) return `${at}: the Proof of \`${name}\` reuses ${unknown.join(", ")}, which no page defines`;
   const early = proof.laws.filter((b) => toProve.has(b) && !proved.has(b));
   if (early.length) return `${at}: the Proof of \`${name}\` reuses ${early.join(", ")}, not proved above it`;
-  /** What a part of the Proof rests on: the reused laws, and the steps named. */
+  /** What a step rests on: the reused laws, and the steps named. */
   const from = (steps: string) => [proof.laws.join(", "), steps].filter(Boolean).join(" and ") || "no law";
   let idle: string[];
   try {
     const { law, steps } = book.proof(def);
-    const open = gap(law, steps, proof.laws);
-    if (open !== undefined && open < steps.length)
+    const open = gap(steps, proof.laws);
+    if (open !== undefined)
       return `${at}: the step \`${proof.steps[open].text}\` of \`${name}\` does not follow from ${from(open ? "the steps above it" : "")}, with no induction of its own`;
-    if (open !== undefined) return `${at}: \`${name}\` is not proved by ${from(steps.length ? "its steps" : "")}`;
+    if (!prover.proves(law, steps)) {
+      const hint = proof.laws.length ? ": a reused law serves a step only, so a step states what it gives" : "";
+      return `${at}: \`${name}\` does not follow from ${steps.length ? "its steps alone" : "no step"}${hint}`;
+    }
     const without = (out: string) => proof.laws.filter((b) => b !== out);
-    idle = proof.laws.filter((b) => gap(law, steps, without(b)) === undefined);
+    idle = proof.laws.filter((b) => gap(steps, without(b)) === undefined);
   } catch (e) {
     return `${at}: \`${name}\`: ${(e as Error).message}`;
   }
@@ -96,7 +98,7 @@ function fault(file: string, formula: Formula): string | undefined {
   proved.add(name);
   steps += proof.steps.length;
   if (idle.length === 0) return undefined;
-  return `${at}: the Proof of \`${name}\` holds without ${idle.join(", and without ")}: its row names only the laws it needs`;
+  return `${at}: the Proof of \`${name}\` holds without ${idle.join(", and without ")}: its row names only the laws that a step needs`;
 }
 
 const errors = [
