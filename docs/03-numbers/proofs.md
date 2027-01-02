@@ -117,7 +117,7 @@ AddAssociates
 
 ```eton
 "AddAssociates" :: ∀a, b, c ∈ Numerals: (a + b) + c IS a + (b + c)
-  ∵ "NextIterate", "NumbersCompose", "CompositionAssociates"
+  ∵ "NextIterate", "NumbersCompose"
   ∵ (a + b) + c IS (a.b).c IS a.(b.c) IS a + (b + c)
 ```
 
@@ -155,7 +155,7 @@ IterateClosed
 
 ```eton
 "IterateClosed" :: ∀k, n ∈ Numerals: k^n ∈ Numerals
-  ∵ "Iterate", "NumbersInProston", "NumbersCompose"
+  ∵ "Iterate", "NumbersCompose"
   ∵ k^U IS U
   ∵ ∀j ∈ Numerals: k^j ∈ Numerals ⟹ k^(Next.j) IS k.k^j ∧ k.k^j ∈ Numerals
 ```
@@ -167,7 +167,7 @@ SuccessorIterate
 
 ```eton
 "SuccessorIterate" :: ∀k, n ∈ Numerals: (Next.k)^n IS n.(k^n)
-  ∵ "Iterate", "NumbersInProston", "NumbersCommute"
+  ∵ "Iterate", "NumbersCommute"
   ∵ (Next.k)^U IS U IS U.(k^U)
   ∵ ∀j ∈ Numerals: (Next.k)^j IS j.k^j ⟹ (Next.k)^(Next.j) IS Next.k.j.k^j
   ∵ ∀j ∈ Numerals: (Next.j).k^(Next.j) IS Next.j.k.k^j
@@ -181,7 +181,7 @@ IteratesSwap
 
 ```eton
 "IteratesSwap" :: ∀a, b ∈ Numerals: a^b IS b^a
-  ∵ "Iterate", "NumbersInProston", "ProstonIterate", "SuccessorIterate"
+  ∵ "Iterate", "ProstonIterate", "SuccessorIterate"
   ∵ U^b IS U IS b^U
   ∵ ∀k ∈ Numerals: k^b IS b^k ⟹ (Next.k)^b IS b.k^b IS b.b^k IS b^(Next.k)
 ```
@@ -193,7 +193,7 @@ TimesCommutes
 
 ```eton
 "TimesCommutes" :: ∀a, b ∈ Numerals: a × b IS b × a
-  ∵ "NextIterate", "IteratesSwap"
+  ∵ "IteratesSwap"
   ∵ a × b IS (Next^a)^b IS a^b IS b^a IS (Next^b)^a IS b × a
 ```
 
