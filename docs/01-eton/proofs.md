@@ -1,10 +1,10 @@
 ---
 title: "Composition Proofs"
 description: "The laws of Composition over every Eton, each with its Proof: it is associative, Proston is its Identity, and Puston its LeftNil."
-keywords: [sets, proofs, composition]
+keywords: [eton, proofs, composition]
 ---
 
-Each law of this page holds for every `Eton`, which its args name, and carries its `Proof`. The `Proof` is the `∵` lines under the law, as the [Eton Notation](../01-eton/000-notation.md) writes them. These three reuse no law: each step names the text that both sides of its law convert to, by the steps of [Sameness](../01-eton/015-compare.md#sameness).
+Each law of this page holds for every `Eton`, which its args name, and carries its `Proof`. The `Proof` is the `∵` lines under the law, as the [Eton Notation](000-notation.md) writes them. These three reuse no law: each step names the text that both sides of its law convert to, by the steps of [Sameness](015-compare.md#sameness).
 
 CompositionAssociates
 : `Composition` of three `Etons` gives the same `Eton` however they are grouped.

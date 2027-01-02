@@ -15,6 +15,7 @@ The primitive and its first steps: the `Eton`, `Composition`, and the truth valu
 - [Equality](01-eton/015-compare.md) — Sameness of Etons, the Ton and IsSame, the Intensional, Extensional and full Equality.
 - [Composition](01-eton/020-compose.md) — Composition of Etons, the Identities and the Nils.
 - [Binary Predicates](01-eton/030-predicates.md) — The Predicate, Hold, Logitron and the sixteen Logical Connectives.
+- [Composition Proofs](01-eton/proofs.md) — The laws of Composition over every Eton, each with its Proof: it is associative, Proston is its Identity, and Puston its LeftNil.
 
 Also [Compare To Others](01-eton/others.md) — The untyped λ-calculus as the Eton core, what the Eton adds to it, the closest calculi with patterns, the Class beside a type, and the Eton beside Lean.
 
@@ -28,7 +29,6 @@ A `Set` passes each `Arg` unchanged or blocks it, and a `Collection` is a `Set` 
 - [Properties by Domain and Codomain](02-sets/014-properties.md) — The properties of an Eton by its Domain and Codomain: Endogenous, Endemic, Injective, Surjective, Fitted and Bijective.
 - [Presence and Absence](02-sets/016-presence.md) — Presence of an Eton, the Universe closed under it, and the Complement and Absence of a Set.
 - [Collections](02-sets/020-collections.md) — Collections of Sets: their Intersection and Union, Set-Difference and PowerSet, the Cluster and Taxon that split a Set, and the Closure of a Set under an Eton.
-- [Composition Proofs](02-sets/proofs.md) — The laws of Composition over every Eton, each with its Proof: it is associative, Proston is its Identity, and Puston its LeftNil.
 
 ## 03 — Numbers · Counting
 
