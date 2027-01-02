@@ -129,8 +129,10 @@ export class Parser {
     if (operand) this.bindOperand(operand, operator);
     const body = this.body();
     const proof = this.proof();
-    if (args.length > 0 && proof.laws.length + proof.steps.length > 0)
-      throw new ParseError(`"${name}" takes args: only a law with no arg carries a Proof`);
+    if ((operand || law) && proof.laws.length + proof.steps.length > 0)
+      throw new ParseError(
+        `"${name}" carries a Proof, so each arg is a bare name: for one with a law, write '∀n ∈ S:'`
+      );
     return { kind: "law", name, args, law: law ? { kind: "infix", op: ";", left: law, right: body } : body, proof };
   }
 

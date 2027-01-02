@@ -794,4 +794,17 @@ describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in eac
     expect(p.proves("![U IS U]", ["Flat", "Never"])).toBe(false);
     expect(p.proves("![Keeps[U] IS U]", ["Flat", "Never"])).toBe(true);
   });
+
+  test("an arg of a law stands for any Eton, and never for the defined Eton of its name", () => {
+    const named = new Book(['"Z" := { * ➔ Z }', '"." := <A, B> { x ➔ A[B[x]] }', '"A" := { * ➔ U }']);
+    const shown = (text: string) => {
+      const def = Parser.def(`"Law" :: ${text}`);
+      if (def.kind !== "law") throw new Error("no law");
+      return new Prover(named).proves(named.proof(def).law);
+    };
+    expect(shown("<A> Z.A IS Z")).toBe(true);
+    expect(shown("<A, B> A.B IS B.A")).toBe(false);
+    expect(new Prover(named).proves("A[Z] IS U")).toBe(true);
+    expect(shown("<A> A[Z] IS U")).toBe(false);
+  });
 });

@@ -6,6 +6,7 @@ import { Eton } from "./Eton";
 import { formulasOf } from "./formulasOf";
 import { defTerm } from "./impl/defTerm";
 import { key } from "./impl/key";
+import { subst } from "./impl/subst";
 import { toTerm } from "./impl/toTerm";
 import { namesOf } from "./namesOf";
 import { Parser } from "./Parser";
@@ -57,10 +58,15 @@ export class Book {
     }
   }
 
-  /** A law and the steps of its Proof, as terms: each step under the binders at the head of the law (`stepTerm`). */
+  /** A law and the steps of its Proof, as terms: each step under the binders at the head of the law (`underHead`).
+   * An arg of the law stands for any Eton: in the law and in each step it is one free name, `A$` for `A`. The
+   * notation reads no such name, so it never meets a defined one, as `A` of 025-counting.md. */
   proof(def: Def & { kind: "law" }): { law: Term; steps: Term[] } {
-    const steps = def.proof.steps.map((step) => stepTerm(def.law, step.law, this.globals));
-    return { law: toTerm(def.law, this.globals), steps };
+    const scope = def.args.map((a) => new Map([[a, undefined]]));
+    const term = (e: Expr) =>
+      def.args.reduceRight((t, a) => subst(t, { t: "ref", name: `${a}$` }), toTerm(e, this.globals, scope));
+    const steps = def.proof.steps.map((step) => term(underHead(def.law, step.law, this.globals)));
+    return { law: term(def.law), steps };
   }
 
   /** The Eton an expression names: `U[x]`, `{ a ➔ a }`, `A IS B`. */
@@ -77,15 +83,15 @@ export class Book {
   }
 }
 
-/** A step of a Proof as a term: the step under each `∀` at the head of its law that it needs, so a name bound there
- * keeps its Set in the step (000-notation.md, Reason). A `∀` is needed when the step names what it binds, or when
- * the Set of a needed `∀` inside it does. A `∀` that the step does not need is left out: as a rule, its name would
- * take no Eton. */
-function stepTerm(law: Expr, step: Expr, globals: Set<string>): Term {
+/** A step of a Proof as a law of its own: the step under each `∀` at the head of its law that it needs, so a name
+ * bound there keeps its Set in the step (000-notation.md, Reason). A `∀` is needed when the step names what it binds,
+ * or when the Set of a needed `∀` inside it does. A `∀` that the step does not need is left out: as a rule, its name
+ * would take no Eton. */
+function underHead(law: Expr, step: Expr, globals: Set<string>): Expr {
   const head: (Expr & { kind: "bind" })[] = [];
   for (let e = law; e.kind === "bind" && e.op === "∀"; e = e.body) head.push(e);
   let closed = step;
   for (const bind of head.reverse())
     if (namesOf(toTerm(closed, globals)).has(bind.name)) closed = { ...bind, body: closed };
-  return toTerm(closed, globals);
+  return closed;
 }

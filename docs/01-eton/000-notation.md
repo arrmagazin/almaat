@@ -14,7 +14,7 @@ Eton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
 Eton ::= `"Name" :: <arg…> Expr` # names every Eton that makes the 'Expr' hold in place of 'Name': see Class on the Eton page
 
-Eton ::= `"Name" :: Expr ∵ Reason…` # a law with its Proof: the law follows from its Reasons; a law that takes args carries none: `"PustonLeftNil" :: ∀A ∈ U: Z.A IS Z ∵ Z.A IS { x ➔ Z } IS Z`.
+Eton ::= `"Name" :: <arg…> Expr ∵ Reason…` # a law with its Proof: the law follows from its Reasons. Each arg is a bare name and stands for any Eton; a `∀` names the Elements of a Set. No Proof reuses a law that takes args: `"PustonLeftNil" :: <A> Z.A IS Z ∵ Z.A IS { x ➔ Z } IS Z`.
 
 Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more `Arg`; `<>` is omitted when there are no args
 Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`
@@ -37,5 +37,5 @@ Expr ::= `Q name… ∈ Expr: Expr` # a binder 'Q' (`∀`, `∃`, `Σ`, `Π`, `m
 Expr ::= `Expr ? Expr : Expr` # the Conditional: `C ? A : B` is `?:[C][A][B]`, `A` where `C` holds and `B` elsewhere.
 
 Reason ::= `"Name"…` # the laws that the Proof reuses, by name: only the first Reason may be this row: `∵ "NextIterate", "NumbersCommute"`. A step needs each of them: without it, that step no longer follows.
-Reason ::= `Expr` # a step: a law of its own, which follows from the reused laws and the steps above it, with no induction of its own. The law follows from its steps alone: a step states what each reused law gives, and the law concludes for all `Numerals` from a step for `U` and a step from `k` to `Next.k`. A name that a `∀` at the head of the law binds keeps its Set in the step: under `∀A ∈ U:`, the step `Z.A IS { x ➔ Z }` is `∀A ∈ U: Z.A IS { x ➔ Z }`.
+Reason ::= `Expr` # a step: a law of its own, which follows from the reused laws and the steps above it, with no induction of its own. The law follows from its steps alone: a step states what each reused law gives, and the law concludes for all `Numerals` from a step for `U` and a step from `k` to `Next.k`. An arg of the law stands for the same Eton in each step. A name that a `∀` at the head of the law binds keeps its Set in the step: under `∀n ∈ Numerals:`, the step `Next^n IS n` is `∀n ∈ Numerals: Next^n IS n`.
 ```

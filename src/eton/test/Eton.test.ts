@@ -228,9 +228,10 @@ describe("parser", () => {
     expect(Parser.def('"L" :: U IS U')).toMatchObject({ proof: { laws: [], steps: [] } });
   });
 
-  test("a Proof is refused after `:=`, after a law with args, with its laws not in the lead, and `∵` as a name", () => {
+  test("a Proof is refused after `:=`, after an arg with a law, with its laws not in the lead, and `∵` as a name", () => {
     expect(() => Parser.def('"F" := U ∵ U IS U')).toThrow("unexpected '∵'");
-    expect(() => Parser.def('"M" :: <S> M ∈ S ∵ U IS U')).toThrow("only a law with no arg carries a Proof");
+    expect(() => Parser.def('"L" :: <n ∈ S> n IS n ∵ n IS n')).toThrow("each arg is a bare name");
+    expect(() => Parser.def('"A⁻¹" :: A⁻¹ IS A ∵ U IS U')).toThrow("each arg is a bare name");
     expect(() => Parser.def('"L" :: U IS U ∵ Z IS Z ∵ "A"')).toThrow("lead it");
     expect(() => Parser.def('"L" :: U IS U ∵ "A" ∵ "B"')).toThrow("lead it");
     expect(() => Parser.def('"L" :: U IS U ∵ "A", B')).toThrow("in quotes");
@@ -242,6 +243,8 @@ describe("parser", () => {
   test("every step of a Proof of the book converts, prints and parses back to the same term", () => {
     const all = Book.fromPages(ALL);
     const globals = new Set(all.defs.keys());
+    // The notation reads no `A$`, the name of an arg: `A'` stands in for it.
+    const readable = (s: string) => s.replaceAll("$", "'");
     const steps = ALL.flatMap((page) =>
       formulasOf(readFileSync(page, "utf8")).flatMap((f) => {
         const def = Parser.def(f.text);
@@ -249,7 +252,19 @@ describe("parser", () => {
       })
     );
     expect(steps.length).toBeGreaterThan(50);
-    for (const step of steps) expect(key(toTerm(Parser.expr(print(step)), globals))).toBe(key(step));
+    for (const step of steps)
+      expect(key(toTerm(Parser.expr(readable(print(step))), globals))).toBe(readable(key(step)));
+  });
+
+  test("an arg of a law is one free name in the law and its steps, and no defined name", () => {
+    const def = Parser.def('"L" :: <A, B> ∀n ∈ B: A[n] IS n ∵ A[n] IS { x ➔ x }[n] ∵ A IS B');
+    if (def.kind !== "law") throw new Error("no law");
+    const { law, steps } = new Book(['"A" := { * ➔ U }']).proof(def);
+    expect([law, ...steps].map((t) => print(t))).toEqual([
+      "∀x ∈ B$: A$[x] IS x",
+      "∀x ∈ B$: A$[x] IS { y ➔ y }[x]",
+      "A$ IS B$",
+    ]);
   });
 
   test("a step stands under each `∀` at the head of its law that it needs, and under no other", () => {
