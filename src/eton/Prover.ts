@@ -5,7 +5,8 @@
 //   `P ⟹ Q`, `Q` is shown with `P` as a rule. The rules so far may rewrite the `A` of a supposed `A IS B` at once,
 //   so that no Eton ever is `A`: then the Eton that `A` settles at rewrites to `B` too.
 // - Some: `∃x ∈ S: A IS B` is shown by an Eton found for `x`, known to be in `S`: the side that names `x` is matched
-//   against each Eton reached from the other side. As a rule, `x` is a fresh name, supposed in `S`.
+//   against each Eton reached from the other side, then against each Eton that one rule rewrites to that side: a
+//   supposed `a IS a + Next.j` rewrites `a + Next.j` to `a` (Reuse). As a rule, `x` is a fresh name, supposed in `S`.
 // - Less: `a < b` says that `b` is `a + k` for a Number `k` other than `U` (docs/03-numbers/010-numerals.md). It is
 //   read as `∃j ∈ Numerals: b IS a + Next.j`, by two laws of that chapter: a Number is `U` or a Successor
 //   (`ProstonOrSuccessor`), and no Successor is `U` (`NextMissesProston`). To show the law, `a` is also known to be
@@ -17,7 +18,10 @@
 //   `j` is another Number each time. It is kept as it stands, and a law follows through it: the law is what the step
 //   ends in, and each `P` of the step holds. The sides of that end are tried on each Eton reached from the sides of
 //   the law. A name that they leave open takes each name supposed so far. `STEPS` such steps at most follow one
-//   another.
+//   another. A step that ends in a chain `A IS B ; B IS C` ends in `A IS C` too.
+// - Onward: a step `P ⟹ Q` gives `Q` once `P` is supposed: each part of `P` is an `IS` or `∈` law supposed so far,
+//   and a name of the step takes the Eton that it meets there. A name that `P` leaves open takes each name
+//   supposed so far. The law is then shown with each part of `Q` as a rule. It counts among the `STEPS`.
 // - Not: `![P]` is shown by supposing `P`: then the rules cannot all hold. As a rule, `![P]` is a step with no end:
 //   its `P` never holds, so the rules that show `P` cannot all hold. Each name of such a step takes a name supposed
 //   so far, or an Eton that it meets: each side of `P` is tried on each part of the laws supposed so far, so
@@ -55,8 +59,10 @@ type Names = ReadonlyMap<string, Term | undefined>;
 /** What a law gives a proof, for the names of `sets`:
  * - `lhs` rewrites to `rhs`; a `turn` only puts the names of `lhs` in another order;
  * - `lhs` is in `set`;
- * - a step: `law` holds once each law of `given` holds; with no `law`, the laws of `given` never all hold. */
-type Rule = { sets: Names } & (
+ * - a step: `law` holds once each law of `given` holds; with no `law`, the laws of `given` never all hold.
+ *
+ * `via` is the key of the law that a step gave the rule from (`onward`). */
+type Rule = { sets: Names; via?: string } & (
   | { lhs: Term; rhs: Term; turn: boolean }
   | { lhs: Term; set: Term }
   | { given: Term[]; law?: Term }
@@ -91,6 +97,8 @@ export class Prover {
   private readonly closures = new Map<string, Closure | undefined>();
   /** Each membership question answered so far, by the rules it was asked under. */
   private readonly answers = new WeakMap<Rule[], Map<string, boolean>>();
+  /** Each list of rules taken onward so far: the rules with what their steps give (`gained`). */
+  private readonly onwards = new WeakMap<Rule[], Rule[]>();
   /** Counts the fresh names: `$n` is supposed in a Set, `?n` is a name of a rule. The notation reads neither. */
   private fresh = 0;
   /** Whether the proof in hand may conclude for all by an induction of its own: `proves` may, `follows` may not. */
@@ -146,10 +154,15 @@ export class Prover {
 
   /** The rules of a law: one per `IS`, `∈` and `<`, with a fresh name for each `∀` around it, and for a `∃` with no
    * name around it. A step: a law under `⟹`, whose `P` joins `given`; a `<` or `∃` law under `∀`; an `∨` law; and
-   * `![P]`, whose `P` joins `given` and which has no end. */
+   * `![P]`, whose `P` joins `given` and which has no end. A step that ends in a chain `A IS B ; B IS C` ends in
+   * `A IS C` too: as a step, `A IS B` rewrites nothing, so no rule leads from `A` to `C`. */
   private rulesOf(t: Term, sets: Names = new Map(), given: Term[] = []): Rule[] {
     const law = read(t);
-    if ("and" in law) return law.and.flatMap((x) => this.rulesOf(x, sets, given));
+    if ("and" in law) {
+      const parts = law.and.flatMap((x) => this.rulesOf(x, sets, given));
+      const ends = given.length > 0 ? chain(t) : undefined;
+      return ends ? [...parts, { sets, given, law: app(ref("IS"), ...ends) }] : parts;
+    }
     if ("all" in law) {
       const x = this.name("?");
       return this.rulesOf(subst(law.body, ref(x)), new Map([...sets, [x, law.all]]), given);
@@ -231,7 +244,8 @@ export class Prover {
     const shown =
       "or" in law
         ? law.or.some((x) => this.holds(x, rules, steps, false))
-        : this.direct(law, rules) || (steps > 0 && this.through(law, rules, steps - 1));
+        : this.direct(law, rules) ||
+          (steps > 0 && (this.through(law, rules, steps - 1) || this.onward(t, rules, steps - 1, split)));
     return shown || (split && this.cases(t, rules, steps));
   }
 
@@ -257,6 +271,56 @@ export class Prover {
         [...this.instances(r.sets, bound, rules)].some((all) => this.met(r.given, all, rules, steps))
       );
     });
+  }
+
+  /** Whether a law follows once each step whose `P` is supposed gave what it ends in. */
+  private onward(t: Term, rules: Rule[], steps: number, split: boolean): boolean {
+    const more = this.gained(rules);
+    return more !== rules && this.holds(t, more, steps, split);
+  }
+
+  /** The rules, with what each step among them gives: a step `P ⟹ Q` whose `P` is supposed gives `Q`, each part
+   * of it as a rule. A name that `P` leaves open takes each name supposed so far. The list itself when no step
+   * gives a law that it did not give before. */
+  private gained(rules: Rule[]): Rule[] {
+    let out = this.onwards.get(rules);
+    if (out) return out;
+    const had = new Set(rules.flatMap((r) => r.via ?? []));
+    const more: Rule[] = [];
+    for (const r of rules) {
+      if (!("given" in r) || !r.law || r.given.length === 0) continue;
+      for (const bound of this.supposed(r.given, r.sets, rules))
+        for (const all of this.instances(r.sets, bound, rules)) {
+          const law = fill(r.law, all);
+          const via = key(law);
+          if (had.has(via)) continue;
+          had.add(via);
+          more.push(...this.rulesOf(law).map((x) => ({ ...x, via })));
+        }
+    }
+    out = more.length > 0 ? [...more, ...rules] : rules;
+    this.onwards.set(rules, out);
+    return out;
+  }
+
+  /** Each way the laws that a step needs are laws supposed so far: the Etons that the names of the step take
+   * there. None when a law it needs is no `IS` or `∈` law, or is not supposed. */
+  private supposed(given: Term[], sets: Names, rules: Rule[]): Map<string, Term>[] {
+    const plain = rules.filter((r) => r.sets.size === 0);
+    let found: Map<string, Term>[] = [new Map()];
+    for (const law of given.flatMap((g) => links(g) ?? [undefined])) {
+      if (!law) return [];
+      const is = law.kind === "is";
+      const [a, b] = [this.nf(law.sides[0]), is ? this.nf(law.sides[1]) : law.sides[1]];
+      found = found.flatMap((had) =>
+        plain.flatMap((r) => {
+          const y = is ? "rhs" in r && r.rhs : "set" in r && r.set;
+          const bound = new Map(had);
+          return y && "lhs" in r && this.match(a, r.lhs, sets, bound) && this.match(b, y, sets, bound) ? [bound] : [];
+        })
+      );
+    }
+    return found;
   }
 
   /** Whether a law follows by cases: a step ends in `A ∨ B` or in `∃x ∈ S: A`, and each law it needs holds. With
@@ -410,7 +474,8 @@ export class Prover {
   }
 
   /** Whether an `IS` law holds once its name `x` takes some Eton known to be in `set`: an Eton that the rules reach
-   * from the side that names `x` is, with that Eton for `x`, one that they reach from the other side. The Eton
+   * from the side that names `x` is, with that Eton for `x`, one that they reach from the other side, or one that
+   * a rule rewrites to that side: a supposed `A IS B` may stand as `B` rewritten to `A` (`rewrite`). The Eton
    * found does not name `x` itself. */
   private found(x: string, set: Term, law: Term, rules: Rule[]): boolean {
     const body = read(law);
@@ -418,15 +483,15 @@ export class Prover {
     const [other, pattern] = has(body.is[0], ref(x)) ? [body.is[1], body.is[0]] : body.is;
     const sets = new Map([[x, set]]);
     const forms = [...this.reach(pattern, [{ lhs: ref(x), set, sets: new Map() }, ...rules])];
-    for (const at of this.reach(other, rules)) {
-      const fits = forms.some((s) => {
+    const fits = (at: Term) =>
+      forms.some((s) => {
         const bound = new Map<string, Term>();
         const took = this.match(s, at, sets, bound) && [...bound.values()].every((b) => !has(b, ref(x)));
         return took && this.known(sets, bound, rules);
       });
-      if (fits) return true;
-    }
-    return false;
+    for (const at of this.reach(other, rules)) if (fits(at)) return true;
+    const end = key(this.nf(other));
+    return rules.some((r) => "rhs" in r && r.sets.size === 0 && key(r.rhs) === end && fits(r.lhs));
   }
 
   /** The Etons that the rules reach from `t`, `REACH` at most, each once: `t`, then each Eton along its first step
@@ -622,6 +687,26 @@ function atom(law: Law): { kind: "is" | "in" | "less"; sides: [Term, Term] } | u
   if ("in" in law) return { kind: "in", sides: law.in };
   if ("less" in law) return { kind: "less", sides: law.less };
   return undefined;
+}
+
+/** The two ends of a chain `A IS B ; B IS C ; …`: `A` and its last Eton. None for any other law. */
+function chain(t: Term): [Term, Term] | undefined {
+  const law = read(t);
+  if ("is" in law) return law.is;
+  if (!("and" in law)) return undefined;
+  const [l, r] = law.and.map(chain);
+  return l && r && key(l[1]) === key(r[0]) ? [l[0], r[1]] : undefined;
+}
+
+/** Each law among the parts of `A ∧ B ∧ …`, once every one of them is an `IS` or `∈` law. None otherwise. */
+function links(t: Term): { kind: "is" | "in"; sides: [Term, Term] }[] | undefined {
+  const law = read(t);
+  if ("and" in law) {
+    const [l, r] = law.and.map(links);
+    return l && r ? [...l, ...r] : undefined;
+  }
+  const one = atom(law);
+  return one && one.kind !== "less" ? [{ kind: one.kind, sides: one.sides }] : undefined;
 }
 
 /** The sides of each `IS`, `∈` and `<` law among the parts of `A ∧ B ∧ …`. */

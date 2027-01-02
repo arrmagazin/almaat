@@ -65,6 +65,13 @@ function proverWith(...steps: [law: string, by: string[]][]): Prover {
   return p;
 }
 
+/** A law and the steps of its Proof, as terms: `∀a ∈ S: law ∵ step ∵ step`. */
+function proofOf(text: string) {
+  const def = Parser.def(`"Law" :: ${text}`);
+  if (def.kind !== "law") throw new Error("no law");
+  return book.proof(def);
+}
+
 describe("Prover: a law for every `Number`, past what conversion settles (01-eton/others.md)", () => {
   test("suppose: a fresh name stands for any `Number`, and conversion settles the law", () => {
     const p = new Prover(book);
@@ -331,9 +338,7 @@ describe("Prover: a law for every `Number`, past what conversion settles (01-eto
   });
 
   test("a law is given as its text or as its term: a step of a Proof is a term (`Book.proof`)", () => {
-    const def = Parser.def(`"Sum" :: ${ADD} ∵ j + m IS j.m ∵ j.m IS m.j`);
-    if (def.kind !== "law") throw new Error("no law");
-    const { law, steps } = book.proof(def);
+    const { law, steps } = proofOf(`${ADD} ∵ j + m IS j.m ∵ j.m IS m.j`);
     const p = new Prover(book);
     expect(() => p.proves(law, steps)).toThrow("not proved yet: ∀x, y ∈ Numerals: x + y IS x.y");
     expect(p.proves(steps[0], ["NextIterate"])).toBe(true);
@@ -428,6 +433,40 @@ describe("Prover: the order of `Numbers`, and a law under a premise (03-numbers/
     expect(p.proves("∀a ∈ Numerals: (a IS Next.a ⟹ a IS U) ⟹ a IS U", ALL_BY)).toBe(false);
   });
 
+  test("a step that ends in a chain `A IS B ; B IS C` ends in `A IS C` too", () => {
+    /** Whether `PARTS` follows from a step for `U`, and a step from `k` to `Next.k` that ends in `end`. */
+    const shown = (end: string) => {
+      const from = `∵ a^(U.n) IS a^n IS a^U.a^n ∵ ∀k ∈ Numerals: a^(k.n) IS a^k.a^n ⟹ ${end}`;
+      const { law, steps } = proofOf(`${PARTS} ${from}`);
+      const p = new Prover(book);
+      for (const step of steps) expect(p.follows(step, ["Iterate", "NumbersCompose"])).toBe(true);
+      return p.proves(law, steps);
+    };
+    expect(shown("a^((Next.k).n) IS a.a^(k.n) IS a.a^k.a^n IS a^(Next.k).a^n")).toBe(true);
+    expect(shown("a^((Next.k).n) IS a.a^(k.n) ∧ a.a^k.a^n IS a^(Next.k).a^n")).toBe(false);
+  });
+
+  test("onward: a step `P ⟹ Q` gives `Q` once `P` is supposed, so a `<` law follows from a step that ends in `IS`", () => {
+    const SUM = "∀j, k ∈ Numerals: (b IS a + Next.j ∧ c IS b + Next.k) ⟹ c IS a + Next.(j.Next.k)";
+    const NUMBER = "∀j, k ∈ Numerals: j.Next.k ∈ Numerals";
+    const { law, steps } = proofOf(`${CHAIN} ∵ ${SUM} ∵ ${NUMBER}`);
+    const p = new Prover(book);
+    for (const step of steps) expect(p.follows(step, ["NextIterate", "NumbersCompose"])).toBe(true);
+    expect(p.proves(law, steps)).toBe(true);
+    expect(p.proves(law, steps.slice(0, 1))).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: a < c", steps)).toBe(false);
+    expect(p.proves("∀a, b, c ∈ Numerals: (a < b ∧ c < b) ⟹ a < c", steps)).toBe(false);
+  });
+
+  test("onward: a supposed `∈` law is a `P` too, and each part of `Q` is a rule", () => {
+    const NEXT = "∀j ∈ Numerals: k^j ∈ Numerals ⟹ k^(Next.j) IS k.k^j ∧ k.k^j ∈ Numerals";
+    const { law, steps } = proofOf(`${POWERS} ∵ k^U IS U ∵ ${NEXT}`);
+    const p = new Prover(book);
+    for (const step of steps) expect(p.follows(step, ["Iterate", "NumbersCompose"])).toBe(true);
+    expect(p.proves(law, steps)).toBe(true);
+    expect(p.proves(law, steps.slice(0, 1))).toBe(false);
+  });
+
   test("a name that the end of a step leaves open takes each name supposed so far", () => {
     const p = prover();
     expect(p.proves(CHAIN, [POWER, INSIDE])).toBe(true);
@@ -482,6 +521,14 @@ describe("Prover: `∃`, `![…]`, `∨` and a proof by cases (03-numbers/010-nu
     expect(p.proves(CANCEL, [...SUMS, "NextCancels"])).toBe(true);
     expect(p.proves(CANCEL, SUMS)).toBe(false);
     expect(p.proves(CANCEL, ["NextCancels"])).toBe(false);
+  });
+
+  test("a supposed `a IS a + Next.j` rewrites its right side to `a`: the `Eton` found for `j` is met there too", () => {
+    const p = new Prover(book);
+    expect(p.proves("∀a, j ∈ Numerals: a IS a + Next.j ⟹ a < a")).toBe(true);
+    expect(p.follows(STRICT, ["LessThanStrict"])).toBe(true);
+    expect(p.proves("∀a, b, j ∈ Numerals: a IS a + Next.j ⟹ b < b")).toBe(false);
+    expect(p.proves("∀a, j ∈ Numerals: a IS a + j ⟹ a < a")).toBe(false);
   });
 
   test("`![P]`: `P` is supposed, and a law that says `![Q]` has its `Q` shown", () => {
