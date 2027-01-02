@@ -86,7 +86,7 @@ Iterate
 : `Composition` of an `Eton` with itself as many times as a `Number` counts.
 
 ```eton
-"Iterate" :: ∀A ∈ U: A^U IS U ; ∀n ∈ Numerals: A^(Next.n) IS A.A^n // short A^n
+"Iterate" :: <A> Iterate[U] IS U ; ∀n ∈ Numerals: Iterate[Next.n] IS A.Iterate[n] // Iterate[A][n], short A^n
 ```
 
 *NOTE*: so `Next^n IS n` (`NextIterate`): the `Number` `n` is `Next` composed `n` times, `0` is `U` and `1` is `Next`.
