@@ -807,4 +807,22 @@ describe("Prover: a step over a small book, where `Keeps` keeps an `Eton` in eac
     expect(new Prover(named).proves("A[Z] IS U")).toBe(true);
     expect(shown("<A> A[Z] IS U")).toBe(false);
   });
+
+  test("a law with args is reused for any Eton in place of each arg, and said of the Eton that its args give", () => {
+    const args = new Book([
+      '"Fix" :: <A> Fix[U] IS A',
+      '"Pair" :: <A, B> A[B] IS B[A]',
+      '"In" :: <A ∈ S> A[U] IS U',
+      '"F" := U',
+    ]);
+    const p = new Prover(args);
+    expect(p.proves("Fix[Q][U] IS Q", ["Fix"])).toBe(true);
+    expect(p.proves("∀q ∈ S: Fix[q][U] IS q", ["Fix"])).toBe(true);
+    expect(p.proves("Fix[Q][U] IS Q")).toBe(false);
+    expect(p.proves("Fix[U] IS Q", ["Fix"])).toBe(false);
+    expect(p.proves("G[H] IS H[G]", ["Pair"])).toBe(true);
+    // `<A ∈ S>` leads the law with `A ∈ S`: as a rule for any `A`, it would put every Eton in `S`.
+    expect(() => p.proves("Q ∈ S", ["In"])).toThrow("an arg of it carries a law");
+    expect(() => p.proves("Q IS Q", ["F"])).toThrow("no law to reuse");
+  });
 });

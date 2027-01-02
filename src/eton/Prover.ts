@@ -12,7 +12,8 @@
 //   (`ProstonOrSuccessor`), and no Successor is `U` (`NextMissesProston`). To show the law, `a` is also known to be
 //   a Number, so that `b` is one and not `Z`.
 // - Reuse: each law of `by` is a rule. `A IS B` lets `A` rewrite to `B` wherever an Eton is `A`; `A ∈ S` says that
-//   an Eton that is `A` is in `S`. A name that `∀x ∈ S:` binds takes any Eton known to be in `S` (`isIn`).
+//   an Eton that is `A` is in `S`. A name that `∀x ∈ S:` binds takes any Eton known to be in `S` (`isIn`), and an
+//   arg of a law takes any Eton at all: `"N" :: <A> law` is said of each `N[A]`.
 //   `n IS Next^n` would only grow an Eton, as `Next^n` holds `n`: such a law rewrites `B` to `A`.
 // - Step: a law under `⟹`, and a `<` or `∃` law under `∀`, is no rule: its `P` needs a proof at each use, and its
 //   `j` is another Number each time. It is kept as it stands, and a law follows through it: the law is what the step
@@ -124,7 +125,7 @@ export class Prover {
     const term = this.termOf(law);
     this.induces = induces;
     try {
-      const rules = by.flatMap((b) => this.rulesOf(this.lawOf(b)));
+      const rules = by.flatMap((b) => this.rulesOf(...this.lawOf(b)));
       if (!this.holds(term, rules)) return false;
     } catch (e) {
       if (e instanceof Divergent) return false;
@@ -139,17 +140,29 @@ export class Prover {
     return typeof law === "string" ? this.book.eton(law).term : law;
   }
 
-  /** The law a `by` entry names: `"N" :: law` of the book, said of `N` itself, or a law proved before. */
-  private lawOf(by: string | Term): Term {
-    const def = typeof by === "string" ? this.book.defs.get(by) : undefined;
-    if (!def || typeof by !== "string") {
+  /** The law a `by` entry names, and its open names: `"N" :: law` of the book, said of `N` itself, or a law proved
+   * before. `"N" :: <A> law` is said of `N[A]`, where `A` is an open name: it takes any Eton. */
+  private lawOf(by: string | Term): [law: Term, names?: Names] {
+    let law = typeof by === "string" ? this.book.defs.get(by) : undefined;
+    if (!law || typeof by !== "string") {
       const term = this.termOf(by);
       if (!this.proved.has(key(term))) throw new Error(`not proved yet: ${typeof by === "string" ? by : print(by)}`);
-      return term;
+      return [term];
     }
-    const [h, [lit]] = spine(def);
-    if (h.t === "ref" && h.name === "::" && lit?.t === "lit") return subst(lit.clauses[0].body, ref(by));
-    throw new Error(`"${by}" is no law of the book: it is defined with \`:=\`, or it takes args`);
+    if (!this.book.laws.has(by))
+      throw new Error(`"${by}" is no law to reuse: it is defined with \`:=\`, or an arg of it carries a law`);
+    const names = new Map<string, undefined>();
+    let self = ref(by);
+    while (law.t === "lit") {
+      const x = this.name("?");
+      names.set(x, undefined);
+      self = app(self, ref(x));
+      law = subst(law.clauses[0].body, ref(x));
+    }
+    // `defTerm` gives `::[{ N ➔ law }]`.
+    const [, [lit]] = spine(law);
+    if (lit?.t !== "lit") throw new Error(`"${by}" is no law: ${print(law)}`);
+    return [subst(lit.clauses[0].body, self), names];
   }
 
   /** The rules of a law: one per `IS`, `∈` and `<`, with a fresh name for each `∀` around it, and for a `∃` with no

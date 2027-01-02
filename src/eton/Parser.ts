@@ -133,7 +133,8 @@ export class Parser {
       throw new ParseError(
         `"${name}" carries a Proof, so each arg is a bare name: for one with a law, write '∀n ∈ S:'`
       );
-    return { kind: "law", name, args, law: law ? { kind: "infix", op: ";", left: law, right: body } : body, proof };
+    const whole: Expr = law ? { kind: "infix", op: ";", left: law, right: body } : body;
+    return { kind: "law", name, args, guarded: law !== undefined, law: whole, proof };
   }
 
   /** The Proof after a law, each Reason led by `∵`: first the laws it reuses, by name, then its steps. A step ends

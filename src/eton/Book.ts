@@ -15,6 +15,9 @@ import type { Def, Expr, Term } from "./types";
 /** The named Etons of a set of formulas, and the formulas that did not parse (one with no head among them). */
 export class Book {
   readonly defs = new Map<string, Term>();
+  /** The names of the laws that a Proof may reuse: each `::` law, but for one whose arg carries a law (`<n ∈ S>`), as
+   * it holds for the `Elements` of `S` only. */
+  readonly laws = new Set<string>();
   readonly failed: { line: string; error: string }[] = [];
   private readonly globals = new Set<string>();
   private readonly etons = new Map<string, Eton>();
@@ -52,6 +55,7 @@ export class Book {
         this.defs.set(def.name, defTerm(def, this.globals));
         // A step that does not convert fails with its formula, as the law does.
         if (def.kind === "law") this.proof(def);
+        if (def.kind === "law" && !def.guarded) this.laws.add(def.name);
       }
     } catch (e) {
       this.failed.push({ line, error: (e as Error).message });

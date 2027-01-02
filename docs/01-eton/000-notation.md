@@ -14,7 +14,7 @@ Eton ::= `"Name" := Formula` # gives the 'Name' to the 'Formula'
 
 Eton ::= `"Name" :: <arg…> Expr` # names every Eton that makes the 'Expr' hold in place of 'Name': see Class on the Eton page
 
-Eton ::= `"Name" :: <arg…> Expr ∵ Reason…` # a law with its Proof: the law follows from its Reasons. Each arg is a bare name and stands for any Eton; a `∀` names the Elements of a Set. No Proof reuses a law that takes args: `"PustonLeftNil" :: <A> Z.A IS Z ∵ Z.A IS { x ➔ Z } IS Z`.
+Eton ::= `"Name" :: <arg…> Expr ∵ Reason…` # a law with its Proof: the law follows from its Reasons. Each arg is a bare name and stands for any Eton; a `∀` names the Elements of a Set. A Proof that reuses the law takes any Eton for each arg: `"PustonLeftNil" :: <A> Z.A IS Z ∵ Z.A IS { x ➔ Z } IS Z`.
 
 Formula ::= `<arg…> { Match }` # takes the args, then the Match takes one more `Arg`; `<>` is omitted when there are no args
 Formula ::= `<arg…> Expr` # takes the args and gives the 'Expr' itself: `"∖" := <A,B> DOM[!B].A`

@@ -1,9 +1,10 @@
 // The types of the Eton model: the grammar of `docs/01-eton/000-notation.md`, one type per rule, and the core term.
 
-/** `Eton ::= "Name" := Formula` | `"Name" :: <arg…> Expr` | `"Name" :: Expr ∵ Reason…`; a line with no head is refused. */
+/** `Eton ::= "Name" := Formula` | `"Name" :: <arg…> Expr ∵ Reason…`; a line with no head is refused. A law is
+ * `guarded` when one of its args carries a law (`<n ∈ S>`), which leads its `law`. */
 export type Def =
   | { kind: "define"; name: string; formula: Formula }
-  | { kind: "law"; name: string; args: string[]; law: Expr; proof: Proof };
+  | { kind: "law"; name: string; args: string[]; guarded: boolean; law: Expr; proof: Proof };
 
 /** `∵ Reason…`: the laws that a Proof reuses, by name, then its steps; both are empty for a law with no Proof. */
 export type Proof = { laws: string[]; steps: Step[] };
